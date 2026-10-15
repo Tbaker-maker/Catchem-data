@@ -70,6 +70,7 @@ export async function runListingCounts({ afterSealedStep = false, now = new Date
   const plan = { picked, poolSize: tierPlan.daily.length + tierPlan.tail.length, perNightNeed: tierPlan.daily.length, cycleNights: tierPlan.tailCycleDays };
   console.log(`listing counts: daily tier ${tierPlan.daily.length} (${JSON.stringify(tierPlan.counts)}, singles at or above $${tierPlan.singleCutoff}), tail ${tierPlan.tail.length} every ${tierPlan.tailCycleDays} days, used ${used}/${b.safe} in 24h, this run ${picked.length}`);
 
+  if (role === "guardian" && !plan.picked.length) { console.log("count guardian: every daily-tier item has a count today, nothing to do"); return { picked: 0 }; }
   const tok = await token().catch((e) => { console.log(`listing counts: ${e.message}`); return null; });
   const latestPath = join(ROOT, "data/derived/listing-counts/latest.json");
   const latest = await J(latestPath, { rows: {} });
