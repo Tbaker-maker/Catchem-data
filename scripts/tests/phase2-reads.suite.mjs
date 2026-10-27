@@ -170,14 +170,35 @@ export async function run() {
   t("switch on leaves the same library", JSON.stringify(opened.lib) === JSON.stringify(via.lib));
   t("switch on can browse a qualified read without padding the board", opened.browse.length === 1 && opened.lib.board.length === via.lib.board.length);
 
+  // Picture stamp must not depend on tonight's extra mix. After eBay asks left
+  // the feed, extra.reads are mostly dive teasers that shapeReads does not
+  // board. Plant one TCGplayer market move so the stamp path always has a row.
   const stampDir = await mkdtemp(join(tmpdir(), "stamp-"));
   const stampFiles = new Set();
-  const stampCtx = { catalogue, extra, series: new Map(), dailyFiles: stampFiles };
+  const stampExtra = {
+    ...extra,
+    reads: [
+      {
+        id: "mktmove-stamp-fixture",
+        sku: "tcgcsv-242436",
+        readKind: "mktmove",
+        kind: "mktmove",
+        name: "Evolving Skies Booster Box",
+        headline: "Evolving Skies Booster Box. TCGplayer market moved on the fixture dates.",
+        path: "Evolving Skies Booster Box. TCGplayer market moved on the fixture dates.",
+        why: "Fixture for the picture stamp.",
+        asOf: "2026-10-27",
+        receipt: { marketFrom: 2296.51, marketTo: 2178.94 },
+      },
+      ...(Array.isArray(extra?.reads) ? extra.reads : []),
+    ],
+  };
+  const stampCtx = { catalogue, extra: stampExtra, series: new Map(), dailyFiles: stampFiles };
   const stampReg = runRegistry(stampCtx, { switchOn: false });
   const stamped = await writeReadLibrary({
     root: stampDir,
     catalogue,
-    extra,
+    extra: stampExtra,
     series: new Map(),
     dailyFiles: stampFiles,
     library: false,
@@ -188,6 +209,7 @@ export async function run() {
   const stampLib = JSON.parse(await readFile(join(stampDir, "research/assets/public/feed/read-library.json"), "utf8"));
   t("picture stamp does not change the library", JSON.stringify(stamped) === JSON.stringify(stampReg.lib) && JSON.stringify(stampLib) === JSON.stringify(stampReg.lib));
   t("reads.json still gets a picture", (stampReads.reads || []).length > 0 && (stampReads.reads || []).every((row) => typeof row.image === "string" && row.image !== ""));
+  t("stamped picture is a real URL", (stampReads.reads || []).every((row) => /^https:\/\//.test(String(row.image || ""))));
   t("the library file keeps the picture it was built with", JSON.stringify(stampLib.board) === JSON.stringify(stampReg.lib.board));
 
   return failed;
