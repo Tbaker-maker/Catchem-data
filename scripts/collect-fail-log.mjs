@@ -14,12 +14,12 @@ const fixture = process.argv.includes("--fixture");
 const input = fixture
   ? JSON.parse(process.argv[process.argv.indexOf("--fixture") + 1] || "{}")
   : {
-      workflowName: process.env.CATCHEM_WORKFLOW_NAME,
-      conclusion: process.env.CATCHEM_CONCLUSION,
-      headBranch: process.env.CATCHEM_HEAD_BRANCH,
-      runId: process.env.CATCHEM_RUN_ID,
-      runUrl: process.env.CATCHEM_RUN_URL,
-      sha: process.env.CATCHEM_SHA,
+      workflowName: process.env.REPAIR_WORKFLOW_NAME,
+      conclusion: process.env.REPAIR_CONCLUSION,
+      headBranch: process.env.REPAIR_HEAD_BRANCH,
+      runId: process.env.REPAIR_RUN_ID,
+      runUrl: process.env.REPAIR_RUN_URL,
+      sha: process.env.REPAIR_SHA,
     };
 
 const gate = shouldCollect(input);

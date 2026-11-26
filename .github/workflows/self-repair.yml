@@ -31,10 +31,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}
-          CATCHEM_WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
-          CATCHEM_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-          CATCHEM_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
-          CATCHEM_RUN_ID: ${{ github.event.workflow_run.id }}
-          CATCHEM_RUN_URL: ${{ github.event.workflow_run.html_url }}
-          CATCHEM_SHA: ${{ github.event.workflow_run.head_sha }}
+          REPAIR_WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+          REPAIR_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          REPAIR_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          REPAIR_RUN_ID: ${{ github.event.workflow_run.id }}
+          REPAIR_RUN_URL: ${{ github.event.workflow_run.html_url }}
+          REPAIR_SHA: ${{ github.event.workflow_run.head_sha }}
         run: node scripts/collect-fail-log.mjs
