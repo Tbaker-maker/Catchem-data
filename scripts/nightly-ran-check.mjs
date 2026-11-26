@@ -18,7 +18,8 @@ const fixture = process.argv.includes("--fixture");
 const runs = fixture
   ? JSON.parse(process.argv[process.argv.indexOf("--fixture") + 1] || "[]")
   : listRuns();
-const now = process.env.CATCHEM_NOW ? new Date(process.env.CATCHEM_NOW) : new Date();
+const nowArg = process.argv.includes("--now") ? process.argv[process.argv.indexOf("--now") + 1] : "";
+const now = nowArg ? new Date(nowArg) : new Date();
 const decision = decideNightlyRan(runs, now);
 console.log(JSON.stringify({ nightlyRan: { ok: decision.ok, reason: decision.reason } }));
 
