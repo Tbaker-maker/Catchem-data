@@ -43,12 +43,13 @@ function ensureLabel(repo, token) {
 }
 
 export async function applyAlert({
-  fingerprint, severity = "P2", happened, impact, alreadyDid, ask, fixed = false, needsYes = false,
+  fingerprint, severity = "P2", happened, impact, alreadyDid, ask, fixed = false, needsYes = false, detail = "",
   privateToken, publicToken, gh = null,
 } = {}) {
   const dest = alertRepo({ privateToken });
   const token = dest.repo.includes("private") ? (privateToken || publicToken) : (publicToken || privateToken);
-  const body = alertBody({ happened, impact, alreadyDid, ask });
+  const lines = alertBody({ happened, impact, alreadyDid, ask });
+  const body = detail ? `${lines}\n\n${String(detail).slice(0, 60000)}` : lines;
   const title = `Catch'em alert: ${fingerprint}`;
   const issues = gh
     ? await Promise.resolve(gh.list({ repo: dest.repo, title }))
