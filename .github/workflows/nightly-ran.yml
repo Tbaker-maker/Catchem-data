@@ -1,0 +1,29 @@
+# Did today's scheduled price run succeed by 13:00 UTC?
+# Reports only. It never starts a price run. Watchdog (12:00 UTC) is the
+# heartbeat plus one allowed retry; this is the later "did it succeed?" check.
+name: Nightly ran check
+
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check today's scheduled price run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}
+        run: node scripts/nightly-ran-check.mjs
