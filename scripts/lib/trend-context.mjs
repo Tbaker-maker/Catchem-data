@@ -118,16 +118,49 @@ export function straightWeeks(points, asOf, need = 5) {
   return "";
 }
 
-export function direction7(points, asOf) {
+// Same private flatAbs percent band the chips use (signal-chips moveChip).
+// When the band is missing, return null so the 7-day sentence is omitted.
+export function direction7(points, asOf, flatAbs) {
+  if (!(Number(flatAbs) >= 0)) return null;
   const end = nearest(points, asOf, WEEK_SLACK_DAYS);
   if (!end) return null;
   const startDate = addDays(end.date, -7);
   const start = points.find((p) => p.date === startDate);
   if (!start || daysBetween(start.date, end.date) !== 7) return null;
-  const a = Math.round(start.price * 100);
-  const b = Math.round(end.price * 100);
-  const dir = b > a ? "up" : b < a ? "down" : "flat";
+  if (!(start.price > 0)) return null;
+  const pct = ((end.price - start.price) / start.price) * 100;
+  if (!Number.isFinite(pct)) return null;
+  const dir = Math.abs(pct) < Number(flatAbs) ? "flat" : (pct > 0 ? "up" : "down");
   return { dir, from: start.date, to: end.date };
+}
+
+export function moveFlatAbs(rules) {
+  const n = Number(rules?.move?.flatAbs);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+export async function loadMoveFlatAbs({
+  root,
+  token = process.env.PRIVATE_DATA_TOKEN || "",
+  rulesPath = process.env.SIGNAL_RULES || "",
+} = {}) {
+  const readDoc = async (path) => {
+    try { return JSON.parse(await readFile(path, "utf8")); } catch { return null; }
+  };
+  if (rulesPath) return moveFlatAbs(await readDoc(rulesPath));
+  if (!root) return null;
+  try {
+    let store;
+    try { store = await openPrivate({ root, token }); }
+    catch { store = await openPrivate({ root, token: "" }); }
+    try {
+      return moveFlatAbs(await readDoc(join(store.dir, "signal-chips/thresholds.json")));
+    } finally {
+      if (store.remote) await store.close(["signal-chips/thresholds.json"], "signal chip move band");
+    }
+  } catch {
+    return null;
+  }
 }
 
 function weekSentence(w) {
@@ -166,7 +199,7 @@ export function publicTrendOk(text) {
   return true;
 }
 
-export function trendFacts(points, asOf) {
+export function trendFacts(points, asOf, { flatAbs } = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(asOf || ""))) return null;
   const own = ownSeries(points).filter((p) => p.date <= asOf);
   if (own.length < 2) return null;
@@ -175,7 +208,7 @@ export function trendFacts(points, asOf) {
   const span = daysBetween(from, to);
   const change = ((own[own.length - 1].price - own[0].price) / own[0].price) * 100;
   const weeks = weekStats(own, asOf);
-  const dir = direction7(own, asOf);
+  const dir = direction7(own, asOf, flatAbs);
   const fresh = daysBetween(to, asOf) <= WEEK_SLACK_DAYS;
   let line = "";
   if (fresh && span >= MIN_SPAN_DAYS && Number.isFinite(change) && Math.abs(change) >= MIN_MOVE_PCT) {
@@ -254,7 +287,7 @@ function withLine(read, line) {
 
 // One public line per read, from the lead item only. Other items are scored
 // so a slow_climb path can be labeled privately without changing the line.
-export function applyTrend(reads, series, asOf) {
+export function applyTrend(reads, series, asOf, { flatAbs } = {}) {
   const labeled = [];
   let lined = 0;
   let shortSpan = 0;
@@ -264,7 +297,7 @@ export function applyTrend(reads, series, asOf) {
     const ids = itemIds(read);
     const facts = [];
     for (const id of ids) {
-      const fact = trendFacts(seriesOf(series, id), day);
+      const fact = trendFacts(seriesOf(series, id), day, { flatAbs });
       if (!fact) continue;
       facts.push({ id, ...fact });
       if (fact.slowClimb) labeled.push({ readId: read?.id || "", itemId: id, asOf: day, path: "slow_climb" });
@@ -314,7 +347,8 @@ export async function stampTrendContext({
   const { series, asOf: lastDay } = await loadOwnDaily(root);
   const asOf = /^\d{4}-\d{2}-\d{2}$/.test(String(doc?.asOf || "")) ? doc.asOf : lastDay;
   if (!asOf) throw new Error("no dated own day");
-  const applied = applyTrend(doc.reads || [], series, asOf);
+  const flatAbs = await loadMoveFlatAbs({ root, token });
+  const applied = applyTrend(doc.reads || [], series, asOf, { flatAbs });
   doc.reads = applied.reads;
   doc.count = applied.reads.length;
   await writeFile(readsPath, JSON.stringify(doc, null, 1) + "\n");
