@@ -398,8 +398,17 @@ export function buildListings(products, parents) {
   return { skipped: [...skip].sort(), products: rows };
 }
 
-export function publicReleaseName(name) {
-  return String(name || "").replace(/\s*[\u2014\u2013]\s*/g, ": ").replace(/ {2,}/g, " ").trim();
+function isResearchNote(text) {
+  const s = String(text || "");
+  return /\bEN of JP\b/i.test(s) || /\b[A-Z]{2}\d{2}\s*\/\s*[A-Z]{2,}\b/.test(s);
+}
+
+export function publicReleaseName(name, publicName) {
+  const clean = (s) => String(s || "").replace(/\s*[\u2014\u2013]\s*/g, ": ").replace(/ {2,}/g, " ").trim();
+  const preferred = clean(publicName);
+  if (preferred && !isResearchNote(preferred)) return preferred;
+  const raw = clean(name);
+  return raw.replace(/\s*\(([^)]*)\)\s*$/, (full, inner) => (isResearchNote(inner) ? "" : full)).trim();
 }
 
 export function buildReleases(radar, items, days) {
@@ -409,7 +418,7 @@ export function buildReleases(radar, items, days) {
     if (row?.confidence !== "verified") continue;
     const source = officialSource(row.note);
     const entry = {
-      name: publicReleaseName(row.name),
+      name: publicReleaseName(row.name, row.publicName),
       date: row.date,
       type: row.type,
       source,

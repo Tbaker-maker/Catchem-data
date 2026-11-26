@@ -151,8 +151,17 @@ export async function run() {
     upcoming: [{ name: "30th Celebration \u2014 Binder Collection", date: "2026-12-04", type: "product", confidence: "verified", note: "pokemon.com/us/pokemon-tcg/product-gallery/30th-celebration-binder-collection" }],
   }, [], []);
   t("a radar em dash is published as a colon", dashed.releases.length === 1 && dashed.releases[0].name === "30th Celebration: Binder Collection" && publicReleaseName("Mega Lucario Z ex \u2014 EN") === "Mega Lucario Z ex: EN" && !/[\u2014\u2013]/.test(JSON.stringify(dashed)));
+  t("an internal research note is not the public release name", publicReleaseName("Flowing Fists (ME07 / FLO, Mega Lucario Z ex: EN of JP Aura Seeker)") === "Flowing Fists");
+  t("a publicName field is used when it is clean", publicReleaseName("Flowing Fists (ME07 / FLO, Mega Lucario Z ex: EN of JP Aura Seeker)", "Flowing Fists") === "Flowing Fists");
+  t("a star-card parenthetical stays in the public name", publicReleaseName("JP: Aura Seeker (Mega Lucario Z ex)") === "JP: Aura Seeker (Mega Lucario Z ex)");
+  const noted = buildReleases({
+    updated: "2026-11-25",
+    upcoming: [{ name: "Flowing Fists (ME07 / FLO, Mega Lucario Z ex: EN of JP Aura Seeker)", date: "2027-02-06", type: "main-set", confidence: "verified", note: "Sources: pokemon.com/us/pokemon-tcg/" }],
+  }, [], []);
+  t("buildReleases publishes the plain name, not the research note", noted.releases.length === 1 && noted.releases[0].name === "Flowing Fists" && !/EN of JP|ME07 \/ FLO/.test(JSON.stringify(noted)));
+  t("published releases have no internal research note", releases.releases.every((row) => !/EN of JP|\b[A-Z]{2}\d{2}\s*\/\s*[A-Z]{2,}\b/.test(row.name)));
   t("release links are copied from the radar file", releases.releases.every((row) => {
-    const src = verified.find((item) => item.name === row.name);
+    const src = verified.find((item) => publicReleaseName(item.name, item.publicName) === row.name);
     return Boolean(src && row.source && src.note.includes(row.source) && officialSource(src.note) === row.source);
   }));
   t("release checked dates match the radar file", releases.checked === radar.updated && releases.releases.every((row) => row.checked === radar.updated));
@@ -181,7 +190,7 @@ export async function run() {
   t("daily research copies the radar date into public releases", researchSrc.includes("writePublicReleases") && researchSrc.includes("stampPublicReleases"));
   let marketBad = 0;
   for (const row of releases.releases) {
-    const src = verified.find((item) => item.name === row.name);
+    const src = verified.find((item) => publicReleaseName(item.name, item.publicName) === row.name);
     const hit = releaseMarketItem(src, catalog.items || [], priceDays);
     if (!hit && row.market) marketBad += 1;
     if (hit && (!row.market || row.market.id !== hit.item.id || row.market.price !== hit.price || row.market.date !== hit.date)) marketBad += 1;
