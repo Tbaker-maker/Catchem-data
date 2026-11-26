@@ -359,6 +359,7 @@ function goneChip(ctx, rules) {
 // One range window for the chip and for a high claim on the same points.
 // The window is the requested days, never the whole series when that window is short.
 // Today is the asOf point itself. An older last point is not today.
+// A tied high or low is dated to the first day that price was reached.
 export function priceRange(points, asOf, rules = {}) {
   const minDays = num(rules?.minDays ?? rules?.range?.minDays);
   const needDays = minDays > 0 ? minDays : 1;
@@ -376,7 +377,7 @@ export function priceRange(points, asOf, rules = {}) {
   let hi = rows[0];
   let lo = rows[0];
   for (const p of rows) {
-    if (p[1] > hi[1] || (p[1] === hi[1] && p[0] > hi[0])) hi = p;
+    if (p[1] > hi[1] || (p[1] === hi[1] && p[0] < hi[0])) hi = p;
     if (p[1] < lo[1] || (p[1] === lo[1] && p[0] < lo[0])) lo = p;
   }
   if (!(hi[1] > lo[1])) return null;

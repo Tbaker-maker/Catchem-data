@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { isClean } from "../lib/copy-rules.mjs";
-import { depthBars, qualifyChips, readSignals, signalsLookSecret } from "../lib/signal-chips.mjs";
+import { depthBars, priceRange, qualifyChips, readSignals, signalsLookSecret } from "../lib/signal-chips.mjs";
 import { isVintageSet } from "../lib/extra-reads.mjs";
 import { FEED_PARTS, stampSkipped } from "../stamp-signal-chips.mjs";
 
@@ -283,5 +283,26 @@ export async function run() {
     RULES,
   ).find((chip) => chip.kind === "gone");
   t("the listings chip counts listings and never says gone or sold", counted && counted.label === "Listings counted down, 100 to 40" && !/gone|\bsold\b/i.test(counted.label));
+
+  const tiedHigh = [
+    ["2026-09-01", 400],
+    ["2026-10-09", 817.16],
+    ["2026-10-20", 817.16],
+    ["2026-11-22", 817.16],
+    ["2026-11-25", 817.16],
+  ];
+  const tied = priceRange(tiedHigh, "2026-11-25", { minDays: 1, windowDays: 90 });
+  t("a tied high is dated to the first day it hit", tied && tied.high === 817.16 && tied.highOn === "2026-10-09" && tied.place === "upper part");
+  const tiedChip = qualifyChips(
+    { id: "umb", name: "Umbreon", kind: "single", asOf: "2026-11-25", price: 817.16 },
+    { asOf: "2026-11-25", points: tiedHigh },
+    RULES,
+  ).find((chip) => chip.kind === "range");
+  t("the range chip names the first high day, not tonight", tiedChip && tiedChip.highOn === "2026-10-09" && /High \$817\.16 on Oct 9/.test(tiedChip.label) && !/Nov 25/.test(tiedChip.label));
+  const freshHigh = [["2026-09-01", 400], ["2026-10-09", 700], ["2026-11-25", 817.16]];
+  t("a high first reached tonight is still tonight", priceRange(freshHigh, "2026-11-25", { minDays: 1, windowDays: 90 }).highOn === "2026-11-25");
+  const tiedLow = [["2026-09-01", 400], ["2026-10-09", 400], ["2026-11-25", 817.16]];
+  t("a tied low is dated to the first day it hit", priceRange(tiedLow, "2026-11-25", { minDays: 1, windowDays: 90 }).lowOn === "2026-09-01");
+
   return fail;
 }
