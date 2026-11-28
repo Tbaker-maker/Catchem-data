@@ -5,8 +5,8 @@
 // A product is matched only by its TCGplayer product id (the number in
 // "tcgcsv-<id>"). A product with several printings is matched only on the
 // printing its own bucket row names, or when the product has one printing.
-// Nothing is filled, guessed or interpolated. Fan-site fill (config/fill-sources.json)
-// and PPT days are never read here: they feed the chart line only.
+// Nothing is filled, guessed or interpolated. Approved fill (config/fill-sources.json)
+// is applied in stamp-signal-chips.mjs for the Data tile only. PPT days are never read here.
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 

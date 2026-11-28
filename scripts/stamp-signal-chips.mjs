@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { openPrivate } from "./lib/private-store.mjs";
 import { readSignals } from "./lib/signal-chips.mjs";
 import { mergeHistory } from "./lib/read-facts.mjs";
-import { priceDaysOnFile } from "./lib/price-days-on-file.mjs";
+import { pidOf, priceDaysOnFile } from "./lib/price-days-on-file.mjs";
+import { fillDaysNotOnFile, loadFillMap } from "./lib/fill-history.mjs";
 import { likeForLikePoints } from "./lib/real-listing.mjs";
 import { dropHeldChips, loadHeldIds, mentionsHeld } from "./lib/price-hold-skip.mjs";
 import { loadListingIndex, loadReadFlags, loadReadThinData, thinReadBlock, withoutFlaggedReads, writeReadFlags } from "./lib/read-thin-data.mjs";
@@ -169,12 +170,14 @@ async function feedReads(root) {
 }
 
 // How many prices are on file and since when. Counts only. Every layer of real
-// dated prices counts: hist-long, the daily archive and sealed market files, and the spark.
-export function priceCounts(older, spark, asOf, archive = []) {
+// dated prices counts: hist-long, the daily archive and sealed market files,
+// the spark, and approved fill days we do not already have.
+export function priceCounts(older, spark, asOf, archive = [], fill = []) {
   const dates = new Set();
   for (const p of older || []) dates.add(p[0]);
   for (const p of archive || []) dates.add(p[0]);
   for (const p of spark || []) dates.add(p[0]);
+  for (const p of fill || []) dates.add(p[0]);
   if (!dates.size) return null;
   const sorted = [...dates].sort();
   const cut = new Date(Date.parse(`${String(asOf).slice(0, 10)}T00:00:00Z`) - 30 * 86400000).toISOString().slice(0, 10);
@@ -289,6 +292,7 @@ export async function stampSignalChips({ root = ROOT, rules, writeReads = false 
   const sparks = await indexPacked(join(root, "research/assets/public/sparks"), skus, (packed) => parseSpark(packed, asOf));
   const hist = await indexPacked(join(root, "research/assets/public/hist-long"), skus, parseHist);
   const archive = await priceDaysOnFile(root, skus);
+  const fills = loadFillMap(root);
 
   const byRead = {};
   const bySku = {};
@@ -303,12 +307,13 @@ export async function stampSignalChips({ root = ROOT, rules, writeReads = false 
     const older = hist.get(sku) || [];
     const days = archive.get(sku) || [];
     const points = layeredPricePoints([older, days, spark], read.asOf || asOf);
+    const fillDays = fillDaysNotOnFile(mergeHistory(mergeHistory(older, days), spark), fills.get(pidOf(sku)));
     const promo = (read.tags || []).includes("Promo") || /promo/i.test(String(read.set || "")) || /promo/i.test(String(set?.name || ""));
     const built = readSignals(read, {
       asOf: read.asOf || asOf,
       points,
       daily: spark || [],
-      counts: priceCounts(older, spark, read.asOf || asOf, days),
+      counts: priceCounts(older, spark, read.asOf || asOf, days, fillDays),
       listings: listingsFor(read, byId, byName),
       held: stampSkipped(read, holds),
       release: set?.release || "",

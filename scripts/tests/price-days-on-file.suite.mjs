@@ -141,6 +141,45 @@ export async function run() {
     t("the tile counts the dated prices on file", !!tile && tile.prices === new Set([...spark.map((p) => p[0]), ...sealed.map((p) => p[0])]).size);
     t("the tile names the span in months", !!tile && tile.span === "2 mos" && tile.through === AS_OF);
     t("the tile keeps the market source and no sold wording", !!tile && tile.source === "TCGplayer market" && !/sold/i.test(JSON.stringify(tile)));
+
+    // Approved PokeViz fill (fake values) counts in the tile, not in range chips.
+    const beforePrices = tile.prices;
+    await put(root, "data/backfill/pokeviz/raw.json", {
+      items: [{
+        pid: 9001,
+        points: [
+          [iso(80), 9],
+          [iso(5), 8],
+          [iso(0), 999],
+        ],
+      }],
+    });
+    await put(root, "config/fill-sources.json", {
+      allowed: [{ site: "fake", key: "pokeviz", rawFile: "data/backfill/pokeviz/raw.json", chartFill: true, robotsBlocked: false }],
+    });
+    process.env.READ_THIN_DATA_FILE = fileURLToPath(new URL("./fixtures/read-thin-limits.json", import.meta.url));
+    clearReadThinCache();
+    try { out = await stampSignalChips({ root, rules: RULES }); } finally {
+      if (prior === undefined) delete process.env.READ_THIN_DATA_FILE; else process.env.READ_THIN_DATA_FILE = prior;
+      clearReadThinCache();
+    }
+    const filled = JSON.parse(await readFile(join(root, pub, "signal-chips.json"), "utf8"));
+    const fillTile = filled.byId["fake-read-9001"]?.tiles?.data;
+    t("approved fill days are counted on the tile", !!fillTile && fillTile.prices === beforePrices + 2 && fillTile.since === iso(80));
+    t("a shared fill date does not replace our own day in the count", fillTile.prices === beforePrices + 2);
+    const rangeChip = (filled.byId["fake-read-9001"]?.signals || []).find((chip) => chip.kind === "range");
+    t("range chips still start from our own first day, not the fill", !rangeChip || !String(rangeChip.label || "").includes(iso(80).slice(5)));
+    await put(root, "config/fill-sources.json", {
+      allowed: [{ site: "fake", key: "pokeviz", rawFile: "data/backfill/pokeviz/raw.json", chartFill: false, robotsBlocked: false }],
+    });
+    process.env.READ_THIN_DATA_FILE = fileURLToPath(new URL("./fixtures/read-thin-limits.json", import.meta.url));
+    clearReadThinCache();
+    try { out = await stampSignalChips({ root, rules: RULES }); } finally {
+      if (prior === undefined) delete process.env.READ_THIN_DATA_FILE; else process.env.READ_THIN_DATA_FILE = prior;
+      clearReadThinCache();
+    }
+    const off = JSON.parse(await readFile(join(root, pub, "signal-chips.json"), "utf8"));
+    t("a source with chartFill off is not counted", off.byId["fake-read-9001"]?.tiles?.data?.prices === beforePrices && off.byId["fake-read-9001"]?.tiles?.data?.since === iso(70));
   } finally {
     await rm(root, { recursive: true, force: true });
   }

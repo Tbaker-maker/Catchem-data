@@ -1,7 +1,7 @@
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { withFill, loadFillMap, enabledFills } from "../lib/fill-history.mjs";
+import { withFill, loadFillMap, enabledFills, fillDaysNotOnFile } from "../lib/fill-history.mjs";
 import { robotsAllows, parsePoints, matchUrls } from "../backfill-pokeviz.mjs";
 
 let fail = 0;
@@ -19,6 +19,11 @@ const fill = { key: "pokeviz", points: [["2026-09-01", 90], ["2026-09-25", 95], 
   t("fillTo is our first own day", r.fillTo === "2026-09-26" && r.fillKey === "pokeviz");
   t("no own data means no fill", withFill([], fill).points.length === 0);
   t("no fill source leaves the line alone", withFill(own, null).fillTo === null);
+  const extra = fillDaysNotOnFile(own, fill);
+  t("tile fill keeps days before our first own day", extra.some((p) => p[0] === "2026-09-01") && extra.some((p) => p[0] === "2026-09-25"));
+  t("tile fill keeps a later gap we do not have", extra.some((p) => p[0] === "2026-10-01"));
+  t("tile fill skips a day we already have", !extra.some((p) => p[0] === "2026-09-26" || p[0] === "2026-09-27"));
+  t("tile fill is empty without a source", fillDaysNotOnFile(own, null).length === 0);
 }
 {
   const root = mkdtempSync(join(tmpdir(), "fill-"));

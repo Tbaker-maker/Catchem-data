@@ -1,7 +1,8 @@
-// Earlier chart history from approved fill sources (config/fill-sources.json).
-// Our own data always wins: a fill point is used only for dates BEFORE the
-// product's first own day. Fill points feed the chart line only, never the
-// movers, reads or signals, which stay on our own days.
+// Earlier history from approved fill sources (config/fill-sources.json).
+// Our own data always wins a shared date. Chart lines still use fill only
+// for dates before the product's first own day (withFill). The Data tile
+// also counts later fill dates we do not already have (fillDaysNotOnFile).
+// Movers, reads and range chips stay on our own days.
 // Turning a source off is one flag: "chartFill": false on its entry.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -48,4 +49,21 @@ export function withFill(own, fill) {
     .sort((a, b) => (a[0] < b[0] ? -1 : 1));
   if (!early.length) return { points: mine, fillTo: null, fillKey: null };
   return { points: [...early, ...mine], fillTo: first, fillKey: fill.key };
+}
+
+// Fill dates that are not already in our own series. Our own price always
+// wins a shared date. Used by the Data tile so days on file includes every
+// real dated price, including approved PokeViz days.
+export function fillDaysNotOnFile(own, fill) {
+  const have = new Set();
+  for (const p of own || []) {
+    if (Array.isArray(p) && /^\d{4}-\d{2}-\d{2}$/.test(p[0])) have.add(p[0]);
+  }
+  const extra = [];
+  for (const p of fill?.points || []) {
+    if (!Array.isArray(p) || !/^\d{4}-\d{2}-\d{2}$/.test(p[0]) || !(Number(p[1]) > 0)) continue;
+    if (have.has(p[0])) continue;
+    extra.push([p[0], Math.round(Number(p[1]) * 100) / 100]);
+  }
+  return extra.sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
