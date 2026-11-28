@@ -24,12 +24,103 @@ export function pricePointsForChip(older, spark, asOf) {
   const end = String(asOf || "").slice(0, 10);
   const reaches = (pts) => pts.length && pts[pts.length - 1][0] === end;
   if (long.length && night.length) {
-    const a = long[long.length - 1][1];
+    // Compare where the two series meet: the last long price on or before
+    // the first spark day. Using the last long price after that day would
+    // compare tonight to a 30 day old spark start and drop a continuous series.
+    const start = night[0][0];
+    let meet = long[0][1];
+    for (const p of long) if (p[0] <= start) meet = p[1];
+    const a = meet;
     const b = night[0][1];
     if (!(a > 0) || !(b > 0) || b / a > JOIN_RATIO || a / b > JOIN_RATIO) return reaches(night) ? night : [];
   }
   const joined = mergeHistory(long, night);
   return joined.length ? joined : (reaches(night) ? night : long);
+}
+
+// Market folder sidecars, not product history. PPT folders are not read.
+const MARKET_META = new Set([
+  "mapping.json", "unmatched.json", "coverage.json", "manifest.json",
+  "removed-not-real.json", "no-tcg-listing.json",
+]);
+
+function takeMarketPoint(series, key, date, price) {
+  if (!key || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !(price > 0)) return;
+  if (!series.has(key)) series.set(key, new Map());
+  series.get(key).set(date, price);
+}
+
+// Dated TCGplayer market points already on disk, keyed by tcgcsv sku (and by
+// the sealed id when a market file has one). tcgplayer-market files are the
+// compact product series. tcgcsv-daily days fill dates those files miss, and
+// win when both have the same day (the day's own file is the observation).
+// PPT history is not read: public chips never copy private PPT data.
+export async function loadSealedHistoryBySku(root, wanted) {
+  const want = wanted instanceof Set ? wanted : new Set(wanted || []);
+  const series = new Map();
+  const wantIds = new Set();
+  const aliases = new Map();
+  for (const key of want) {
+    const m = String(key).match(/^tcgcsv-(\d+)$/);
+    if (m) wantIds.add(Number(m[1]));
+  }
+
+  const marketDir = join(root, "data/history/tcgplayer-market");
+  let names = [];
+  try { names = await readdir(marketDir); } catch { names = []; }
+  for (const name of names) {
+    if (!name.endsWith(".json") || MARKET_META.has(name)) continue;
+    const doc = await readJson(join(marketDir, name));
+    const pid = Number(doc?.tcgplayerProductId);
+    if (!Number.isInteger(pid) || pid <= 0) continue;
+    const sku = `tcgcsv-${pid}`;
+    const sealedId = String(doc?.id || "").trim();
+    const keys = [sku];
+    if (sealedId && sealedId !== sku) keys.push(sealedId);
+    if (want.size && !keys.some((key) => want.has(key))) continue;
+    wantIds.add(pid);
+    if (sealedId && sealedId !== sku) {
+      if (!aliases.has(sku)) aliases.set(sku, []);
+      aliases.get(sku).push(sealedId);
+    }
+    for (const point of doc.points || []) {
+      const date = String(point?.date || "").slice(0, 10);
+      const price = Number(point?.market);
+      for (const key of keys) takeMarketPoint(series, key, date, price);
+    }
+  }
+
+  const dailyDir = join(root, "data/history/tcgcsv-daily");
+  let days = [];
+  try { days = await readdir(dailyDir); } catch { days = []; }
+  for (const name of days) {
+    if (!name.endsWith(".json")) continue;
+    const doc = await readJson(join(dailyDir, name));
+    const date = String(doc?.date || name.replace(/\.json$/, "")).slice(0, 10);
+    const rows = Array.isArray(doc?.prices) ? doc.prices : [];
+    const seen = new Map();
+    for (const row of rows) {
+      const id = Number(row?.id);
+      if (!Number.isInteger(id) || id <= 0) continue;
+      if (wantIds.size && !wantIds.has(id)) continue;
+      const price = Number(row?.market);
+      if (!(price > 0)) continue;
+      if (seen.has(id) && seen.get(id) !== price) seen.set(id, NaN);
+      else if (!seen.has(id)) seen.set(id, price);
+    }
+    for (const [id, price] of seen) {
+      if (!(price > 0)) continue;
+      const sku = `tcgcsv-${id}`;
+      takeMarketPoint(series, sku, date, price);
+      for (const alias of aliases.get(sku) || []) takeMarketPoint(series, alias, date, price);
+    }
+  }
+
+  const out = new Map();
+  for (const [key, byDate] of series) {
+    out.set(key, [...byDate.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+  }
+  return out;
 }
 
 async function readJson(path) {
@@ -145,7 +236,7 @@ async function feedReads(root) {
 }
 
 // How many prices are on file and since when. Counts only.
-function priceCounts(older, spark, asOf) {
+export function priceCounts(older, spark, asOf) {
   const dates = new Set();
   for (const p of older || []) dates.add(p[0]);
   for (const p of spark || []) dates.add(p[0]);
@@ -262,6 +353,7 @@ export async function stampSignalChips({ root = ROOT, rules, writeReads = false 
   const skus = new Set([...reads, ...feedRows].map(skuOf).filter(Boolean));
   const sparks = await indexPacked(join(root, "research/assets/public/sparks"), skus, (packed) => parseSpark(packed, asOf));
   const hist = await indexPacked(join(root, "research/assets/public/hist-long"), skus, parseHist);
+  const sealedHist = await loadSealedHistoryBySku(root, skus);
 
   const byRead = {};
   const bySku = {};
@@ -273,7 +365,8 @@ export async function stampSignalChips({ root = ROOT, rules, writeReads = false 
     const set = setFor(read, sets);
     const rot = set ? rotBy.get(set.slug) : null;
     const spark = sparks.get(sku) || [];
-    const older = hist.get(sku) || [];
+    const hrefId = String(read?.href || "").split("/").pop();
+    const older = mergeHistory(hist.get(sku) || [], sealedHist.get(sku) || sealedHist.get(hrefId) || []);
     const points = pricePointsForChip(older, spark, read.asOf || asOf);
     const promo = (read.tags || []).includes("Promo") || /promo/i.test(String(read.set || "")) || /promo/i.test(String(set?.name || ""));
     const built = readSignals(read, {

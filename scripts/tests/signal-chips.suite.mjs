@@ -2,7 +2,10 @@ import { readFileSync } from "node:fs";
 import { isClean } from "../lib/copy-rules.mjs";
 import { depthBars, priceRange, qualifyChips, readSignals, signalsLookSecret } from "../lib/signal-chips.mjs";
 import { isVintageSet } from "../lib/extra-reads.mjs";
-import { FEED_PARTS, stampSkipped } from "../stamp-signal-chips.mjs";
+import { mkdir, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { FEED_PARTS, loadSealedHistoryBySku, priceCounts, pricePointsForChip, stampSkipped } from "../stamp-signal-chips.mjs";
 
 // Fixture cutoffs only. The live numbers stay in catchem-data-private.
 const RULES = {
@@ -299,5 +302,57 @@ export async function run() {
     { ...RULES, range: { minDays: 7, windowDays: 90 } },
   ).find((chip) => chip.kind === "range");
   t("the range chip names the first high day, not tonight", tiedChip && /High \$817.16 on Oct 9/.test(tiedChip.label) && !/High \$817.16 on Nov 25/.test(tiedChip.label));
+
+  // Sealed tiles were counting only the 30 day spark because hist-long has no
+  // sealed rows. Fake files only: a market series mapped by tcgplayerProductId,
+  // plus a daily folder for a sku with no market file.
+  const root = join(tmpdir(), `sealed-chip-hist-${Date.now()}`);
+  await mkdir(join(root, "data/history/tcgplayer-market"), { recursive: true });
+  await mkdir(join(root, "data/history/tcgcsv-daily"), { recursive: true });
+  await mkdir(join(root, "data/history/ppt-sealed-private"), { recursive: true });
+  await writeFile(join(root, "data/history/tcgplayer-market/example-pack.json"), `${JSON.stringify({
+    id: "example-pack",
+    tcgplayerProductId: 9001,
+    points: [
+      { date: "2026-09-01", market: 10 },
+      { date: "2026-09-02", market: 11 },
+      { date: "2026-09-02", market: 0 },
+    ],
+  })}\n`);
+  await writeFile(join(root, "data/history/tcgcsv-daily/2026-09-02.json"), `${JSON.stringify({
+    date: "2026-09-02",
+    prices: [{ id: 9001, market: 11.5, printing: "Normal" }, { id: 9002, market: 40, printing: "Normal" }],
+  })}\n`);
+  await writeFile(join(root, "data/history/tcgcsv-daily/2026-09-10.json"), `${JSON.stringify({
+    date: "2026-09-10",
+    prices: [{ id: 9001, market: 12, printing: "Normal" }, { id: 9002, market: 41, printing: "Normal" }],
+  })}\n`);
+  await writeFile(join(root, "data/history/ppt-sealed-private/example-pack.json"), `${JSON.stringify({
+    id: "example-pack",
+    tcgplayerProductId: 9001,
+    points: [{ date: "2026-08-01", market: 9 }],
+  })}\n`);
+  const wanted = new Set(["tcgcsv-9001", "tcgcsv-9002"]);
+  const bySku = await loadSealedHistoryBySku(root, wanted);
+  const pack = bySku.get("tcgcsv-9001") || [];
+  const display = bySku.get("tcgcsv-9002") || [];
+  const packById = bySku.get("example-pack") || [];
+  const spark = [["2026-09-10", 12], ["2026-09-11", 12.5]];
+  const asOf = "2026-09-11";
+  const packCounts = priceCounts(pack, spark, asOf);
+  const displayCounts = priceCounts(display, spark.filter(() => false), asOf);
+  const packPoints = pricePointsForChip(pack, spark, asOf);
+  const range = priceRange(packPoints, asOf, { minDays: 7, windowDays: 90 });
+  t("a sealed sku maps tcgplayerProductId onto the tcgcsv sku", packById.length === pack.length && pack[0][0] === "2026-09-01" && pack[0][1] === 10);
+  t("the day's daily file wins on a shared date and a zero market is ignored", pack.find((p) => p[0] === "2026-09-02")?.[1] === 11.5);
+  t("days on file count every dated market price, not only the spark", packCounts && packCounts.prices === 4 && packCounts.since === "2026-09-01" && packCounts.recent === 4);
+  t("a sealed sku with no market file still uses tcgcsv-daily days", displayCounts && displayCounts.prices === 2 && displayCounts.since === "2026-09-02" && display[0][1] === 40 && display[1][1] === 41);
+  t("private PPT points are not read into the public counts", !pack.some((p) => p[0] === "2026-08-01") && packCounts.since !== "2026-08-01");
+  t("joined chip points keep the early days so the range covers the file", packPoints[0][0] === "2026-09-01" && packPoints.at(-1)[0] === asOf && range && range.days === 10);
+  const overlapLong = [["2026-09-01", 10], ["2026-09-10", 12], ["2026-09-11", 12.5]];
+  const overlapJoin = pricePointsForChip(overlapLong, spark, asOf);
+  t("an overlapping long series is not dropped when the meet prices agree", overlapJoin.length === 3 && overlapJoin[0][0] === "2026-09-01");
+  await rm(root, { recursive: true, force: true });
+
   return fail;
 }
