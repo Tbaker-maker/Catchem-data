@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { openPrivate } from "./lib/private-store.mjs";
 import { readSignals } from "./lib/signal-chips.mjs";
 import { mergeHistory } from "./lib/read-facts.mjs";
+import { priceDaysOnFile } from "./lib/price-days-on-file.mjs";
 import { likeForLikePoints } from "./lib/real-listing.mjs";
 import { dropHeldChips, loadHeldIds, mentionsHeld } from "./lib/price-hold-skip.mjs";
 import { loadListingIndex, loadReadFlags, loadReadThinData, thinReadBlock, withoutFlaggedReads, writeReadFlags } from "./lib/read-thin-data.mjs";
@@ -30,6 +31,29 @@ export function pricePointsForChip(older, spark, asOf) {
   }
   const joined = mergeHistory(long, night);
   return joined.length ? joined : (reaches(night) ? night : long);
+}
+
+// Every real dated series on file for one product, oldest layer first (hist-long,
+// then the daily archive, then the nightly spark). A newer layer wins a shared
+// day. A step over JOIN_RATIO where a layer starts means the older layers are a
+// different printing, so they are dropped, and the points must still reach asOf.
+export function layeredPricePoints(layers, asOf) {
+  const end = String(asOf || "").slice(0, 10);
+  let acc = [];
+  let cut = false;
+  for (const layer of layers) {
+    const next = Array.isArray(layer) ? layer.filter((p) => Array.isArray(p) && p[1] > 0) : [];
+    if (!next.length) continue;
+    const before = acc.filter((p) => p[0] < next[0][0]);
+    if (before.length) {
+      const a = before[before.length - 1][1];
+      const b = next[0][1];
+      if (b / a > JOIN_RATIO || a / b > JOIN_RATIO) { acc = []; cut = true; }
+    }
+    acc = mergeHistory(acc, next);
+  }
+  if (cut && (!acc.length || acc[acc.length - 1][0] !== end)) return [];
+  return acc;
 }
 
 async function readJson(path) {
@@ -144,10 +168,12 @@ async function feedReads(root) {
   return out;
 }
 
-// How many prices are on file and since when. Counts only.
-function priceCounts(older, spark, asOf) {
+// How many prices are on file and since when. Counts only. Every layer of real
+// dated prices counts: hist-long, the daily archive and sealed market files, and the spark.
+export function priceCounts(older, spark, asOf, archive = []) {
   const dates = new Set();
   for (const p of older || []) dates.add(p[0]);
+  for (const p of archive || []) dates.add(p[0]);
   for (const p of spark || []) dates.add(p[0]);
   if (!dates.size) return null;
   const sorted = [...dates].sort();
@@ -262,6 +288,7 @@ export async function stampSignalChips({ root = ROOT, rules, writeReads = false 
   const skus = new Set([...reads, ...feedRows].map(skuOf).filter(Boolean));
   const sparks = await indexPacked(join(root, "research/assets/public/sparks"), skus, (packed) => parseSpark(packed, asOf));
   const hist = await indexPacked(join(root, "research/assets/public/hist-long"), skus, parseHist);
+  const archive = await priceDaysOnFile(root, skus);
 
   const byRead = {};
   const bySku = {};
@@ -274,13 +301,14 @@ export async function stampSignalChips({ root = ROOT, rules, writeReads = false 
     const rot = set ? rotBy.get(set.slug) : null;
     const spark = sparks.get(sku) || [];
     const older = hist.get(sku) || [];
-    const points = pricePointsForChip(older, spark, read.asOf || asOf);
+    const days = archive.get(sku) || [];
+    const points = layeredPricePoints([older, days, spark], read.asOf || asOf);
     const promo = (read.tags || []).includes("Promo") || /promo/i.test(String(read.set || "")) || /promo/i.test(String(set?.name || ""));
     const built = readSignals(read, {
       asOf: read.asOf || asOf,
       points,
       daily: spark || [],
-      counts: priceCounts(older, spark, read.asOf || asOf),
+      counts: priceCounts(older, spark, read.asOf || asOf, days),
       listings: listingsFor(read, byId, byName),
       held: stampSkipped(read, holds),
       release: set?.release || "",
