@@ -228,6 +228,13 @@ console.log("── 30-day sparks ──");
   t("spark suite", n === 0, `${n} failed`);
 }
 
+console.log("── tile counts use every dated price on file ──");
+{
+  const { run } = await import("./price-days-on-file.suite.mjs");
+  const n = await run();
+  t("price days on file suite", n === 0, `${n} failed`);
+}
+
 console.log("── read pathways: fail closed, varied words, never back to back ──");
 {
   const { run } = await import("./read-pathways.suite.mjs");
