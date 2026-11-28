@@ -66,6 +66,10 @@ export async function run() {
   const feedAt = workflow.indexOf('git commit -m "data: public feed');
   const gateAt = workflow.indexOf("node scripts/check-publish-writes.mjs");
   t("the nightly publishes public-data after the feed commit", stepAt > feedAt && stepAt < gateAt);
+  const feedName = workflow.indexOf("- name: Commit the rebuilt feed");
+  const feedEnd = workflow.indexOf("\n      - name:", feedName);
+  const feedStep = feedName >= 0 && feedEnd > feedName ? workflow.slice(feedName, feedEnd) : "";
+  t("the feed commit adds the cutout block files", feedName >= 0 && feedAt > feedName && feedStep.includes("git add data/sealed-cutouts.json data/sealed-cutout-review.json research/assets/public/sealed-cutouts.json"));
   const stepHead = workflow.slice(workflow.lastIndexOf("- name:", stepAt), stepAt);
   t("a failed publish fails the job", stepAt > 0 && !/continue-on-error/.test(stepHead));
   t("the script only names the public-data ref", readFileSync(join(root, "scripts/publish-public-data.mjs"), "utf8").includes('refs/heads/${PUBLIC_BRANCH}') && PUBLIC_BRANCH === "public-data");

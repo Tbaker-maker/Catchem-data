@@ -675,6 +675,8 @@ jobs:
           fi
           # The track-record path is the public stub. Do not add data/private/.
           git add research/assets/public/reads.json research/assets/public/today.json research/assets/public/feed/ research/assets/public/counts.json research/assets/public/sparks research/assets/public/track-record.json research/assets/public/set-value research/assets/public/rotation-status.json research/assets/public/releases.json research/assets/public/listings-counted.json research/assets/public/signal-chips.json research/assets/public/premium-ratio.json research/assets/public/market-meter.json
+          # The feed already writes cutout blocks for newly showable sealed ids.
+          git add data/sealed-cutouts.json data/sealed-cutout-review.json research/assets/public/sealed-cutouts.json
           if [ -e research/assets/public/reads-preview.json ]; then git add research/assets/public/reads-preview.json; fi
           if git diff --cached --name-only -- data/private | grep -q .; then
             echo "private scores must not be committed here"
