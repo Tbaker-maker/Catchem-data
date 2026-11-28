@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { priceDaysOnFile, pidOf } from "../lib/price-days-on-file.mjs";
 import { clearReadThinCache } from "../lib/read-thin-data.mjs";
 import { layeredPricePoints, priceCounts, stampSignalChips } from "../stamp-signal-chips.mjs";
+import { dataTileSource } from "../lib/signal-chips.mjs";
 
 const AS_OF = "2026-11-28";
 const RULES = {
@@ -15,6 +16,7 @@ const RULES = {
   confidence: { cuts: [3, 8], depth: { spanCuts: [7, 30, 60, 120], priceCuts: [5, 20, 40, 80] } },
   era: { vintageBefore: "2011-01-01" },
 };
+const FAKE_GUARD = { minRatio: 0.5, maxRatio: 2, minDays: 2 };
 
 const iso = (offset) => new Date(Date.parse(`${AS_OF}T00:00:00Z`) - offset * 86400000).toISOString().slice(0, 10);
 const put = async (root, rel, value) => {
@@ -141,45 +143,60 @@ export async function run() {
     t("the tile counts the dated prices on file", !!tile && tile.prices === new Set([...spark.map((p) => p[0]), ...sealed.map((p) => p[0])]).size);
     t("the tile names the span in months", !!tile && tile.span === "2 mos" && tile.through === AS_OF);
     t("the tile keeps the market source and no sold wording", !!tile && tile.source === "TCGplayer market" && !/sold/i.test(JSON.stringify(tile)));
+    t("a tile with no fill days stays TCGplayer market", dataTileSource("TCGplayer market", { own: 10, fill: 0, fillKey: "pokeviz" }) === "TCGplayer market");
+    t("a tile with fill days names both sources and the counts", dataTileSource("TCGplayer market", { own: 55, fill: 362, fillKey: "pokeviz" }) === "TCGplayer market (55) and PokeViz (362)");
 
     // Approved PokeViz fill (fake values) counts in the tile, not in range chips.
     const beforePrices = tile.prices;
-    await put(root, "data/backfill/pokeviz/raw.json", {
-      items: [{
-        pid: 9001,
-        points: [
-          [iso(80), 9],
-          [iso(5), 8],
-          [iso(0), 999],
-        ],
-      }],
-    });
+    const closeFill = [
+      [iso(80), 9],
+      [iso(5), 8],
+      [iso(3), 53],
+      [iso(0), 50],
+    ];
+    await put(root, "data/backfill/pokeviz/raw.json", { items: [{ pid: 9001, points: closeFill }] });
     await put(root, "config/fill-sources.json", {
       allowed: [{ site: "fake", key: "pokeviz", rawFile: "data/backfill/pokeviz/raw.json", chartFill: true, robotsBlocked: false }],
     });
-    process.env.READ_THIN_DATA_FILE = fileURLToPath(new URL("./fixtures/read-thin-limits.json", import.meta.url));
-    clearReadThinCache();
-    try { out = await stampSignalChips({ root, rules: RULES }); } finally {
-      if (prior === undefined) delete process.env.READ_THIN_DATA_FILE; else process.env.READ_THIN_DATA_FILE = prior;
+    const stamp = async (rules) => {
+      process.env.READ_THIN_DATA_FILE = fileURLToPath(new URL("./fixtures/read-thin-limits.json", import.meta.url));
       clearReadThinCache();
-    }
-    const filled = JSON.parse(await readFile(join(root, pub, "signal-chips.json"), "utf8"));
-    const fillTile = filled.byId["fake-read-9001"]?.tiles?.data;
+      try { return await stampSignalChips({ root, rules }); } finally {
+        if (prior === undefined) delete process.env.READ_THIN_DATA_FILE; else process.env.READ_THIN_DATA_FILE = prior;
+        clearReadThinCache();
+      }
+    };
+    const readTile = async () => JSON.parse(await readFile(join(root, pub, "signal-chips.json"), "utf8")).byId["fake-read-9001"]?.tiles?.data;
+    out = await stamp({ ...RULES, fillGuard: FAKE_GUARD });
+    const fillTile = await readTile();
     t("approved fill days are counted on the tile", !!fillTile && fillTile.prices === beforePrices + 2 && fillTile.since === iso(80));
     t("a shared fill date does not replace our own day in the count", fillTile.prices === beforePrices + 2);
-    const rangeChip = (filled.byId["fake-read-9001"]?.signals || []).find((chip) => chip.kind === "range");
+    t("the data tile source names both sources when fill is counted", fillTile.source === `TCGplayer market (${beforePrices}) and PokeViz (2)`);
+    t("the price tile source stays TCGplayer market", JSON.parse(await readFile(join(root, pub, "signal-chips.json"), "utf8")).byId["fake-read-9001"]?.tiles?.price?.source === "TCGplayer market");
+    const rangeChip = (JSON.parse(await readFile(join(root, pub, "signal-chips.json"), "utf8")).byId["fake-read-9001"]?.signals || []).find((chip) => chip.kind === "range");
     t("range chips still start from our own first day, not the fill", !rangeChip || !String(rangeChip.label || "").includes(iso(80).slice(5)));
+
+    out = await stamp(RULES);
+    const noGuard = await readTile();
+    t("a missing overlap guard drops fill", noGuard.prices === beforePrices && noGuard.since === iso(70) && noGuard.source === "TCGplayer market");
+
+    await put(root, "data/backfill/pokeviz/raw.json", { items: [{ pid: 9001, printing: "Holofoil", points: closeFill }] });
+    out = await stamp({ ...RULES, fillGuard: FAKE_GUARD });
+    const wrongPrint = await readTile();
+    t("a Holofoil fill is dropped for a Normal sealed product", wrongPrint.prices === beforePrices && wrongPrint.source === "TCGplayer market");
+
+    await put(root, "data/backfill/pokeviz/raw.json", { items: [{ pid: 9001, points: [[iso(80), 9], [iso(5), 8], [iso(3), 200], [iso(0), 200]] }] });
+    out = await stamp({ ...RULES, fillGuard: FAKE_GUARD });
+    const wild = await readTile();
+    t("a fill series whose overlap jumps the fake band is dropped", wild.prices === beforePrices && wild.source === "TCGplayer market");
+
+    await put(root, "data/backfill/pokeviz/raw.json", { items: [{ pid: 9001, points: closeFill }] });
     await put(root, "config/fill-sources.json", {
       allowed: [{ site: "fake", key: "pokeviz", rawFile: "data/backfill/pokeviz/raw.json", chartFill: false, robotsBlocked: false }],
     });
-    process.env.READ_THIN_DATA_FILE = fileURLToPath(new URL("./fixtures/read-thin-limits.json", import.meta.url));
-    clearReadThinCache();
-    try { out = await stampSignalChips({ root, rules: RULES }); } finally {
-      if (prior === undefined) delete process.env.READ_THIN_DATA_FILE; else process.env.READ_THIN_DATA_FILE = prior;
-      clearReadThinCache();
-    }
-    const off = JSON.parse(await readFile(join(root, pub, "signal-chips.json"), "utf8"));
-    t("a source with chartFill off is not counted", off.byId["fake-read-9001"]?.tiles?.data?.prices === beforePrices && off.byId["fake-read-9001"]?.tiles?.data?.since === iso(70));
+    out = await stamp({ ...RULES, fillGuard: FAKE_GUARD });
+    const off = await readTile();
+    t("a source with chartFill off is not counted", off.prices === beforePrices && off.since === iso(70));
   } finally {
     await rm(root, { recursive: true, force: true });
   }

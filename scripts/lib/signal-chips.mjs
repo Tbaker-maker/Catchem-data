@@ -632,6 +632,25 @@ function sourceName(read, fallback) {
   return fallback;
 }
 
+// Public names for approved fill keys. Unknown keys stay "approved fill".
+export const FILL_SOURCE_LABELS = Object.freeze({
+  pokeviz: "PokeViz",
+  "pokeviz-singles": "PokeViz",
+});
+
+// Data tile source line. The site prints tiles.data.source as a string.
+// When fill days are counted, name both sources and the price counts.
+export function dataTileSource(marketSource, counts) {
+  const market = String(marketSource || "TCGplayer market").trim() || "TCGplayer market";
+  const fillN = Number(counts?.fill);
+  const key = String(counts?.fillKey || "");
+  if (!(fillN > 0) || !key) return market;
+  const name = FILL_SOURCE_LABELS[key] || "approved fill";
+  const ownN = Number(counts?.own);
+  if (ownN > 0) return `${market} (${ownN}) and ${name} (${fillN})`;
+  return `${name} (${fillN})`;
+}
+
 // Listings counted tile. Only for products with real nightly counts.
 // The band is the product's own middle range of counts before the window.
 export function listingsTile(ctx = {}, rules = {}) {
@@ -723,7 +742,7 @@ export function tilesFor(read, all, ctx = {}, rules = {}) {
       since: counts.since,
       through: asOf,
       span: spanWords(counts.since, asOf),
-      source: src,
+      source: dataTileSource(src, counts),
     };
   }
   const move = all.find((chip) => chip.kind === "move");

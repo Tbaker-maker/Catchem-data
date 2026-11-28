@@ -1,7 +1,7 @@
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { withFill, loadFillMap, enabledFills, fillDaysNotOnFile } from "../lib/fill-history.mjs";
+import { withFill, loadFillMap, enabledFills, fillDaysNotOnFile, fillMatchesPrinting, fillOverlapOk, selectFill, usableFill, validFillGuard } from "../lib/fill-history.mjs";
 import { robotsAllows, parsePoints, matchUrls } from "../backfill-pokeviz.mjs";
 
 let fail = 0;
@@ -24,6 +24,22 @@ const fill = { key: "pokeviz", points: [["2026-09-01", 90], ["2026-09-25", 95], 
   t("tile fill keeps a later gap we do not have", extra.some((p) => p[0] === "2026-10-01"));
   t("tile fill skips a day we already have", !extra.some((p) => p[0] === "2026-09-26" || p[0] === "2026-09-27"));
   t("tile fill is empty without a source", fillDaysNotOnFile(own, null).length === 0);
+  const guard = { minRatio: 0.5, maxRatio: 2, minDays: 2 };
+  t("a fake guard file shape is accepted", !!validFillGuard(guard) && !validFillGuard({ minRatio: 0.5 }) && !validFillGuard(null));
+  t("no printing on a sealed Normal product is a match", fillMatchesPrinting({ points: [] }, "Normal") && fillMatchesPrinting({ points: [] }, ""));
+  t("a Holofoil fill matches only a Holofoil product", fillMatchesPrinting({ printing: "Holofoil", points: [] }, "Holofoil") && !fillMatchesPrinting({ printing: "Holofoil", points: [] }, "Normal"));
+  t("a fill with no printing is dropped for a Holofoil product", !fillMatchesPrinting({ points: [] }, "Holofoil"));
+  t("an unknown product printing is not guessed from a printed fill row", !fillMatchesPrinting({ printing: "Holofoil", points: [] }, ""));
+  const close = { key: "pokeviz", points: [["2026-09-26", 100], ["2026-09-27", 102], ["2026-09-01", 90]] };
+  t("an overlap inside the fake band is kept", fillOverlapOk(own, close, guard));
+  const wild = { key: "pokeviz", points: [["2026-09-26", 400], ["2026-09-27", 400]] };
+  t("an overlap outside the fake band is dropped", !fillOverlapOk(own, wild, guard));
+  t("too few overlap days are dropped", !fillOverlapOk(own, { points: [["2026-09-26", 100]] }, guard));
+  t("a missing guard drops fill", !fillOverlapOk(own, close, null));
+  const ok = usableFill(own, close, "Normal", guard);
+  t("usable fill keeps earlier days when the guards pass", ok.reason == null && ok.points.some((p) => p[0] === "2026-09-01") && ok.key === "pokeviz");
+  t("usable fill drops a Holofoil series on a Normal product", usableFill(own, { ...close, printing: "Holofoil" }, "Normal", guard).points.length === 0);
+  t("selectFill fails closed when two rows both match", !selectFill([{ key: "a", points: [] }, { key: "b", points: [] }], "Normal"));
 }
 {
   const root = mkdtempSync(join(tmpdir(), "fill-"));
