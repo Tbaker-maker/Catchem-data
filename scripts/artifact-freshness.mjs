@@ -216,6 +216,10 @@ const SLOW = {
     "written when a vintage listing sample publishes a condition price. A quiet file means nothing new was published. The sample log is the daily check.",
   "research/assets/public/sitemap.xml":
     "rebuilt every night by build-public-bundle.mjs. The index lists shard file names only, so the bytes stay the same until the shard count changes.",
+  "research/assets/public/sitemap-*.xml":
+    "rebuilt every night by build-public-bundle.mjs. Each shard lists page and catalog URLs only, with no lastmod, so the bytes stay the same until a URL is added or removed.",
+  "research/assets/public/redirects.json":
+    "rebuilt every night by build-public-bundle.mjs. The file is an id-to-URL map with no date field, so the bytes stay the same until a product or set mapping changes.",
   "research/assets/public/search-rank.mjs":
     "copied every night by build-public-bundle.mjs from scripts/lib/collector-search.mjs. The bytes stay the same until that script changes.",
 };
