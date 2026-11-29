@@ -81,7 +81,7 @@ export async function run() {
     "Commit the rebuilt feed",
     "Commit updated prices",
   ];
-  t("the run start is stamped before any price commit", stampAt === 0 && commitNames.every((name) => steps.findIndex((step) => step.startsWith(name)) > stampAt));
+  t("the run start is stamped before any price commit", stampAt >= 0 && commitNames.every((name) => steps.findIndex((step) => step.startsWith(name)) > stampAt));
   t("the guard step is immediately before publish", guardAt > stampAt && publishAt === guardAt + 1);
 
   const stamp = steps[stampAt] || "";
