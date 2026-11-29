@@ -1,71 +1,335 @@
 {
- "asOf": "2026-11-22",
+ "asOf": "2026-11-29",
  "repo": "Catchem-data",
  "prs": [
+  {
+   "number": 639,
+   "title": "Excuse redirects.json and sitemap shards when the catalog is unchanged",
+   "mergedAt": "2026-11-29T09:19:06-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 638,
+   "title": "Let the stale-sha stamp sit after the backup cron guard",
+   "mergedAt": "2026-11-28T17:10:48-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 636,
+   "title": "Count every dated price on file in the Catch'em Data tile and range chips",
+   "mergedAt": "2026-11-28T12:54:19-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 637,
+   "title": "Commit uncovered sealed cutout blocks with the feed.",
+   "mergedAt": "2026-11-28T11:50:49-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 629,
+   "title": "Stop listing-count calls at a private daily budget",
+   "mergedAt": "2026-11-28T10:57:31-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 626,
+   "title": "Add a 06:00 UTC backup cron for sealed prices",
+   "mergedAt": "2026-11-28T10:56:54-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 624,
+   "title": "Skip public-data publish when a newer same-day price commit already landed",
+   "mergedAt": "2026-11-28T10:56:16-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 632,
+   "title": "Read images: map the four missing pictures",
+   "mergedAt": "2026-11-28T10:55:33-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 631,
+   "title": "Separate repeated read phrasing",
+   "mergedAt": "2026-11-28T10:54:56-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 630,
+   "title": "Caution or hold a sealed read with a short price history",
+   "mergedAt": "2026-11-28T10:54:21-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 612,
+   "title": "Read pathways: quiet new high and quiet climber, with varied phrasing",
+   "mergedAt": "2026-11-28T09:29:06-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 625,
+   "title": "Check the live data version after publish",
+   "mergedAt": "2026-11-27T23:58:46-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 623,
+   "title": "Skip heal PRs that only roll timestamps backward",
+   "mergedAt": "2026-11-27T23:58:42-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 628,
+   "title": "Fix freshness false paths and skipped nightly writes.",
+   "mergedAt": "2026-11-27T23:58:38-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 627,
+   "title": "Pre-check does not treat an empty reads board as a price stop",
+   "mergedAt": "2026-11-27T23:58:34-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 618,
+   "title": "Stop the test runner crashing when item-reads is missing",
+   "mergedAt": "2026-11-27T02:00:28-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 617,
+   "title": "Keep build-feed's reads when set pages rebuild for released holds",
+   "mergedAt": "2026-11-26T22:06:01-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 614,
+   "title": "Tests ignore the job's PPT_OFF switch",
+   "mergedAt": "2026-11-26T15:04:29-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 599,
+   "title": "Release price holds against tonight's rating, not last night's",
+   "mergedAt": "2026-11-25T23:51:37-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 586,
+   "title": "Drop PPT night reads whose window is more than 7 days old",
+   "mergedAt": "2026-11-25T23:51:28-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 610,
+   "title": "Load the private stale-market rule on the nightly path.",
+   "mergedAt": "2026-11-25T20:24:37-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 609,
+   "title": "Breadth reads name the uncounted 3% to 8% band",
+   "mergedAt": "2026-11-25T19:55:41-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 608,
+   "title": "Weekly listings counted rows carry the product name",
+   "mergedAt": "2026-11-25T19:51:03-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 604,
+   "title": "Catalogue card URLs redirect to the nightly product by picture path",
+   "mergedAt": "2026-11-25T19:50:53-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 601,
+   "title": "Morning card: an upcoming release says release date, not a story date",
+   "mergedAt": "2026-11-25T19:50:44-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 603,
+   "title": "Strip internal research notes from public release names",
+   "mergedAt": "2026-11-25T19:49:55-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 602,
+   "title": "Date a tied 90-day high to the first day it was reached",
+   "mergedAt": "2026-11-25T19:49:33-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 600,
+   "title": "Trend 7-day line uses the same flat band as the chips",
+   "mergedAt": "2026-11-25T19:49:03-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 598,
+   "title": "Re-run pr-tests on main after workflow-bot data commits",
+   "mergedAt": "2026-11-25T19:47:17-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 607,
+   "title": "Hold card stories whose market price is stale while lows move.",
+   "mergedAt": "2026-11-25T19:44:24-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 594,
+   "title": "Rebuild sealed listings counted per night from git history (no API calls)",
+   "mergedAt": "2026-11-25T19:11:11-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 597,
+   "title": "Index lines: a thin day is a gap, not a link",
+   "mergedAt": "2026-11-25T19:03:30-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 593,
+   "title": "Market meter: priced cards are singles; name set indexes as the unit",
+   "mergedAt": "2026-11-25T19:03:21-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 596,
+   "title": "Set reads link to the set page",
+   "mergedAt": "2026-11-25T19:00:28-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 595,
+   "title": "Set value names held cards that would rank, with no price",
+   "mergedAt": "2026-11-25T19:00:19-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 591,
+   "title": "Group release dates: a TCGCSV build stamp is not a release date",
+   "mergedAt": "2026-11-25T19:00:10-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 590,
+   "title": "Rip value: keep ball and energy pattern parallels out of the bulk floor",
+   "mergedAt": "2026-11-25T18:56:30-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 589,
+   "title": "Use sourced ETB pack counts, Pokemon Center boxes included",
+   "mergedAt": "2026-11-25T18:56:22-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 592,
+   "title": "Movers: launch and preorder prices stay off Falling for 30 days",
+   "mergedAt": "2026-11-25T18:51:48-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 587,
+   "title": "Condition mix reads name their unit: listings counted",
+   "mergedAt": "2026-11-25T18:49:07-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 585,
+   "title": "Read copy: correct ordinals on set birthdays and singular chase card",
+   "mergedAt": "2026-11-25T18:49:04-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 584,
+   "title": "Release reads show the product's newest TCGplayer price with its own date",
+   "mergedAt": "2026-11-25T18:48:29-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 583,
+   "title": "Read every raw product group for the board pool, not only tonight's changed groups",
+   "mergedAt": "2026-11-25T18:48:26-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 588,
+   "title": "Keep steady chase cards priced on set pages",
+   "mergedAt": "2026-11-25T18:44:22-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 582,
+   "title": "Add a fail closed market breadth read and letter point.",
+   "mergedAt": "2026-11-25T18:00:43-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 581,
+   "title": "Put the failed step at the top of the nightly issue",
+   "mergedAt": "2026-11-25T16:04:33-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 580,
+   "title": "Run the reads letter at 15:00 UTC outside the price run",
+   "mergedAt": "2026-11-25T16:04:06-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 577,
+   "title": "Score rip value after the catalog day is fetched",
+   "mergedAt": "2026-11-25T15:35:02-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 578,
+   "title": "Stamp the corrections page with the catalog day it was checked",
+   "mergedAt": "2026-11-25T15:21:39-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 570,
+   "title": "Move public test limits onto synthetic values",
+   "mergedAt": "2026-11-25T15:14:42-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 576,
+   "title": "Block a showable sealed id when the feed publishes it",
+   "mergedAt": "2026-11-25T14:59:54-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 579,
+   "title": "Keep a read's chips and date tied to its own lines.",
+   "mergedAt": "2026-11-25T14:33:23-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 575,
+   "title": "HOLD: platform competence recheck date stops the nightly at Generate Morning Pulse",
+   "mergedAt": "2026-11-25T13:16:24-07:00",
+   "repo": "Catchem-data"
+  },
+  {
+   "number": 574,
+   "title": "Test the JP Special Deck Set release rule on a fixture",
+   "mergedAt": "2026-11-24T09:06:34-07:00",
+   "repo": "Catchem-data"
+  },
   {
    "number": 572,
    "title": "Allow TCGCSV printing prices in the public day guard",
    "mergedAt": "2026-11-22T11:51:06-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 554,
-   "title": "Fix the PPP versus PPT compare and retarget page clocks",
-   "mergedAt": "2026-11-21T14:13:32-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 567,
-   "title": "Store no illustrator credit when the source has none",
-   "mergedAt": "2026-11-21T14:11:51-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 555,
-   "title": "Stamp the reads board on the catalogue day",
-   "mergedAt": "2026-11-21T13:27:24-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 569,
-   "title": "Read the public-data tip with git after the push",
-   "mergedAt": "2026-11-21T13:00:10-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 548,
-   "title": "Count a streak week only past the private floor",
-   "mergedAt": "2026-11-21T12:13:01-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 171,
-   "title": "Drop the $9 editor seat and use catalogue pictures.",
-   "mergedAt": "2026-11-21T11:49:12-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 562,
-   "title": "Fix the three checks that keep main pr-tests red",
-   "mergedAt": "2026-11-21T11:21:48-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 566,
-   "title": "Stop heal from reverting a file the failing check did not read",
-   "mergedAt": "2026-11-21T10:04:04-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 561,
-   "title": "Excuse catalogue set logos from artifact freshness.",
-   "mergedAt": "2026-11-17T23:55:43-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 559,
-   "title": "Scrub held cards from reads again after the rating build",
-   "mergedAt": "2026-11-17T05:56:19-07:00",
    "repo": "Catchem-data"
   }
  ]
