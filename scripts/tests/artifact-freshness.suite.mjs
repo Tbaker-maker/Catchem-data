@@ -141,6 +141,11 @@ export async function run() {
   t("the freshness guard uses the static logo excuse", guard.includes("staticAssetExcuse(r.p)"));
   t("the suspect line is still two runs", /const SUSPECT = 2;/.test(guard));
   t("divergence-report is not on the slow list", !/"data\/divergence-report\.json":/.test(guard));
+  t("redirects.json is on the slow list", /"research\/assets\/public\/redirects\.json":/.test(guard));
+  t("sitemap shards are on the slow list", /"research\/assets\/public\/sitemap-\*\.xml":/.test(guard));
+  t("redirects and sitemap shards are not static art excuses",
+    staticAssetExcuse("research/assets/public/redirects.json") === ""
+    && staticAssetExcuse("research/assets/public/sitemap-*.xml") === "");
 
   return fail;
 }
