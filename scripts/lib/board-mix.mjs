@@ -10,7 +10,7 @@ import { gunzipSync } from "node:zlib";
 import { money, pretty, BANNED as BUNDLE_BAN, FILLER_BAN } from "./public-bundle.mjs";
 import { nameWithTags } from "./card-face.mjs";
 import { buildPokemonIndex, pokemonFactLine, speciesToken } from "./fact-reads.mjs";
-import { pictureForRead, loadBoardImageInputs, BOARD_MAX as LEAD_MAX } from "./read-library.mjs";
+import { pictureForRead, loadBoardImageInputs, BOARD_MAX as LEAD_MAX, BRAND_TILE } from "./read-library.mjs";
 import { settleReadImages, headReachable, leadDeadSet } from "./read-images.mjs";
 import { monthDay } from "./takes.mjs";
 import { rotationPhrase } from "./rotation-phrase.mjs";
@@ -791,6 +791,14 @@ export function withoutBareReleases(rows) {
   return out;
 }
 
+// settleReadImages blanks a picture it will not use in a lead slot, and the
+// read moves down. A published row still needs a picture, so a row left with no
+// image gets the site tile, as before the lead-slot check (run 46265064240:
+// reads withheld on "no board row has an empty image"). Rows with a picture keep it.
+export function tileUnpictured(reads) {
+  return (reads || []).map((row) => (typeof row?.image === "string" && row.image.trim() !== "" ? row : { ...row, image: BRAND_TILE }));
+}
+
 export async function buildBoardV3(root, { on = true, spanReads = [], scannerReads = [], pppReads = [], reachable = headReachable } = {}) {
   const pub = join(root, "research/assets/public");
   const readsPath = join(pub, "reads.json");
@@ -1120,7 +1128,8 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
   const demoPath = join(root, "data/derived/read-image-demotions.json");
   await mkdir(dirname(demoPath), { recursive: true });
   await writeFile(demoPath, JSON.stringify({ asOf: end, log: settled.log }) + "\n");
-  await writeFile(readsPath, JSON.stringify({ ...doc, asOf: end, reads: settled.reads, count: settled.reads.length }, null, 1) + "\n");
+  const published = tileUnpictured(settled.reads);
+  await writeFile(readsPath, JSON.stringify({ ...doc, asOf: end, reads: published, count: published.length }, null, 1) + "\n");
   const byKind = {};
   for (const r of stamped) byKind[r.readKind || r.kind] = (byKind[r.readKind || r.kind] || 0) + 1;
   return { on, history: hist.counts, price: gated.filter(isPriceRead).length, fresh: gated.length - gated.filter(isPriceRead).length, byKind, cardRisers: Object.keys(card.risers).length, sealedRisers: Object.keys(sealed.risers).length };
