@@ -3,7 +3,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDigestName, pickDigestNames, radarRows, upcomingRadar, canConfirm } from "../lib/research-reads.mjs";
+import { isDigestName, pickDigestNames, radarRows, upcomingRadar, canConfirm, rowDate } from "../lib/research-reads.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -47,6 +47,14 @@ export async function run() {
   t("an official pokemon.com page can confirm a row", canConfirm({ confidence: "verified", note: "Sources: pokemon.com/us/pokemon-tcg/product-gallery/example." }));
   t("a news index cited as missing the product does not confirm", !canConfirm({ confidence: "verified", note: "pokemon-card.com's news list carries no announcement. Sources add: pokemon-card.com/info." }));
   t("unconfirmed stays off the public radar", upcomingRadar({ upcoming: [{ name: "Aura", date: "2026-11-27", confidence: "unconfirmed", note: "Sources: pokemon.com/us/news/example." }] }, "2026-10-07", { verifiedOnly: true }).length === 0);
+  const officialAura = {
+    name: "JP: Aura Seeker (Mega Lucario Z ex)",
+    date: "2026-11-27",
+    confidence: "verified",
+    note: "Sources: pokemon-card.com/ex/m7/.",
+  };
+  t("a verified official row is on the public radar while its date is current", upcomingRadar({ upcoming: [officialAura] }, "2026-11-27", { verifiedOnly: true }).some((row) => /^JP: Aura Seeker/.test(row.name) && canConfirm(row)));
+  t("a verified official row leaves the public radar after its date", upcomingRadar({ upcoming: [officialAura] }, "2026-11-28", { verifiedOnly: true }).length === 0);
   t("items[] still works as a fallback", upcomingRadar({ items: [{ name: "A", date: "2027-01-01" }] }, "2026-10-07").length === 1);
   t("releases[] with releaseDate still works", upcomingRadar({ releases: [{ title: "B", releaseDate: "2027-01-01" }] }, "2026-10-07").length === 1);
   t("upcoming[] wins over items[]", radarRows({ upcoming: [{ name: "U" }], items: [{ name: "I" }] })[0].name === "U");
@@ -60,7 +68,18 @@ export async function run() {
     if (label !== "verified" && label !== "confirmed") return true;
     return canConfirm(row);
   }));
-  t("Aura Seeker is verified from its pokemon-card.com page and on the public radar", committed.upcoming.some((row) => /^JP: Aura Seeker/.test(row.name) && row.confidence === "verified" && canConfirm(row)) && upcomingRadar(committed, "2026-10-07", { verifiedOnly: true }).some((row) => /^JP: Aura Seeker/.test(row.name)));
+  const asOf = String(committed.updated || committed.checkedAt || "").slice(0, 10);
+  const publicRadar = upcomingRadar(committed, asOf, { verifiedOnly: true });
+  const published = JSON.parse(await readFile(join(ROOT, "research/assets/public/releases.json"), "utf-8"));
+  t("public radar items are sourced and still in date", /^\d{4}-\d{2}-\d{2}$/.test(asOf)
+    && publicRadar.every((row) => canConfirm(row) && /^\d{4}-\d{2}-\d{2}$/.test(rowDate(row)) && rowDate(row) >= asOf)
+    && (committed.upcoming || []).every((row) => {
+      const date = rowDate(row);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date >= asOf) return true;
+      return !publicRadar.some((item) => item.name === row.name);
+    })
+    && Array.isArray(published.releases)
+    && published.releases.every((row) => Boolean(row.source) && /^\d{4}-\d{2}-\d{2}$/.test(String(row.date || "")) && String(row.date).slice(0, 10) >= asOf));
   const src = async (rel) => readFile(join(ROOT, rel), "utf-8");
   for (const rel of ["scripts/generate-pulse.mjs", "scripts/generate-post-ideas.mjs"]) {
     const s = await src(rel);
