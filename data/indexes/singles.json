@@ -1,14 +1,14 @@
 {
   "id": "singles",
   "name": "Singles Index",
-  "asOf": "2026-11-29",
+  "asOf": "2026-11-30",
   "source": "TCGplayer market price (TCGCSV daily files)",
   "anchorRequested": "2026-03-31",
   "anchorUsed": "2026-09-26",
   "anchorLevel": 100,
   "anchorReason": "First TCGCSV singles day on file is 2026-09-26. March 31 was not invented. Missing days are gaps.",
   "method": "Chain-linked. A card printing joins on its first priced day and does not move the level that day. Each day's move is the trimmed geometric mean of price changes of printings priced on both days: each change is capped at 30% down or 43% up, and the top and bottom 10% are dropped. Cards under $1 are left out. Sealed products are not in this index.",
-  "basket": 15091,
+  "basket": 15105,
   "series": {
     "base": 100,
     "points": [
@@ -558,6 +558,16 @@
         "entered": 47,
         "equalMovePct": 0.0276,
         "valueMovePct": 0.1292
+      },
+      {
+        "date": "2026-11-30",
+        "from": "2026-11-29",
+        "equal": 99.1,
+        "value": 103,
+        "matched": 14321,
+        "entered": 35,
+        "equalMovePct": 0.0258,
+        "valueMovePct": 0.0385
       }
     ],
     "gaps": [
