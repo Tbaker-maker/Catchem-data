@@ -177,14 +177,13 @@ export function pulseAsOfStale(pulseAsOf, publishedAsOf, maxDays = 2) {
   return days > maxDays;
 }
 
-// The sealed-market pulse document carries the switch. Off is the only skip.
-// A missing document or any other flag still fails a stale date.
+// The private feed document still carries a flag. That flag does not skip
+// freshness of the public heatmap, which is live on the site.
 export function pulseFeedOff(doc) {
   return !!doc && doc.flag === "off";
 }
 
 export function pulseFreshnessFails(doc, pulseAsOf, publishedAsOf, maxDays = 2) {
-  if (pulseFeedOff(doc)) return false;
   return pulseAsOfStale(pulseAsOf, publishedAsOf, maxDays);
 }
 

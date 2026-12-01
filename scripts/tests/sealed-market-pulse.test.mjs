@@ -8,6 +8,7 @@ import {
   directionOf, proseHasBanned, pickRepresentative, highBelow, joinMirror, archiveAbout, ownOnlyAbout, priceBasket, ownMonthSpan, yearAgo,
   releaseForSet, markUnreleased, pulseAsOfStale, pulseFeedOff, pulseFreshnessFails,
 } from "../lib/sealed-market-pulse.mjs";
+import { pulseConfigCandidates, pickPulseConfigPath, PRIVATE_PULSE_CONFIG } from "../sealed-market-pulse.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 let failed = 0;
@@ -222,15 +223,37 @@ t("script has no live cutoff numbers", (() => {
   t("pulse asOf more than 2 days older than the rest of the published data fails", pulseAsOfStale("2026-10-27", "2026-10-30") === true);
   t("a missing pulse date fails the freshness check", pulseAsOfStale("", "2026-10-30") === true);
   t("a newer pulse date is not stale", pulseAsOfStale("2026-10-30", "2026-10-27") === false);
-  t("flag off is the only skip", pulseFeedOff({ flag: "off" }) === true && pulseFeedOff({ flag: "on" }) === false && pulseFeedOff({}) === false && pulseFeedOff(null) === false);
-  t("an off feed skips a stale pulse date", pulseFreshnessFails({ flag: "off", private: true }, "2026-01-01", "2026-02-01", 2) === false);
+  t("flag off is still readable", pulseFeedOff({ flag: "off" }) === true && pulseFeedOff({ flag: "on" }) === false && pulseFeedOff({}) === false && pulseFeedOff(null) === false);
+  t("an off private flag still fails a stale public asOf", pulseFreshnessFails({ flag: "off", private: true }, "2026-01-01", "2026-02-01", 2) === true);
   t("an on feed still fails a stale pulse date", pulseFreshnessFails({ flag: "on", private: true }, "2026-01-01", "2026-02-01", 2) === true);
   t("a missing flag still fails a stale pulse date", pulseFreshnessFails({}, "2026-01-01", "2026-02-01", 2) === true && pulseFreshnessFails(null, "2026-01-01", "2026-02-01", 2) === true);
   t("an on feed with a fresh date passes", pulseFreshnessFails({ flag: "on" }, "2026-02-01", "2026-02-02", 2) === false);
+  t("an off feed with a fresh date passes", pulseFreshnessFails({ flag: "off", private: true }, "2026-02-01", "2026-02-02", 2) === false);
   const offFeed = { flag: "off", private: true, asOf: "2026-01-01" };
   const onStale = { flag: "on", private: true, asOf: "2026-01-01" };
-  t("a fixture with the flag off skips a stale pulse date", pulseFeedOff(offFeed) === true && pulseFreshnessFails(offFeed, "2026-01-01", "2026-02-01", 2) === false);
+  t("a fixture with the flag off and a stale asOf fails", pulseFeedOff(offFeed) === true && pulseFreshnessFails(offFeed, "2026-01-01", "2026-02-01", 2) === true);
   t("a fixture with the flag on and a stale asOf fails", pulseFeedOff(onStale) === false && pulseFreshnessFails(onStale, "2026-01-01", "2026-02-01", 2) === true);
+}
+
+{
+  const fixture = join(ROOT, "scripts/tests/fixtures/pulse-limits.json");
+  t("--config is preferred over the env path", pickPulseConfigPath(pulseConfigCandidates({ argv: ["node", "x", "--config", fixture], env: { CATCHEM_PULSE_CONFIG: "/tmp/other.json" }, root: ROOT })) === fixture);
+  t("CATCHEM_PULSE_CONFIG is used when --config is absent", pickPulseConfigPath(pulseConfigCandidates({ argv: ["node", "x"], env: { CATCHEM_PULSE_CONFIG: fixture }, root: ROOT })) === fixture);
+  const cands = pulseConfigCandidates({ argv: ["node", "x"], env: {}, root: ROOT });
+  t("the sibling private path is the last local candidate", cands.local.endsWith("catchem-data-private/" + PRIVATE_PULSE_CONFIG) && cands.fromArg === "" && cands.fromEnv === "");
+  t("a missing config path is empty when no file is present", pickPulseConfigPath({ fromArg: "", fromEnv: "", local: join(ROOT, "no-such-pulse.json") }) === "");
+}
+
+{
+  const builder = readFileSync(join(ROOT, "scripts/sealed-market-pulse.mjs"), "utf8");
+  const wf = readFileSync(join(ROOT, ".github/workflows/update-sealed-prices.yml"), "utf8");
+  t("asOf is the newest price date, not the clock", builder.includes("asOf: built") && builder.includes("const built = newest") && !/asOf:\s*todayCheckedAt/.test(builder) && !/asOf:\s*new Date/.test(builder));
+  t("the nightly price job runs the sealed pulse builder", wf.includes("node scripts/sealed-market-pulse.mjs"));
+  const buildAt = wf.indexOf("node scripts/sealed-market-pulse.mjs");
+  const feedCommitAt = wf.indexOf("- name: Commit the rebuilt feed");
+  const publishAt = wf.indexOf("- name: Publish the public-data branch");
+  t("the pulse builder runs before the feed commit and publish", buildAt > 0 && feedCommitAt > buildAt && publishAt > feedCommitAt);
+  t("the feed commit stages both pulse files", wf.includes("git add data/sealed-market-pulse.json research/assets/public/sealed-market-pulse.json"));
 }
 
 if (failed) {
