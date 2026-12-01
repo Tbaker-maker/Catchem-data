@@ -282,7 +282,7 @@ if (suspect) {
 }
 const pulseDay = publishedAsOf("research/assets/public/sealed-market-pulse.json");
 const countsDay = publishedAsOf("research/assets/public/counts.json");
-// The public slim file has no switch. The feed document does (flag off, private).
+// The public heatmap is live. A stale asOf fails even when the private flag is off.
 const pulseFeed = publishedDoc("data/sealed-market-pulse.json");
 if (pulseFreshnessFails(pulseFeed, pulseDay, countsDay, 2)) {
   console.log(`✗ pulse asOf ${pulseDay || "missing"} is more than 2 days older than counts.json ${countsDay || "missing"}`);

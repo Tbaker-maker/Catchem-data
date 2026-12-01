@@ -659,6 +659,15 @@ jobs:
         if: always() && steps.tests.outcome == 'success'
         run: node scripts/withhold-artifacts.mjs data/derived/test-triage.json
 
+      - name: Build the sealed market pulse
+        # The public heatmap reads research/assets/public/sealed-market-pulse.json.
+        # asOf is the newest dated sealed price on file, not the clock.
+        # Limits stay in catchem-data-private. This step runs before the feed
+        # commit so tonight's publish can carry the new file.
+        env:
+          PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}
+        run: node scripts/sealed-market-pulse.mjs
+
       - name: Commit the rebuilt feed
         run: |
           git config user.name "catchem-bot"
@@ -677,6 +686,7 @@ jobs:
           git add research/assets/public/reads.json research/assets/public/today.json research/assets/public/feed/ research/assets/public/counts.json research/assets/public/sparks research/assets/public/track-record.json research/assets/public/set-value research/assets/public/rotation-status.json research/assets/public/releases.json research/assets/public/listings-counted.json research/assets/public/signal-chips.json research/assets/public/premium-ratio.json research/assets/public/market-meter.json
           # The feed already writes cutout blocks for newly showable sealed ids.
           git add data/sealed-cutouts.json data/sealed-cutout-review.json research/assets/public/sealed-cutouts.json
+          git add data/sealed-market-pulse.json research/assets/public/sealed-market-pulse.json
           if [ -e research/assets/public/reads-preview.json ]; then git add research/assets/public/reads-preview.json; fi
           if git diff --cached --name-only -- data/private | grep -q .; then
             echo "private scores must not be committed here"

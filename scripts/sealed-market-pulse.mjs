@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Build data/sealed-market-pulse.json from our price files.
-// Limits: node scripts/sealed-market-pulse.mjs --config path/to/pulse.json
-// If that file is missing or incomplete, exit.
+// Limits come from --config, CATCHEM_PULSE_CONFIG, the sibling private repo, or
+// PRIVATE_DATA_TOKEN. If none of those yield a complete file, exit.
 // No cutoff numbers live in this file. The written flag stays off.
+// asOf and built are the newest dated sealed price on file, not the clock.
 
 import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import {
@@ -75,9 +77,49 @@ function eraFor(setId, setName, byName) {
   return null;
 }
 
-function configArg() {
-  const i = process.argv.indexOf("--config");
-  return i >= 0 ? process.argv[i + 1] : "";
+export const PRIVATE_PULSE_CONFIG = "data/private/pulse.json";
+
+export function pulseConfigCandidates({ argv = process.argv, env = process.env, root = ROOT } = {}) {
+  const i = argv.indexOf("--config");
+  const fromArg = i >= 0 && argv[i + 1] ? String(argv[i + 1]) : "";
+  const fromEnv = env.CATCHEM_PULSE_CONFIG ? String(env.CATCHEM_PULSE_CONFIG) : "";
+  const local = join(root, "..", "catchem-data-private", PRIVATE_PULSE_CONFIG);
+  return { fromArg, fromEnv, local };
+}
+
+export function pickPulseConfigPath(cands, exists = existsSync) {
+  if (cands.fromArg) return cands.fromArg;
+  if (cands.fromEnv) return cands.fromEnv;
+  if (cands.local && exists(cands.local)) return cands.local;
+  return "";
+}
+
+async function fetchPrivatePulseConfig(token) {
+  if (!token) return "";
+  const res = await fetch(`https://api.github.com/repos/Tbaker-maker/catchem-data-private/contents/${PRIVATE_PULSE_CONFIG}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github.raw",
+      "User-Agent": "catchem-sealed-market-pulse",
+    },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) return "";
+  const text = await res.text();
+  if (!text) return "";
+  const dest = join(tmpdir(), "catchem-pulse-limits.json");
+  writeFileSync(dest, text);
+  return dest;
+}
+
+export async function resolvePulseConfigPath({ argv = process.argv, env = process.env, root = ROOT } = {}) {
+  const picked = pickPulseConfigPath(pulseConfigCandidates({ argv, env, root }));
+  if (picked) return picked;
+  return fetchPrivatePulseConfig(env.PRIVATE_DATA_TOKEN || "");
+}
+
+function todayCheckedAt() {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "America/Vancouver" });
 }
 
 function loadLimits(path) {
@@ -211,8 +253,8 @@ function seriesFor(tcgId, marketByTcg, dailyByTcg) {
   return mergePoints([archive, daily]);
 }
 
-function main() {
-  const limits = loadLimits(configArg());
+async function main() {
+  const limits = loadLimits(await resolvePulseConfigPath());
   const sealed = readJson(join(ROOT, "data/sealed-prices.json"));
   const products = sealed.products || [];
   const setsDoc = existsSync(join(ROOT, "research/assets/public/sets.json"))
@@ -370,6 +412,7 @@ function main() {
     { name: "Mirrored archived TCGplayer market", note: "Days before archiveNoteDate (first Catch'em own day). Own prices from that day on." },
   ];
   out.imageNote = "Sealed cutout branch feature/sealed-cutouts was not on the remote. Rows use the current product image.";
+  out.checkedAt = todayCheckedAt();
   const dest = join(ROOT, "data/sealed-market-pulse.json");
   mkdirSync(dirname(dest), { recursive: true });
   writeFileSync(dest, JSON.stringify(out));
@@ -400,6 +443,7 @@ function main() {
   }));
   const pub = {
     asOf: built,
+    checkedAt: out.checkedAt,
     source: "TCGplayer market",
     mirror: "archived TCGplayer market (labeled on each cell through the day before archiveNoteDate)",
     about: out.about,
@@ -419,6 +463,8 @@ function main() {
 
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  await main();
+}
 
 export { main };
