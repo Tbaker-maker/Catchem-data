@@ -22,7 +22,7 @@
    "live": false,
    "dateRequired": true,
    "note": "Per printing, per condition. Empty until a TCGplayer row names the condition.",
-   "asOf": "2026-11-25"
+   "asOf": "2026-10-28"
   },
   {
    "file": "research/assets/public/movers.json",
@@ -143,6 +143,20 @@
    "asOf": "2026-10-09"
   },
   {
+   "file": "research/assets/public/feed/mood-gap.json",
+   "readers": [
+    "site",
+    "newsletter"
+   ],
+   "writer": "scripts/build-mood-gap.mjs",
+   "live": true,
+   "dateRequired": true,
+   "flag": "reads.moodGap",
+   "skipped": "flag reads.moodGap is off",
+   "note": "One market breadth read. Absent while reads.moodGap is false.",
+   "asOf": ""
+  },
+  {
    "file": "research/assets/public/search-lite.json",
    "readers": [
     "site",
@@ -250,7 +264,7 @@
    "live": true,
    "dateRequired": true,
    "note": "tests/rehearse_raffle_001.py only. Not a live cog.",
-   "asOf": "2026-11-23"
+   "asOf": "2026-11-26"
   },
   {
    "file": "data/card-attrs.json",
