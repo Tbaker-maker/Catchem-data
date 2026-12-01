@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-01",
- "generatedAt": "2026-12-01T05:24:41.933Z",
+ "generatedAt": "2026-12-01T08:49:53.854Z",
  "checks": [
   {
    "id": "price-day",
@@ -12,9 +12,9 @@
   {
    "id": "listings-counted",
    "path": "data/derived/listing-counts/latest.json",
-   "date": "2026-11-30",
-   "ok": false,
-   "detail": "dated 2026-11-30"
+   "date": "2026-12-01",
+   "ok": true,
+   "detail": "fresh"
   },
   {
    "id": "reads",
@@ -32,15 +32,13 @@
   }
  ],
  "failures": [
-  "listings-counted",
-  "reads",
   "scanner"
  ],
  "alerts": [
   "eBay Browse is at 104% of the 4,277 daily listing calls as of 2026-11-28.",
-  "eBay Browse reserve is not set, so the public call ceiling stays the hard stop for listings counted.",
   "eBay Browse used up the day's call budget, so listings counted stay on the last real morning for items this run did not refresh, instead of a half-finished today.",
-  "eBay Browse is at 90% of the 4,277 daily listing calls as of 2026-12-01."
+  "eBay Browse is at 90% of the 4,277 daily listing calls as of 2026-12-01.",
+  "eBay Browse reserve is not set, so the public call ceiling stays the hard stop for listings counted."
  ],
  "reran": [],
  "note": "Checked the dated files. A missing light step can be rerun once with --rerun."
