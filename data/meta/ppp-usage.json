@@ -8,12 +8,12 @@
     "reserve": 1000,
     "used": {
       "sealed": 0,
-      "singles": 82,
-      "total": 82
+      "singles": 0,
+      "total": 0
     },
-    "remaining": 19918,
-    "usedToday": 82,
-    "usedThisRun": 82,
+    "remaining": 13608,
+    "usedToday": 6392,
+    "usedThisRun": 0,
     "labels": {
       "used": "this run only, from x-credits-charged",
       "usedThisRun": "this run only, from x-credits-charged",
@@ -21,12 +21,17 @@
       "remaining": "daily budget minus usedToday; not the lagging x-credits-remaining header"
     },
     "lanes": {
-      "current": 82
+      "current": 82,
+      "map": 0,
+      "comps": 3499,
+      "volume": 1311,
+      "pop": 1000,
+      "history": 500
     }
   },
   "items": {
     "sealed": 0,
-    "singles": 41
+    "singles": 0
   },
   "errors": [],
   "estimate": {
@@ -39,7 +44,7 @@
     "sealedCount": 2969,
     "singlesCount": 28848,
     "mappedSealed": 2915,
-    "mappedSingles": 28749,
+    "mappedSingles": 28790,
     "singlesThisNight": 6977,
     "notes": [
       "Current-price lane is 10,000 of 20,000 daily credits; 1,000 stays in the shared reserve.",
@@ -50,12 +55,12 @@
   "note": "Public log only. No API key and no raw prices.",
   "raw": "private repo catchem-data-private",
   "run": {
-    "creditsUsed": 82,
-    "itemsDone": 41,
+    "creditsUsed": 0,
+    "itemsDone": 0,
     "itemsFailed": 0,
     "itemsBudgetSkipped": 120,
     "itemsSkipped": 120,
-    "callsSent": 124,
+    "callsSent": 0,
     "callsFailed": 0,
     "callsNotSent": 120,
     "rateLimitCount": 0,
@@ -63,8 +68,8 @@
   },
   "rawNote": "PRIVATE_DATA_TOKEN is set. Raw is written under ppp-raw-private and pushed to the private repo. It is not committed here.",
   "emptyIds": {
-    "skippedToday": 74,
-    "foundEmptyToday": 42,
+    "skippedToday": 116,
+    "foundEmptyToday": 0,
     "marked": 130,
     "recheckDays": 7,
     "note": "Lookups PPP answered with no unique product. Skipped until a week has passed, then asked once more."
@@ -82,7 +87,7 @@
     "windowDays": 7,
     "counts": {
       "pppSealed": 0,
-      "pppCards": 41,
+      "pppCards": 0,
       "pptSealed": 0,
       "pptCards": 0,
       "pptSealedOnly": 0,
@@ -114,15 +119,15 @@
     },
     "singles": {
       "vsTcgcsv": {
-        "nCompared": 38,
-        "nExact": 25,
-        "exactShare": 0.6578947368421053,
-        "medianAbsPct": 0,
-        "within5": 28,
-        "within5Share": 0.7368421052631579,
-        "within10": 34,
-        "within10Share": 0.8947368421052632,
-        "nOutliersOver10": 4
+        "nCompared": 0,
+        "nExact": 0,
+        "exactShare": null,
+        "medianAbsPct": null,
+        "within5": 0,
+        "within5Share": null,
+        "within10": 0,
+        "within10Share": null,
+        "nOutliersOver10": 0
       },
       "vsPpt": {
         "nCompared": 0,

@@ -961,8 +961,8 @@
   ],
   "byRarity": [],
   "flagCounts": {
-    "stale": 5,
-    "gappy": 100,
+    "stale": 6,
+    "gappy": 99,
     "spiky": 0,
     "late": 35
   },
@@ -1362,13 +1362,13 @@
       "name": "Unbroken Bonds Booster Box",
       "type": "booster-box",
       "flags": [
-        "late",
-        "gappy"
+        "stale",
+        "late"
       ],
-      "observations": 3,
+      "observations": 2,
       "first": "2026-10-12",
-      "last": "2026-12-01",
-      "maxAbsReturn": 0.0723
+      "last": "2026-10-13",
+      "maxAbsReturn": 0.0052
     },
     {
       "id": "sm11-booster-box",
@@ -2792,6 +2792,23 @@
     },
     {
       "rank": 2,
+      "id": "sm10-booster-box",
+      "name": "Unbroken Bonds Booster Box",
+      "type": "booster-box",
+      "flags": [
+        "stale",
+        "late"
+      ],
+      "reasons": [
+        "No fresh price within 2 days of 2026-12-01. Last observation 2026-10-13.",
+        "First price is more than 3 days after the series starts.",
+        "Not in the current quarter basket, so it does not move this line."
+      ],
+      "influence": null,
+      "recommendation": "Review only. This product was not removed."
+    },
+    {
+      "rank": 3,
       "id": "sm8-booster-box",
       "name": "Lost Thunder Booster Box",
       "type": "booster-box",
@@ -2808,7 +2825,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 3,
+      "rank": 4,
       "id": "sm75-etb",
       "name": "Dragon Majesty Elite Trainer Box",
       "type": "etb",
@@ -2823,7 +2840,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 4,
+      "rank": 5,
       "id": "me2-pc-etb",
       "name": "Phantasmal Flames Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -2840,7 +2857,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "me2pt5-pc-etb",
       "name": "Ascended Heroes Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -2857,7 +2874,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 6,
+      "rank": 7,
       "id": "me3-pc-etb",
       "name": "Perfect Order Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -2874,7 +2891,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 7,
+      "rank": 8,
       "id": "me4-pc-etb",
       "name": "Chaos Rising Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -2891,7 +2908,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "me5-pc-etb",
       "name": "Pitch Black Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -2908,27 +2925,10 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 9,
+      "rank": 10,
       "id": "rsv10pt5-wf-pc-etb",
       "name": "White Flare Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
-      "flags": [
-        "late",
-        "gappy"
-      ],
-      "reasons": [
-        "Missing at least one observed day between its first and last price.",
-        "First price is more than 3 days after the series starts.",
-        "Not in the current quarter basket, so it does not move this line."
-      ],
-      "influence": null,
-      "recommendation": "Review only. This product was not removed."
-    },
-    {
-      "rank": 10,
-      "id": "sm10-booster-box",
-      "name": "Unbroken Bonds Booster Box",
-      "type": "booster-box",
       "flags": [
         "late",
         "gappy"

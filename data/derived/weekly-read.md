@@ -3,12 +3,12 @@
 Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
+- Sun & Moon Elite Trainer Box: Hot
+- Fusion Strike Elite Trainer Box: Hot
+- Mega Evolution Booster Box: Hot
+- Chaos Rising Booster Bundle: Hot
 - Shining Legends Elite Trainer Box: Hot
 - Temporal Forces Pokemon Center Elite Trainer Box: Hot
-- White Flare Pokemon Center Elite Trainer Box: Hot
-- Prismatic Evolutions Booster Pack: Hot
-- Scarlet & Violet Booster Pack: Hot
-- Chilling Reign Pokemon Center Elite Trainer Box: Warm
 
 ## Keeps showing up
 Status: building history

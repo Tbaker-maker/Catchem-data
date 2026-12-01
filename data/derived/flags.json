@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-01",
- "generatedAt": "2026-12-01T03:57:30.557Z",
+ "generatedAt": "2026-12-01T17:28:19.688Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -35,7 +35,7 @@
    "low": 93
   }
  },
- "newTonight": 4,
+ "newTonight": 0,
  "flags": [
   {
    "type": "RELEASE_DATE_CHANGE",
@@ -232,24 +232,24 @@
   {
    "type": "NEWS_SOURCE_FAILING",
    "severity": "medium",
-   "key": "news-fail:PokeBeach",
-   "line": "News source failed: PokeBeach (HTTP 403).",
-   "data": {
-    "source": "PokeBeach",
-    "url": "https://www.pokebeach.com/forums/forum/front-page-news.18/",
-    "error": "HTTP 403"
-   },
-   "new": false
-  },
-  {
-   "type": "NEWS_SOURCE_FAILING",
-   "severity": "medium",
    "key": "news-fail:Bulbagarden",
    "line": "News source failed: Bulbagarden (HTTP 403: page blocked the fetch).",
    "data": {
     "source": "Bulbagarden",
     "url": "https://bulbagarden.net/home/index.rss",
     "error": "HTTP 403: page blocked the fetch"
+   },
+   "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "medium",
+   "key": "news-fail:PokeBeach",
+   "line": "News source failed: PokeBeach (HTTP 403).",
+   "data": {
+    "source": "PokeBeach",
+    "url": "https://www.pokebeach.com/forums/forum/front-page-news.18/",
+    "error": "HTTP 403"
    },
    "new": false
   },
@@ -425,7 +425,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -737,7 +737,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -833,7 +833,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -953,7 +953,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1385,14 +1385,31 @@
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
    "key": "yt:set_attention:24269:2026-12-01",
-   "line": "SV10: Destined Rivals: 7 creator videos on 3 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "line": "SV10: Destined Rivals: 8 creator videos on 4 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24269,
     "label": "SV10: Destined Rivals",
-    "channels": 3,
-    "videos": 7,
-    "weighted": 3,
+    "channels": 4,
+    "videos": 8,
+    "weighted": 4,
+    "from": "2026-11-25",
+    "to": "2026-12-01"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:sealed_attention:624676:2026-12-01",
+   "line": "Destined Rivals Elite Trainer Box: 4 creator videos on 4 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "data": {
+    "kind": "sealed_attention",
+    "ref": 624676,
+    "label": "Destined Rivals Elite Trainer Box",
+    "channels": 4,
+    "videos": 4,
+    "weighted": 4,
     "from": "2026-11-25",
     "to": "2026-12-01"
    },
@@ -1426,23 +1443,6 @@
     "label": "SV: Prismatic Evolutions",
     "channels": 3,
     "videos": 5,
-    "weighted": 3,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:sealed_attention:624676:2026-12-01",
-   "line": "Destined Rivals Elite Trainer Box: 3 creator videos on 3 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
-   "data": {
-    "kind": "sealed_attention",
-    "ref": 624676,
-    "label": "Destined Rivals Elite Trainer Box",
-    "channels": 3,
-    "videos": 3,
     "weighted": 3,
     "from": "2026-11-25",
     "to": "2026-12-01"
