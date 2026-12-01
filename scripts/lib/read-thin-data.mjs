@@ -16,6 +16,7 @@ const REASON = {
   "single-jump": "This slump or recovery is one jump between two prices.",
   "thin-listings": "This big move rests on too few listings counted.",
   "thin-level": "A listings count with no detail line and no trend chip is left out.",
+  "flat-then-jump": "This move came after a long stretch at one price, with 0 listings counted.",
   "small-dip": "This sealed dip is too small in percent or dollars.",
   "date-mismatch": "The listings counted date is not the same day as the price date.",
   "era-mismatch": "The era tag does not come from the set release era.",
@@ -406,6 +407,24 @@ function priceDayHold(read, rules) {
   return { rule: "thin-days", reason: "This sealed price read rests on too few dated price days." };
 }
 
+// A long run at one exact price, then a jump, with 0 listings counted, is a thin market.
+// A missing listings count is not treated as zero. minAnchorDays is the flat stretch in points.
+export function flatThenJumpHit(read, cfg) {
+  if (!cfg || cfg.minAnchorDays == null) return null;
+  const n = num(read?.thin?.listingsCounted);
+  if (n !== 0) return null;
+  const points = pointsOf(read);
+  if (points.length < 2) return null;
+  const lv = levels(points, 0);
+  if (lv.length < 2) return null;
+  const prev = lv[lv.length - 2];
+  const last = lv[lv.length - 1];
+  if (!(prev.price > 0) || !(last.price > 0)) return null;
+  if (prev.price === last.price) return null;
+  if (prev.days < cfg.minAnchorDays) return null;
+  return hit("flat-then-jump");
+}
+
 export function thinReadHits(read, cfg) {
   if (!read) return [];
   const rules = validReadThin(cfg);
@@ -413,7 +432,7 @@ export function thinReadHits(read, cfg) {
   const row = prepareThin(read);
   const hits = [];
   const seen = new Set();
-  for (const item of [...seriesHits(row, rules), bigMoveHit(row, rules), dipHit(row, rules), dateHit(row, rules), eraHit(row, rules), bareLevelHit(row), priceDayHold(row, rules)]) {
+  for (const item of [...seriesHits(row, rules), bigMoveHit(row, rules), flatThenJumpHit(row, rules), dipHit(row, rules), dateHit(row, rules), eraHit(row, rules), bareLevelHit(row), priceDayHold(row, rules)]) {
     if (!item || seen.has(item.rule)) continue;
     seen.add(item.rule);
     hits.push(item);

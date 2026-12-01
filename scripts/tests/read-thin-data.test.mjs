@@ -356,5 +356,54 @@ t("a floor above the window does not change a complete headline", aboveFull.leng
 t("a floor above the window still holds a short window", aboveShort.length === 0);
 t("the builder window is seven days back", WINDOW_START === "2026-11-20");
 
+// Long flat run, then a jump, with 0 listings counted. Generic fixture, not a live product.
+const flatStart = dayShift(WINDOW_START, -21);
+const flatRows = [];
+for (let d = flatStart; ; d = dayShift(d, 1)) {
+  flatRows.push([d, 100]);
+  if (d === dayShift(DAY_ASOF, -2)) break;
+}
+flatRows.push([dayShift(DAY_ASOF, -1), 119]);
+flatRows.push([DAY_ASOF, 119]);
+const flatMap = putDays(new Map(), flatRows);
+function sealedListings(days, listings, priceDaysCfg) {
+  const args = {
+    products: [{ id: "fixture-box", name: "Fixture Box", combinedArts: false, tcgPlayerId: "424243", set: "Fixture Set", browse: true, listingCount: listings }],
+    series: new Map([[424243, days]]),
+    asOf: DAY_ASOF,
+    dailyFiles: new Set([WINDOW_START, DAY_ASOF]),
+    priceDaysCfg,
+  };
+  return sealedWeekReads(args);
+}
+const thinCfg = { ...FIX, ...DAYS };
+t("a long flat run then a jump with 0 listings counted is held", sealedListings(flatMap, 0, thinCfg).length === 0);
+t("the same jump with listings counted stays", sealedListings(flatMap, 80, thinCfg).length === 1 && sealedListings(flatMap, 80, thinCfg)[0].price === 119);
+t("a missing listings count is not treated as zero", sealedListings(flatMap, undefined, thinCfg).length === 1);
+const flatJumpRead = {
+  id: "sealed-flat-jump",
+  name: "Fixture Box",
+  readKind: "sealed",
+  kind: "sealed",
+  headline: "Fixture Box. TCGplayer market: $119.00 (Nov 27), from $100.00 (Nov 20). Up $19.00.",
+  changePct: 19,
+  price: 119,
+  chart: { points: flatRows },
+  thin: { listingsCounted: 0 },
+};
+t("thin data holds a long flat run then a jump with 0 listings counted", thinReadBlock(flatJumpRead, FIX)?.rule === "flat-then-jump");
+t("a long flat jump with listings counted stays in thin data", thinReadBlock({ ...flatJumpRead, thin: { listingsCounted: 80 } }, FIX) == null);
+t("a long flat jump with no listings field stays in thin data", thinReadBlock({ ...flatJumpRead, thin: {} }, FIX) == null);
+const busyRows = [];
+for (let i = 0, d = flatStart; d <= DAY_ASOF; d = dayShift(d, 1), i += 1) busyRows.push([d, 100 + i]);
+t("a moving series with 0 listings counted is not this rule", thinReadBlock({ ...flatJumpRead, chart: { points: busyRows }, thin: { listingsCounted: 0 } }, FIX) == null);
+const shortFlat = { ...flatJumpRead, chart: { points: [[dayShift(DAY_ASOF, -2), 100], [dayShift(DAY_ASOF, -1), 119], [DAY_ASOF, 119]] } };
+t("a short flat stretch under the anchor stays", thinReadBlock(shortFlat, FIX) == null);
+t("flat then jump reason names the rule and has no banned words", (() => {
+  const row = thinReadBlock(flatJumpRead, FIX);
+  return row?.reason && flagLine(row.reason).length === 0 && !/[\u2013\u2014]/.test(row.reason) && !/\b(sold|sales|buy|sell|hold|invest)\b/i.test(row.reason);
+})());
+
+
 if (fail) { console.log(fail + " failed"); process.exit(1); }
 console.log("read thin data ok");
