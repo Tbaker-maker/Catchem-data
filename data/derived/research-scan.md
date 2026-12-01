@@ -1,4 +1,4 @@
-# Script research scan — 2026-11-30
+# Script research scan — 2026-12-01
 
 Leads from files the nightly already fetched. No web search, no AI. Verify before publishing.
 
@@ -11,6 +11,7 @@ Leads from files the nightly already fetched. No web search, no AI. Verify befor
 ## Radar check
 - 2026-12-04 30th Celebration: Sylveon ex & Greninja ex Tins — possible move: 2026-09-16 (Serebii), 2026-09-16 (TCGCSV group) (https://www.serebii.net/card/30thcelebration ; https://tcgcsv.com/tcgplayer/3/groups)
 - 2026-12-04 30th Celebration: Binder Collection — possible move: 2026-09-16 (Serebii), 2026-09-16 (TCGCSV group) (https://www.serebii.net/card/30thcelebration ; https://tcgcsv.com/tcgplayer/3/groups)
+- 2027-01-15 Pokémon TCG Valentine's Box — no second source in tonight's files
 
 ## Left for the weekly AI review
 - Japanese product pages with no feed (pokemon-card.com product posts beyond the news list).
