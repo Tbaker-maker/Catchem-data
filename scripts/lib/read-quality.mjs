@@ -2,7 +2,7 @@
 // file passed in. A missing day is not filled. Listings are not sales.
 import { bannedWord, money, pretty } from "./public-bundle.mjs";
 import { nameWithTags, tcgAmount } from "./card-face.mjs";
-import { datedPriceDays, priceDayAction, priceDayCaution, windowDaySpan } from "./read-thin-data.mjs";
+import { datedPriceDays, flatThenJumpHit, priceDayAction, priceDayCaution, windowDaySpan } from "./read-thin-data.mjs";
 
 export const FOOTER = "An ask is a listing price. A listing is not a sale.";
 export const CONDITION_NOTE = "A condition is shown only when the price is for that condition. Graded and played copies can differ.";
@@ -419,6 +419,17 @@ export function sealedWeekReads({ products, series, asOf, dailyFiles, priceDaysC
     const name = pretty(product.name || "");
     let headline = `${name}. TCGplayer market: ${tcgAmount(to, money)} (${speakDay(asOf, asOf)}), from ${tcgAmount(from, money)} (${speakDay(start, asOf)}). ${dir} ${tcgAmount(Math.abs(moved) / 100, money)}.`;
     if (dayAction === "caution") headline = `${headline} ${priceDayCaution(dayCount)}`;
+    const points = [];
+    for (const [day, price] of days) {
+      const d = String(day || "").slice(0, 10);
+      if (d <= asOf && Number(price) > 0) points.push([d, Number(price)]);
+    }
+    points.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    const listings = Number.isInteger(product.listingCount) ? product.listingCount : null;
+    if (priceDaysCfg !== undefined && flatThenJumpHit({
+      chart: { points },
+      thin: listings == null ? { points } : { points, listingsCounted: listings },
+    }, priceDaysCfg)) continue;
     hits.push({
       id: `sealed-week-${product.id || id}`,
       sku: String(product.id || `tcgcsv-${id}`),
