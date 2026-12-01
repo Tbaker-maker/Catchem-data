@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T02:24:17.970Z",
+  "updated": "2026-12-01T05:00:14.190Z",
   "timezone": "America/Vancouver",
   "asOf": "2026-11-30",
   "defaultWindowDays": 14,
@@ -2447,6 +2447,21 @@
       ],
       "setDate": "November 28",
       "listUrl": "https://rk9.gg/events/pokemon"
+    },
+    {
+      "title": "Regional Stuttgart",
+      "url": "https://limitlesstcg.com/tournaments/586",
+      "source": "Limitless",
+      "date": "2026-11-28",
+      "kind": "tournament",
+      "tags": [
+        "cards",
+        "tournaments"
+      ],
+      "fileTags": [
+        "TCG"
+      ],
+      "listUrl": "https://limitlesstcg.com/tournaments"
     },
     {
       "title": "Saturday: Pokémon GO - Mega Clefable Super Mega Raid Day + Pokémon Masters EX - Fiery Fight + Pokémon Regional Championship",
@@ -9882,21 +9897,6 @@
       "statedDate": "11-05-2026 01:00 BST / 20:00 EDT",
       "kind": "news",
       "listUrl": "https://www.serebii.net/news/"
-    },
-    {
-      "title": "CL Aichi Open League",
-      "url": "https://limitlesstcg.com/tournaments/566",
-      "source": "Limitless",
-      "date": "2026-05-10",
-      "kind": "tournament",
-      "tags": [
-        "cards",
-        "tournaments"
-      ],
-      "fileTags": [
-        "TCG"
-      ],
-      "listUrl": "https://limitlesstcg.com/tournaments"
     },
     {
       "title": "Sunday: Pokémon TCG - Abyss Eye + Pokémon Café ReMix - Delivery",
@@ -23129,6 +23129,12 @@
       "items": 2
     },
     {
+      "source": "Bulbagarden",
+      "url": "https://bulbagarden.net/home/index.rss",
+      "items": 0,
+      "skipped": "HTTP 403: page blocked the fetch"
+    },
+    {
       "source": "Siliconera",
       "url": "https://www.siliconera.com/tag/pokemon/feed/",
       "items": 15
@@ -23144,11 +23150,6 @@
       "items": 430
     },
     {
-      "source": "Victory Road",
-      "url": "https://victoryroad.pro/feed/",
-      "items": 5
-    },
-    {
       "source": "Limitless",
       "url": "https://limitlesstcg.com/tournaments",
       "items": 25
@@ -23159,9 +23160,9 @@
       "items": 13
     },
     {
-      "source": "PokeGuardian",
-      "url": "https://www.pokeguardian.com/sets/upcoming-sets",
-      "items": 2
+      "source": "Victory Road",
+      "url": "https://victoryroad.pro/feed/",
+      "items": 5
     },
     {
       "source": "Pokémon Card (Asia)",
@@ -23175,11 +23176,6 @@
       "items": 129
     },
     {
-      "source": "PokeGuardian",
-      "url": "https://www.pokeguardian.com/articles/news-archive",
-      "items": 48
-    },
-    {
       "source": "ICv2",
       "url": "https://icv2.com/rss",
       "items": 1
@@ -23190,15 +23186,19 @@
       "items": 29
     },
     {
+      "source": "PokeGuardian",
+      "url": "https://www.pokeguardian.com/sets/upcoming-sets",
+      "items": 2
+    },
+    {
+      "source": "PokeGuardian",
+      "url": "https://www.pokeguardian.com/articles/news-archive",
+      "items": 48
+    },
+    {
       "source": "Pokémon Asia press",
       "url": "https://asia-press.portal-pokemon.com/",
       "items": 10
-    },
-    {
-      "source": "Bulbagarden",
-      "url": "https://bulbagarden.net/home/index.rss",
-      "items": 0,
-      "skipped": "HTTP 403: page blocked the fetch"
     },
     {
       "source": "RK9",
@@ -23218,21 +23218,21 @@
   ],
   "failures": [
     {
-      "source": "PokeBeach",
-      "url": "https://www.pokebeach.com/forums/forum/front-page-news.18/",
-      "error": "HTTP 403"
-    },
-    {
       "source": "Bulbagarden",
       "url": "https://bulbagarden.net/home/index.rss",
       "error": "HTTP 403: page blocked the fetch"
+    },
+    {
+      "source": "PokeBeach",
+      "url": "https://www.pokebeach.com/forums/forum/front-page-news.18/",
+      "error": "HTTP 403"
     }
   ],
   "runs": [
     {
       "day": "2026-11-30",
       "slot": "nightly",
-      "at": "2026-12-01T02:24:17.970Z",
+      "at": "2026-12-01T05:00:14.190Z",
       "path": "research/digests/news.json"
     }
   ]
