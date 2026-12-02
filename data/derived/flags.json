@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-01",
- "generatedAt": "2026-12-01T23:37:50.144Z",
+ "asOf": "2026-12-02",
+ "generatedAt": "2026-12-02T01:11:39.208Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -26,16 +26,16 @@
    "NEWS_SOURCE_FAILING": 4,
    "DATA_GAP": 1,
    "ODD_PRICE": 86,
-   "READ_TYPE_EMPTY": 5,
-   "YOUTUBE_LEAD": 19
+   "READ_TYPE_EMPTY": 7,
+   "YOUTUBE_LEAD": 11
   },
   "bySeverity": {
-   "high": 3,
-   "medium": 30,
+   "high": 6,
+   "medium": 21,
    "low": 94
   }
  },
- "newTonight": 0,
+ "newTonight": 22,
  "flags": [
   {
    "type": "RELEASE_DATE_CHANGE",
@@ -104,130 +104,130 @@
   {
    "type": "PRICE_MOVE",
    "severity": "high",
-   "key": "move:86781:2026-12-01",
-   "line": "Lightning Energy (Call of Legends): $40.00 (2026-11-30) to $329.99 (2026-12-01) on TCGplayer market, up 725%.",
+   "key": "move:85680:2026-12-02",
+   "line": "Gengar ex (EX FireRed & LeafGreen): $1469.99 (2026-12-01) to $3519.99 (2026-12-02) on TCGplayer market, up 139%.",
+   "data": {
+    "id": "tcgcsv-85680",
+    "from": 1469.99,
+    "to": 3519.99,
+    "fromDay": "2026-12-01",
+    "toDay": "2026-12-02",
+    "pct": 139.5,
+    "kind": "single"
+   },
+   "new": true
+  },
+  {
+   "type": "PRICE_MOVE",
+   "severity": "high",
+   "key": "move:106999:2026-12-02",
+   "line": "Charizard (Base Set (Shadowless)): $2172.24 (2026-12-01) to $450.00 (2026-12-02) on TCGplayer market, down 79%.",
+   "data": {
+    "id": "tcgcsv-106999",
+    "from": 2172.24,
+    "to": 450,
+    "fromDay": "2026-12-01",
+    "toDay": "2026-12-02",
+    "pct": -79.3,
+    "kind": "single"
+   },
+   "new": true
+  },
+  {
+   "type": "PRICE_MOVE",
+   "severity": "high",
+   "key": "move:83912:2026-12-02",
+   "line": "Blaziken ex (EX Team Magma vs Team Aqua): $244.99 (2026-12-01) to $1299.99 (2026-12-02) on TCGplayer market, up 431%.",
+   "data": {
+    "id": "tcgcsv-83912",
+    "from": 244.99,
+    "to": 1299.99,
+    "fromDay": "2026-12-01",
+    "toDay": "2026-12-02",
+    "pct": 430.6,
+    "kind": "single"
+   },
+   "new": true
+  },
+  {
+   "type": "PRICE_MOVE",
+   "severity": "high",
+   "key": "move:86781:2026-12-02",
+   "line": "Lightning Energy (Call of Legends): $329.99 (2026-12-01) to $40.00 (2026-12-02) on TCGplayer market, down 88%.",
    "data": {
     "id": "tcgcsv-86781",
-    "from": 40,
-    "to": 329.99,
-    "fromDay": "2026-11-30",
-    "toDay": "2026-12-01",
-    "pct": 725,
+    "from": 329.99,
+    "to": 40,
+    "fromDay": "2026-12-01",
+    "toDay": "2026-12-02",
+    "pct": -87.9,
     "kind": "single"
    },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "high",
-   "key": "move:88531:2026-12-01",
-   "line": "Raikou (H26) (Skyridge): $221.25 (2026-11-30) to $449.99 (2026-12-01) on TCGplayer market, up 103%.",
-   "data": {
-    "id": "tcgcsv-88531",
-    "from": 221.25,
-    "to": 449.99,
-    "fromDay": "2026-11-30",
-    "toDay": "2026-12-01",
-    "pct": 103.4,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "high",
-   "key": "move:85633:2026-12-01",
-   "line": "Gardevoir (EX Emerald): $199.99 (2026-11-30) to $20.00 (2026-12-01) on TCGplayer market, down 90%.",
-   "data": {
-    "id": "tcgcsv-85633",
-    "from": 199.99,
-    "to": 20,
-    "fromDay": "2026-11-30",
-    "toDay": "2026-12-01",
-    "pct": -90,
-    "kind": "single"
-   },
-   "new": false
+   "new": true
   },
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:86282:2026-12-01",
-   "line": "Infernape LV.X - DP10 (Diamond and Pearl Promos): $120.00 (2026-11-30) to $215.00 (2026-12-01) on TCGplayer market, up 79%.",
+   "key": "move:84562:2026-12-02",
+   "line": "Dark Ampharos (EX Team Rocket Returns): $132.74 (2026-12-01) to $34.99 (2026-12-02) on TCGplayer market, down 74%.",
    "data": {
-    "id": "tcgcsv-86282",
-    "from": 120,
-    "to": 215,
-    "fromDay": "2026-11-30",
-    "toDay": "2026-12-01",
-    "pct": 79.2,
+    "id": "tcgcsv-84562",
+    "from": 132.74,
+    "to": 34.99,
+    "fromDay": "2026-12-01",
+    "toDay": "2026-12-02",
+    "pct": -73.6,
     "kind": "single"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:211487:2026-12-01",
-   "line": "Venusaur EX - XY123 (Jumbo Cards): $39.99 (2026-11-30) to $90.00 (2026-12-01) on TCGplayer market, up 125%.",
+   "key": "move:89350:2026-12-02",
+   "line": "Smeargle (11) (Neo Discovery): $58.18 (2026-12-01) to $145.62 (2026-12-02) on TCGplayer market, up 150%.",
    "data": {
-    "id": "tcgcsv-211487",
-    "from": 39.99,
-    "to": 90,
-    "fromDay": "2026-11-30",
-    "toDay": "2026-12-01",
-    "pct": 125.1,
+    "id": "tcgcsv-89350",
+    "from": 58.18,
+    "to": 145.62,
+    "fromDay": "2026-12-01",
+    "toDay": "2026-12-02",
+    "pct": 150.3,
     "kind": "single"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:85495:2026-12-01",
-   "line": "Flareon (POP Series 3): $21.61 (2026-11-30) to $55.31 (2026-12-01) on TCGplayer market, up 156%.",
+   "key": "move:83906:2026-12-02",
+   "line": "Blaziken (EX Emerald): $67.52 (2026-12-01) to $123.62 (2026-12-02) on TCGplayer market, up 83%.",
    "data": {
-    "id": "tcgcsv-85495",
-    "from": 21.61,
-    "to": 55.31,
-    "fromDay": "2026-11-30",
-    "toDay": "2026-12-01",
-    "pct": 155.9,
+    "id": "tcgcsv-83906",
+    "from": 67.52,
+    "to": 123.62,
+    "fromDay": "2026-12-01",
+    "toDay": "2026-12-02",
+    "pct": 83.1,
     "kind": "single"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:85025:2026-12-01",
-   "line": "Dusclops (EX Deoxys): $13.00 (2026-11-30) to $32.00 (2026-12-01) on TCGplayer market, up 146%.",
+   "key": "move:86392:2026-12-02",
+   "line": "Kabutops (14) (Skyridge): $79.99 (2026-12-01) to $38.66 (2026-12-02) on TCGplayer market, down 52%.",
    "data": {
-    "id": "tcgcsv-85025",
-    "from": 13,
-    "to": 32,
-    "fromDay": "2026-11-30",
-    "toDay": "2026-12-01",
-    "pct": 146.2,
+    "id": "tcgcsv-86392",
+    "from": 79.99,
+    "to": 38.66,
+    "fromDay": "2026-12-01",
+    "toDay": "2026-12-02",
+    "pct": -51.7,
     "kind": "single"
    },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:211464:2026-12-01",
-   "line": "Rayquaza EX - XY69 (Jumbo Cards): $20.00 (2026-11-30) to $6.74 (2026-12-01) on TCGplayer market, down 66%.",
-   "data": {
-    "id": "tcgcsv-211464",
-    "from": 20,
-    "to": 6.74,
-    "fromDay": "2026-11-30",
-    "toDay": "2026-12-01",
-    "pct": -66.3,
-    "kind": "single"
-   },
-   "new": false
+   "new": true
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -282,18 +282,17 @@
   {
    "type": "DATA_GAP",
    "severity": "low",
-   "key": "gap:2026-11-01,2026-11-02,2026-11-03,2026-11-04,2026-11-05",
-   "line": "No TCGCSV price file for 5 day(s) in the last 31 (since the first daily file): 2026-11-01, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05.",
+   "key": "gap:2026-11-02,2026-11-03,2026-11-04,2026-11-05",
+   "line": "No TCGCSV price file for 4 day(s) in the last 31 (since the first daily file): 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05.",
    "data": {
     "missing": [
-     "2026-11-01",
      "2026-11-02",
      "2026-11-03",
      "2026-11-04",
      "2026-11-05"
     ]
    },
-   "new": false
+   "new": true
   },
   {
    "type": "ODD_PRICE",
@@ -1340,6 +1339,17 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
+   "severity": "high",
+   "key": "empty:low",
+   "line": "Read type \"low\" produced nothing tonight (it had 1 last night).",
+   "data": {
+    "kind": "low",
+    "lastNight": 1
+   },
+   "new": true
+  },
+  {
+   "type": "READ_TYPE_EMPTY",
    "severity": "low",
    "key": "empty:year",
    "line": "Read type \"year\" produced nothing tonight.",
@@ -1394,27 +1404,21 @@
    "new": false
   },
   {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24269:2026-12-01",
-   "line": "SV10: Destined Rivals: 8 creator videos on 4 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "type": "READ_TYPE_EMPTY",
+   "severity": "high",
+   "key": "empty:mktmove",
+   "line": "Read type \"mktmove\" produced nothing tonight (it had 1 last night).",
    "data": {
-    "kind": "set_attention",
-    "ref": 24269,
-    "label": "SV10: Destined Rivals",
-    "channels": 4,
-    "videos": 8,
-    "weighted": 4,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "kind": "mktmove",
+    "lastNight": 1
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24722:2026-12-01",
-   "line": "ME: 30th Celebration: 6 creator videos on 4 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:set_attention:24722:2026-12-02",
+   "line": "ME: 30th Celebration: 6 creator videos on 4 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24722,
@@ -1422,50 +1426,33 @@
     "channels": 4,
     "videos": 6,
     "weighted": 4,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:sealed_attention:624676:2026-12-01",
-   "line": "Destined Rivals Elite Trainer Box: 4 creator videos on 4 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
-   "data": {
-    "kind": "sealed_attention",
-    "ref": 624676,
-    "label": "Destined Rivals Elite Trainer Box",
-    "channels": 4,
-    "videos": 4,
-    "weighted": 4,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:23821:2026-12-01",
-   "line": "SV: Prismatic Evolutions: 5 creator videos on 3 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:set_attention:24269:2026-12-02",
+   "line": "SV10: Destined Rivals: 6 creator videos on 4 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 23821,
-    "label": "SV: Prismatic Evolutions",
-    "channels": 3,
-    "videos": 5,
-    "weighted": 3,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "ref": 24269,
+    "label": "SV10: Destined Rivals",
+    "channels": 4,
+    "videos": 6,
+    "weighted": 4,
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-01",
-   "line": "ME01: Mega Evolution: 4 creator videos on 3 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:set_attention:24380:2026-12-02",
+   "line": "ME01: Mega Evolution: 4 creator videos on 3 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24380,
@@ -1473,16 +1460,16 @@
     "channels": 3,
     "videos": 4,
     "weighted": 3,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:17688:2026-12-01",
-   "line": "SWSH: Crown Zenith: 4 creator videos on 3 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:set_attention:17688:2026-12-02",
+   "line": "SWSH: Crown Zenith: 4 creator videos on 3 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 17688,
@@ -1490,16 +1477,16 @@
     "channels": 3,
     "videos": 4,
     "weighted": 3,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:sealed_attention:453470:2026-12-01",
-   "line": "Crown Zenith Elite Trainer Box: 3 creator videos on 3 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:sealed_attention:453470:2026-12-02",
+   "line": "Crown Zenith Elite Trainer Box: 3 creator videos on 3 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "sealed_attention",
     "ref": 453470,
@@ -1507,186 +1494,101 @@
     "channels": 3,
     "videos": 3,
     "weighted": 3,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:23120:2026-12-01",
-   "line": "SV02: Paldea Evolved: 5 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 23120,
-    "label": "SV02: Paldea Evolved",
-    "channels": 2,
-    "videos": 5,
-    "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-01",
-   "line": "ME: Ascended Heroes: 3 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24541,
-    "label": "ME: Ascended Heroes",
-    "channels": 2,
-    "videos": 3,
-    "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:sealed_attention:493974:2026-12-01",
-   "line": "Paldea Evolved Elite Trainer Box: 3 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
-   "data": {
-    "kind": "sealed_attention",
-    "ref": 493974,
-    "label": "Paldea Evolved Elite Trainer Box",
-    "channels": 2,
-    "videos": 3,
-    "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-01",
-   "line": "Print runs: 3 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:print_run:Print runs:2026-12-02",
+   "line": "Print runs: 4 creator videos on 2 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "print_run",
     "ref": null,
     "label": "Print runs",
     "channels": 2,
-    "videos": 3,
-    "weighted": 3,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "videos": 4,
+    "weighted": 4,
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:23651:2026-12-01",
-   "line": "SV08: Surging Sparks: 3 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:set_attention:23821:2026-12-02",
+   "line": "SV: Prismatic Evolutions: 4 creator videos on 2 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 23651,
-    "label": "SV08: Surging Sparks",
+    "ref": 23821,
+    "label": "SV: Prismatic Evolutions",
+    "channels": 2,
+    "videos": 4,
+    "weighted": 2,
+    "from": "2026-11-26",
+    "to": "2026-12-02"
+   },
+   "new": true
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:23120:2026-12-02",
+   "line": "SV02: Paldea Evolved: 3 creator videos on 2 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 23120,
+    "label": "SV02: Paldea Evolved",
     "channels": 2,
     "videos": 3,
     "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:sealed_attention:668496:2026-12-01",
-   "line": "Ascended Heroes Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:sealed_attention:624676:2026-12-02",
+   "line": "Destined Rivals Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "sealed_attention",
-    "ref": 668496,
-    "label": "Ascended Heroes Elite Trainer Box",
+    "ref": 624676,
+    "label": "Destined Rivals Elite Trainer Box",
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24448:2026-12-01",
-   "line": "ME02: Phantasmal Flames: 2 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:set_attention:24541:2026-12-02",
+   "line": "ME: Ascended Heroes: 2 creator videos on 2 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 24448,
-    "label": "ME02: Phantasmal Flames",
+    "ref": 24541,
+    "label": "ME: Ascended Heroes",
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
+   "new": true
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24831:2026-12-01",
-   "line": "ME06: Delta Reign: 2 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24831,
-    "label": "ME06: Delta Reign",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:sealed_attention:654137:2026-12-01",
-   "line": "Phantasmal Flames Booster Box: 2 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
-   "data": {
-    "kind": "sealed_attention",
-    "ref": 654137,
-    "label": "Phantasmal Flames Booster Box",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:23381:2026-12-01",
-   "line": "SV05: Temporal Forces: 2 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 23381,
-    "label": "SV05: Temporal Forces",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:23353:2026-12-01",
-   "line": "SV: Paldean Fates: 2 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
+   "key": "yt:set_attention:23353:2026-12-02",
+   "line": "SV: Paldean Fates: 2 creator videos on 2 channels, 2026-11-26 to 2026-12-02 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23353,
@@ -1694,27 +1596,10 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
+    "from": "2026-11-26",
+    "to": "2026-12-02"
    },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:sealed_attention:565630:2026-12-01",
-   "line": "Surging Sparks Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-25 to 2026-12-01 (unverified lead).",
-   "data": {
-    "kind": "sealed_attention",
-    "ref": 565630,
-    "label": "Surging Sparks Elite Trainer Box",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-25",
-    "to": "2026-12-01"
-   },
-   "new": false
+   "new": true
   }
  ]
 }
