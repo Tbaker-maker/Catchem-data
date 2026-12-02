@@ -1,0 +1,222 @@
+// Feed view fields for reads.json. The client should not guess a view,
+// a product, an era, a set slug, a price day, or a direction.
+// Thresholds stay out of this file. Quiet pattern rows keep their pathway.
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { releaseEra } from "./read-thin-data.mjs";
+
+export const ROW_VIEWS = ["facts", "reads", "patterns", "news"];
+export const ERA_CODES = ["SV", "SWSH", "SM", "ME", "XY", "BW", "HGSS", "DP", "EX", "WOTC"];
+export const PRODUCTS = ["sealed", "single", "set", "none"];
+const WOTC_END = "2003-06-01";
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const SLUG = /^[a-z0-9-]+$/;
+const LOGO_PATH = /^\/img\/[A-Za-z0-9]+\/logo\.png$/;
+const EM = /[\u2014\u2013]/;
+const SITE = "https://catchemtcg.com";
+
+const FACT_KINDS = new Set(["rotation", "year-range", "season", "year-ago", "pokemon", "release", "high", "backto"]);
+const READ_KINDS = new Set(["breadth", "climb", "sealedchase", "setheat", "listings", "rarity-band", "artist-band", "release-cycle", "streak", "single", "turned", "sealed", "mixed", "deep"]);
+
+export function isRipRow(row) {
+  const kind = String(row?.kind || "");
+  const family = String(row?.family || "");
+  const text = `${row?.headline || ""} ${row?.path || ""}`;
+  if (kind === "rip" || family === "rip") return true;
+  if (/\brip value\b/i.test(text)) return true;
+  if (/\bodds\b/i.test(text)) return true;
+  return false;
+}
+
+export function withholdReason(row) {
+  const text = `${row?.headline || ""} ${row?.path || ""}`;
+  if (/\bodds\b/i.test(text)) return "odds";
+  if (String(row?.kind || "") === "rip" || String(row?.family || "") === "rip" || /\brip value\b/i.test(text)) return "rip value";
+  return "no view";
+}
+
+// kind or family to view. Facts keep the rows the board already calls facts,
+// plus price high and backto. Quiet pathways stay patterns. News lines stay news.
+// A deep row whose id is a rotation or a pokemon fact stays facts.
+// The rip row is not given a view.
+export function viewOf(row) {
+  if (!row || isRipRow(row)) return "";
+  const id = String(row.id || "");
+  const kind = String(row.kind || "");
+  const family = String(row.family || "");
+  const pathway = String(row.pathway?.id || "");
+  if (pathway === "quiet-high" || pathway === "quiet-climber") return "patterns";
+  if (kind === "newsline") return "news";
+  if (id.startsWith("deep-rotation-") || id.startsWith("deep-pokemon-")) return "facts";
+  if (FACT_KINDS.has(kind) || family === "rotation" || family === "fact" || family === "calendar") return "facts";
+  if (READ_KINDS.has(kind) || family === "deep" || family === "breadth" || family === "pattern" || family === "listings") return "reads";
+  return "";
+}
+
+// Product comes from the row id or href. No guess from the prose.
+export function productOf(row) {
+  const href = String(row?.href || "");
+  const id = String(row?.id || "");
+  if (href.startsWith("/c/")) return "single";
+  if (href.startsWith("/p/")) return "sealed";
+  if (href.startsWith("/sets/") || /^\/feed\?[^#]*\bset=/.test(href)) return "set";
+  if (/^(rotation-set|breadth-set|deep-set|deep-chase)-/.test(id)) return "set";
+  if (/^(deep-pokemon|pokemon)-/.test(id)) return "none";
+  if (href.startsWith("http://") || href.startsWith("https://")) return "none";
+  return "none";
+}
+
+export function indexLogos(doc) {
+  const bySlug = new Map();
+  const byName = new Map();
+  const tails = new Map();
+  for (const row of Object.values(doc?.logos || {})) {
+    if (!row || typeof row !== "object") continue;
+    const slug = String(row.slug || "").toLowerCase();
+    const setId = String(row.setId || "").toLowerCase();
+    if (slug) bySlug.set(slug, row);
+    if (setId) bySlug.set(setId, row);
+    const name = String(row.name || "").trim().toLowerCase();
+    if (name) {
+      if (byName.has(name) && byName.get(name) !== slug) byName.set(name, "");
+      else byName.set(name, slug);
+    }
+    const cut = String(row.name || "").indexOf(":");
+    if (cut >= 0 && slug) {
+      const tail = String(row.name).slice(cut + 1).trim().toLowerCase();
+      if (!tail) continue;
+      if (!tails.has(tail)) tails.set(tail, new Set());
+      tails.get(tail).add(slug);
+    }
+  }
+  for (const [tail, slugs] of tails) {
+    if (slugs.size === 1 && !byName.has(tail)) byName.set(tail, [...slugs][0]);
+  }
+  return { bySlug, byName };
+}
+
+export function indexDates(setsDoc, dateDoc) {
+  const byName = new Map();
+  const bySlug = new Map();
+  const list = Array.isArray(setsDoc?.sets) ? setsDoc.sets : [];
+  for (const row of list) {
+    const rel = String(row?.release || "");
+    if (!DAY.test(rel)) continue;
+    if (row.slug) bySlug.set(String(row.slug).toLowerCase(), rel);
+    if (row.name) byName.set(String(row.name).trim().toLowerCase(), rel);
+  }
+  const raw = dateDoc?.dates && typeof dateDoc.dates === "object" ? dateDoc.dates : {};
+  for (const [id, rel] of Object.entries(raw)) {
+    if (DAY.test(String(rel || ""))) bySlug.set(String(id).toLowerCase(), String(rel));
+  }
+  return { byName, bySlug };
+}
+
+export function setSlugOf(row, ctx) {
+  const href = String(row?.href || "");
+  const fromHref = href.match(/^\/sets\/([a-z0-9-]+)/i);
+  if (fromHref) return fromHref[1].toLowerCase();
+  const rec = String(row?.receipt?.set || "");
+  if (SLUG.test(rec)) return rec;
+  const name = String(row?.set || "").trim().toLowerCase();
+  if (name && ctx?.logos?.byName?.get(name)) return ctx.logos.byName.get(name);
+  return "";
+}
+
+export function eraOf(row, ctx) {
+  const fromName = releaseEra(row?.set || "");
+  if (ERA_CODES.includes(fromName)) return fromName;
+  const slug = setSlugOf(row, ctx);
+  const name = String(row?.set || "").trim().toLowerCase();
+  const rel = ctx?.dates?.bySlug?.get(slug) || ctx?.dates?.byName?.get(name) || "";
+  if (rel && rel < WOTC_END) return "WOTC";
+  return "";
+}
+
+export function priceAsOfOf(row) {
+  if (row?.price == null || row?.price === "") return "";
+  const now = row?.receipt?.now;
+  const fromNow = Array.isArray(now) ? now[0] : now?.date;
+  for (const candidate of [row.endDate, fromNow, row.asOf]) {
+    if (DAY.test(String(candidate || ""))) return String(candidate);
+  }
+  return "";
+}
+
+export function dirOf(row) {
+  const pct = row?.changePct;
+  if (typeof pct === "number" && Number.isFinite(pct)) {
+    if (pct > 0) return "up";
+    if (pct < 0) return "down";
+    return "flat";
+  }
+  const streak = String(row?.streakDir || "");
+  if (streak === "up" || streak === "down" || streak === "flat") return streak;
+  const moves = (Array.isArray(row?.signals) ? row.signals : []).filter((s) => s && s.kind === "move" && (s.dir === "up" || s.dir === "down" || s.dir === "flat"));
+  const dirs = new Set(moves.map((s) => s.dir));
+  if (dirs.size === 1) return moves[0].dir;
+  return null;
+}
+
+export function applyReadViews(doc, ctx) {
+  const withheld = [];
+  for (const row of doc?.reads || []) {
+    if (isRipRow(row)) {
+      withheld.push({ id: String(row.id || ""), reason: withholdReason(row) });
+      continue;
+    }
+    const view = viewOf(row);
+    if (!ROW_VIEWS.includes(view)) {
+      withheld.push({ id: String(row.id || ""), reason: "no view" });
+      continue;
+    }
+    row.view = view;
+    row.product = productOf(row);
+    row.era = eraOf(row, ctx);
+    row.setSlug = setSlugOf(row, ctx);
+    const priceAsOf = priceAsOfOf(row);
+    if (priceAsOf) row.priceAsOf = priceAsOf;
+    else delete row.priceAsOf;
+    row.dir = dirOf(row);
+  }
+  doc.viewWithheld = withheld;
+  return doc;
+}
+
+export function fieldText(row) {
+  return [row?.view, row?.product, row?.era, row?.setSlug, row?.priceAsOf, row?.dir, row?.image].filter((v) => typeof v === "string").join(" ");
+}
+
+export function hasDash(row) {
+  return EM.test(fieldText(row));
+}
+
+const CONDITION = /\b(NM|LP|MP|HP|DMG|Near Mint|Lightly Played|Moderately Played|Heavily Played|Damaged)\b/;
+
+export function sealedCondition(row) {
+  if (row?.product !== "sealed") return false;
+  const blob = `${row.name || ""} ${row.headline || ""} ${row.path || ""}`;
+  return CONDITION.test(blob);
+}
+
+async function readJson(path) {
+  try { return JSON.parse(await readFile(path, "utf8")); } catch { return null; }
+}
+
+export async function loadViewContext(root) {
+  const logos = indexLogos(await readJson(join(root, "research/assets/public/set-logos.json")));
+  const dates = indexDates(
+    await readJson(join(root, "research/assets/public/sets.json")),
+    await readJson(join(root, "data/set-release-dates.json")),
+  );
+  return { logos, dates };
+}
+
+export async function stampReadViews(root) {
+  const readsPath = join(root, "research/assets/public/reads.json");
+  const doc = JSON.parse(await readFile(readsPath, "utf8"));
+  const ctx = await loadViewContext(root);
+  applyReadViews(doc, ctx);
+  await writeFile(readsPath, JSON.stringify(doc, null, 1) + "\n");
+  return { withheld: doc.viewWithheld };
+}

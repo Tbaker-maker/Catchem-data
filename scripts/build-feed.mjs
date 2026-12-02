@@ -296,6 +296,14 @@ try {
   console.error(`stale flag skipped: ${err.message}`);
   throw err;
 }
+try {
+  const { stampReadViews } = await import("./lib/read-views.mjs");
+  const readViews = await stampReadViews(ROOT);
+  console.log(JSON.stringify({ readViews: { withheld: readViews.withheld.length, views: readViews.views, filledPulseRows: readViews.filledPulseRows } }));
+} catch (err) {
+  console.error(`read views skipped: ${err.message}`);
+  throw err;
+}
 const health = await writeHealth(ROOT);
 // YouTube learning loop (official API, private store). Before the flagger so
 // tonight's leads become flags. A missing key or any failure never stops the nightly.
