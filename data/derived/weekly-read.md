@@ -1,22 +1,22 @@
-# Weekly Read, 2026-12-01
+# Weekly Read, 2026-12-02
 
 Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
-- Sun & Moon Elite Trainer Box: Hot
-- Fusion Strike Elite Trainer Box: Hot
-- Mega Evolution Booster Box: Hot
-- Chaos Rising Booster Bundle: Hot
-- Shining Legends Elite Trainer Box: Hot
-- Temporal Forces Pokemon Center Elite Trainer Box: Hot
+- Stellar Crown Booster Box: Steady
+- Crown Zenith Booster Pack: Steady
+- Evolutions Booster Box: Steady
+- Scarlet & Violet Booster Pack: Steady
+- Forbidden Light Booster Box: Steady
+- Paldea Evolved Pokemon Center Elite Trainer Box: Steady
 
 ## Keeps showing up
 Status: building history
 
 Sealed
-- Ascended Heroes Booster Bundle: 4 in 7 days, 12 in 30, streak 0
-- Chaos Rising Booster Bundle: 6 in 7 days, 11 in 30, streak 2
-- Prismatic Evolutions Booster Bundle: 3 in 7 days, 10 in 30, streak 1
+- Ascended Heroes Booster Bundle: 3 in 7 days, 12 in 30, streak 0
+- Chaos Rising Booster Bundle: 5 in 7 days, 11 in 30, streak 2
+- Prismatic Evolutions Booster Bundle: 2 in 7 days, 10 in 30, streak 1
 - Pitch Black Booster Bundle: 4 in 7 days, 8 in 30, streak 0
 - Pitch Black Elite Trainer Box: 3 in 7 days, 8 in 30, streak 1
 

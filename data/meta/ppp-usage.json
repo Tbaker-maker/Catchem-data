@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-02",
   "status": "ran",
   "reason": "Key was present. credits.used is this run only, as x-credits-charged reported it. credits.usedToday is every PPP lane this UTC day, from the shared ledger. credits.remaining is the daily plan minus usedToday, worked out here, because x-credits-remaining can lag.",
   "credits": {
@@ -11,8 +11,8 @@
       "singles": 0,
       "total": 0
     },
-    "remaining": 13608,
-    "usedToday": 6392,
+    "remaining": 20000,
+    "usedToday": 0,
     "usedThisRun": 0,
     "labels": {
       "used": "this run only, from x-credits-charged",
@@ -21,12 +21,7 @@
       "remaining": "daily budget minus usedToday; not the lagging x-credits-remaining header"
     },
     "lanes": {
-      "current": 82,
-      "map": 0,
-      "comps": 3499,
-      "volume": 1311,
-      "pop": 1000,
-      "history": 500
+      "current": 0
     }
   },
   "items": {
@@ -82,7 +77,7 @@
     "note": "Ids PPP rejected with a 4xx. Skipped for a week, then asked once more. Rate limits are not cached. Successes stay on the cursor."
   },
   "compare": {
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "note": "Counts and percent agreement only. Dollar prices stay in the private report.",
     "windowDays": 7,
     "counts": {
