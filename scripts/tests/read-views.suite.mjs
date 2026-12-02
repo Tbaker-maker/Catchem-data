@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import {
   applyReadViews, viewOf, productOf, eraOf, setSlugOf, priceAsOfOf, dirOf,
   indexLogos, indexDates, ROW_VIEWS, ERA_CODES, hasDash, sealedCondition,
+  buildViews, moverCount, releaseCount,
 } from "../lib/read-views.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -113,8 +114,25 @@ export async function run() {
   t("full build: priceAsOf matches price", liveKept.every((r) => (r.price != null) === (r.priceAsOf != null)));
   t("full build: no dash in new fields", liveKept.every((r) => !hasDash(r)));
   t("full build: quiet pathway keys stay", liveKept.filter((r) => r.pathway).every((r) => r.pathway.id && r.pathway.version && r.pathway.registeredAt));
+  const movers = JSON.parse(await readFile(join(ROOT, "research/assets/public/movers.json"), "utf8"));
+  const releases = JSON.parse(await readFile(join(ROOT, "research/assets/public/releases.json"), "utf8"));
+  live.views = buildViews(live, {
+    moversCount: moverCount(movers),
+    moversAsOf: movers.asOf,
+    releasesCount: releaseCount(releases),
+    releasesAsOf: releases.checked || releases.asOf || "",
+  });
   const counts = { facts: 0, reads: 0, patterns: 0, news: 0 };
   for (const r of liveKept) counts[r.view] += 1;
-  console.log("  field counts " + JSON.stringify(counts));
+  t("full build: counts match a recount", live.views.facts.count === counts.facts && live.views.reads.count === counts.reads && live.views.patterns.count === counts.patterns && live.views.news.count === counts.news && live.views.top.count === liveKept.length && live.views.movers.count === moverCount(movers) && live.views.releases.count === releaseCount(releases));
+  t("full build: same-day views ship", live.views.facts.ship === true && live.views.movers.ship === true && live.views.releases.ship === true && live.views.top.ship === true);
+  console.log("  field counts " + JSON.stringify(live.views));
+  const empty = buildViews({ asOf: "2026-12-02", reads: [] }, { moversCount: 0, moversAsOf: "2026-12-02", releasesCount: 0, releasesAsOf: "2026-12-02" });
+  t("an empty view ships false", empty.facts.ship === false && empty.movers.ship === false && empty.releases.ship === false && empty.top.ship === false);
+  const stale = buildViews({ asOf: "2026-12-02", reads: [{ view: "facts" }] }, { moversCount: 4, moversAsOf: "2026-11-01", releasesCount: 1, releasesAsOf: "2026-11-01" });
+  t("a stale movers asOf ships false", stale.movers.ship === false && stale.releases.ship === false);
+  t("facts still ship when their own day matches", stale.facts.ship === true && stale.facts.count === 1);
+  t("mover count uses the four capped lists", moverCount({ singles: [1, 2], singlesRising: [1], singlesFalling: [], sealedRising: [1], sealedFalling: [1] }) === 3);
+  t("a release with no price still counts", releaseCount({ releases: [{ name: "Faux Drop", date: "2026-12-04" }] }) === 1);
   return fail;
 }
