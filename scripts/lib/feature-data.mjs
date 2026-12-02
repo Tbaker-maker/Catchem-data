@@ -398,6 +398,24 @@ export function buildListings(products, parents) {
   return { skipped: [...skip].sort(), products: rows };
 }
 
+// Same compare the live listings file uses. A night with no filteredTotal is not a line.
+// One product can add more than one miss. Zero means the published file matches history.
+export function listingsDrift(products, rows) {
+  let bad = 0;
+  for (const row of rows || []) {
+    const product = (products || []).find((item) => item.id === row.id);
+    const points = (product?.priceHistory || [])
+      .filter((point) => Number.isInteger(point.filteredTotal))
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const last = points[points.length - 1];
+    const prev = points.length > 1 ? points[points.length - 2] : null;
+    if (!last || row.listingsCounted.n !== last.filteredTotal || row.listingsCounted.date !== last.date) bad += 1;
+    if (prev && (row.listingsCounted.prev?.n !== prev.filteredTotal || row.listingsCounted.prev?.date !== prev.date)) bad += 1;
+    if (!prev && row.listingsCounted.prev) bad += 1;
+  }
+  return bad;
+}
+
 function looksInternalReleaseNote(text) {
   const s = String(text || "");
   if (/\bEN of JP\b/i.test(s)) return true;
