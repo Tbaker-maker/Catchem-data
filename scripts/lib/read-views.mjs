@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { releaseEra } from "./read-thin-data.mjs";
 
 export const ROW_VIEWS = ["facts", "reads", "patterns", "news"];
+export const SUMMARY_VIEWS = ["top", "facts", "movers", "reads", "patterns", "releases", "news"];
 export const ERA_CODES = ["SV", "SWSH", "SM", "ME", "XY", "BW", "HGSS", "DP", "EX", "WOTC"];
 export const PRODUCTS = ["sealed", "single", "set", "none"];
 const WOTC_END = "2003-06-01";
@@ -183,6 +184,51 @@ export function applyReadViews(doc, ctx) {
   return doc;
 }
 
+export function countByView(rows) {
+  const counts = { facts: 0, reads: 0, patterns: 0, news: 0 };
+  for (const row of rows || []) {
+    if (counts[row?.view] != null) counts[row.view] += 1;
+  }
+  return counts;
+}
+
+function pack(count, fileAsOf, readsAsOf) {
+  const day = String(fileAsOf || "").slice(0, 10);
+  const ship = count > 0 && DAY.test(day) && day === String(readsAsOf || "");
+  return { count, asOf: day, ship };
+}
+
+// Movers use the four capped lists (rising and falling, singles and sealed).
+// The longer singles and sealed arrays repeat rows those lists already carry.
+// feed/meta up and down are a whole-catalog count, not this view.
+export function moverCount(doc) {
+  const keys = ["singlesRising", "singlesFalling", "sealedRising", "sealedFalling"];
+  let n = 0;
+  for (const key of keys) n += Array.isArray(doc?.[key]) ? doc[key].length : 0;
+  return n;
+}
+
+export function releaseCount(doc) {
+  return Array.isArray(doc?.releases) ? doc.releases.length : 0;
+}
+
+// top is the reads.json rows that have a view, counted once, in file order.
+// Movers and releases stay on their own views.
+export function buildViews(doc, sources = {}) {
+  const readsAsOf = String(doc?.asOf || "");
+  const counts = countByView(doc?.reads || []);
+  const onBoard = counts.facts + counts.reads + counts.patterns + counts.news;
+  return {
+    top: pack(onBoard, readsAsOf, readsAsOf),
+    facts: pack(counts.facts, readsAsOf, readsAsOf),
+    movers: pack(Number(sources.moversCount) || 0, sources.moversAsOf, readsAsOf),
+    reads: pack(counts.reads, readsAsOf, readsAsOf),
+    patterns: pack(counts.patterns, readsAsOf, readsAsOf),
+    releases: pack(Number(sources.releasesCount) || 0, sources.releasesAsOf, readsAsOf),
+    news: pack(counts.news, readsAsOf, readsAsOf),
+  };
+}
+
 export function fieldText(row) {
   return [row?.view, row?.product, row?.era, row?.setSlug, row?.priceAsOf, row?.dir, row?.image].filter((v) => typeof v === "string").join(" ");
 }
@@ -216,7 +262,15 @@ export async function stampReadViews(root) {
   const readsPath = join(root, "research/assets/public/reads.json");
   const doc = JSON.parse(await readFile(readsPath, "utf8"));
   const ctx = await loadViewContext(root);
+  const movers = await readJson(join(root, "research/assets/public/movers.json"));
+  const releases = await readJson(join(root, "research/assets/public/releases.json"));
   applyReadViews(doc, ctx);
+  doc.views = buildViews(doc, {
+    moversCount: moverCount(movers),
+    moversAsOf: movers?.asOf || "",
+    releasesCount: releaseCount(releases),
+    releasesAsOf: releases?.checked || releases?.asOf || "",
+  });
   await writeFile(readsPath, JSON.stringify(doc, null, 1) + "\n");
-  return { withheld: doc.viewWithheld };
+  return { withheld: doc.viewWithheld, views: doc.views };
 }
