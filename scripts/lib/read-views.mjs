@@ -160,6 +160,23 @@ export function dirOf(row) {
   return null;
 }
 
+export function officialLogo(row, ctx) {
+  const slug = setSlugOf(row, ctx);
+  if (!slug) return "";
+  const entry = ctx?.logos?.bySlug?.get(slug);
+  if (!entry || entry.kind === "tile") return "";
+  const setId = String(entry.setId || "");
+  const logo = String(entry.logo || "");
+  if (!setId || logo !== `/img/${setId}/logo.png`) return "";
+  if (!LOGO_PATH.test(logo)) return "";
+  return `${SITE}${logo}`;
+}
+
+function isBrandTile(url) {
+  const s = String(url || "");
+  return !s || s.endsWith("/og.png");
+}
+
 export function applyReadViews(doc, ctx) {
   const withheld = [];
   for (const row of doc?.reads || []) {
@@ -180,6 +197,10 @@ export function applyReadViews(doc, ctx) {
     if (priceAsOf) row.priceAsOf = priceAsOf;
     else delete row.priceAsOf;
     row.dir = dirOf(row);
+    if (isBrandTile(row.image)) {
+      const logo = officialLogo(row, ctx);
+      if (logo) row.image = logo;
+    }
   }
   doc.viewWithheld = withheld;
   return doc;

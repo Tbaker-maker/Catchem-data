@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import {
   applyReadViews, viewOf, productOf, eraOf, setSlugOf, priceAsOfOf, dirOf,
   indexLogos, indexDates, ROW_VIEWS, ERA_CODES, hasDash, sealedCondition,
-  buildViews, moverCount, releaseCount, heatmapView, filledPulseRows,
+  buildViews, moverCount, releaseCount, heatmapView, filledPulseRows, officialLogo,
 } from "../lib/read-views.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -15,6 +15,7 @@ const EM = /[\u2014\u2013]/;
 const logos = indexLogos({
   logos: {
     faux: { setId: "faux1", slug: "faux-set", name: "SV: Faux Set", logo: "/img/faux1/logo.png" },
+    tile: { setId: "tile1", slug: "tile-set", name: "ME: Tile Set", logo: "/img/tile1/logo.png", kind: "tile" },
   },
 });
 const dates = indexDates(
@@ -145,5 +146,41 @@ export async function run() {
   t("full build: heatmap uses the published pulse", heat.count === (pulse.rows || []).length && heat.asOf === pulse.asOf);
   t("full build: heatmap ship follows the 2 day rule", heat.ship === (heat.count > 0 && heat.asOf === live.asOf));
   console.log("  pulse filled " + filledPulseRows(pulse) + " of " + (pulse.rows || []).length);
+  const rot = row({
+    id: "rotation-set-faux-set", kind: "rotation", family: "rotation",
+    href: "/sets/faux-set#rotation", receipt: { set: "faux-set" }, image: "https://catchemtcg.com/og.png",
+  });
+  delete rot.price;
+  const tile = row({
+    id: "rotation-set-tile-set", kind: "rotation", family: "rotation",
+    href: "/sets/tile-set#rotation", receipt: { set: "tile-set" }, set: "ME: Tile Set", image: "https://catchemtcg.com/og.png",
+  });
+  delete tile.price;
+  const bare = row({
+    id: "rotation-no-set", kind: "rotation", family: "rotation", href: "/rotation", set: "", receipt: {}, image: "https://catchemtcg.com/og.png",
+  });
+  delete bare.price;
+  t("an official logo path is used", officialLogo(rot, ctx) === "https://catchemtcg.com/img/faux1/logo.png");
+  t("a tile logo is not used", officialLogo(tile, ctx) === "");
+  t("a rotation row with no set keeps no logo", officialLogo(bare, ctx) === "");
+  applyReadViews({ asOf: "2026-12-02", reads: [rot, tile, bare] }, ctx);
+  t("rotation with an official logo leaves the brand tile", rot.image === "https://catchemtcg.com/img/faux1/logo.png");
+  t("rotation with a tile logo keeps the brand tile", tile.image.endsWith("/og.png"));
+  t("rotation with no logo keeps the brand tile", bare.image.endsWith("/og.png"));
+  const ALLOWED = new Set(["images.pokemontcg.io", "tcgplayer-cdn.tcgplayer.com", "catchemtcg.com"]);
+  const imageAllowed = (url) => {
+    const s = String(url || "");
+    if (s.startsWith("/img/")) return /^\/img\/[A-Za-z0-9./_-]+$/.test(s);
+    try { const u = new URL(s); return u.protocol === "https:" && ALLOWED.has(u.hostname); } catch { return false; }
+  };
+  t("full build: rotation rows with an official logo are not og.png", liveKept.filter((r) => (r.kind === "rotation" || r.family === "rotation") && officialLogo(r, liveCtx) && String(r.image || "").endsWith("/og.png")).length === 0);
+  t("full build: images stay on allowed hosts or /img", liveKept.every((r) => imageAllowed(r.image)));
+  const og = {};
+  for (const r of liveKept) {
+    if (!String(r.image || "").endsWith("/og.png")) continue;
+    const key = `${r.kind}|${r.family || ""}`;
+    og[key] = (og[key] || 0) + 1;
+  }
+  console.log("  og " + JSON.stringify(og));
   return fail;
 }
