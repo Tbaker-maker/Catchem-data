@@ -37,6 +37,7 @@ function writeSkip(skip) {
 async function inProgress(repo, token, file) {
   const url = `https://api.github.com/repos/${repo}/actions/workflows/${file}/runs?status=in_progress&per_page=20`;
   const res = await fetch(url, {
+    signal: AbortSignal.timeout(20000),
     headers: {
       authorization: `Bearer ${token}`,
       accept: "application/vnd.github+json",

@@ -69,6 +69,7 @@ export async function run() {
     await readFile(join(ROOT, "scripts/tests/pr-tests-overlap.suite.mjs"), "utf8"),
     yml,
   ].join("\n");
+  t("the GitHub runs lookup times out", added.includes("AbortSignal.timeout"));
   t("the overlap gate has no em or en dash", !/[\u2013\u2014]/.test(added));
   return fail;
 }
