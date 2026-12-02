@@ -1,0 +1,120 @@
+// Feed view fields. Fixture names and prices are fake.
+// The full-build block reads the committed public files and does not write them.
+import { readFile } from "node:fs/promises";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  applyReadViews, viewOf, productOf, eraOf, setSlugOf, priceAsOfOf, dirOf,
+  indexLogos, indexDates, ROW_VIEWS, ERA_CODES, hasDash, sealedCondition,
+} from "../lib/read-views.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const EM = /[\u2014\u2013]/;
+
+const logos = indexLogos({
+  logos: {
+    faux: { setId: "faux1", slug: "faux-set", name: "SV: Faux Set", logo: "/img/faux1/logo.png" },
+  },
+});
+const dates = indexDates(
+  { sets: [
+    { slug: "faux-set", name: "SV: Faux Set", release: "2024-01-02" },
+    { slug: "old-set", name: "Old Set", release: "1999-01-09" },
+  ] },
+  { dates: {} },
+);
+const ctx = { logos, dates };
+
+function row(partial) {
+  return {
+    id: "faux-row",
+    kind: "high",
+    family: "price",
+    name: "Faux Drake",
+    headline: "Up 10% in 7 days: Faux Drake went from $10.00 to $11.00.",
+    href: "/c/faux-1",
+    set: "SV: Faux Set",
+    price: 11,
+    endDate: "2026-12-02",
+    asOf: "2026-12-02",
+    image: "https://catchemtcg.com/og.png",
+    signals: [{ kind: "move", dir: "up" }],
+    ...partial,
+  };
+}
+
+export async function run() {
+  let fail = 0;
+  const t = (name, cond) => {
+    if (cond) console.log(`  ok  ${name}`);
+    else { fail += 1; console.error(`  FAIL ${name}`); }
+  };
+  const high = row({});
+  t("a price high row is a fact", viewOf(high) === "facts");
+  t("a card href is a single", productOf(high) === "single");
+  t("an SV prefix is the SV era", eraOf(high, ctx) === "SV");
+  t("the set slug has no colon", setSlugOf(high, ctx) === "faux-set");
+  t("priceAsOf follows the price", priceAsOfOf(high) === "2026-12-02");
+  t("dir follows the move signal", dirOf(high) === "up");
+  const shortName = row({ set: "Faux Set", href: "/c/faux-2" });
+  t("a short set name uses the same slug", setSlugOf(shortName, ctx) === "faux-set");
+  const old = row({ id: "old", kind: "deep", family: "deep", set: "Old Set", href: "/sets/old-set", signals: [] });
+  delete old.price;
+  t("a pre-2003 release with no era prefix is WOTC", eraOf(old, ctx) === "WOTC");
+  t("a set href is a set", productOf(old) === "set");
+  t("no price leaves priceAsOf empty", priceAsOfOf(old) === "");
+  const down = row({ changePct: -4, signals: [] });
+  t("a negative changePct is down", dirOf(down) === "down");
+  const flat = row({ changePct: 0, signals: [{ kind: "move", dir: "up" }] });
+  t("changePct wins over a conflicting signal", dirOf(flat) === "flat");
+  const none = row({ signals: [] });
+  delete none.changePct;
+  t("no change leaves dir null", dirOf(none) === null);
+  const rip = row({
+    id: "rip-faux-box", kind: "rip", family: "rip", href: "/p/faux-box",
+    headline: "Faux Box: rip value $4.00 is 10% of the $40.00 market price.", price: 40,
+  });
+  t("a rip value row has no view", viewOf(rip) === "");
+  const quiet = row({ id: "quiet-faux", kind: "deep", family: "deep", pathway: { id: "quiet-high", version: "qh-v0", registeredAt: "2026-01-01" } });
+  t("a quiet pathway is patterns", viewOf(quiet) === "patterns");
+  const news = row({ id: "news-faux", kind: "newsline", family: "news", href: "https://example.com/faux", set: "" });
+  delete news.price;
+  t("a news line is news", viewOf(news) === "news");
+  t("an external href is product none", productOf(news) === "none");
+  const breadth = row({ id: "breadth-faux", kind: "breadth", family: "breadth", href: "/feed?f=set&set=Faux" });
+  delete breadth.price;
+  t("breadth is reads", viewOf(breadth) === "reads");
+  const sealed = row({ id: "sealed-faux", kind: "sealed", href: "/p/faux-tin", headline: "Faux Tin: $40.00 to $42.00. Up 5%.", name: "Faux Tin" });
+  t("a product href is sealed", productOf(sealed) === "sealed");
+  t("a sealed row has no condition label", sealedCondition({ ...sealed, product: "sealed" }) === false);
+  const doc = { asOf: "2026-12-02", reads: [high, old, rip, quiet, news, breadth, sealed, down] };
+  applyReadViews(doc, ctx);
+  const kept = doc.reads.filter((r) => r.view);
+  t("every kept row has a view", kept.every((r) => ROW_VIEWS.includes(r.view)));
+  t("the rip row is withheld", doc.viewWithheld.some((w) => w.id === "rip-faux-box" && w.reason === "rip value") && !rip.view);
+  t("no sealed product carries a condition label", kept.every((r) => !sealedCondition(r)));
+  t("every era is in the list or empty", kept.every((r) => r.era === "" || ERA_CODES.includes(r.era)));
+  t("no set slug has a colon or a capital", kept.every((r) => !r.setSlug || (r.setSlug === r.setSlug.toLowerCase() && !r.setSlug.includes(":"))));
+  t("priceAsOf is present exactly when price is", kept.every((r) => (r.price != null) === (r.priceAsOf != null)));
+  t("new fields have no em or en dash", kept.every((r) => !hasDash(r)) && !EM.test(JSON.stringify(doc.viewWithheld)));
+  t("a quiet pathway is unchanged", quiet.pathway.version === "qh-v0" && quiet.pathway.registeredAt === "2026-01-01");
+  const live = JSON.parse(await readFile(join(ROOT, "research/assets/public/reads.json"), "utf8"));
+  const logoDoc = JSON.parse(await readFile(join(ROOT, "research/assets/public/set-logos.json"), "utf8"));
+  const sets = JSON.parse(await readFile(join(ROOT, "research/assets/public/sets.json"), "utf8"));
+  const dateDoc = JSON.parse(await readFile(join(ROOT, "data/set-release-dates.json"), "utf8"));
+  const liveCtx = { logos: indexLogos(logoDoc), dates: indexDates(sets, dateDoc) };
+  applyReadViews(live, liveCtx);
+  const liveKept = live.reads.filter((r) => r.view);
+  t("full build: every kept row has a view", liveKept.every((r) => ROW_VIEWS.includes(r.view)) && live.reads.every((r) => r.view || live.viewWithheld.some((w) => w.id === r.id)));
+  t("full build: withheld is only the rip row", live.viewWithheld.map((w) => w.id).join(",") === "rip-sm9-booster-box");
+  t("full build: no sealed condition label", liveKept.every((r) => !sealedCondition(r)));
+  t("full build: eras are in the list or empty", liveKept.every((r) => !r.era || ERA_CODES.includes(r.era)));
+  t("full build: slugs have no colon or capital", liveKept.every((r) => !r.setSlug || (r.setSlug === r.setSlug.toLowerCase() && !r.setSlug.includes(":") && !EM.test(r.setSlug))));
+  t("full build: priceAsOf matches price", liveKept.every((r) => (r.price != null) === (r.priceAsOf != null)));
+  t("full build: no dash in new fields", liveKept.every((r) => !hasDash(r)));
+  t("full build: quiet pathway keys stay", liveKept.filter((r) => r.pathway).every((r) => r.pathway.id && r.pathway.version && r.pathway.registeredAt));
+  const counts = { facts: 0, reads: 0, patterns: 0, news: 0 };
+  for (const r of liveKept) counts[r.view] += 1;
+  console.log("  field counts " + JSON.stringify(counts));
+  return fail;
+}
