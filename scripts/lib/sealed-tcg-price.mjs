@@ -4,6 +4,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
+import { productPriceState } from "./price-trust.mjs";
 
 export const SEALED_PRICE_SOURCE = "TCGplayer market";
 export const SEALED_PRICE_SOURCE_LOW = "TCGplayer low listing";
@@ -170,6 +171,13 @@ function applyHistory(out, byDate, today, nowPrice) {
 
 function priceFromPoint(out, now, today) {
   if (now?.market > 0) {
+    const state = productPriceState({ kind: "sealed", id: out.id, price: now.market, priceCeiling: out.priceCeiling });
+    if (state.priceStatus === "checking") {
+      out.priceStatus = "checking";
+      out.priceLabel = state.label;
+      delete out.priceDate;
+      return null;
+    }
     out.priceUsd = now.market;
     out.priceMedian = now.market;
     out.priceItemMedian = now.market;

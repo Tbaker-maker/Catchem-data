@@ -35,7 +35,7 @@ import { loadPathways, loadSealedLong, pathwayReads } from "./read-pathways.mjs"
 import { spaceSimilar } from "./read-variety.mjs";
 import { loadSealedPathwayItems } from "./pathway-inputs.mjs";
 import { loadWindowSeries } from "./thin-trading.mjs";
-import { rarityBandReads, artistBandReads, releaseCycleReads, mixedReads, ripReads, attachListingsFacts, loadRipDoc } from "./rich-reads.mjs";
+import { rarityBandReads, artistBandReads, releaseCycleReads, mixedReads, ripReads, attachListingsFacts, loadRipDoc, loadSealedCeilings } from "./rich-reads.mjs";
 import { buildListings } from "./feature-data.mjs";
 import { dropHeldReads, loadHeldIds, unstickFamilies } from "./price-hold-skip.mjs";
 import { loadReadStability } from "./read-stability.mjs";
@@ -1011,7 +1011,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
     ...artistBandReads(histCards, { asOf: end }),
     ...releaseCycleReads(histCards, setsDoc, { asOf: end }),
     ...mixedReads({ cards: histCards, sealedPool: sealed.pool, listings, rotation, asOf: end, start, end }),
-    ...ripReads(loadRipDoc(root)),
+    ...ripReads(loadRipDoc(root), { ceilings: loadSealedCeilings(root) }),
   );
   {
     const seenHead = new Set();

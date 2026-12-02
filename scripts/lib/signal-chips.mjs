@@ -460,7 +460,28 @@ function nightRun(points, asOf) {
   return "";
 }
 
-function momentumChip(points, asOf, rules) {
+function headlineMoveAbs(read) {
+  const head = String(read?.headline || "");
+  let best = null;
+  for (const m of head.matchAll(/\b(?:up|down)\s+(\d+(?:\.\d+)?)%/gi)) {
+    const n = Number(m[1]);
+    if (!Number.isFinite(n)) continue;
+    if (best == null || n > best) best = n;
+  }
+  return best;
+}
+
+// Flat is dropped, not renamed, when the headline move is above the private
+// mover minimum. A missing minimum fails closed: the chip does not ship.
+function flatBlocked(read, rules) {
+  const move = headlineMoveAbs(read);
+  if (!(move > 0)) return false;
+  const thresh = num(rules?.move?.moverPct);
+  if (!Number.isFinite(thresh)) return true;
+  return move > thresh;
+}
+
+function momentumChip(points, asOf, rules, read) {
   const m = rules?.momentum;
   if (!m || !Number.isFinite(num(m.risingMin)) || !Number.isFinite(num(m.coolingMax))) return null;
   const days = num(m.recentDays);
@@ -481,10 +502,12 @@ function momentumChip(points, asOf, rules) {
   }
   const flatN = num(m.flatRecentDays);
   if (flatN >= 2 && trailingFlat(points, asOf, flatN, 0)) {
+    if (flatBlocked(read, rules)) return null;
     return { kind: "momentum", word: "Flat", mag: 0, label: "Momentum Flat", settled: true };
   }
   let word = pct >= num(m.risingMin) ? "Rising" : pct <= num(m.coolingMax) ? "Cooling" : "Flat";
   if ((word === "Cooling" && nights === "up") || (word === "Rising" && nights === "down")) return null;
+  if (word === "Flat" && flatBlocked(read, rules)) return null;
   return { kind: "momentum", word, mag: Math.abs(pct), label: `Momentum ${word}` };
 }
 
@@ -813,7 +836,7 @@ export function qualifyChips(read, ctx = {}, rules = {}) {
     supplyChip(ctx, rules),
     goneChip(ctx, rules),
     rangeChip(points, asOf, rules, windowDays),
-    momentumChip(points, asOf, rules),
+    momentumChip(points, asOf, rules, read),
     rotation ? { ...rotation, months: num(ctx.rotationMonths) } : null,
     art ? { kind: "art", badge: art, label: artName(art) } : null,
     eraChip(ctx, rules),
