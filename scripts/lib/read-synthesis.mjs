@@ -330,10 +330,13 @@ export function findings(item, ctx, cfg) {
   const rot = facts.slug ? ctx.rotation?.get(facts.slug) : null;
   if (rot?.status) bits.push(rotationPhrase(rot.status));
   const sv = facts.slug ? ctx.setValue?.get(facts.slug) : null;
-  if (sv?.total > 0 && sv.priced > 1 && facts.set && !catchAllSetName(facts.set)) {
-    bits.push(`${facts.set} has ${sv.priced} priced cards that add up to ${usd(sv.total)}`);
-  }
-  if (bits.length) out.push({ tag: "set", type: "set", score: 0, nums: { era, rot, sv, release: facts.release }, short: `${bits[0]}${bits.length > 1 ? `, ${bits.slice(1).join(", ")}` : ""}.` });
+  // The set total is its own sentence and names the set. A catch-all bucket is not the card's set.
+  const setValue = sv?.total > 0 && sv.priced > 1 && facts.set && !catchAllSetName(facts.set)
+    ? `${facts.set} has ${sv.priced} priced cards that add up to ${usd(sv.total)}.`
+    : "";
+  const setLine = bits.length ? `${bits[0]}${bits.length > 1 ? `, ${bits.slice(1).join(", ")}` : ""}.` : "";
+  const setShort = [setLine, setValue].filter(Boolean).join(" ");
+  if (setShort) out.push({ tag: "set", type: "set", score: 0, nums: { era, rot, sv, release: facts.release }, short: setShort, ...(setLine && setValue ? { shortOne: setLine } : {}) });
   const clean = (t) => !t || (!BANNED.test(t) && !DASH.test(t) && !SOLD.test(t));
   return out.filter((f) => (f.text || f.short) && clean(f.text) && clean(f.short));
 }
@@ -442,9 +445,15 @@ export function compose(item, fs, cfg, used) {
   const avail = new Set(fs.map((f) => f.tag).concat(kindF ? ["kind"] : [])).size;
   if (tags.size < Math.min(cfg.minSignals, avail)) return null;
   const parts = [];
+  // A read is at most three sentences. The set line may carry the set total as a
+  // second sentence; when that would make a fourth, it keeps only its first sentence.
+  const sentenceCount = (t) => String(t || "").split(/(?<=[.])\s(?=[A-Z])/).filter(Boolean).length;
   for (let i = 0; i < pick.length; i += 1) {
     const raw = i ? pick[i].short : pick[i].text;
-    const piece = i ? unrepeated(parts.join(" "), raw) : raw;
+    let piece = i ? unrepeated(parts.join(" "), raw) : raw;
+    if (i && pick[i].shortOne && sentenceCount(`${parts.join(" ")} ${piece || ""}`) > 3) {
+      piece = unrepeated(parts.join(" "), pick[i].shortOne);
+    }
     if (!piece) continue;
     parts.push(piece);
   }
@@ -633,11 +642,27 @@ export function spanDays(start, end) {
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
 
-function headlinePricePct(text) {
-  const nums = [...String(text || "").matchAll(/\$(\d{1,3}(?:,\d{3})*(?:\.\d+)?)/g)]
-    .map((m) => Number(m[1].replace(/,/g, "")));
-  if (nums.length < 2) return null;
-  return changePctFromPrices(nums[0], nums[1]);
+// Only an explicit pair counts: "from $A ... to $B" or "$A (date) to $B (date)".
+// A "to, from" headline, a set total or any other dollar figure is not a pair.
+// Two different explicit pairs in one headline are ambiguous, so none is used.
+const PRICE = "\\$(\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)";
+const PAIR_DAY = "(?:\\s+(?:on\\s+)?(?:\\([^)]{1,20}\\)|[A-Z][a-z]{2,8}\\.?\\s+\\d{1,2}(?:,\\s*\\d{4})?))?";
+const FROM_TO = new RegExp(`\\bfrom\\s+${PRICE}${PAIR_DAY}\\s+to\\s+${PRICE}`, "g");
+const DATED_TO = new RegExp(`${PRICE}\\s*\\([^)]{1,20}\\)\\s+to\\s+${PRICE}\\s*\\(`, "g");
+
+export function headlinePricePct(text) {
+  const money = (v) => Number(String(v).replace(/,/g, ""));
+  const seen = new Map();
+  for (const re of [FROM_TO, DATED_TO]) {
+    for (const m of String(text || "").matchAll(re)) {
+      const from = money(m[1]);
+      const to = money(m[2]);
+      seen.set(`${from}|${to}`, [from, to]);
+    }
+  }
+  if (seen.size !== 1) return null;
+  const [from, to] = [...seen.values()][0];
+  return changePctFromPrices(from, to);
 }
 
 function leadPricePair(lead) {

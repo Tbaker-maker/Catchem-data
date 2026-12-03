@@ -1,6 +1,6 @@
 // Intel #014. Fixture numbers only. Live thresholds stay in catchem-data-private.
 import { readFileSync } from "node:fs";
-import { findings, synthesizeReads, validSynth, spanDays } from "../lib/read-synthesis.mjs";
+import { findings, synthesizeReads, validSynth, spanDays, headlinePricePct } from "../lib/read-synthesis.mjs";
 import { qualifyChips } from "../lib/signal-chips.mjs";
 import { ripReads } from "../lib/rich-reads.mjs";
 import { productPriceState, PRICE_CHECKING } from "../lib/price-trust.mjs";
@@ -31,7 +31,12 @@ export async function run() {
   const named = findings({
     pts, title: "Faux Card", asOf, set: "Faux Set", setSlug: "faux-set", release: "2024-03-01",
   }, emptyCtx(new Map([["faux-set", { total: 400, priced: 12 }]])), CFG).find((f) => f.tag === "set");
-  t("a set total is a full sentence that names the set", named && /Faux Set has 12 priced cards that add up to \$400\.00\./.test(named.short));
+  t("a set total is its own sentence that names the set, after a period", named && /\.\s+Faux Set has 12 priced cards that add up to \$400\.00\.$/.test(named.short));
+  t("the set total is not a comma splice", named && !/,\s+Faux Set has/.test(named.short));
+  const noRelease = findings({
+    pts, title: "Faux Card", asOf, set: "Faux Set", setSlug: "faux-set", release: "",
+  }, emptyCtx(new Map([["faux-set", { total: 400, priced: 12 }]])), CFG).find((f) => f.tag === "set");
+  t("with no release line the set total is the only sentence", noRelease && noRelease.short === "Faux Set has 12 priced cards that add up to $400.00.");
   t("no set line starts a clause with lowercase its", named && !itsClause(named.short));
 
   const misc = findings({
@@ -85,29 +90,46 @@ export async function run() {
     ["2026-12-01", 28.2],
     ["2026-12-02", 28.2],
   ];
+  // Shaped like the real thresholds file: move has flatAbs and no moverPct. Fake numbers.
   const chipRules = {
     max: 4,
-    move: { flatAbs: 1, preferDays: [7], slackDays: 0, minDays: 2, moverPct: 40 },
+    move: { flatAbs: 3, preferDays: [7], slackDays: 0, minDays: 2 },
     momentum: { risingMin: 4, coolingMax: -4, recentDays: 7, flatRecentDays: 2 },
   };
+  t("the fake rules carry no moverPct", !("moverPct" in chipRules.move));
+  const isFlat = (chips) => chips.some((chip) => chip.kind === "momentum" && chip.word === "Flat");
   const big = qualifyChips(
     { id: "move-faux-7", name: "Gloom", kind: "single", asOf, price: 28.2, changePct: 81.5, windowDays: 7, headline: "Up 81% in a week: Gloom went from $15.54 on Nov 25 to $28.20 on Dec 2." },
     { asOf, points: flatPts },
     chipRules,
   );
-  t("a flat stretch under an 81% headline gets no Momentum Flat", !big.some((chip) => chip.kind === "momentum" && chip.word === "Flat"));
-  const small = qualifyChips(
-    { id: "move-small", name: "Oddish", kind: "single", asOf, price: 10.2, headline: "Up 2% in a week: Oddish went from $10.00 on Nov 25 to $10.20 on Dec 2." },
-    { asOf, points: [["2026-11-25", 10], ["2026-12-01", 10.2], ["2026-12-02", 10.2]] },
-    chipRules,
-  );
-  t("a 2% headline can still say Momentum Flat", small.some((chip) => chip.kind === "momentum" && chip.word === "Flat"));
-  const missing = qualifyChips(
-    { id: "move-missing", name: "Gloom", kind: "single", asOf, headline: "Up 81% in a week." },
-    { asOf, points: flatPts },
-    { ...chipRules, move: { ...chipRules.move, moverPct: undefined } },
-  );
-  t("a missing mover minimum drops Flat", !missing.some((chip) => chip.kind === "momentum" && chip.word === "Flat"));
+  t("a flat stretch under an 81% headline gets no Momentum Flat", !isFlat(big));
+  const smallRead = { id: "move-small", name: "Oddish", kind: "single", asOf, price: 10.2, headline: "Up 2% in a week: Oddish went from $10.00 on Nov 25 to $10.20 on Dec 2." };
+  const smallCtx = { asOf, points: [["2026-11-25", 10], ["2026-12-01", 10.2], ["2026-12-02", 10.2]] };
+  t("a 2% headline can still say Momentum Flat", isFlat(qualifyChips(smallRead, smallCtx, chipRules)));
+  const atLine = qualifyChips({ ...smallRead, id: "move-line", headline: "Up 3% in a week: Oddish went from $10.00 on Nov 25 to $10.30 on Dec 2." }, smallCtx, chipRules);
+  t("a headline move at flatAbs is not flat", !isFlat(atLine));
+  const noLine = { ...chipRules, move: { preferDays: [7], slackDays: 0, minDays: 2 } };
+  t("a missing flatAbs does not wipe Flat from a small headline", isFlat(qualifyChips(smallRead, smallCtx, noLine)));
+  const nullLine = { ...chipRules, move: { ...chipRules.move, flatAbs: null } };
+  t("a null flatAbs does not wipe Flat from a small headline", isFlat(qualifyChips(smallRead, smallCtx, nullLine)));
+
+  t("an explicit from and to pair gives the move", headlinePricePct("Faux Card went from $50.58 on Nov 25 to $71.65 on Dec 2.") === 41.7);
+  t("a dated pair gives the move", headlinePricePct("Faux Card: $15.54 (Nov 25) to $28.20 (Dec 2) on TCGplayer market. Up 81%.") === 81.5);
+  t("a to, from headline is not a pair", headlinePricePct("Faux Card #1/10. TCGplayer market: $15.12 (Dec 2), from $13.11 (Nov 25).") === null);
+  t("a set total is not a second price", headlinePricePct("Faux Card is $15.12 on TCGplayer market. Faux Set has 12 priced cards that add up to $400.00.") === null);
+  t("two different pairs are ambiguous", headlinePricePct("Faux Card went from $10.00 to $12.00. Last night it went from $11.00 to $12.00.") === null);
+  const flipCtx = { ...emptyCtx(new Map([["faux-set", { total: 400, priced: 12 }]])), series, rows, setRel: new Map([["faux-set", "2024-03-01"]]) };
+  const toFrom = {
+    id: "move-tcgcsv-1-7", sku: "tcgcsv-1", readKind: "single", kind: "single", name: "Faux Card", asOf,
+    headline: "Faux Card #1/10. TCGplayer market: $71.65 (Dec 2), from $50.58 (Nov 25). Quoted on TCGplayer market.",
+    price: 71.65, changePct: 41.7, windowDays: 7, startDate: "2026-11-25", endDate: asOf,
+  };
+  const keptFlip = synthesizeReads([toFrom], flipCtx, loose).reads[0];
+  t("a to, from headline keeps its changePct sign", keptFlip.changePct === 41.7);
+  const totalSecond = { ...toFrom, id: "move-tcgcsv-1-8", headline: "Faux Card is $71.65 on TCGplayer market. Faux Set adds up to $400.00.", changePct: 41.7 };
+  const keptTotal = synthesizeReads([totalSecond], flipCtx, loose).reads[0];
+  t("a set total as the second dollar figure keeps its changePct", keptTotal.changePct === 41.7);
 
   const ceiling = 500;
   const over = { id: "fake-over", name: "Over Box", setId: "over", price: 900, priceCeiling: ceiling, contentsEV: 40, priceAsOf: asOf, packs: 36 };

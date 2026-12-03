@@ -471,14 +471,16 @@ function headlineMoveAbs(read) {
   return best;
 }
 
-// Flat is dropped, not renamed, when the headline move is above the private
-// mover minimum. A missing minimum fails closed: the chip does not ship.
+// Flat is dropped, not renamed, when the headline move is at or above flatAbs,
+// the same line the move chip uses to call a move flat. No new private key.
+// A missing flatAbs leaves the existing Flat logic alone.
 function flatBlocked(read, rules) {
   const move = headlineMoveAbs(read);
   if (!(move > 0)) return false;
-  const thresh = num(rules?.move?.moverPct);
-  if (!Number.isFinite(thresh)) return true;
-  return move > thresh;
+  const raw = rules?.move?.flatAbs;
+  const line = raw == null || raw === "" ? NaN : num(raw);
+  if (!Number.isFinite(line)) return false;
+  return move >= line;
 }
 
 function momentumChip(points, asOf, rules, read) {
