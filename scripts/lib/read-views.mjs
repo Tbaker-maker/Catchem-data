@@ -24,8 +24,9 @@ const FACT_KINDS = new Set(["rotation", "year-range", "season", "year-ago", "pok
 // The scanner kinds (pattern-forming, pattern-ending, past-cases,
 // listings-vs-price) are public board kinds with a scored receipt and no
 // pathway, so they are reads. Quiet patterns need a pathway id.
-// History plain and set are price moves, like single and sealed.
-const READ_KINDS = new Set(["breadth", "climb", "sealedchase", "setheat", "listings", "rarity-band", "artist-band", "release-cycle", "streak", "single", "turned", "sealed", "mixed", "deep", "pattern-forming", "pattern-ending", "past-cases", "listings-vs-price", "plain", "set"]);
+// History plain and set, and a TCGplayer market move (mktmove), are price
+// moves, like single and sealed.
+const READ_KINDS = new Set(["breadth", "climb", "sealedchase", "setheat", "listings", "rarity-band", "artist-band", "release-cycle", "streak", "single", "turned", "sealed", "mixed", "deep", "pattern-forming", "pattern-ending", "past-cases", "listings-vs-price", "plain", "set", "mktmove"]);
 
 export function isRipRow(row) {
   const kind = String(row?.kind || "");

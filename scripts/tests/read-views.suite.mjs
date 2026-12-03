@@ -103,6 +103,7 @@ export async function run() {
   t("scanner rows pass the public kind gate", publicBoardKindOk(forming) && publicBoardKindOk(ending) && publicBoardKindOk(cases));
   t("a scanner pattern row is reads", viewOf(forming) === "reads" && viewOf(ending) === "reads");
   t("a past cases row is reads", viewOf(cases) === "reads");
+  t("a market move row is reads", viewOf(row({ id: "mktmove-faux-upc", kind: "mktmove", readKind: "mktmove", family: undefined, href: "/p/faux-upc" })) === "reads");
   t("a history low row is a fact", viewOf(row({ id: "low-faux", kind: "low", readKind: "low", family: "price", board: "hist" })) === "facts");
   const doc = { asOf: "2026-12-02", reads: [high, old, rip, quiet, news, breadth, sealed, down, forming, ending, cases] };
   applyReadViews(doc, ctx);
