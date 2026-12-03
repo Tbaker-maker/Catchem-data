@@ -1,14 +1,16 @@
 // Fail the daily job when reads, search, or the index wrote nothing.
-// Does not fill gaps and does not invent a price. The five missing days stay null.
-import { readFile } from "node:fs/promises";
+// Does not fill gaps and does not invent a price. A listed gap day stays null
+// in the index until that day's daily file exists. An archive day is a real file.
+import { access, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const GAP_DAYS = ["2026-09-28", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-04"];
 
-export function assessWrites({ reads, search, index }) {
+export function assessWrites({ reads, search, index, filledDays = [] }) {
   const problems = [];
+  const filled = new Set(filledDays);
   const list = reads && reads.reads;
   if (!Array.isArray(list) || list.length === 0) problems.push("reads wrote nothing");
   const items = search && search.items;
@@ -23,6 +25,7 @@ export function assessWrites({ reads, search, index }) {
       continue;
     }
     for (const day of GAP_DAYS) {
+      if (filled.has(day)) continue;
       const point = points.find((row) => row && row.d === day);
       if (point && point.v !== null) problems.push(`index filled gap ${side} ${day}`);
     }
@@ -37,6 +40,17 @@ function outcomeProblem(label, outcome) {
 
 async function readJson(path) {
   return JSON.parse(await readFile(path, "utf8"));
+}
+
+export async function filledGapDays(root = ROOT) {
+  const filled = [];
+  for (const day of GAP_DAYS) {
+    try {
+      await access(join(root, "data/history/tcgcsv-daily", `${day}.json`));
+      filled.push(day);
+    } catch { /* that day is still not a file */ }
+  }
+  return filled;
 }
 
 export async function checkPublishWrites(root = ROOT, outcomes = {}) {
@@ -54,7 +68,7 @@ export async function checkPublishWrites(root = ROOT, outcomes = {}) {
   catch { problems.push("search wrote nothing"); }
   try { index = await readJson(join(root, "research/assets/public/indexes.json")); }
   catch { problems.push("index wrote nothing"); }
-  if (reads && search && index) problems.push(...assessWrites({ reads, search, index }));
+  if (reads && search && index) problems.push(...assessWrites({ reads, search, index, filledDays: await filledGapDays(root) }));
   return problems;
 }
 
