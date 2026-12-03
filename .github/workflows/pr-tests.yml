@@ -9,6 +9,12 @@ on:
   # would leave main's last pr-tests result in place (often red) after the
   # data is already fixed. workflow_run does fire. Check out current main,
   # not the SHA that started the data workflow.
+  # A short hook can finish while Update sealed prices is still committing.
+  # BUILD1 hooks run 46882796964 did that on 2026-12-02, and pr-tests
+  # workflow_run 46882973471 then failed the listings compare on that mid-tree
+  # tip. The overlap job skips the suite until the price or listing write stops.
+  # When Update sealed prices or Listing counts itself completes, and the other
+  # write is not still running, the suite still runs on the finished tip.
   workflow_run:
     workflows:
       - "Update sealed prices"
@@ -26,9 +32,35 @@ concurrency:
   group: pr-tests-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'main' }}
   cancel-in-progress: true
 jobs:
+  overlap:
+    # Pull requests and pushes always test. This job only exists for workflow_run.
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.decide.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Skip the suite while a price or listing write is open
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_NAME: ${{ github.event.workflow_run.name }}
+          TRIGGER_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{ github.repository }}
+        run: node scripts/pr-tests-overlap.mjs
   tests:
+    needs: overlap
     # A cancelled or skipped data workflow did not leave a new tip to test.
-    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.head_branch == 'main') }}
+    # A skipped overlap job means this is a pull request or a push, so test.
+    # skip true means a price or listing write is still running, so do not test.
+    if: ${{ always() && (needs.overlap.result == 'skipped' || needs.overlap.result == 'success') && needs.overlap.outputs.skip != 'true' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.head_branch == 'main')) }}
     runs-on: ubuntu-latest
     # One suite run took about 19 minutes on PR #501 (run 43129428719: 00:45 to
     # 01:04 UTC, base run 01:04 to 01:22). A red PR runs it a second time on the

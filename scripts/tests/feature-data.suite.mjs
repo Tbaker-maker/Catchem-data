@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  assignMarks, buildReleases, buildSetValueDoc, dailyRows, listingsFromHistory, loadPriceMap, nonEmptyDoc, officialSource,
+  assignMarks, buildReleases, buildSetValueDoc, dailyRows, listingsDrift, listingsFromHistory, loadPriceMap, nonEmptyDoc, officialSource,
   publicReleaseName, readOptionalJson, releaseMarketItem, rotationStatus, shouldWrite,
 } from "../lib/feature-data.mjs";
 import { loadHeldIds } from "../lib/price-hold-skip.mjs";
@@ -245,18 +245,14 @@ export async function run() {
   const listed = JSON.parse(await readFile(join(PUB, "listings-counted.json"), "utf8"));
   const parentIds = new Set(parents.filter((row) => row.combinedArts === true).map((row) => row.id));
   t("shared-art parents are omitted", parentIds.size > 0 && listed.products.every((row) => !parentIds.has(row.id)) && listed.skippedParents.length === parentIds.size);
-  let listBad = 0;
-  for (const row of listed.products) {
-    const product = (sealed.products || []).find((item) => item.id === row.id);
-    const points = (product?.priceHistory || []).filter((point) => Number.isInteger(point.filteredTotal)).sort((a, b) => a.date.localeCompare(b.date));
-    const last = points[points.length - 1];
-    const prev = points.length > 1 ? points[points.length - 2] : null;
-    if (!last || row.listingsCounted.n !== last.filteredTotal || row.listingsCounted.date !== last.date) listBad += 1;
-    if (prev && (row.listingsCounted.prev?.n !== prev.filteredTotal || row.listingsCounted.prev?.date !== prev.date)) listBad += 1;
-    if (!prev && row.listingsCounted.prev) listBad += 1;
-  }
+  let listBad = listingsDrift(sealed.products || [], listed.products);
   const builtCount = (sealed.products || []).filter((product) => !parentIds.has(product.id) && (product.priceHistory || []).some((point) => Number.isInteger(point.filteredTotal))).length;
   t("listing counts match filteredTotal and skip empty nights", listBad === 0 && listed.products.length === builtCount);
+  const driftProducts = [{ id: "box-1", priceHistory: [{ date: "2026-12-01", filteredTotal: 4 }, { date: "2026-12-02", filteredTotal: 9 }] }];
+  const driftMatch = [{ id: "box-1", listingsCounted: { n: 9, date: "2026-12-02", prev: { n: 4, date: "2026-12-01" } } }];
+  const driftMiss = [{ id: "box-1", listingsCounted: { n: 8, date: "2026-12-02", prev: { n: 4, date: "2026-12-01" } } }];
+  t("a mismatched listings fixture is not a match", listingsDrift(driftProducts, driftMiss) > 0);
+  t("a matched listings fixture stays clean", listingsDrift(driftProducts, driftMatch) === 0);
 
   {
     // Live sweep Nov 25: Charizard ex 199/165 was held and silently missing from the 151 Top 10 and total.
