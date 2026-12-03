@@ -7,6 +7,13 @@ export async function run() {
   const cfg = JSON.parse(await readFile(new URL("../../config/api-budgets.json", import.meta.url), "utf8"));
   const b = nightlyBudget({ sealedPriced: 207, limit: cfg.ebayBrowse.dailyLimit, share: cfg.ebayBrowse.useShare });
   t("plan uses 98% of 5000 with 100 in reserve", b.safe === 4900 && b.reserve === 100 && b.budget + b.sealedStep < 4900);
+  // A product that is itself a case keeps its own listings (Knock Out Collection Case read 0 on Dec 2, 2026).
+  const caseItem = { id: "sc", kind: "sealed", name: "30th Celebration Knock Out Collection Case" };
+  t("a case product's query does not exclude the word case", !/-case/.test(buildQuery(caseItem)) && /-lot/.test(buildQuery(caseItem)) && /-opened/.test(buildQuery(caseItem)));
+  t("a box query still excludes case", /-case/.test(buildQuery({ id: "sb", kind: "sealed", name: "Booster Box" })));
+  t("a case product keeps its own case title", keepTitle("sealed", "Pokemon 30th Celebration Knock Out Collection Case Sealed", caseItem) === true);
+  t("a case product still drops lots and opened", keepTitle("sealed", "Knock Out Collection Case lot of 3", caseItem) === false && keepTitle("sealed", "Knock Out Collection Case opened", caseItem) === false);
+  t("a box still drops a case of boxes", keepTitle("sealed", "Booster box case of 6 sealed", { name: "Booster Box" }) === false);
   t("share is a config value", nightlyBudget({ limit: 1000, share: 0.5 }).safe === 500);
 
   const items = [
