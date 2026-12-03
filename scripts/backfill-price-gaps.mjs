@@ -4,6 +4,7 @@
 //   node scripts/backfill-price-gaps.mjs
 import { spawnSync } from "node:child_process";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -14,6 +15,15 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DAY_DIR = join(ROOT, "data/history/tcgcsv-daily");
 const MIN_PRICED = 10000;
 const UA = "CatchEm/1.0 (catchemtcg.com; tcgcsv archive day backfill)";
+const FETCH_MS = 20000;
+
+function pull(url, opts = {}) {
+  return fetch(url, {
+    ...opts,
+    signal: AbortSignal.timeout(FETCH_MS),
+    headers: { "user-agent": UA, ...(opts.headers || {}) },
+  });
+}
 
 function knownPriceIds() {
   const list = spawnSync("git", ["ls-tree", "-r", "--name-only", "HEAD", "data/history/tcgcsv-daily"], { cwd: ROOT, encoding: "utf8" });
@@ -36,7 +46,7 @@ function dayExists(date) {
 }
 
 async function robotsAllowArchive() {
-  const res = await fetch("https://tcgcsv.com/robots.txt", { headers: { "user-agent": UA } });
+  const res = await pull("https://tcgcsv.com/robots.txt");
   if (!res.ok) return false;
   const text = await res.text();
   if (/disallow:\s*\/archive/i.test(text)) return false;
@@ -44,12 +54,12 @@ async function robotsAllowArchive() {
 }
 
 async function archiveStatus(url) {
-  const res = await fetch(url, { method: "HEAD", headers: { "user-agent": UA } });
+  const res = await pull(url, { method: "HEAD" });
   return res.status;
 }
 
 async function download(url, dest) {
-  const res = await fetch(url, { headers: { "user-agent": UA } });
+  const res = await pull(url);
   if (!shouldFetchArchive(res.status)) return res.status;
   const buf = Buffer.from(await res.arrayBuffer());
   await writeFile(dest, buf);
@@ -88,7 +98,7 @@ async function readExtracted(dest, date) {
 
 async function main() {
   if (!await robotsAllowArchive()) throw new Error("tcgcsv robots.txt does not allow the archive path");
-  const cache = process.env.PRICE_GAP_CACHE || "/tmp/price-gap-cache";
+  const cache = process.env.PRICE_GAP_CACHE || join(tmpdir(), "price-gap-cache");
   await mkdir(cache, { recursive: true });
   const allow = knownPriceIds();
   if (allow.size < MIN_PRICED) throw new Error(`known price ids ${allow.size} is below ${MIN_PRICED}`);
