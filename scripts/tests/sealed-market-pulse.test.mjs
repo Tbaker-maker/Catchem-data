@@ -48,6 +48,22 @@ t("september missing is not zero", changes[1].pct === null && changes[1].price =
 t("october missing because september is missing", changes[2].pct === null && changes[2].price === 110);
 t("october is not stored as 0", changes[2].pct !== 0);
 
+const frozen = monthEnds([
+  { date: "2026-11-30", price: 11950, source: "tcgcsv-daily" },
+  { date: "2026-12-03", price: 11950, source: "tcgcsv-daily" },
+]);
+const moved = monthEnds([
+  { date: "2026-11-30", price: 11950, source: "tcgcsv-daily" },
+  { date: "2026-12-03", price: 11725, source: "tcgcsv-daily" },
+]);
+const frozenCh = changesFor(frozen, ["2026-11", "2026-12"], 0.05);
+const movedCh = changesFor(moved, ["2026-11", "2026-12"], 0.05);
+const decFrozen = frozenCh[1];
+const decMoved = movedCh[1];
+t("a repeated December price is not 0 percent", decFrozen.pct === null && decFrozen.missing === "no new price" && decFrozen.price === 11950 && decFrozen.priceDate === "2026-11-30");
+t("a repeated December price stays out of the median", median([decFrozen.pct, decMoved.pct]) === decMoved.pct && decFrozen.pct !== 0);
+t("a real December price still shows its change", decMoved.pct != null && decMoved.pct < 0 && decMoved.priceDate === "2026-12-03" && decMoved.missing == null);
+
 const full = monthEnds([
   { date: "2026-07-31", price: 100, source: "a" },
   { date: "2026-08-31", price: 110, source: "a" },
