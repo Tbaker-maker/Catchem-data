@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import {
   applyReadViews, viewOf, productOf, eraOf, setSlugOf, priceAsOfOf, dirOf,
   indexLogos, indexDates, ROW_VIEWS, ERA_CODES, hasDash, sealedCondition,
-  buildViews, moverCount, releaseCount,
+  buildViews, moverCount, releaseCount, heatmapView, filledPulseRows,
 } from "../lib/read-views.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -134,5 +134,16 @@ export async function run() {
   t("facts still ship when their own day matches", stale.facts.ship === true && stale.facts.count === 1);
   t("mover count uses the four capped lists", moverCount({ singles: [1, 2], singlesRising: [1], singlesFalling: [], sealedRising: [1], sealedFalling: [1] }) === 3);
   t("a release with no price still counts", releaseCount({ releases: [{ name: "Faux Drop", date: "2026-12-04" }] }) === 1);
+  const near = heatmapView("2026-12-02", { asOf: "2026-12-01", rows: [{ id: "a", cells: [{ price: 1 }] }] });
+  const far = heatmapView("2026-12-02", { asOf: "2026-10-28", rows: [{ id: "a", cells: [{ price: 1 }] }] });
+  const zero = heatmapView("2026-12-02", { asOf: "2026-12-02", rows: [] });
+  t("a pulse 1 day older ships", near.ship === true && near.count === 1);
+  t("a pulse 35 days older does not ship", far.ship === false && far.count === 1);
+  t("a pulse with 0 rows does not ship", zero.ship === false && zero.count === 0);
+  const pulse = JSON.parse(await readFile(join(ROOT, "research/assets/public/sealed-market-pulse.json"), "utf8"));
+  const heat = heatmapView(live.asOf, pulse);
+  t("full build: heatmap uses the published pulse", heat.count === (pulse.rows || []).length && heat.asOf === pulse.asOf);
+  t("full build: heatmap ship follows the 2 day rule", heat.ship === (heat.count > 0 && heat.asOf === live.asOf));
+  console.log("  pulse filled " + filledPulseRows(pulse) + " of " + (pulse.rows || []).length);
   return fail;
 }
