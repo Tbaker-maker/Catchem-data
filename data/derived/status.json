@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-03",
- "generatedAt": "2026-12-03T07:10:24.737Z",
+ "generatedAt": "2026-12-03T15:29:04.712Z",
  "checks": [
   {
    "id": "price-day",
@@ -12,9 +12,9 @@
   {
    "id": "listings-counted",
    "path": "data/derived/listing-counts/latest.json",
-   "date": "2026-12-02",
-   "ok": false,
-   "detail": "dated 2026-12-02"
+   "date": "2026-12-03",
+   "ok": true,
+   "detail": "fresh"
   },
   {
    "id": "reads",
@@ -32,7 +32,6 @@
   }
  ],
  "failures": [
-  "listings-counted",
   "reads",
   "scanner"
  ],
@@ -41,9 +40,9 @@
   "eBay Browse is at 90% of the 4,277 daily listing calls as of 2026-12-01.",
   "eBay Browse is at 94% of the 4,277 daily listing calls as of 2026-12-01.",
   "eBay Browse is at 89% of the 4,277 daily listing calls as of 2026-12-02.",
-  "eBay Browse reserve is not set, so the public call ceiling stays the hard stop for listings counted.",
   "eBay Browse used up the day's call budget, so listings counted stay on the last real morning for items this run did not refresh, instead of a half-finished today.",
-  "eBay Browse is at 97% of the 4,277 daily listing calls as of 2026-12-03."
+  "eBay Browse is at 97% of the 4,277 daily listing calls as of 2026-12-03.",
+  "eBay Browse reserve is not set, so the public call ceiling stays the hard stop for listings counted."
  ],
  "reran": [],
  "note": "Reads rebuild is not rerun here. It belongs to the nightly feed, which has to fit the 20 minute test job."
