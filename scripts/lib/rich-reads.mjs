@@ -11,6 +11,7 @@ import { speakDates } from "./read-quality.mjs";
 import { scopedHref } from "./deep-reads.mjs";
 import { illustratorCredit } from "./illustrator-credit.mjs";
 import { productPriceState } from "./price-trust.mjs";
+import { applyStableStart, loadJumpSync, thinJumpDates } from "./price-jump.mjs";
 
 const BAN = banGuard("rich reads");
 const LOW = new Set(["Common", "Uncommon", "Rare", "Code Card", "Promo", "None", ""]);
@@ -69,10 +70,21 @@ function rowBase(kind, id, name, headline, lines, asOf, source, extra = {}) {
 }
 
 function spanMove(card, fromTarget, toTarget, fromSlack, toSlack) {
+  const cfg = loadJumpSync();
+  if (cfg && cfg.closed) return null;
   const a = nearestPoint(card.pts, fromTarget, fromSlack);
   const b = nearestPoint(card.pts, toTarget, toSlack);
   if (!a || !b || a[0] >= b[0] || !(a[1] > 0) || !(b[1] > 0)) return null;
-  return { from: a[0], to: b[0], p0: a[1], p1: b[1], pct: ((b[1] - a[1]) / a[1]) * 100, card };
+  if (cfg && thinJumpDates(card.pts, cfg).has(b[0])) return null;
+  let from = a;
+  if (cfg) {
+    const slice = (card.pts || []).filter((p) => Array.isArray(p) && String(p[0]) >= a[0] && String(p[0]) <= b[0]);
+    const stable = applyStableStart(slice, cfg);
+    if (stable.length < 2) return null;
+    from = stable[0];
+    if (!(from[1] > 0) || from[0] >= b[0]) return null;
+  }
+  return { from: from[0], to: b[0], p0: from[1], p1: b[1], pct: ((b[1] - from[1]) / from[1]) * 100, card };
 }
 
 export function rarityBandReads(cards, { asOf, days = 28, max = 6 } = {}) {

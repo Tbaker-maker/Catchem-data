@@ -7,6 +7,7 @@ import {
 import { appendLearningLog, readCallLog } from "./learning-log.mjs";
 import { interleavePokemonFacts, loadPokemonIndex } from "./fact-reads.mjs";
 import { gateReads, loadReadThinData, writeReadFlags } from "./read-thin-data.mjs";
+import { loadJump } from "./price-jump.mjs";
 import { rotateLead } from "./feed-rank.mjs";
 
 const JUNK = /set of \d|costco|sam'?s club|dollar general|walmart|walgreens|\(lgs\)/i;
@@ -691,6 +692,7 @@ export function trackedRows(prior, priceBySku) {
 }
 
 export async function publishFeed({ items, prior, prices, asOf, updatedAt, outDir, logFile, shelf, gapPids = [], rewriteDir = "", soldBySku = null, root = "", cooled = null, leadMargin = null }) {
+  if (root) await loadJump(root);
   const { cards, lists, halfDropped = [], filters } = assembleCatalogue(items, prior, { asOf });
   logFeedFilters(filters);
   applyShelf(cards, shelf);

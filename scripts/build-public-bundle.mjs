@@ -27,10 +27,12 @@ import { isVintageRelease, productPriceState } from "./lib/price-trust.mjs";
 import { QUARANTINE_REASON, quarantineEntry, resolveSetLogo, shouldQuarantine } from "./lib/set-quarantine.mjs";
 import { etbPacks } from "./lib/rip-roi.mjs";
 import { bundleKeepsFeed } from "./lib/feed-owner.mjs";
+import { loadJump } from "./lib/price-jump.mjs";
 
 assertFolds();
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+await loadJump(ROOT);
 const OUT = join(ROOT, "research/assets/public");
 const catalogueImages = await loadCatalogueImages(ROOT);
 

@@ -5,6 +5,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { THIN_JUMP_REASON, cleanJumpPoints, loadJumpSync, thinJumpDates } from "./price-jump.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -17,6 +18,7 @@ const REASON = {
   "thin-listings": "This big move rests on too few listings counted.",
   "thin-level": "A listings count with no detail line and no trend chip is left out.",
   "flat-then-jump": "This move came after a long stretch at one price, with 0 listings counted.",
+  "thin-jump": THIN_JUMP_REASON,
   "small-dip": "This sealed dip is too small in percent or dollars.",
   "date-mismatch": "The listings counted date is not the same day as the price date.",
   "era-mismatch": "The era tag does not come from the set release era.",
@@ -425,6 +427,16 @@ export function flatThenJumpHit(read, cfg) {
   return hit("flat-then-jump");
 }
 
+function thinJumpHit(read) {
+  const cfg = loadJumpSync();
+  if (cfg && cfg.closed) return { rule: "limits-missing", reason: "Price jump limits did not load." };
+  if (!cfg) return null;
+  const clean = cleanJumpPoints(pointsOf(read));
+  if (!clean.length) return null;
+  if (thinJumpDates(clean, cfg).has(clean[clean.length - 1][0])) return hit("thin-jump");
+  return null;
+}
+
 export function thinReadHits(read, cfg) {
   if (!read) return [];
   const rules = validReadThin(cfg);
@@ -432,7 +444,7 @@ export function thinReadHits(read, cfg) {
   const row = prepareThin(read);
   const hits = [];
   const seen = new Set();
-  for (const item of [...seriesHits(row, rules), bigMoveHit(row, rules), flatThenJumpHit(row, rules), dipHit(row, rules), dateHit(row, rules), eraHit(row, rules), bareLevelHit(row), priceDayHold(row, rules)]) {
+  for (const item of [...seriesHits(row, rules), bigMoveHit(row, rules), flatThenJumpHit(row, rules), dipHit(row, rules), dateHit(row, rules), eraHit(row, rules), bareLevelHit(row), priceDayHold(row, rules), thinJumpHit(row)]) {
     if (!item || seen.has(item.rule)) continue;
     seen.add(item.rule);
     hits.push(item);
