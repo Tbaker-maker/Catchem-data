@@ -117,6 +117,32 @@ export function trendSpan(hist, asOf) {
   return { pct, dir, from: prior[0], to: end[0], days, label: days >= 28 ? "30d" : days + "d" };
 }
 
+function rowVariant(item) {
+  return String(item && (item.variant || item.printing) || "").trim();
+}
+
+function sameProduct(a, b) {
+  return a.name === b.name && a.set === b.set && a.num === b.num && (a.variant || "") === (b.variant || "");
+}
+
+function preferRow(prev, row) {
+  const ad = String(prev.priceDate || "");
+  const bd = String(row.priceDate || "");
+  if (bd > ad) return row;
+  if (bd < ad) return prev;
+  return Number(row.price) >= Number(prev.price) ? row : prev;
+}
+
+function dedupeProducts(rows) {
+  const kept = [];
+  for (const row of rows) {
+    const at = kept.findIndex((prev) => sameProduct(prev, row));
+    if (at < 0) kept.push(row);
+    else kept[at] = preferRow(kept[at], row);
+  }
+  return kept;
+}
+
 function isSealedPromo(set, item) {
   if (item.kind !== "sealed" || !(Number(item.price) > 0)) return false;
   const name = String(item.name || "");
@@ -144,6 +170,7 @@ export function buildPromos(sets, { links = [], staleDays = null } = {}) {
           id: item.id,
           name: item.name,
           num: item.num || "",
+          variant: rowVariant(item),
           set: set.name,
           slug: set.slug,
           era: eraGroup(set.era, set.slug),
@@ -171,19 +198,21 @@ export function buildPromos(sets, { links = [], staleDays = null } = {}) {
   }
   cards.sort((a, b) => ERA_ORDER.indexOf(a.era) - ERA_ORDER.indexOf(b.era) || String(a.set).localeCompare(String(b.set)) || String(a.num).localeCompare(String(b.num), undefined, { numeric: true }));
   sealed.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  const uniqueCards = dedupeProducts(cards);
+  const uniqueSealed = dedupeProducts(sealed);
   let asOf = "";
-  for (const row of cards.concat(sealed)) if (row.priceDate > asOf) asOf = row.priceDate;
-  for (const row of cards.concat(sealed)) {
+  for (const row of uniqueCards.concat(uniqueSealed)) if (row.priceDate > asOf) asOf = row.priceDate;
+  for (const row of uniqueCards.concat(uniqueSealed)) {
     if (priceIsStale(row.priceDate, asOf, staleDays)) row.stale = true;
   }
-  const linked = cards.filter((row) => row.productId).length;
+  const linked = uniqueCards.filter((row) => row.productId).length;
   return {
     asOf,
     source: "TCGplayer market",
-    count: cards.length,
-    sealedCount: sealed.length,
+    count: uniqueCards.length,
+    sealedCount: uniqueSealed.length,
     linked,
-    cards,
-    sealed,
+    cards: uniqueCards,
+    sealed: uniqueSealed,
   };
 }

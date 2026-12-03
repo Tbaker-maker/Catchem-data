@@ -89,6 +89,19 @@ export async function run() {
   t("the file date is the newest price date, not the last set file", dated.asOf === "2026-12-03");
   t("price date ignores a history point after the set date", priceDateOf({ price: 5, hist: [["2026-12-03", 5], ["2026-12-04", 9]] }, "2026-12-03") === "2026-12-03");
   t("without a limit nothing is marked old", priceIsStale("2026-10-17", "2026-12-03", null) === false);
+  const dup = buildPromos([
+    {
+      slug: "sv-promos", name: "SV Promos", era: "Scarlet & Violet", asOf: "2026-12-03",
+      items: [
+        { id: "dup-old", kind: "single", name: "Charmander", num: "044", rarity: "Promo", printing: "Holofoil", price: 18.4, hist: [["2026-10-17", 18.4]] },
+        { id: "dup-new", kind: "single", name: "Charmander", num: "044", rarity: "Promo", printing: "Holofoil", price: 19.1, hist: [["2026-12-03", 19.1]] },
+        { id: "other-finish", kind: "single", name: "Charmander", num: "044", rarity: "Promo", printing: "Reverse Holofoil", price: 4, hist: [["2026-12-03", 4]] },
+      ],
+    },
+  ], {});
+  const charmanders = dup.cards.filter((row) => row.name === "Charmander");
+  t("the same name, set, number, and variant collapse to one row", charmanders.length === 2 && charmanders.filter((row) => row.variant === "Holofoil").length === 1 && charmanders.find((row) => row.variant === "Holofoil").id === "dup-new");
+  t("a different finish stays", charmanders.some((row) => row.variant === "Reverse Holofoil"));
 
   const live = JSON.parse(await readFile(join(root, "research/assets/public/promos.json"), "utf8"));
   const map = JSON.parse(await readFile(join(root, "data/promo-sources.json"), "utf8"));
