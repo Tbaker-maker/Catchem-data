@@ -4,6 +4,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { releaseEra } from "./read-thin-data.mjs";
+import { pulseFreshnessFails } from "./sealed-market-pulse.mjs";
 
 export const ROW_VIEWS = ["facts", "reads", "patterns", "news"];
 export const SUMMARY_VIEWS = ["top", "facts", "movers", "reads", "patterns", "releases", "news"];
@@ -218,7 +219,7 @@ export function buildViews(doc, sources = {}) {
   const readsAsOf = String(doc?.asOf || "");
   const counts = countByView(doc?.reads || []);
   const onBoard = counts.facts + counts.reads + counts.patterns + counts.news;
-  return {
+  const views = {
     top: pack(onBoard, readsAsOf, readsAsOf),
     facts: pack(counts.facts, readsAsOf, readsAsOf),
     movers: pack(Number(sources.moversCount) || 0, sources.moversAsOf, readsAsOf),
@@ -227,6 +228,27 @@ export function buildViews(doc, sources = {}) {
     releases: pack(Number(sources.releasesCount) || 0, sources.releasesAsOf, readsAsOf),
     news: pack(counts.news, readsAsOf, readsAsOf),
   };
+  if (sources.pulse) views.heatmap = heatmapView(readsAsOf, sources.pulse);
+  return views;
+}
+
+export function heatmapView(readsAsOf, pulse) {
+  const rows = Array.isArray(pulse?.rows) ? pulse.rows : [];
+  const count = rows.length;
+  const asOf = String(pulse?.asOf || "").slice(0, 10);
+  const stale = pulseFreshnessFails(pulse, asOf, readsAsOf, 2);
+  return { count, asOf, ship: count > 0 && !stale };
+}
+
+export function filledPulseRows(pulse) {
+  let filled = 0;
+  for (const row of pulse?.rows || []) {
+    const cells = Array.isArray(row?.cells) ? row.cells : [];
+    if (!cells.length) continue;
+    const open = cells.some((cell) => cell?.price == null || cell?.missing);
+    if (!open) filled += 1;
+  }
+  return filled;
 }
 
 export function fieldText(row) {
@@ -264,13 +286,15 @@ export async function stampReadViews(root) {
   const ctx = await loadViewContext(root);
   const movers = await readJson(join(root, "research/assets/public/movers.json"));
   const releases = await readJson(join(root, "research/assets/public/releases.json"));
+  const pulse = await readJson(join(root, "research/assets/public/sealed-market-pulse.json"));
   applyReadViews(doc, ctx);
   doc.views = buildViews(doc, {
     moversCount: moverCount(movers),
     moversAsOf: movers?.asOf || "",
     releasesCount: releaseCount(releases),
     releasesAsOf: releases?.checked || releases?.asOf || "",
+    pulse,
   });
   await writeFile(readsPath, JSON.stringify(doc, null, 1) + "\n");
-  return { withheld: doc.viewWithheld, views: doc.views };
+  return { withheld: doc.viewWithheld, views: doc.views, filledPulseRows: filledPulseRows(pulse) };
 }
