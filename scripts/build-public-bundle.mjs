@@ -23,7 +23,7 @@ import { loadFillMap, withFill } from "./lib/fill-history.mjs";
 import { pickSealedLine } from "./lib/sealed-line.mjs";
 import { registerMissingSets } from "./lib/set-logo-register.mjs";
 import { liveHoldDoc, loadCheckIds } from "./lib/price-hold-live.mjs";
-import { isVintageRelease } from "./lib/price-trust.mjs";
+import { isVintageRelease, productPriceState } from "./lib/price-trust.mjs";
 import { QUARANTINE_REASON, quarantineEntry, resolveSetLogo, shouldQuarantine } from "./lib/set-quarantine.mjs";
 import { etbPacks } from "./lib/rip-roi.mjs";
 import { bundleKeepsFeed } from "./lib/feed-owner.mjs";
@@ -392,7 +392,14 @@ function releaseFor(setName, groupId) {
 
 const rawById = new Map();
 const sets = new Map();
-const browseHiddenPids = hiddenSealedPids(await read("data/sealed-products.json").catch(() => []));
+const sealedCatalog = await read("data/sealed-products.json").catch(() => []);
+const browseHiddenPids = hiddenSealedPids(sealedCatalog);
+const ceilingByPid = new Map();
+for (const row of Array.isArray(sealedCatalog) ? sealedCatalog : []) {
+  const pid = Number(row?.tcgPlayerId);
+  const ceil = Number(row?.priceCeiling);
+  if (pid > 0 && ceil > 0) ceilingByPid.set(pid, ceil);
+}
 const costcoDoc = await read("data/costco-exclusives.json").catch(() => ({ products: [] }));
 const costcoById = new Map((costcoDoc.products || []).filter((row) => row && row.id).map((row) => [row.id, row]));
 const ebayMedian = new Map();
@@ -432,7 +439,21 @@ for (const item of items) {
   if (browseHidden) { /* not counted in browse */ }
   else if (item.kind === "sealed") set.sealed += 1;
   else set.single += 1;
-  const price = money(item.price) ? Number(item.price) : null;
+  const catalogPrice = money(item.price) ? Number(item.price) : null;
+  let price = catalogPrice;
+  let ceilingLabel = "";
+  if (item.kind === "sealed" && price > 0) {
+    const state = productPriceState({
+      kind: "sealed",
+      id: item.id,
+      price,
+      priceCeiling: ceilingByPid.get(Number(item.tcgplayerProductId)),
+    });
+    if (state.priceStatus === "checking") {
+      price = null;
+      ceilingLabel = state.label;
+    }
+  }
   if (price && !browseHidden) set.priced += 1;
   const histRaw = histFor(item.tcgplayerProductId);
   // Chart line only, every kind (sealed and singles): earlier fan-site days before our first own day.
@@ -469,6 +490,7 @@ for (const item of items) {
         ...(cx ? { exclusive: "Costco", region: cx.region || "US", contents: cx.contents || "" } : {}),
         ...(ask ? { askPrice: ask, priceSource: "eBay asking prices" } : {}),
         ...(cx && !money(item.price) && !ask ? { priceStatus: "checking" } : {}),
+        ...(ceilingLabel ? { priceStatus: "checking", priceLabel: ceilingLabel } : {}),
       };
     })(),
     price,

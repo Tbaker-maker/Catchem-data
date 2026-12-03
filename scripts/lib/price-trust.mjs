@@ -87,8 +87,28 @@ export function listingsAgree(market, asks, cfg) {
   return ratio >= cfg.minRatio && ratio <= cfg.maxRatio;
 }
 
+export function abovePriceCeiling(input) {
+  const price = Number(input?.price);
+  const ceil = Number(input?.priceCeiling);
+  return Number.isFinite(ceil) && ceil > 0 && price > ceil;
+}
+
+// A price over the ceiling already on the row is not a headline. The ceiling
+// is the product's own priceCeiling. This file does not add another number.
+export function productPriceState(input, cfg) {
+  const decision = decidePrice({ ...input, kind: input?.kind || "sealed" }, cfg || {});
+  if (decision.status === "checking") {
+    return { price: null, priceStatus: "checking", label: PRICE_CHECKING, reason: decision.reason || "checking" };
+  }
+  const price = Number(input?.price);
+  return { price: price > 0 ? price : null, priceStatus: "publish", label: "", reason: "" };
+}
+
 export function decidePrice(input, cfg) {
   const condition = knownCondition(input?.condition);
+  if (abovePriceCeiling(input)) {
+    return { status: "checking", reason: "ceiling", showNm: false, condition: "" };
+  }
   if (input?.kind === "sealed") return { status: "publish", reason: "", showNm: false, condition: "" };
   if (input?.unverified || firstBelowUnlimited(input)) {
     return { status: "checking", reason: "unverified", showNm: false, condition: "" };

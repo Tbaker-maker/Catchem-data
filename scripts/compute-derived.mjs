@@ -17,6 +17,7 @@ import { publishChartIndexes } from "./compute-indexes.mjs";
 import { comparableCounts, readFloor, shiftPct } from "./lib/supply-shifts.mjs";
 import { openPrivate } from "./lib/private-store.mjs";
 import { etbPacks } from "./lib/rip-roi.mjs";
+import { productPriceState } from "./lib/price-trust.mjs";
 
 // Node's fetch has NO default timeout: a host that accepts the connection
 // and never answers hangs this script until the CI runner kills the job.
@@ -530,7 +531,8 @@ for (const p of liveList) if (p.priceMedian)
 const rohPool = liveList
   .filter(p => p.priceMedian && (p.listingCount ?? 0) >= 10
     && ["booster-box", "etb", "pc-etb", "booster-bundle"].includes(p.subtype)
-    && !blockedIds.has(p.id))
+    && !blockedIds.has(p.id)
+    && productPriceState({ kind: "sealed", id: p.id, price: p.priceMedian, priceCeiling: p.priceCeiling }).priceStatus !== "checking")
   .sort((a, b) => (b.listingCount ?? 0) - (a.listingCount ?? 0))
   .slice(0, 25)
   .map(p => ({ id: p.id, name: p.name, price: p.priceMedian }));
@@ -632,6 +634,7 @@ const dealZone = { model: {
   byId: {} };
 for (const p of liveList) {
   if (!p.priceMedian || p.publishBlock) continue;
+  if (productPriceState({ kind: "sealed", id: p.id, price: p.priceMedian, priceCeiling: p.priceCeiling }).priceStatus === "checking") continue;
   const ceiling = Math.round(p.priceMedian * (1 + TAX_DEFAULT) * 100) / 100;   // buyer pays this online
   const floor = Math.round((p.priceMedian * (1 - EBAY_FVF) - EBAY_PER_ORDER) * 100) / 100; // seller keeps this online
   if (floor <= 0 || ceiling <= floor) continue;
@@ -659,6 +662,7 @@ const ripSellTrade = { note: "Three paths out of one sealed box, priced from wha
   chip: "READ", byId: {} };
 for (const p of liveList) {
   if (!p.priceMedian || p.publishBlock) continue;
+  if (productPriceState({ kind: "sealed", id: p.id, price: p.priceMedian, priceCeiling: p.priceCeiling }).priceStatus === "checking") continue;
   const pm = packRows?.find?.(r => r.id === p.id) ?? null;
   const packs = pm?.packs ?? null, loose = pm?.loosePack ?? null;
   const np = netProceeds?.byId?.[p.id] ?? null;

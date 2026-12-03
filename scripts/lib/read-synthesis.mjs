@@ -330,8 +330,13 @@ export function findings(item, ctx, cfg) {
   const rot = facts.slug ? ctx.rotation?.get(facts.slug) : null;
   if (rot?.status) bits.push(rotationPhrase(rot.status));
   const sv = facts.slug ? ctx.setValue?.get(facts.slug) : null;
-  if (sv?.total > 0 && sv.priced > 1) bits.push(`its ${sv.priced} priced cards add up to ${usd(sv.total)}`);
-  if (bits.length) out.push({ tag: "set", type: "set", score: 0, nums: { era, rot, sv, release: facts.release }, short: `${bits[0]}${bits.length > 1 ? `, ${bits.slice(1).join(", ")}` : ""}.` });
+  // The set total is its own sentence and names the set. A catch-all bucket is not the card's set.
+  const setValue = sv?.total > 0 && sv.priced > 1 && facts.set && !catchAllSetName(facts.set)
+    ? `${facts.set} has ${sv.priced} priced cards that add up to ${usd(sv.total)}.`
+    : "";
+  const setLine = bits.length ? `${bits[0]}${bits.length > 1 ? `, ${bits.slice(1).join(", ")}` : ""}.` : "";
+  const setShort = [setLine, setValue].filter(Boolean).join(" ");
+  if (setShort) out.push({ tag: "set", type: "set", score: 0, nums: { era, rot, sv, release: facts.release }, short: setShort, ...(setLine && setValue ? { shortOne: setLine } : {}) });
   const clean = (t) => !t || (!BANNED.test(t) && !DASH.test(t) && !SOLD.test(t));
   return out.filter((f) => (f.text || f.short) && clean(f.text) && clean(f.short));
 }
@@ -440,9 +445,15 @@ export function compose(item, fs, cfg, used) {
   const avail = new Set(fs.map((f) => f.tag).concat(kindF ? ["kind"] : [])).size;
   if (tags.size < Math.min(cfg.minSignals, avail)) return null;
   const parts = [];
+  // A read is at most three sentences. The set line may carry the set total as a
+  // second sentence; when that would make a fourth, it keeps only its first sentence.
+  const sentenceCount = (t) => String(t || "").split(/(?<=[.])\s(?=[A-Z])/).filter(Boolean).length;
   for (let i = 0; i < pick.length; i += 1) {
     const raw = i ? pick[i].short : pick[i].text;
-    const piece = i ? unrepeated(parts.join(" "), raw) : raw;
+    let piece = i ? unrepeated(parts.join(" "), raw) : raw;
+    if (i && pick[i].shortOne && sentenceCount(`${parts.join(" ")} ${piece || ""}`) > 3) {
+      piece = unrepeated(parts.join(" "), pick[i].shortOne);
+    }
     if (!piece) continue;
     parts.push(piece);
   }
@@ -553,6 +564,17 @@ export function sameHomeSet(row) {
 // Folded sections withhold the parent's priced-card total and rotation (no slug).
 // The release date for the launch-peak guard is set on the item, not here.
 // Attached sealed keeps the parent set facts.
+// Catch-all buckets are not the card's set. A priced-card total for one of
+// these is a different pile, so it does not join the read.
+export function catchAllSetName(name) {
+  const s = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if (!s || s === "unknown" || s === "unknown set") return true;
+  if (/\bmiscellaneous\b/.test(s)) return true;
+  if (/\bpromos?\b/.test(s)) return true;
+  if (/\bunknown set\b/.test(s)) return true;
+  return false;
+}
+
 export function setFacts(item) {
   if (isAttachedSealed(item)) return { set: item?.set || "", slug: item?.setSlug || "", release: item?.release || "" };
   if (isFoldedSection(item)) return { set: item?.ownSet || "", slug: "", release: "" };
@@ -607,6 +629,42 @@ export function itemOf(read, ctx) {
 
 // Dollars named in why/whyItMatters must match the lead window, not an older
 // board proof. Synthesis rewrites the headline from findings; keep why in step.
+export function changePctFromPrices(from, to) {
+  const a = Number(from);
+  const b = Number(to);
+  if (!(a > 0) || !(b > 0)) return null;
+  const pct = Math.round(((b - a) / a) * 1000) / 10;
+  return Number.isFinite(pct) ? pct : null;
+}
+
+export function spanDays(start, end) {
+  const n = dayNum(end) - dayNum(start);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+// Only an explicit pair counts: "from $A ... to $B" or "$A (date) to $B (date)".
+// A "to, from" headline, a set total or any other dollar figure is not a pair.
+// Two different explicit pairs in one headline are ambiguous, so none is used.
+const PRICE = "\\$(\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)";
+const PAIR_DAY = "(?:\\s+(?:on\\s+)?(?:\\([^)]{1,20}\\)|[A-Z][a-z]{2,8}\\.?\\s+\\d{1,2}(?:,\\s*\\d{4})?))?";
+const FROM_TO = new RegExp(`\\bfrom\\s+${PRICE}${PAIR_DAY}\\s+to\\s+${PRICE}`, "g");
+const DATED_TO = new RegExp(`${PRICE}\\s*\\([^)]{1,20}\\)\\s+to\\s+${PRICE}\\s*\\(`, "g");
+
+export function headlinePricePct(text) {
+  const money = (v) => Number(String(v).replace(/,/g, ""));
+  const seen = new Map();
+  for (const re of [FROM_TO, DATED_TO]) {
+    for (const m of String(text || "").matchAll(re)) {
+      const from = money(m[1]);
+      const to = money(m[2]);
+      seen.set(`${from}|${to}`, [from, to]);
+    }
+  }
+  if (seen.size !== 1) return null;
+  const [from, to] = [...seen.values()][0];
+  return changePctFromPrices(from, to);
+}
+
 function leadPricePair(lead) {
   const n = lead?.nums;
   if (!n || typeof n !== "object") return null;
@@ -807,7 +865,7 @@ export function synthesizeReads(reads, ctx, cfg) {
     const text = capHeadline(useSynth ? got.text : r.headline);
     let next = { ...r, headline: text, path: text, variants: [text], synth: true,
       receipt: { ...(r.receipt || {}), synth: { lead: lead.type, title: item.title, signals: got.pick.map((p) => p.tag), facts: got.pick.map((p) => ({ tag: p.tag, type: p.type, nums: p.nums || null })), now: item.pts[item.pts.length - 1], sources: ["research/assets/public/hist-long", "research/assets/public/buckets", "research/assets/public/listings-counted.json", "data/sealed-prices.json", "research/assets/public/set-value", "research/assets/public/rotation-status.json"] } } };
-    const windowDays = Number(lead.window) || (namedWindows(text).size === 1 ? [...namedWindows(text)][0] : 0);
+    let windowDays = Number(lead.window) || (namedWindows(text).size === 1 ? [...namedWindows(text)][0] : 0);
     const nowPt = item.pts[item.pts.length - 1];
     if (nowPt && nowPt[0] === item.asOf && Number(nowPt[1]) > 0) next.price = nowPt[1];
     if (useSynth) {
@@ -824,6 +882,16 @@ export function synthesizeReads(reads, ctx, cfg) {
       } else if (nowPt && nowPt[0] === item.asOf) {
         next.source = `TCGplayer market, ${nowPt[0]}`;
       }
+    }
+    const dated = spanDays(next.startDate, next.endDate);
+    if (dated > 0) windowDays = dated;
+    if (useSynth) {
+      const pair = leadPricePair(lead);
+      const pct = pair ? changePctFromPrices(pair[0], pair[1]) : headlinePricePct(text);
+      if (pct != null) next.changePct = pct;
+    } else {
+      const pct = headlinePricePct(text);
+      if (pct != null) next.changePct = pct;
     }
     if (windowDays) next = alignToWindow(next, windowDays, lead);
     const whyLead = whyFromLead(lead);

@@ -55,6 +55,10 @@ export async function runPriceTrustTests() {
   t("two listings are not enough", listingsAgree(100, [100, 100], cfg) === false);
 
   t("sealed never gets NM", decidePrice({ id: "box", kind: "sealed", price: 100, condition: "NM" }, cfg).showNm === false);
+  const overBox = decidePrice({ id: "box-high", kind: "sealed", price: 900, priceCeiling: 500 }, cfg);
+  const underBox = decidePrice({ id: "box-ok", kind: "sealed", price: 120, priceCeiling: 500 }, cfg);
+  t("a sealed price over its ceiling is checked", overBox.status === "checking" && overBox.reason === "ceiling" && overBox.showNm === false);
+  t("a sealed price under its ceiling still publishes", underBox.status === "publish" && underBox.showNm === false);
   t("WOTC era is vintage and a modern set is not", isVintageRelease("2003-05-12") && !isVintageRelease("2003-06-01") && knownCondition("Moderately Played") === "MP");
 
   const pub = publicHoldDoc([{ id: "tcgcsv-85316", status: "checking", reason: "unverified" }, { id: "ok", status: "publish" }], "2026-10-17");

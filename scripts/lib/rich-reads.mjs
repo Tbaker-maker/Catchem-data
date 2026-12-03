@@ -10,6 +10,7 @@ import { nearestPoint, addDays, dateLabel, dayNum, oneNightMove } from "./histor
 import { speakDates } from "./read-quality.mjs";
 import { scopedHref } from "./deep-reads.mjs";
 import { illustratorCredit } from "./illustrator-credit.mjs";
+import { productPriceState } from "./price-trust.mjs";
 
 const BAN = banGuard("rich reads");
 const LOW = new Set(["Common", "Uncommon", "Rare", "Code Card", "Promo", "None", ""]);
@@ -281,7 +282,7 @@ export function mixedReads({ cards, sealedPool, listings, rotation, asOf, start,
   return [...sealedOut.slice(0, sealedN), ...cardsOut.slice(0, cardN)];
 }
 
-export function ripReads(doc, { max = 6 } = {}) {
+export function ripReads(doc, { max = 6, ceilings = null } = {}) {
   const asOf = doc?.asOf;
   if (!asOf || !Array.isArray(doc?.rows)) return [];
   const out = [];
@@ -291,6 +292,9 @@ export function ripReads(doc, { max = 6 } = {}) {
   for (const r of rows) {
     if (seen.has(r.setId)) continue;
     if (String(r.priceAsOf).slice(0, 10) < String(asOf).slice(0, 10)) continue;
+    const ceiling = r.priceCeiling != null ? r.priceCeiling : (ceilings?.get?.(r.id));
+    const state = productPriceState({ kind: "sealed", id: r.id, price: r.price, priceCeiling: ceiling });
+    if (state.priceStatus === "checking") continue;
     const pctOfPrice = round1((r.contentsEV / r.price) * 100);
     const pubs = (r.slots || []).map((s) => s.published).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ""))).sort();
     const pull = pubs.length ? (pubs[0] === pubs.at(-1) ? `Pull rates dated ${dateLabel(pubs[0], asOf)}.` : `Pull rates dated ${dateLabel(pubs[0], asOf)} to ${dateLabel(pubs.at(-1), asOf)}.`) : "";
@@ -358,6 +362,20 @@ export function attachListingsFacts(reads, doc) {
     };
   }
   return reads;
+}
+
+export function loadSealedCeilings(root) {
+  try {
+    const rows = JSON.parse(readFileSync(join(root, "data/sealed-products.json"), "utf8"));
+    const map = new Map();
+    for (const row of Array.isArray(rows) ? rows : []) {
+      const ceil = Number(row?.priceCeiling);
+      if (row?.id && ceil > 0) map.set(row.id, ceil);
+    }
+    return map;
+  } catch {
+    return new Map();
+  }
 }
 
 export function loadRipDoc(root) {

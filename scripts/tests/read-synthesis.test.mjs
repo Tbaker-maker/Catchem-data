@@ -317,7 +317,7 @@ await rm(root, { recursive: true, force: true });
   t("a different set id does not use the parent set figures", !sameHomeSet(folded) && !/800|40 priced|came out|Standard/.test(foldedText));
   const own = { ...folded, set: "ME: 30th Celebration", ownSet: "ME: 30th Celebration", groupId: 111, homeGroupId: 111 };
   const ownLine = findings(own, setCtx, CFG).find((f) => f.tag === "set");
-  t("the same set id keeps that set's figures", sameHomeSet(own) && /40 priced cards add up to \$800\.00/.test(ownLine?.short || "") && /came out/.test(ownLine?.short || ""));
+  t("the same set id keeps that set's figures", sameHomeSet(own) && /has 40 priced cards that add up to \$800\.00/.test(ownLine?.short || "") && /came out/.test(ownLine?.short || "") && !/(^|[.!?]\s+|,\s+)its\b/.test(ownLine?.short || ""));
   const series = new Map([["tcgcsv-22", pts]]);
   const rows = new Map([["tcgcsv-22", { id: "tcgcsv-22", name: "Greninja BREAK", num: "41/122", kind: "single", set: "ME: 30th Celebration", ownSet: "ME: 30th Celebration Classic Collection", setSlug: "parent-set", groupId: 222, homeGroupId: 111, release: "2020-01-02" }]]);
   const built = itemOf({ sku: "tcgcsv-22", readKind: "year", asOf, headline: "One year on." }, { series, rows, setRel: new Map([["parent-set", "2020-01-02"]]) });
@@ -335,7 +335,7 @@ await rm(root, { recursive: true, force: true });
   const attached = { id: "tcgcsv-719650", pts, title: "Attached Tin", asOf, set: "Parent Set", ownSet: "Parent Set", setSlug: "parent-set", groupId: 24541, homeGroupId: 24541, release: "2020-01-02", sealed: true };
   const attachedCtx = { rotation: new Map([["parent-set", { status: "Standard" }]]), setValue: new Map([["parent-set", { total: 800, priced: 40 }]]) };
   const attachedLine = findings(attached, attachedCtx, CFG).find((f) => f.tag === "set");
-  t("a fake attached sealed item keeps its parent set line", isAttachedSealed(attached) && /40 priced cards add up to \$800\.00/.test(attachedLine?.short || "") && /Standard/.test(attachedLine?.short || ""));
+  t("a fake attached sealed item keeps its parent set line", isAttachedSealed(attached) && /has 40 priced cards that add up to \$800\.00/.test(attachedLine?.short || "") && /Standard/.test(attachedLine?.short || "") && !/(^|[.!?]\s+|,\s+)its\b/.test(attachedLine?.short || ""));
 }
 
 {

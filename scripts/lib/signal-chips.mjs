@@ -460,7 +460,30 @@ function nightRun(points, asOf) {
   return "";
 }
 
-function momentumChip(points, asOf, rules) {
+function headlineMoveAbs(read) {
+  const head = String(read?.headline || "");
+  let best = null;
+  for (const m of head.matchAll(/\b(?:up|down)\s+(\d+(?:\.\d+)?)%/gi)) {
+    const n = Number(m[1]);
+    if (!Number.isFinite(n)) continue;
+    if (best == null || n > best) best = n;
+  }
+  return best;
+}
+
+// Flat is dropped, not renamed, when the headline move is at or above flatAbs,
+// the same line the move chip uses to call a move flat. No new private key.
+// A missing flatAbs leaves the existing Flat logic alone.
+function flatBlocked(read, rules) {
+  const move = headlineMoveAbs(read);
+  if (!(move > 0)) return false;
+  const raw = rules?.move?.flatAbs;
+  const line = raw == null || raw === "" ? NaN : num(raw);
+  if (!Number.isFinite(line)) return false;
+  return move >= line;
+}
+
+function momentumChip(points, asOf, rules, read) {
   const m = rules?.momentum;
   if (!m || !Number.isFinite(num(m.risingMin)) || !Number.isFinite(num(m.coolingMax))) return null;
   const days = num(m.recentDays);
@@ -481,10 +504,12 @@ function momentumChip(points, asOf, rules) {
   }
   const flatN = num(m.flatRecentDays);
   if (flatN >= 2 && trailingFlat(points, asOf, flatN, 0)) {
+    if (flatBlocked(read, rules)) return null;
     return { kind: "momentum", word: "Flat", mag: 0, label: "Momentum Flat", settled: true };
   }
   let word = pct >= num(m.risingMin) ? "Rising" : pct <= num(m.coolingMax) ? "Cooling" : "Flat";
   if ((word === "Cooling" && nights === "up") || (word === "Rising" && nights === "down")) return null;
+  if (word === "Flat" && flatBlocked(read, rules)) return null;
   return { kind: "momentum", word, mag: Math.abs(pct), label: `Momentum ${word}` };
 }
 
@@ -813,7 +838,7 @@ export function qualifyChips(read, ctx = {}, rules = {}) {
     supplyChip(ctx, rules),
     goneChip(ctx, rules),
     rangeChip(points, asOf, rules, windowDays),
-    momentumChip(points, asOf, rules),
+    momentumChip(points, asOf, rules, read),
     rotation ? { ...rotation, months: num(ctx.rotationMonths) } : null,
     art ? { kind: "art", badge: art, label: artName(art) } : null,
     eraChip(ctx, rules),

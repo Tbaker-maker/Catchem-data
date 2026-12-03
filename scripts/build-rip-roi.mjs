@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openPrivate } from "./lib/private-store.mjs";
+import { productPriceState } from "./lib/price-trust.mjs";
 import {
   buildSetMaps, resolveSetSlug, buildSlots, bulkFloorForSet, rareSlotAvg,
   packsFor, productPacksOk, scoreProduct, bannedCopy, historyFileDay, ripLagsCatalog, priceSingles, SIMS, BULK_CARDS_PER_PACK,
@@ -28,13 +29,20 @@ async function loadBucketRows() {
 }
 
 function productPrice(catalogByPid, sealedPrices, product) {
+  const ceiling = product?.priceCeiling;
+  const take = (price, asOf, source) => {
+    if (!(Number(price) > 0)) return null;
+    const state = productPriceState({ kind: "sealed", id: product.id, price, priceCeiling: ceiling });
+    if (state.priceStatus === "checking") return { held: true, label: state.label };
+    return { price, asOf, source };
+  };
   const pid = Number(product.tcgPlayerId);
   if (pid > 0) {
     const cat = catalogByPid.get(pid);
-    if (cat && cat.price > 0) return { price: cat.price, asOf: String(cat.asOf || "").slice(0, 10), source: "TCGplayer market" };
+    if (cat && cat.price > 0) return take(cat.price, String(cat.asOf || "").slice(0, 10), "TCGplayer market");
   }
   const sp = (sealedPrices.products || []).find((p) => p.id === product.id);
-  if (sp?.priceMedian > 0) return { price: sp.priceMedian, asOf: String(sp.asOf || sealedPrices.asOf || "").slice(0, 10), source: "sealed-prices median" };
+  if (sp?.priceMedian > 0) return take(sp.priceMedian, String(sp.asOf || sealedPrices.asOf || "").slice(0, 10), "sealed-prices median");
   return null;
 }
 
@@ -71,6 +79,7 @@ const skippedNoMatch = [];
 const skippedNoPacks = [];
 const skippedNoPrice = [];
 const skippedNoSlots = [];
+const heldPriceIds = new Set();
 const rows = [];
 const sourceSet = new Map();
 
@@ -91,6 +100,11 @@ for (const product of products) {
     continue;
   }
   const priced = productPrice(catalogByPid, sealedPrices, product);
+  if (priced?.held) {
+    heldPriceIds.add(product.id);
+    skippedNoPrice.push({ id: product.id, name: product.name, note: "Price being checked" });
+    continue;
+  }
   if (!priced) {
     skippedNoPrice.push({ id: product.id, name: product.name, note: "no market price" });
     continue;
@@ -139,6 +153,7 @@ const freshById = new Map(rows.map((r) => [r.id, r]));
 const seen = new Set();
 const merged = [];
 for (const old of prior.rows || []) {
+  if (heldPriceIds.has(old.id)) continue;
   const next = freshById.get(old.id);
   merged.push(next || old);
   seen.add(old.id);
