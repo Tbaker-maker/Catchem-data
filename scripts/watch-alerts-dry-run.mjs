@@ -4,6 +4,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flag } from "./flags.mjs";
+import { loadSinglesSeries, sealedSeries } from "./lib/watch-data.mjs";
 import {
   deliverWatchAlerts,
   sealedNightPair,
@@ -30,7 +31,14 @@ const previousDaily = pair.length === 2 ? await readJson(join(daysDir, pair[0]))
 const currentDaily = pair.length === 2 ? await readJson(join(daysDir, pair[1])) : null;
 const sealedDoc = await readJson(join(ROOT, "data/sealed-prices.json"));
 const holdDoc = await readJson(join(ROOT, "research/assets/public/price-hold.json"));
-const watchDoc = await readJson(join(ROOT, "scripts/tests/fixtures/watch-alerts.json"));
+const config = await readJson(join(ROOT, "config/watch-alerts-test.json"));
+const watchlistPath = config?.watchlist || "scripts/tests/fixtures/watch-alerts.json";
+const watchDoc = await readJson(join(ROOT, watchlistPath));
+const watchIds = new Set((watchDoc?.items || []).map((item) => item.productId));
+const series = new Map([
+  ...await loadSinglesSeries(ROOT, dayNames.map((name) => name.slice(0, 10)), watchIds),
+  ...sealedSeries(sealedDoc),
+]);
 
 const heldIds = Object.keys(holdDoc?.ids || {});
 for (const product of sealedDoc?.products || []) {
@@ -46,9 +54,11 @@ const result = watchAlerts({
   previous: { date: singlesPrev.date || sealed.previous.date, source: singlesPrev.source || sealed.previous.source, rows: [...singlesPrev.rows, ...sealed.previous.rows] },
   current: { date: singlesCur.date || sealed.current.date, source: singlesCur.source || sealed.current.source, rows: [...singlesCur.rows, ...sealed.current.rows] },
   heldIds,
+  series,
 });
 const delivered = deliverWatchAlerts(result.alerts, enabled);
 const digest = watchDigest(enabled ? delivered : []);
+const wouldBeDigest = watchDigest(result.alerts);
 
 const report = {
   flag: "WATCH_ALERTS",
@@ -73,12 +83,15 @@ const report = {
     holdFile: Boolean(holdDoc),
     holdIds: Object.keys(holdDoc?.ids || {}).length,
   },
-  watchlist: "scripts/tests/fixtures/watch-alerts.json",
+  watchlist: watchlistPath,
+  seriesIds: series.size,
   preview: result.alerts,
   skipped: result.skipped,
   delivered,
   digest: digest.text,
   digestFlags: digest.flags.length,
+  wouldBeDigest: wouldBeDigest.text,
+  wouldBeDigestFlags: wouldBeDigest.flags.length,
 };
 
 await mkdir(dirname(OUT), { recursive: true });
