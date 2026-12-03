@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "status": "ran",
   "reason": "Key was present. credits.used is this run only, as x-credits-charged reported it. credits.usedToday is every PPP lane this UTC day, from the shared ledger. credits.remaining is the daily plan minus usedToday, worked out here, because x-credits-remaining can lag.",
   "credits": {
@@ -55,7 +55,7 @@
     "itemsFailed": 0,
     "itemsBudgetSkipped": 121,
     "itemsSkipped": 121,
-    "callsSent": 1,
+    "callsSent": 0,
     "callsFailed": 0,
     "callsNotSent": 121,
     "rateLimitCount": 0,
@@ -63,8 +63,8 @@
   },
   "rawNote": "PRIVATE_DATA_TOKEN is set. Raw is written under ppp-raw-private and pushed to the private repo. It is not committed here.",
   "emptyIds": {
-    "skippedToday": 116,
-    "foundEmptyToday": 1,
+    "skippedToday": 117,
+    "foundEmptyToday": 0,
     "marked": 131,
     "recheckDays": 7,
     "note": "Lookups PPP answered with no unique product. Skipped until a week has passed, then asked once more."
@@ -77,7 +77,7 @@
     "note": "Ids PPP rejected with a 4xx. Skipped for a week, then asked once more. Rate limits are not cached. Successes stay on the cursor."
   },
   "compare": {
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-03",
     "note": "Counts and percent agreement only. Dollar prices stay in the private report.",
     "windowDays": 7,
     "counts": {
