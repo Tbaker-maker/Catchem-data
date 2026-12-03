@@ -111,7 +111,7 @@ export async function buildReadFacts(root = ROOT, opts = {}) {
     return null;
   };
 
-  const factsFor = async (f, row, sealed, slug, lite = false) => {
+  const factsFor = async (f, row, sealed, slug, lite = false, listingsDay = asOf) => {
     if (row) {
       f.item = { id: row.id, kind: row.kind, name: row.name, number: row.num || "", set: row.set || "", setSlug: slug, rarity: row.rarity || "", artist: illustratorCredit(row.artist), price: row.price, priceAsOf: row.asOf || asOf };
       const hist = histOf(row.id);
@@ -133,7 +133,7 @@ export async function buildReadFacts(root = ROOT, opts = {}) {
       if (sc && Number.isInteger(sc.n) && sc.date) { days[sc.date] = sc.n; if (sc.prev && Number.isInteger(sc.prev.n) && sc.prev.date) days[sc.prev.date] ??= sc.prev.n; }
       const ask0 = row.kind === "single" ? askById.get(row.id) : null;
       if (ask0 && Number.isInteger(ask0.listings) && ask0.date) days[ask0.date] ??= ask0.listings;
-      const lf = listingsFact(days, asOf);
+      const lf = listingsFact(days, listingsDay);
       if (lf) f.listings = lf;
       if (row.kind === "single") {
         const ask = askById.get(row.id);
@@ -181,7 +181,8 @@ export async function buildReadFacts(root = ROOT, opts = {}) {
     const row = hit ? rows.get(hit.id) : null;
     const f = { id: read.id, asOf, source: "Our published files: buckets, hist-long, sets, rotation-status, listing-counts, singles-asks, sealed-prices, rip-roi, year-patterns" };
     const slug = row?.setSlug || slugByName(hit?.sealed?.set) || (setBySlug.has(read.receipt?.slug) ? read.receipt.slug : "") || slugByName(read.set) || slugByName(read.receipt?.set) || "";
-    await factsFor(f, row, hit?.sealed || null, slug);
+    const readDay = String(read.endDate || read.asOf || asOf).slice(0, 10);
+    await factsFor(f, row, hit?.sealed || null, slug, false, readDay);
     const br = buildBreakdown(f);
     if (br.line) {
       f.line = br.line;
@@ -197,7 +198,8 @@ export async function buildReadFacts(root = ROOT, opts = {}) {
   for (const row of rows.values()) {
     if (!(row.price > 0)) continue;
     const slug = row.setSlug || "unsorted";
-    const f = await factsFor({}, row, sealedByPid.get(row.id) || null, row.setSlug || "", true);
+    const rowDay = String(row.asOf || asOf).slice(0, 10);
+    const f = await factsFor({}, row, sealedByPid.get(row.id) || null, row.setSlug || "", true, rowDay);
     delete f.item.setSlug;
     const br = buildBreakdown(f);
     if (br.line) {

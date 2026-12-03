@@ -16,6 +16,7 @@ const REASON = {
   "single-price": "This slump or recovery rests on one dated price.",
   "single-jump": "This slump or recovery is one jump between two prices.",
   "thin-listings": "This big move rests on too few listings counted.",
+  "mover-listings": "This mover rests on too few listings counted.",
   "thin-level": "A listings count with no detail line and no trend chip is left out.",
   "flat-then-jump": "This move came after a long stretch at one price, with 0 listings counted.",
   "thin-jump": THIN_JUMP_REASON,
@@ -260,6 +261,18 @@ function bigMoveHit(read, cfg) {
   return hit("thin-listings");
 }
 
+// A mover with a count under the private floor does not publish.
+// A mover with no count on file is not treated as zero.
+function moverListingsHit(read, cfg) {
+  if (cfg.minListings == null) return null;
+  const id = String(read?.id || "");
+  const mover = read?.signal === "mover" || id.startsWith("move-");
+  if (!mover) return null;
+  const n = num(read?.thin?.listingsCounted);
+  if (n == null || !(n < cfg.minListings)) return null;
+  return hit("mover-listings");
+}
+
 function dipHit(read, cfg) {
   if (cfg.minDipPct == null || cfg.minDipUsd == null) return null;
   const thin = read.thin || {};
@@ -444,7 +457,7 @@ export function thinReadHits(read, cfg) {
   const row = prepareThin(read);
   const hits = [];
   const seen = new Set();
-  for (const item of [...seriesHits(row, rules), bigMoveHit(row, rules), flatThenJumpHit(row, rules), dipHit(row, rules), dateHit(row, rules), eraHit(row, rules), bareLevelHit(row), priceDayHold(row, rules), thinJumpHit(row)]) {
+  for (const item of [...seriesHits(row, rules), bigMoveHit(row, rules), moverListingsHit(row, rules), flatThenJumpHit(row, rules), dipHit(row, rules), dateHit(row, rules), eraHit(row, rules), bareLevelHit(row), priceDayHold(row, rules), thinJumpHit(row)]) {
     if (!item || seen.has(item.rule)) continue;
     seen.add(item.rule);
     hits.push(item);
