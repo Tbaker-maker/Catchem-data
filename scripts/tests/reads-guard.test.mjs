@@ -90,7 +90,9 @@ t("different daily files are all kept", copiedDays(["2026-10-10", "2026-10-11"],
 
 t("2007 set is Classic", eraTagOf("2007-05-23") === "Classic");
 t("1999 set is Vintage", eraTagOf("1999-01-09") === "Vintage");
-t("2012 set is Modern", eraTagOf("2012-08-15") === "Modern");
+t("2012 set is Classic", eraTagOf("2012-08-15") === "Classic");
+t("Plasma Storm is not Modern", eraTagOf("2013-02-06") === "Classic");
+t("a 2025 set is Modern", eraTagOf("2025-09-26") === "Modern");
 t("Call of Legends is Classic", eraTagOf("2011-02-09") === "Classic");
 
 const img404 = await fixImage({ sku: "tcgcsv-684339", image: "https://catchemtcg.com/data/editor/tcg/me3/124_hires.png" }, async () => 404);

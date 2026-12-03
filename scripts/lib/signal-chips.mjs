@@ -537,10 +537,9 @@ function eraRelease(ctx) {
   return cardOk ? cardRelease : "";
 }
 
-// Black & White, the first set of the modern card frame, came out on 2011-04-25.
-// A set from after WOTC and before that day is Classic (EX, Diamond & Pearl,
-// Platinum, HeartGold SoulSilver). It is never Modern.
-export const MODERN_START = "2011-04-25";
+// Scarlet & Violet, the first block the market meter calls modern, came out on 2023-03-31.
+// Black & White through Sword & Shield are Classic. Plasma Storm (2013-02-06) is not Modern.
+export const MODERN_START = "2023-03-31";
 const ERA_LABEL = { Vintage: "Vintage, a WOTC era set", Classic: "Classic, EX to HeartGold SoulSilver era", Modern: "Modern" };
 
 export function eraTagOf(release) {
