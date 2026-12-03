@@ -39,11 +39,33 @@ function isLetter(ch) {
   return (ch >= "a" && ch <= "z") || (ch >= "0" && ch <= "9");
 }
 
-function daySpan(from, to) {
-  const a = Date.parse(from + "T00:00:00Z");
-  const b = Date.parse(to + "T00:00:00Z");
+export function daysBetween(from, to) {
+  const a = Date.parse(String(from) + "T00:00:00Z");
+  const b = Date.parse(String(to) + "T00:00:00Z");
   if (!Number.isFinite(a) || !Number.isFinite(b)) return 0;
   return Math.round((b - a) / 86400000);
+}
+
+// The price date is the newest history point on or before the set date.
+// A priced row with no history uses the set date. It is never the page header.
+export function priceDateOf(item, setAsOf) {
+  const cap = /^\d{4}-\d{2}-\d{2}$/.test(String(setAsOf || "")) ? String(setAsOf) : "";
+  let day = "";
+  for (const point of item && item.hist || []) {
+    if (!Array.isArray(point) || !/^\d{4}-\d{2}-\d{2}$/.test(String(point[0])) || !(Number(point[1]) > 0)) continue;
+    const date = String(point[0]);
+    if (cap && date > cap) continue;
+    if (date > day) day = date;
+  }
+  if (day) return day;
+  return cap && Number(item && item.price) > 0 ? cap : "";
+}
+
+// staleDays comes from the caller. This file does not store the private limit.
+export function priceIsStale(priceDate, fileAsOf, staleDays) {
+  const limit = Number(staleDays);
+  if (!(limit >= 1) || !/^\d{4}-\d{2}-\d{2}$/.test(String(priceDate || "")) || !/^\d{4}-\d{2}-\d{2}$/.test(String(fileAsOf || ""))) return false;
+  return daysBetween(priceDate, fileAsOf) >= limit;
 }
 
 export function eraGroup(era, slug) {
@@ -88,7 +110,7 @@ export function trendSpan(hist, asOf) {
   for (const row of rows) if (row[0] <= want) prior = row;
   if (!prior) prior = rows[0];
   if (!prior || prior[0] === end[0]) return null;
-  const days = daySpan(prior[0], end[0]);
+  const days = daysBetween(prior[0], end[0]);
   if (days < 7) return null;
   const pct = Math.round(((Number(end[1]) - Number(prior[1])) / Number(prior[1])) * 1000) / 10;
   const dir = pct > 0 ? "up" : pct < 0 ? "down" : "flat";
@@ -104,21 +126,20 @@ function isSealedPromo(set, item) {
   return promoish && packish;
 }
 
-export function buildPromos(sets, { links = [] } = {}) {
+export function buildPromos(sets, { links = [], staleDays = null } = {}) {
   const byCard = new Map();
   for (const row of links) {
     if (row && row.cardId) byCard.set(row.cardId, row);
   }
   const cards = [];
   const sealed = [];
-  let asOf = "";
   for (const set of sets) {
-    if (set && set.asOf) asOf = set.asOf;
+    const day = set && set.asOf ? String(set.asOf) : "";
     for (const item of (set && set.items) || []) {
-      const day = set.asOf || asOf;
       if (item.kind === "single" && isPromoSet(set) && Number(item.price) > 0) {
         const link = byCard.get(item.id);
         const mapped = link && SOURCE_TYPES.indexOf(link.sourceType) >= 0 ? link.sourceType : "";
+        const priceDate = priceDateOf(item, day);
         cards.push({
           id: item.id,
           name: item.name,
@@ -128,6 +149,7 @@ export function buildPromos(sets, { links = [] } = {}) {
           era: eraGroup(set.era, set.slug),
           art: artType(item),
           price: item.price,
+          priceDate,
           trend: trendSpan(item.hist, day),
           source: mapped || sourceType(set.name, item.name),
           productId: link && link.productId ? link.productId : "",
@@ -141,6 +163,7 @@ export function buildPromos(sets, { links = [] } = {}) {
           slug: set.slug,
           era: eraGroup(set.era, set.slug),
           price: item.price,
+          priceDate: priceDateOf(item, day),
           trend: trendSpan(item.hist, day),
         });
       }
@@ -148,6 +171,11 @@ export function buildPromos(sets, { links = [] } = {}) {
   }
   cards.sort((a, b) => ERA_ORDER.indexOf(a.era) - ERA_ORDER.indexOf(b.era) || String(a.set).localeCompare(String(b.set)) || String(a.num).localeCompare(String(b.num), undefined, { numeric: true }));
   sealed.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  let asOf = "";
+  for (const row of cards.concat(sealed)) if (row.priceDate > asOf) asOf = row.priceDate;
+  for (const row of cards.concat(sealed)) {
+    if (priceIsStale(row.priceDate, asOf, staleDays)) row.stale = true;
+  }
   const linked = cards.filter((row) => row.productId).length;
   return {
     asOf,

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ART_TYPES } from "../lib/art-type.mjs";
-import { SOURCE_TYPES, ERA_ORDER, eraGroup, sourceType, isPromoSet, trendSpan, buildPromos } from "../lib/promos.mjs";
+import { SOURCE_TYPES, ERA_ORDER, eraGroup, sourceType, isPromoSet, trendSpan, buildPromos, priceDateOf, priceIsStale } from "../lib/promos.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 let fail = 0;
@@ -67,6 +67,28 @@ export async function run() {
   t("source types stay in the list", built.cards.every((row) => !row.source || SOURCE_TYPES.indexOf(row.source) >= 0));
   t("eras stay in the list", built.cards.every((row) => ERA_ORDER.indexOf(row.era) >= 0));
   t("promo set helper", isPromoSet({ slug: "svp", name: "Scarlet & Violet Promos" }) && !isPromoSet({ slug: "base", name: "Base" }));
+
+  const staleSets = [
+    {
+      slug: "sv-promos", name: "SV Promos", era: "Scarlet & Violet", asOf: "2026-12-03",
+      items: [
+        { id: "old-row", kind: "single", name: "Bulbasaur", num: "001", rarity: "Promo", printing: "Holofoil", price: 13.99, hist: [["2026-10-17", 13.99]] },
+        { id: "fresh-row", kind: "single", name: "Pikachu", num: "002", rarity: "Promo", printing: "Holofoil", price: 14.15, hist: [["2026-12-03", 14.15]] },
+      ],
+    },
+    {
+      slug: "zz-base", name: "ZZ Base", era: "Original", asOf: "2026-01-02",
+      items: [{ id: "not-promo", kind: "single", name: "Charizard", num: "4", rarity: "Holo Rare", printing: "Holofoil", price: 9, hist: [["2026-01-02", 9]] }],
+    },
+  ];
+  const dated = buildPromos(staleSets, { staleDays: 10 });
+  const oldRow = dated.cards.find((row) => row.id === "old-row");
+  const freshRow = dated.cards.find((row) => row.id === "fresh-row");
+  t("a stale fixture row keeps its own date", oldRow && oldRow.priceDate === "2026-10-17" && oldRow.stale === true);
+  t("a fresh row is not marked old", freshRow && freshRow.priceDate === "2026-12-03" && freshRow.stale !== true);
+  t("the file date is the newest price date, not the last set file", dated.asOf === "2026-12-03");
+  t("price date ignores a history point after the set date", priceDateOf({ price: 5, hist: [["2026-12-03", 5], ["2026-12-04", 9]] }, "2026-12-03") === "2026-12-03");
+  t("without a limit nothing is marked old", priceIsStale("2026-10-17", "2026-12-03", null) === false);
 
   const live = JSON.parse(await readFile(join(root, "research/assets/public/promos.json"), "utf8"));
   const map = JSON.parse(await readFile(join(root, "data/promo-sources.json"), "utf8"));
