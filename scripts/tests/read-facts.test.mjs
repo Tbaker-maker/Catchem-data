@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { unpackLong, mergeHistory, changeOver, highLow, band, listingsFact, matchPattern, itemKeys } from "../lib/read-facts.mjs";
+import { unpackLong, mergeHistory, changeOver, highLow, band, listingsFact, matchPattern, itemKeys, similar } from "../lib/read-facts.mjs";
 import { buildReadFacts, factFileName } from "../build-read-facts.mjs";
 import { whatWeSee, BANNED, buildBreakdown, breakdownShape, shapeSimilarity } from "../lib/what-we-see.mjs";
 
@@ -83,5 +83,20 @@ const line = whatWeSee({ id: "tcgcsv-demo", range: { from: "2025-05-29", now: { 
 t("what-we-see line is dated and plain", /84\.54/.test(line) && /2025/.test(line) && /22%|Down|fell|lower/i.test(line) && !BANNED.test(line) && !/[\u2014\u2013]/.test(line));
 t("breakdown carries lead and ordered sections", (() => { const b = buildBreakdown({ id: "tcgcsv-demo", range: { from: "2025-05-29", now: { date: "2026-10-14", price: 47.34 }, high: { price: 84.54, date: "2025-05-29" }, low: { price: 40, date: "2026-01-08" }, daysSinceHigh: 503, fromHighPct: -44 }, change: { d30: { pct: -22.3, from: "2026-09-14", to: "2026-10-14", p0: 60.9, p1: 47.34 } } }); return b.line === line && b.sections.length >= 1 && Array.isArray(b.order) && b.order[0]; })());
 t("no line without backing data", whatWeSee({}) === "" && whatWeSee({ change: { d30: { pct: 3 } } }) === "");
+
+// Similar products for a sealed read: other sealed products with their own photo, no card number.
+{
+  const row = { id: "tcgcsv-1", kind: "sealed", price: 100 };
+  const peers = [
+    { id: "tcgcsv-2", kind: "sealed", name: "Box B", price: 90, pid: 222, scan: "", num: "" },
+    { id: "tcgcsv-3", kind: "sealed", name: "Box C", price: 120, pid: 0, scan: "" },
+    { id: "tcgcsv-4", kind: "single", name: "Card", price: 101, scan: "/img/x1/4", num: "004/100", pid: 4 },
+  ];
+  const got = similar(row, peers);
+  t("sealed similar: uses the product photo and leaves out the number", got.length === 1 && got[0].id === "tcgcsv-2" && got[0].image === "https://tcgplayer-cdn.tcgplayer.com/product/222_in_400x400.jpg" && got[0].number === "" && got[0].href === "/p/tcgcsv-2");
+  t("sealed similar: never lists a single card", !got.some((x) => x.id === "tcgcsv-4"));
+  const cards = similar({ id: "c1", kind: "single", price: 100 }, [{ id: "c2", kind: "single", name: "Card", price: 99, scan: "/img/x1/2", num: "002/100" }, { id: "c3", kind: "single", name: "No scan", price: 100, scan: "" }]);
+  t("single similar: unchanged, scan path and number kept", cards.length === 1 && cards[0].image === "/img/x1/2" && cards[0].number === "002/100");
+}
 
 if (fail) process.exit(1); else console.log("read facts ok");

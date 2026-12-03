@@ -153,12 +153,15 @@ export function itemKeys({ release, rotation, subtype, asOf }) {
 export function similar(row, peers, n = 4) {
   const price = Number(row?.price);
   if (!(price > 0)) return [];
+  // Singles use their card scan. Sealed products have no scan and no number: they use their own product photo.
+  const sealed = row.kind === "sealed";
+  const photo = (p) => (sealed ? (Number(p.pid) > 0 ? `https://tcgplayer-cdn.tcgplayer.com/product/${Number(p.pid)}_in_400x400.jpg` : "") : String(p.scan || "").startsWith("/img/") ? p.scan : "");
   return (peers || [])
-    .filter((p) => p && p.id !== row.id && p.kind === row.kind && Number(p.price) > 0 && String(p.scan || "").startsWith("/img/"))
+    .filter((p) => p && p.id !== row.id && p.kind === row.kind && Number(p.price) > 0 && photo(p))
     .map((p) => ({ p, d: Math.abs(Math.log(Number(p.price) / price)) }))
     .sort((a, b) => a.d - b.d || (a.p.id < b.p.id ? -1 : 1))
     .slice(0, n)
-    .map(({ p }) => ({ id: p.id, name: p.name, number: p.num || "", price: Number(p.price), image: p.scan, href: p.kind === "sealed" ? `/p/${p.id}` : `/c/${p.id}` }));
+    .map(({ p }) => ({ id: p.id, name: p.name, number: sealed ? "" : p.num || "", price: Number(p.price), image: photo(p), href: p.kind === "sealed" ? `/p/${p.id}` : `/c/${p.id}` }));
 }
 
 export function gapFact({ tcg, tcgDate, ebay, ebayDate, listings }) {
