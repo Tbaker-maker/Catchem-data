@@ -45,6 +45,10 @@ export async function run() {
   t("the suite job does not run when the overlap skip is true", yml.includes("needs: overlap") && yml.includes("needs.overlap.outputs.skip != 'true'"));
   t("a workflow_run still checks out main", yml.includes("ref: main"));
   t("artifact freshness and the full suite stay in the test job", yml.includes("node scripts/artifact-freshness.mjs") && yml.includes("node scripts/tests/run-tests.mjs"));
+  const gate = (yml.match(/^    if: (.*)$/gm) || []).find((l) => l.includes("needs.overlap.outputs.skip")) || "";
+  t("the suite job uses !cancelled(), not always()", gate.includes("!cancelled()") && !yml.includes("always()"));
+  t("a failed overlap job still starts the suite job so the failure shows there", gate.includes("needs.overlap.result == 'failure'"));
+  t("a failed overlap job fails the suite job on its first step before the suite", /steps:\n      - name: Overlap check failed\n(?:        #.*\n)+        if: needs\.overlap\.result == 'failure'\n        run: \|\n(?:.*\n)*?          exit 1\n      - uses: actions\/checkout@v4/.test(yml));
 
   const products = [{ id: "box-1", priceHistory: [{ date: "2026-12-01", filteredTotal: 4 }, { date: "2026-12-02", price: 3 }, { date: "2026-12-03", filteredTotal: 9 }] }];
   const miss = [{ id: "box-1", listingsCounted: { n: 8, date: "2026-12-03", prev: { n: 4, date: "2026-12-01" } } }];
