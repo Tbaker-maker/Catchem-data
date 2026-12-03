@@ -1,9 +1,18 @@
 // Watch alerts. Pure. No network, no email, no Discord.
 // A line is the user's own price. Optional pct is a minimum move in that direction.
 // Held or thin prices never alert. Sealed rows never carry a condition label.
-import { assessThin } from "./thin-trading.mjs";
+import { addDays, assessThin, priceSteps, THIN_MAX_CHANGES, THIN_WINDOW_DAYS } from "./thin-trading.mjs";
 import { productPriceState } from "./price-trust.mjs";
 import { flagLine } from "./copy-rules.mjs";
+
+// Series gates (rule v1, frozen in docs/tools/WATCH-ALERTS-RULE.md). A price series is
+// the last THIN_WINDOW_DAYS days of nightly TCGplayer prints up to the alert night.
+export const WATCH_MIN_POINTS = 10;
+export const WATCH_STALE_MIN_POINTS = 14;
+export const WATCH_STALE_MAX_CHANGES = THIN_MAX_CHANGES;
+export const WATCH_OUTLIER_BASE_MIN = 5;
+export const WATCH_OUTLIER_PCT = 50;
+export const TAKE_LINE = "A take is our read of the numbers, not advice.";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const CONDITION = /\b(NM|LP|MP|HP|DMG|Near Mint|Lightly Played|Moderately Played|Heavily Played|Damaged)\b/;
@@ -81,17 +90,19 @@ export function singlesSnapshot(doc) {
   };
 }
 
-export function sealedNightPair(doc) {
+export function sealedNightPair(doc, { asOf = "", maxGapDays = 0 } = {}) {
   const fileSource = String(doc?.priceSource || "");
   const prevRows = [];
   const curRows = [];
   for (const product of doc?.products || []) {
     const points = (product?.priceHistory || []).filter((point) => (
-      Number(point?.price) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(point?.date || ""))
+      Number(point?.price) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(point?.date || "")) && (!asOf || point.date <= asOf)
     ));
     if (points.length < 2) continue;
     const older = points[points.length - 2];
     const newer = points[points.length - 1];
+    if (asOf && newer.date !== asOf) continue;
+    if (maxGapDays > 0 && newer.date > addDays(older.date, maxGapDays)) continue;
     const source = String(product?.priceSource || fileSource);
     const base = {
       id: product.id,
@@ -179,11 +190,45 @@ function priceBlocked(row) {
   return "";
 }
 
-function seriesThin(id, series, current) {
-  const points = series?.[id] || series?.[String(id)] || null;
-  if (!points) return false;
-  const verdict = assessThin(points, current?.date || "", { market: current?.price, low: current?.low });
-  return verdict.thin === true && verdict.canLead !== true;
+function seriesFor(series, id) {
+  if (!series) return null;
+  for (const key of watchKeys(id)) {
+    const points = series instanceof Map ? series.get(key) : series[key];
+    if (Array.isArray(points)) return points;
+  }
+  return null;
+}
+
+function median(values) {
+  const sorted = values.slice().sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+// Returns "" when the series clears every gate, else the skip reason.
+// series undefined means the caller did not wire a series (gates off, old callers).
+// A wired series with no usable points for this id fails closed.
+export function seriesHold(id, series, prev, cur) {
+  if (series == null) return "";
+  const all = seriesFor(series, id);
+  const night = String(cur?.date || "");
+  const before = String(prev?.date || "");
+  const start = addDays(night, -THIN_WINDOW_DAYS);
+  const points = (all || [])
+    .filter((p) => Array.isArray(p) && /^\d{4}-\d{2}-\d{2}$/.test(String(p[0])) && Number(p[1]) > 0)
+    .map((p) => [String(p[0]).slice(0, 10), Number(p[1])])
+    .filter(([day]) => day >= start && day <= night)
+    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  const verdict = assessThin(points, night, { market: cur?.price, low: cur?.low });
+  if (points.length >= 2 && verdict.thin === true && verdict.canLead !== true) return "thin";
+  if (points.length < WATCH_MIN_POINTS || !points.some(([day]) => day === night)) return "short-history";
+  if (points.length >= WATCH_STALE_MIN_POINTS && priceSteps(points, night).changes <= WATCH_STALE_MAX_CHANGES) return "stale";
+  const base = points.filter(([day]) => day < before).map(([, price]) => price);
+  if (base.length < WATCH_OUTLIER_BASE_MIN) return "short-history";
+  const mid = median(base);
+  const far = (price) => (Math.abs(price - mid) / mid) * 100 > WATCH_OUTLIER_PCT;
+  if (far(Number(prev?.price)) || far(Number(cur?.price))) return "outlier";
+  return "";
 }
 
 function sameSinglePrinting(prev, current) {
@@ -231,7 +276,23 @@ export function watchAlerts({ watchlist, previous, current, heldIds, thinIds, se
     const foundCur = findRow(curIndex, productId, kind);
     const prev = foundPrev.row;
     const cur = foundCur.row;
-    const reasonFor = (reason) => skipped.push({ productId: String(productId ?? ""), reason });
+    const reasonFor = (reason) => {
+      const row = { productId: String(productId ?? ""), reason };
+      if (prev && cur) {
+        const oldC = Number(prev.price);
+        const newC = Number(cur.price);
+        row.kind = cur.kind || kind;
+        row.direction = direction;
+        row.line = Number(item?.line) > 0 ? round2(item.line) : null;
+        row.oldPrice = oldC > 0 ? round2(oldC) : null;
+        row.newPrice = newC > 0 ? round2(newC) : null;
+        row.pct = oldC > 0 && newC > 0 ? round1(((newC - oldC) / oldC) * 100) : null;
+        row.date = cur.date || curSnap.date;
+        row.fromDate = prev.date || prevSnap.date;
+        row.wouldCross = Boolean(direction) && Number(item?.line) > 0 && lineCrossed(direction, item.line, oldC, newC, null);
+      }
+      skipped.push(row);
+    };
 
     if (!prev || !cur) {
       reasonFor(foundPrev.reason === "ambiguous" || foundCur.reason === "ambiguous" ? "ambiguous" : "missing");
@@ -242,12 +303,17 @@ export function watchAlerts({ watchlist, previous, current, heldIds, thinIds, se
       reasonFor(block);
       continue;
     }
-    if (prev.thin || cur.thin || listed(prev, thin) || listed(cur, thin) || seriesThin(productId, series, cur)) {
+    const seriesReason = seriesHold(productId, series, prev, cur);
+    if (prev.thin || cur.thin || listed(prev, thin) || listed(cur, thin) || seriesReason === "thin") {
       reasonFor("thin");
       continue;
     }
     if (listed(prev, held) || listed(cur, held)) {
       reasonFor("held");
+      continue;
+    }
+    if (seriesReason) {
+      reasonFor(seriesReason);
       continue;
     }
     const source = cur.source || curSnap.source;
@@ -365,7 +431,7 @@ export function watchDigest(alerts) {
   const list = Array.isArray(alerts) ? alerts : [];
   const flags = [];
   if (!list.length) {
-    const text = "Nothing you watch crossed a line.\nYou're all caught up.";
+    const text = `Nothing you watch crossed a line.\n${TAKE_LINE}\nYou're all caught up.`;
     return { text, flags: flagLine(text, { house: true }) };
   }
   const lines = [];
@@ -389,6 +455,7 @@ export function watchDigest(alerts) {
   const rest = list.length - shown.length;
   if (rest > 0) lines.push(`${rest} more crossed a line. The report lists each one.`);
   if (blocked > 0) lines.push(`${blocked} lines stayed out of this digest.`);
+  lines.push(TAKE_LINE);
   lines.push("You're all caught up.");
   return { text: lines.join("\n"), flags };
 }
