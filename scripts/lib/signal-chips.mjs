@@ -622,8 +622,8 @@ function blurbFor(chip, asOf) {
   // An era tag is not a read; it never becomes the blurb.
   if (chip.kind === "era") return "";
   if (chip.kind === "confidence") {
-    const word = chip.bars === 1 ? "One" : chip.bars === 2 ? "Two" : "Three";
-    return `${word} data bars are on file.`;
+    const word = ["", "One", "Two", "Three", "Four", "Five"][chip.bars] || "";
+    return word ? `${word} of ${chip.of || 5} data bars are on file.` : "";
   }
   return "";
 }
@@ -638,7 +638,7 @@ function publish(chip) {
   if (chip.kind === "rotation") return { kind: "rotation", text: chip.text, label: chip.label };
   if (chip.kind === "art") return { kind: "art", badge: chip.badge, label: chip.label };
   if (chip.kind === "era") return { kind: "era", tag: chip.tag, label: chip.label };
-  if (chip.kind === "confidence") return { kind: "confidence", bars: chip.bars, label: chip.label };
+  if (chip.kind === "confidence") return { kind: "confidence", bars: chip.bars, of: chip.of, label: chip.label };
   return null;
 }
 
@@ -963,6 +963,12 @@ export function readSignals(read, ctx = {}, rules = {}) {
     return withStrength(chip, internal, cohort, rules, settled);
   });
   const tiles = tilesFor(read, all, ctx, rules);
+  // One answer for "data on file": the bars chip says the same N of M as the Data tile (time on file and price count).
+  if (tiles?.data) {
+    for (let i = 0; i < signals.length; i += 1) {
+      if (signals[i].kind === "confidence") signals[i] = { ...signals[i], bars: tiles.data.bars, of: tiles.data.of, label: `Data on file: ${tiles.data.bars} of ${tiles.data.of} bars` };
+    }
+  }
   if (!signals.length) return tiles ? { signals: [], blurb: "", tiles } : { signals: [], blurb: "" };
   const lead = signals.find((chip) => chip.kind === "move" && chip.dir === "dash") || signals[0];
   let blurb = blurbFor(lead, asOf);

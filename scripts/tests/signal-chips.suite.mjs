@@ -237,6 +237,13 @@ export async function run() {
     { ...RULES, confidence: { ...RULES.confidence, depth: DEPTH } }).tiles?.data;
   t("the data tile uses the five level scale", fiveTile?.of === 5 && fiveTile.bars === 5 && !/spanCuts|priceCuts/.test(JSON.stringify(fiveTile)));
 
+  // One answer for data on file: a confidence chip that is picked carries the same N of M as the Data tile.
+  const confRead = { id: "high-tcgcsv-8", sku: "tcgcsv-8", name: "Card", kind: "single", asOf: "2026-10-19", price: 20, changePct: 5, windowDays: 7, source: "TCGplayer market" };
+  const confCtx = { asOf: "2026-10-19", points: points(), daily: points(), counts: { prices: 60, recent: 17, since: "2024-03-14" } };
+  const confOut = readSignals(confRead, confCtx, { ...RULES, max: 9, confidence: { ...RULES.confidence, depth: DEPTH } });
+  const confChip = (confOut.signals || []).find((c) => c.kind === "confidence");
+  t("the confidence chip says the same N of M as the Data tile", confChip && confOut.tiles?.data && confChip.bars === confOut.tiles.data.bars && confChip.of === confOut.tiles.data.of && confChip.of === 5 && confChip.label === `Data on file: ${confChip.bars} of 5 bars`);
+
   // Price tile: a short window only, never an all time change.
   const slumpRead = { id: "slump-tcgcsv-5", sku: "tcgcsv-5", name: "Rayquaza ex", kind: "single", asOf: "2026-10-19", price: 272.9, changePct: 70.1, windowDays: 944, source: "TCGplayer market" };
   const week = [["2026-10-12", 300], ["2026-10-13", 298], ["2026-10-14", 295], ["2026-10-15", 290], ["2026-10-16", 285], ["2026-10-17", 280], ["2026-10-18", 276], ["2026-10-19", 272.9]];
