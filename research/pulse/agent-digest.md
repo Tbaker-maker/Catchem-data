@@ -1,15 +1,15 @@
-# What the machines noticed — 2026-12-02
+# What the machines noticed — 2026-12-03
 
-The overnight shift's notes. Short on purpose.
+Nothing here needs you this morning unless something is marked NEEDS A HUMAN.
 
 ## Our own claims
-Not much of a verdict today. Most of our claims need more time before they can be judged, and pretending otherwise would be the actual failure.
+Mostly "we cannot tell yet" today — half these tests need weeks of history we simply do not have. Saying so beats guessing.
 2 survived their own kill conditions, 7 could not be judged yet with the tape we hold.
 
 ## Our own numbers
-We put something in front of readers and can no longer price it. That is the kind of thing worth noticing before somebody asks.
+A product we featured has gone quiet on us. Either it stopped trading or we broke its query, and we should know which.
 
-46 product(s) we featured and can no longer price:
+47 product(s) we featured and can no longer price:
 - Umbreon VMAX (featured 2026-08-20)
 - Umbreon VMAX (featured 2026-08-21)
 - Charizard ex (featured 2026-08-22)
@@ -54,7 +54,7 @@ Gaps in what we watch:
 
 ## Who needs to do what
 **NEEDS A HUMAN — Tyler (3):**
-- **[ACT NOW 76]** Shining Legends Elite Trainer Box moved 11.2% — about 40.1× its own typical daily swing. — *worth a look — the market did something unusual, which is where stories start*
+- **[ACT NOW 76]** Shrouded Fable Booster Bundle moved -9.0% — about 6.4× its own typical daily swing. — *worth a look — the market did something unusual, which is where stories start*
 - **[QUEUE 58]** The knowledge base is only used for one fact a day. — *The same sourced facts could power a "why is this card like this" explainer on every product page — set context, print quirks, what makes it odd. It compounds with every fact added.*
 - **[WATCH 40]** pricing 50 more cards would unlock 17 artist cohorts — *an expansion decision, not a machine's call*
 
@@ -76,17 +76,17 @@ Gaps in what we watch:
 - **product** — Shrouded Fable Booster Bundle moved -9.0% — about 6.4× its own typical daily swing. *Measured against its own 46 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
 
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 120 listings counted."
-- **YouTube** — Chaos Rising Booster Bundle — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 120 listings counted."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 130 listings counted."
+- **YouTube** — Lost Origin Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 130 listings counted."
 - **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 99.6."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
 
 ## Something is slipping
+- **unsaved** — 1 hand-written file(s) changed and not committed. *Generated artifacts churn constantly and that is fine. Hand-written work sitting uncommitted is a session's thinking one crash away from gone.*
 - **stale commitment** — PENDING-AUTO-RECOVERY.md has sat untouched for 102 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
 - **stale commitment** — PENDING-BACKUP.md has sat untouched for 103 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
 - **stale commitment** — PENDING-BLIND-BOX.md has sat untouched for 102 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BLIND-PACKS.md has sat untouched for 102 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
 
 ## Legal standing
 Nothing has tripped. Highest live risk: **Effort-based consideration in the berry system, combined with the first live draw.** — It is the only item that is both imminent and genuinely uncertain. The IP question is larger but not triggered until revenue; registration and tax thresholds are comfortably clear at current prize values.
@@ -95,10 +95,10 @@ Nothing has tripped. Highest live risk: **Effort-based consideration in the berr
 *Legal INFORMATION, not legal advice. No lawyer has reviewed this. Sweepstakes law varies by state and changes; nothing here is a compliance opinion anyone can rely on. Its job is to make the conversation with counsel shorter and better, and to stop us doing something obviously wrong in the meantime.*
 
 ## Numbers that do not make sense for what they are
-52 value(s) are structurally fine and absurd in context.
-- **"sleeved"** killed 387 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
-- Scarlet & Violet Booster Pack: 93% rejection rate (10/150) — *largest bucket: set = 62. A single over-broad term can eat a market.*
-- 151 Booster Pack: 78% rejection rate (33/150) — *largest bucket: type = 51. A single over-broad term can eat a market.*
+50 value(s) are structurally fine and absurd in context.
+- **"sleeved"** killed 382 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
+- Scarlet & Violet Booster Pack: 92% rejection rate (12/150) — *largest bucket: set = 66. A single over-broad term can eat a market.*
+- 151 Booster Pack: 81% rejection rate (29/150) — *largest bucket: type = 53. A single over-broad term can eat a market.*
 
 ## What the agents should be asking themselves
 - **domain-plausibility** — Would you catch this today? If yes, what specifically would fire. If no, what would you need?

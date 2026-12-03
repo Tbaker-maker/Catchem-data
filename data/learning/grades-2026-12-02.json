@@ -1,11 +1,11 @@
 {
   "date": "2026-12-02",
-  "failCount": 0,
+  "failCount": 1,
   "grades": [
     {
       "job": "nightly price/feed",
-      "grade": "pass",
-      "sentence": "research/assets/public/reads.json asOf 2026-12-02 equals data/catalog/tcgcsv-latest.json asOf 2026-12-02."
+      "grade": "fail",
+      "sentence": "research/assets/public/reads.json asOf 2026-12-02 does not equal data/catalog/tcgcsv-latest.json asOf 2026-12-03."
     },
     {
       "job": "half-price",
@@ -30,7 +30,7 @@
     {
       "job": "news",
       "grade": "pass",
-      "sentence": "research/digests/news.json is on main and all 166 items have a source URL."
+      "sentence": "research/digests/news.json is on main and all 184 items have a source URL."
     },
     {
       "job": "weekly letter",

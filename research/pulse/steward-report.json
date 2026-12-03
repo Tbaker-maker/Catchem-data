@@ -1,8 +1,15 @@
 {
- "generatedAt": "2026-12-02T13:33:26.772Z",
+ "generatedAt": "2026-12-03T06:55:20.917Z",
  "role": "Keeps the work organised, saved and on track. Silent unless something is genuinely slipping — a day with nothing to say is a day it did its job.",
- "speaking": 27,
+ "speaking": 28,
  "speak": [
+  {
+   "kind": "unsaved",
+   "what": "1 hand-written file(s) changed and not committed.",
+   "why": "Generated artifacts churn constantly and that is fine. Hand-written work sitting uncommitted is a session's thinking one crash away from gone.",
+   "owner": "chat",
+   "confidence": "OBSERVED"
+  },
   {
    "kind": "stale commitment",
    "what": "PENDING-AUTO-RECOVERY.md has sat untouched for 102 days.",
@@ -180,7 +187,7 @@
   },
   {
    "kind": "drift",
-   "what": "110 script(s) are not referenced anywhere: append-learning-log.mjs, append-shelf.mjs, audit-repo-bots.mjs, backfill-artists.mjs.",
+   "what": "111 script(s) are not referenced anywhere: append-learning-log.mjs, append-shelf.mjs, audit-repo-bots.mjs, backfill-artists.mjs.",
    "why": "A script nothing calls is either dead or was wired up and quietly unwired. Both are worth knowing, and neither announces itself.",
    "owner": "chat",
    "confidence": "OBSERVED"
@@ -194,7 +201,6 @@
   }
  ],
  "quiet": [
-  "everything hand-written is committed",
-  "54 commits / 37 written records in the last few days"
+  "66 commits / 37 written records in the last few days"
  ]
 }
