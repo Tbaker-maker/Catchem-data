@@ -60,13 +60,22 @@ jobs:
     # A cancelled or skipped data workflow did not leave a new tip to test.
     # A skipped overlap job means this is a pull request or a push, so test.
     # skip true means a price or listing write is still running, so do not test.
-    if: ${{ always() && (needs.overlap.result == 'skipped' || needs.overlap.result == 'success') && needs.overlap.outputs.skip != 'true' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.head_branch == 'main')) }}
+    # A failed overlap job still starts this job so the failure is shown here (first step).
+    # !cancelled() keeps a run that concurrency cancelled from starting the suite.
+    if: ${{ !cancelled() && (needs.overlap.result == 'skipped' || needs.overlap.result == 'success' || needs.overlap.result == 'failure') && needs.overlap.outputs.skip != 'true' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.head_branch == 'main')) }}
     runs-on: ubuntu-latest
     # One suite run took about 19 minutes on PR #501 (run 43129428719: 00:45 to
     # 01:04 UTC, base run 01:04 to 01:22). A red PR runs it a second time on the
     # base commit (below), so allow two runs plus setup with room to spare.
     timeout-minutes: 60
     steps:
+      - name: Overlap check failed
+        # The overlap job could not decide. The suite did not run. Say so in red
+        # here. The error text names no data file, so heal has nothing to restore.
+        if: needs.overlap.result == 'failure'
+        run: |
+          echo "::error title=Overlap check failed::The overlap job failed, so it could not tell whether a price or listing write is still running. The suite did not run. Re-run this workflow."
+          exit 1
       - uses: actions/checkout@v4
         if: github.event_name != 'workflow_run'
         with:
