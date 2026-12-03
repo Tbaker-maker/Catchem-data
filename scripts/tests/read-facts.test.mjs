@@ -20,6 +20,10 @@ t("a 7 day window is not an 8 day span", changeOver([["2026-10-22", 10], ["2026-
 t("one night is not a 7 day move", changeOver([["2026-10-23", 10], ["2026-10-29", 10], ["2026-10-30", 12]], 7, "2026-10-30") === null);
 const hl = highLow(hist, "2026-10-14");
 t("high, low, days since high, % from high", hl.high.date === "2026-07-15" && hl.low.price === 10 && hl.daysSinceHigh === 91 && hl.fromHighPct === -50);
+{
+  const carried = highLow([["2026-12-01", 100], ["2026-12-02", 3010.39], ["2026-12-03", 3010.39]], "2026-12-03");
+  t("a series ending on a repeated price reports the first of those dates", carried.high.date === "2026-12-02" && carried.high.price === 3010.39 && carried.daysSinceHigh === 0 && carried.now.date === "2026-12-03");
+}
 t("band needs 5 items", band([{ pct: 1, from: "a", to: "b" }]) === null && band([1, 2, -3, 4, 5].map((p) => ({ pct: p, from: "2026-09-14", to: "2026-10-14" }))).median === 2);
 t("listings change from the oldest count within 7 days", JSON.stringify(listingsFact({ "2026-10-05": 9, "2026-10-08": 20, "2026-10-14": 15 })) === JSON.stringify({ n: 15, date: "2026-10-14", prev: 20, prevDate: "2026-10-08", pct: -25, span: 6 }));
 t("pattern without a base rate never shows", matchPattern([{ id: "x", keys: ["set_age=under_1y"], testRate: 0.3, testN: 50, horizon: 7 }], ["set_age=under_1y"]) === null);
