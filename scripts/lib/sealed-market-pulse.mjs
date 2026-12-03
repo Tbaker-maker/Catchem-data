@@ -330,6 +330,22 @@ export function changesFor(ends, months, flatAbsPct) {
     const cur = ends.get(month) || null;
     const prevMonth = i === 0 ? addMonths(month, -1) : months[i - 1];
     const prev = ends.get(prevMonth) || null;
+    // The daily file reprints the last TCGplayer market every day. A later
+    // month with that same price is not a new price, so it is not 0%.
+    if (cur && prev && Number(cur.price) === Number(prev.price)) {
+      return {
+        month,
+        pct: null,
+        direction: null,
+        price: prev.price,
+        priceDate: prev.date,
+        priceSource: prev.source || null,
+        prevPrice: prev.price,
+        prevDate: prev.date,
+        missing: "no new price",
+        carried: true,
+      };
+    }
     const pct = cur && prev ? pctChange(prev.price, cur.price) : null;
     let missing = null;
     if (pct == null) missing = !cur ? "no price" : "no prior month";
