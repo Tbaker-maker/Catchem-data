@@ -3,6 +3,7 @@
 import { banGuard } from "./copy-rules.mjs";
 import { nameWithTags } from "./card-face.mjs";
 import { illustratorCredit } from "./illustrator-credit.mjs";
+import { applyStableStart, loadJumpSync, thinJumpDates } from "./price-jump.mjs";
 
 // Shared advice-phrase rules (rules/advice-phrases.json). FILLER_BAN below is a style rule.
 export const BANNED = banGuard("public bundle");
@@ -1183,12 +1184,17 @@ export function samePrintingPoints(points, dailyDays) {
 }
 
 // Spikes are left off the chart. They are not redrawn at a capped price.
-export function chartSeries(points) {
+export function chartSeries(points, jumpCfg) {
+  const cfg = jumpCfg === undefined ? loadJumpSync() : jumpCfg;
+  if (cfg && cfg.closed) return [];
   const pts = seriesOf(points);
-  const spikes = spikeDates(pts);
-  if (!spikes.size) return pts;
-  const kept = pts.filter((p) => !spikes.has(p[0]));
-  return kept.length ? kept : pts;
+  const jumps = cfg ? thinJumpDates(pts, cfg) : new Set();
+  const base = jumps.size ? pts.filter((p) => !jumps.has(p[0])) : pts;
+  if (!base.length) return [];
+  const spikes = spikeDates(base);
+  if (!spikes.size) return base;
+  const kept = base.filter((p) => !spikes.has(p[0]));
+  return kept.length ? kept : base;
 }
 
 export function clampSpikes(points) {
@@ -1232,10 +1238,15 @@ export function dropTiledCycles(points) {
   return pts.filter((_, i) => !drop.has(i));
 }
 
-export function claimSeries(points) {
+export function claimSeries(points, jumpCfg) {
+  const cfg = jumpCfg === undefined ? loadJumpSync() : jumpCfg;
+  if (cfg && cfg.closed) return [];
   const pts = dropTiledCycles(points);
-  const spikes = spikeDates(pts);
-  const kept = pts.filter((p) => !spikes.has(p[0]));
+  const jumps = cfg ? thinJumpDates(pts, cfg) : new Set();
+  const base = jumps.size ? pts.filter((p) => !jumps.has(p[0])) : pts;
+  const spikes = spikeDates(base);
+  const kept = base.filter((p) => !spikes.has(p[0]));
+  if (jumps.size) return kept.length ? kept : base;
   return kept.length >= 2 ? kept : pts;
 }
 
@@ -1600,7 +1611,15 @@ export function highValueSpike(pts, from, to, { name = "" } = {}) {
 }
 
 export function feedWindow(points, days, opts = {}) {
-  const pts = (points || []).filter((p) => Array.isArray(p) && /^\d{4}-\d{2}-\d{2}$/.test(String(p[0])) && Number(p[1]) > 0);
+  const cfg = opts && Object.prototype.hasOwnProperty.call(opts, "jumpCfg") ? opts.jumpCfg : loadJumpSync();
+  if (cfg && cfg.closed) return null;
+  let pts = (points || []).filter((p) => Array.isArray(p) && /^\d{4}-\d{2}-\d{2}$/.test(String(p[0])) && Number(p[1]) > 0);
+  if (cfg && pts.length && thinJumpDates(pts, cfg).has(String(pts[pts.length - 1][0]).slice(0, 10))) return null;
+  if (cfg && pts.length) {
+    const stable = applyStableStart(pts, cfg);
+    if (stable.length < 2) return null;
+    if (stable[0][0] !== pts[0][0]) pts = stable;
+  }
   // The window is the gate: the day N back, or the nearest earlier file within
   // 2 days when that file is missing, plus confirming steps.
   if (pts.length < 3 || (days !== 7 && days !== 30 && days !== 90)) return null;

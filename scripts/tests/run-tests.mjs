@@ -63,7 +63,7 @@ const t = (name, cond, detail = "") => {
 console.log("── reads subprocess ──");
 {
   const { spawnSync } = await import("node:child_process");
-  for (const f of ["read-facts", "item-reads", "read-thin-data", "reads-guard", "read-synthesis"]) {
+  for (const f of ["read-facts", "item-reads", "read-thin-data", "price-jump", "reads-guard", "read-synthesis"]) {
     const r = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), `${f}.test.mjs`)], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
     const out = `${r.stdout || ""}${r.stderr || ""}`;
     for (const line of out.split("\n")) if (/FAIL|✗/.test(line)) console.error(`    ${line.trim()}`);

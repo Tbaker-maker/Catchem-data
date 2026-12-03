@@ -41,6 +41,7 @@ import { dropHeldReads, loadHeldIds, unstickFamilies } from "./price-hold-skip.m
 import { loadReadStability } from "./read-stability.mjs";
 import { spaceFamilies } from "./reads-guard.mjs";
 import { applyPriceDayCaution, dropThinReads, listingAnnotate, loadListingIndex, loadReadFlags, loadReadThinData, releaseEra, withoutFlaggedReads } from "./read-thin-data.mjs";
+import { loadJump } from "./price-jump.mjs";
 
 export const BOARD_TAG = "v3";
 export const PRICE_SHARE_MAX = 1 / 3;
@@ -805,6 +806,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
   const doc = await readJson(readsPath);
   if (!doc || !Array.isArray(doc.reads)) return { skipped: "no reads.json" };
   const priceDaysCfg = await loadReadThinData(root);
+  await loadJump(root);
   const base = doc.reads.filter(isPriceRead).filter((r) => r.board !== "hist").filter(keepPriceRead).map(polishPriceRead).map((row) => applyPriceDayCaution(row, priceDaysCfg));
   const end = await priceBoardDay(root, doc.asOf);
   if (!end) return { skipped: "no price day" };

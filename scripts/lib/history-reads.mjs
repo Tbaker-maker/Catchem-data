@@ -15,6 +15,7 @@ import { monthDay } from "./takes.mjs";
 import { cardTitle, tcgAmount } from "./card-face.mjs";
 import { illustratorCredit } from "./illustrator-credit.mjs";
 import { loadHeldIds } from "./price-hold-skip.mjs";
+import { applyStableStart, loadJumpSync, thinJumpDates } from "./price-jump.mjs";
 
 export const HIST_TAG = "hist";
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -149,8 +150,11 @@ export function stampHistReceipt(read) {
 
 // 52-week high / highest since / highest on file. Low mirrors it.
 export function extremeRead(c, asOf, dir) {
+  const cfg = loadJumpSync();
+  if (cfg && cfg.closed) return null;
   const pts = c.pts;
   const last = pts[pts.length - 1];
+  if (cfg && last && thinJumpDates(pts, cfg).has(last[0])) return null;
   const prior = pts.slice(0, -1);
   if (!prior.length || dayNum(asOf) - dayNum(pts[0][0]) < 365) return null;
   const beats = (x) => (dir > 0 ? x >= last[1] : x <= last[1]);
@@ -183,12 +187,24 @@ export function extremeRead(c, asOf, dir) {
 }
 
 export function windowRead(c, asOf, { days, minPct, minUsd, maxPct = Infinity, kind }) {
+  const cfg = loadJumpSync();
+  if (cfg && cfg.closed) return null;
   const last = c.pts[c.pts.length - 1];
   if (!last || last[0] !== asOf) return null;
+  if (cfg && thinJumpDates(c.pts, cfg).has(last[0])) return null;
   const target = addDays(asOf, -days);
-  const p = c.pts.find((row) => row[0] === target);
+  let p = c.pts.find((row) => row[0] === target);
   if (!p || p[0] === last[0]) return null;
   if (dayNum(asOf) - dayNum(p[0]) !== days) return null;
+  if (cfg) {
+    const slice = c.pts.filter((row) => row[0] >= p[0] && row[0] <= last[0]);
+    const stable = applyStableStart(slice, cfg);
+    if (stable.length < 2) return null;
+    if (stable[0][0] !== p[0]) {
+      if (kind === "year") return null;
+      p = stable[0];
+    }
+  }
   if (days === 7 && oneNightMove(c.pts, p[0], last[0])) return null;
   const ch = pctOf(p[1], last[1]);
   if (Math.abs(ch) < minPct || Math.abs(ch) > maxPct || Math.abs(last[1] - p[1]) < minUsd) return null;
