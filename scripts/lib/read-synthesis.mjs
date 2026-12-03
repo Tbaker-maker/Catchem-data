@@ -687,6 +687,26 @@ export function leadWindowPrices(lead) {
   return from > 0 && to > 0 ? { fromPrice: from, toPrice: to } : null;
 }
 
+// The table and the headline share this window. A rewrite the shape gate puts back
+// still needs the prices, or the page prints a dash under a sentence that names them.
+export function attachWindowPrices(read, lead) {
+  const win = leadWindowPrices(lead);
+  if (!win || !read) return read;
+  const ends = leadEnds(lead);
+  if (ends) {
+    const start = String(read.startDate || "").slice(0, 10);
+    const end = String(read.endDate || "").slice(0, 10);
+    if (start && start !== ends.startDate) return read;
+    if (end && end !== ends.endDate) return read;
+  }
+  const pct = changePctFromPrices(win.fromPrice, win.toPrice);
+  const next = { ...read };
+  if (!(Number(next.fromPrice) > 0)) next.fromPrice = win.fromPrice;
+  if (!(Number(next.toPrice) > 0)) next.toPrice = win.toPrice;
+  if (next.changePct == null || next.changePct === "" || !Number.isFinite(Number(next.changePct))) next.changePct = pct;
+  return next;
+}
+
 function whyFromLead(lead) {
   const pair = leadPricePair(lead);
   if (!pair) return null;
@@ -914,9 +934,9 @@ export function synthesizeReads(reads, ctx, cfg) {
       next.whyItMatters = whyLead;
     }
     const spoken = speakRead(next);
-    const final = keepContract(spoken, r);
-    if (final === r) { report.rewritten -= 1; report.kept += 1; report.keptForShape += 1; }
-    return final;
+    const kept = keepContract(spoken, r);
+    if (kept === r) { report.rewritten -= 1; report.kept += 1; report.keptForShape += 1; }
+    return attachWindowPrices(kept, lead);
   });
   return { reads: out, report };
 }
