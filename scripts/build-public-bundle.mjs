@@ -27,6 +27,7 @@ import { isVintageRelease, productPriceState } from "./lib/price-trust.mjs";
 import { QUARANTINE_REASON, quarantineEntry, resolveSetLogo, shouldQuarantine } from "./lib/set-quarantine.mjs";
 import { etbPacks } from "./lib/rip-roi.mjs";
 import { bundleKeepsFeed } from "./lib/feed-owner.mjs";
+import { writePromoFile } from "./build-promos.mjs";
 import { loadJump } from "./lib/price-jump.mjs";
 
 assertFolds();
@@ -1116,3 +1117,5 @@ if (mismatches.length) {
   console.error(mismatches.slice(0, 12).join("\n"));
   console.error(`price or image mismatch (${mismatches.length}) before the feed rebuild`);
 }
+const promoDoc = await writePromoFile(ROOT);
+console.log(`promos: ${promoDoc.count} priced, as of ${promoDoc.asOf}`);
