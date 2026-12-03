@@ -676,6 +676,17 @@ function leadPricePair(lead) {
   return null;
 }
 
+// Start and end price of the lead window, only when the pair is the same window leadEnds() dates.
+export function leadWindowPrices(lead) {
+  const n = lead?.nums;
+  if (!n || typeof n !== "object") return null;
+  const c = n.lead || n.own || n.s;
+  if (!(Array.isArray(c?.from) && Array.isArray(c?.to))) return null;
+  const from = Number(c.from[1]);
+  const to = Number(c.to[1]);
+  return from > 0 && to > 0 ? { fromPrice: from, toPrice: to } : null;
+}
+
 function whyFromLead(lead) {
   const pair = leadPricePair(lead);
   if (!pair) return null;
@@ -874,6 +885,9 @@ export function synthesizeReads(reads, ctx, cfg) {
       if (ends && windowDays) {
         next.startDate = ends.startDate;
         next.endDate = ends.endDate;
+        // A labelled start price row on the page needs the number as a field, not only inside the headline.
+        const win = leadWindowPrices(lead);
+        if (win) { next.fromPrice = win.fromPrice; next.toPrice = win.toPrice; }
         // The hist gate keeps a rewrite only when source names startDate.
         // A new lead window has to say that date, or the old headline stays.
         if (typeof next.source === "string" && next.source.includes("TCGplayer market")) {

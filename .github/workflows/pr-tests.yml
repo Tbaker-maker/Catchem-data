@@ -64,10 +64,12 @@ jobs:
     # !cancelled() keeps a run that concurrency cancelled from starting the suite.
     if: ${{ !cancelled() && (needs.overlap.result == 'skipped' || needs.overlap.result == 'success' || needs.overlap.result == 'failure') && needs.overlap.outputs.skip != 'true' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.head_branch == 'main')) }}
     runs-on: ubuntu-latest
-    # One suite run took about 19 minutes on PR #501 (run 43129428719: 00:45 to
-    # 01:04 UTC, base run 01:04 to 01:22). A red PR runs it a second time on the
-    # base commit (below), so allow two runs plus setup with room to spare.
-    timeout-minutes: 60
+    # Suites on 2026-12-02 and 2026-12-03 usually finished in 17 to 29 minutes,
+    # plus about 2 minutes for the report-only publish gate. One PR (#656, run
+    # 47031900909) took 56.9 minutes for the suite and then hit the 60 minute
+    # job cap during the gate. A red PR also runs the suite a second time on
+    # the base commit, so 60 minutes is tight. Allow two runs plus the gate.
+    timeout-minutes: 90
     steps:
       - name: Overlap check failed
         # The overlap job could not decide. The suite did not run. Say so in red

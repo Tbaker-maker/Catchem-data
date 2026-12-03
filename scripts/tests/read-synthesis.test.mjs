@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { findings, validSynth, loadContext, synthesizeReads, openingKey, isItemRead, capHeadline, HEADLINE_MAX, splitReceipts, SYNTH_FILE, compose, findingDir, retargetMarketSpan, weekSamples, itemOf, sameHomeSet, isFoldedSection, isAttachedSealed, setFacts } from "../lib/read-synthesis.mjs";
+import { leadWindowPrices, findings, validSynth, loadContext, synthesizeReads, openingKey, isItemRead, capHeadline, HEADLINE_MAX, splitReceipts, SYNTH_FILE, compose, findingDir, retargetMarketSpan, weekSamples, itemOf, sameHomeSet, isFoldedSection, isAttachedSealed, setFacts } from "../lib/read-synthesis.mjs";
 
 import { hasBannedWord } from "../lib/copy-rules.mjs";
 import { dayNum, addDays } from "../lib/history-reads.mjs";
@@ -65,6 +65,11 @@ t("missing limits do not load", validSynth({}) === null && validSynth({ ...CFG, 
   const row = findings(item, ctx, CFG).find((f) => f.tag === "set");
   t("a set line capitalizes the rotation month", row && row.short.includes("rotated April 10, 2026") && !/april/.test(row.short));
 }
+
+// A synthesized price read carries its start and end price as fields, so the page can label a start price row.
+t("the lead window start and end price become fields", (() => { const w = leadWindowPrices({ nums: { lead: { from: ["2025-12-04", 449.54], to: ["2026-12-02", 3010.39] } } }); return w && w.fromPrice === 449.54 && w.toPrice === 3010.39; })());
+t("a high and now pair is not a window, so no start price field", leadWindowPrices({ nums: { hi: ["2026-10-01", 80], now: ["2026-11-01", 20] } }) === null);
+t("a zero price is not a start price", leadWindowPrices({ nums: { lead: { from: ["2025-12-04", 0], to: ["2026-12-02", 3] } } }) === null);
 
 t("a short headline stays whole", capHeadline("Up 4% over 7 days.") === "Up 4% over 7 days.");
 const longLead = "Up 214% on the year: Lugia went from $9.85 on Oct 30, 2025 to $30.90 on Oct 29.";

@@ -1,7 +1,7 @@
 {
   "kind": "sealed",
-  "asOf": "2026-12-02",
-  "today": "2026-12-02",
+  "asOf": "2026-12-03",
+  "today": "2026-12-03",
   "source": "TCGplayer market",
   "sourceFile": "data/heat-history.json",
   "seriesStale": false,
@@ -27,15 +27,15 @@
   "universe": {
     "items": 151,
     "basket": 116,
-    "observedDays": 49,
+    "observedDays": 50,
     "withTwoPrices": 150,
     "extra": 4
   },
   "lines": {
-    "equal": 98.4,
-    "capped": 101.3,
+    "equal": 98.5,
+    "capped": 101.4,
     "median": 100.1,
-    "capAppliedDays": 48,
+    "capAppliedDays": 49,
     "capInfeasibleDays": 0
   },
   "points": [
@@ -525,6 +525,16 @@
       "matched": 113,
       "capApplied": true,
       "capInfeasible": false
+    },
+    {
+      "date": "2026-12-03",
+      "from": "2026-12-02",
+      "equal": 98.5,
+      "capped": 101.4,
+      "median": 100.1,
+      "matched": 90,
+      "capApplied": true,
+      "capInfeasible": false
     }
   ],
   "disagree": {
@@ -536,7 +546,7 @@
   "trustBand": {
     "method": "median line",
     "latest": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "p05": 99.6,
       "p95": 100.8,
       "draws": 1000
@@ -835,6 +845,12 @@
         "p05": 99.6,
         "p95": 100.8,
         "draws": 1000
+      },
+      {
+        "date": "2026-12-03",
+        "p05": 99.6,
+        "p95": 100.8,
+        "draws": 1000
       }
     ]
   },
@@ -907,11 +923,11 @@
       "n": 38,
       "start": "2026-09-25",
       "levels": {
-        "equal": 99.5,
+        "equal": 99.6,
         "capped": 101.3,
         "median": 100
       },
-      "matchedLast": 34,
+      "matchedLast": 29,
       "outsideHeadline": false
     },
     {
@@ -920,10 +936,10 @@
       "start": "2026-09-25",
       "levels": {
         "equal": 95.9,
-        "capped": 96.2,
+        "capped": 96.1,
         "median": 97.1
       },
-      "matchedLast": 18,
+      "matchedLast": 15,
       "outsideHeadline": false
     },
     {
@@ -931,9 +947,9 @@
       "n": 4,
       "start": "2026-09-25",
       "levels": {
-        "equal": 90.4,
-        "capped": 91.1,
-        "median": 91.4
+        "equal": 90.3,
+        "capped": 90.8,
+        "median": 91.3
       },
       "matchedLast": 3,
       "outsideHeadline": true
@@ -943,8 +959,8 @@
       "n": 32,
       "start": "2026-09-25",
       "levels": {
-        "equal": 99,
-        "capped": 99.6,
+        "equal": 99.2,
+        "capped": 99.7,
         "median": 100.3
       },
       "matchedLast": 30,
@@ -955,11 +971,11 @@
       "n": 34,
       "start": "2026-09-25",
       "levels": {
-        "equal": 98.2,
-        "capped": 96.7,
-        "median": 98
+        "equal": 98,
+        "capped": 96.6,
+        "median": 97.9
       },
-      "matchedLast": 30,
+      "matchedLast": 15,
       "outsideHeadline": false
     },
     {
@@ -967,9 +983,9 @@
       "n": 24,
       "start": "2026-09-25",
       "levels": {
-        "equal": 88.4,
-        "capped": 88.4,
-        "median": 88.4
+        "equal": 88.9,
+        "capped": 88.9,
+        "median": 88.9
       },
       "matchedLast": 1,
       "outsideHeadline": false
@@ -977,8 +993,8 @@
   ],
   "byRarity": [],
   "flagCounts": {
-    "stale": 5,
-    "gappy": 100,
+    "stale": 4,
+    "gappy": 101,
     "spiky": 0,
     "late": 35
   },
@@ -990,9 +1006,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0533
     },
     {
@@ -1002,19 +1018,19 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
-      "maxAbsReturn": 0.0156
+      "last": "2026-12-03",
+      "maxAbsReturn": 0.0177
     },
     {
       "id": "me1-bb",
       "name": "Mega Evolution Booster Bundle",
       "type": "bundle",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.033
     },
     {
@@ -1024,9 +1040,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.011
     },
     {
@@ -1036,9 +1052,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0266
     },
     {
@@ -1048,9 +1064,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 40,
+      "observations": 41,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0333
     },
     {
@@ -1060,9 +1076,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0672
     },
     {
@@ -1072,9 +1088,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0165
     },
     {
@@ -1084,9 +1100,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0577
     },
     {
@@ -1094,9 +1110,9 @@
       "name": "Phantasmal Flames Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.041
     },
     {
@@ -1107,9 +1123,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0344
     },
     {
@@ -1119,9 +1135,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.1878
     },
     {
@@ -1131,9 +1147,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.081
     },
     {
@@ -1141,9 +1157,9 @@
       "name": "Ascended Heroes Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.1447
     },
     {
@@ -1154,9 +1170,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0331
     },
     {
@@ -1166,9 +1182,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.1431
     },
     {
@@ -1178,9 +1194,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0261
     },
     {
@@ -1190,9 +1206,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0631
     },
     {
@@ -1200,9 +1216,9 @@
       "name": "Perfect Order Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0724
     },
     {
@@ -1213,9 +1229,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0491
     },
     {
@@ -1225,9 +1241,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.101
     },
     {
@@ -1237,9 +1253,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0551
     },
     {
@@ -1249,9 +1265,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0727
     },
     {
@@ -1274,9 +1290,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0323
     },
     {
@@ -1286,9 +1302,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.1125
     },
     {
@@ -1298,9 +1314,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0368
     },
     {
@@ -1310,9 +1326,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.1445
     },
     {
@@ -1335,9 +1351,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0318
     },
     {
@@ -1345,9 +1361,9 @@
       "name": "White Flare Booster Bundle",
       "type": "bundle",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0431
     },
     {
@@ -1355,9 +1371,9 @@
       "name": "White Flare Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.024
     },
     {
@@ -1368,9 +1384,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0157
     },
     {
@@ -1393,9 +1409,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 46,
+      "observations": 47,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0833
     },
     {
@@ -1403,9 +1419,9 @@
       "name": "Cosmic Eclipse Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0372
     },
     {
@@ -1415,9 +1431,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0253
     },
     {
@@ -1427,9 +1443,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 29,
+      "observations": 30,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0383
     },
     {
@@ -1437,9 +1453,9 @@
       "name": "Guardians Rising Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0197
     },
     {
@@ -1449,9 +1465,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 43,
+      "observations": 44,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0126
     },
     {
@@ -1459,9 +1475,9 @@
       "name": "Burning Shadows Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0301
     },
     {
@@ -1469,12 +1485,12 @@
       "name": "Shining Legends Elite Trainer Box",
       "type": "etb",
       "flags": [
-        "stale"
+        "gappy"
       ],
-      "observations": 38,
+      "observations": 39,
       "first": "2026-09-25",
-      "last": "2026-11-20",
-      "maxAbsReturn": 0.0168
+      "last": "2026-12-03",
+      "maxAbsReturn": 0.1121
     },
     {
       "id": "sm4-booster-box",
@@ -1493,9 +1509,9 @@
       "name": "Crimson Invasion Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0176
     },
     {
@@ -1503,9 +1519,9 @@
       "name": "Ultra Prism Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0331
     },
     {
@@ -1513,9 +1529,9 @@
       "name": "Forbidden Light Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0401
     },
     {
@@ -1525,9 +1541,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 29,
+      "observations": 30,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0468
     },
     {
@@ -1575,9 +1591,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 36,
+      "observations": 37,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0595
     },
     {
@@ -1585,9 +1601,9 @@
       "name": "Destined Rivals Booster Bundle",
       "type": "bundle",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.1207
     },
     {
@@ -1597,9 +1613,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0401
     },
     {
@@ -1609,9 +1625,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.045
     },
     {
@@ -1619,9 +1635,9 @@
       "name": "Destined Rivals Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0582
     },
     {
@@ -1632,9 +1648,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0161
     },
     {
@@ -1681,9 +1697,9 @@
       "flags": [
         "late"
       ],
-      "observations": 40,
+      "observations": 41,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0132
     },
     {
@@ -1693,9 +1709,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0198
     },
     {
@@ -1730,9 +1746,9 @@
       "flags": [
         "late"
       ],
-      "observations": 40,
+      "observations": 41,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0293
     },
     {
@@ -1754,9 +1770,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.042
     },
     {
@@ -1764,9 +1780,9 @@
       "name": "151 Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0338
     },
     {
@@ -1790,9 +1806,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0877
     },
     {
@@ -1802,9 +1818,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0089
     },
     {
@@ -1825,9 +1841,9 @@
       "name": "Paradox Rift Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0819
     },
     {
@@ -1849,9 +1865,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0571
     },
     {
@@ -1875,9 +1891,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0093
     },
     {
@@ -1885,9 +1901,9 @@
       "name": "Temporal Forces Booster Bundle",
       "type": "bundle",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0064
     },
     {
@@ -1897,9 +1913,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0271
     },
     {
@@ -1919,9 +1935,9 @@
       "name": "Twilight Masquerade Booster Bundle",
       "type": "bundle",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0136
     },
     {
@@ -1931,9 +1947,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0182
     },
     {
@@ -1943,9 +1959,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0292
     },
     {
@@ -1968,9 +1984,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0152
     },
     {
@@ -1992,9 +2008,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0169
     },
     {
@@ -2017,9 +2033,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0294
     },
     {
@@ -2027,9 +2043,9 @@
       "name": "Stellar Crown Booster Bundle",
       "type": "bundle",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0235
     },
     {
@@ -2039,9 +2055,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.019
     },
     {
@@ -2051,9 +2067,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0224
     },
     {
@@ -2076,9 +2092,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0389
     },
     {
@@ -2088,9 +2104,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0313
     },
     {
@@ -2100,9 +2116,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0421
     },
     {
@@ -2110,9 +2126,9 @@
       "name": "Surging Sparks Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0419
     },
     {
@@ -2123,9 +2139,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.041
     },
     {
@@ -2135,9 +2151,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0831
     },
     {
@@ -2147,9 +2163,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.2005
     },
     {
@@ -2157,9 +2173,9 @@
       "name": "Prismatic Evolutions Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0612
     },
     {
@@ -2169,9 +2185,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0291
     },
     {
@@ -2181,9 +2197,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0336
     },
     {
@@ -2191,9 +2207,9 @@
       "name": "Journey Together Booster Bundle",
       "type": "bundle",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0869
     },
     {
@@ -2203,9 +2219,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0473
     },
     {
@@ -2215,9 +2231,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0262
     },
     {
@@ -2225,9 +2241,9 @@
       "name": "Journey Together Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.11
     },
     {
@@ -2238,9 +2254,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0186
     },
     {
@@ -2274,9 +2290,9 @@
       "flags": [
         "late"
       ],
-      "observations": 40,
+      "observations": 41,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0112
     },
     {
@@ -2311,9 +2327,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0145
     },
     {
@@ -2321,9 +2337,9 @@
       "name": "Lost Origin Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0827
     },
     {
@@ -2333,9 +2349,9 @@
       "flags": [
         "late"
       ],
-      "observations": 40,
+      "observations": 41,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0156
     },
     {
@@ -2370,9 +2386,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0938
     },
     {
@@ -2394,9 +2410,9 @@
       "flags": [
         "late"
       ],
-      "observations": 40,
+      "observations": 41,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0109
     },
     {
@@ -2404,9 +2420,9 @@
       "name": "Crown Zenith Booster Bundle",
       "type": "bundle",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0119
     },
     {
@@ -2416,9 +2432,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0543
     },
     {
@@ -2441,9 +2457,9 @@
       "flags": [
         "late"
       ],
-      "observations": 40,
+      "observations": 41,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0181
     },
     {
@@ -2454,9 +2470,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.1304
     },
     {
@@ -2464,9 +2480,9 @@
       "name": "Rebel Clash Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0042
     },
     {
@@ -2474,9 +2490,9 @@
       "name": "Rebel Clash Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0078
     },
     {
@@ -2496,9 +2512,9 @@
       "name": "Darkness Ablaze Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0174
     },
     {
@@ -2506,9 +2522,9 @@
       "name": "Darkness Ablaze Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0166
     },
     {
@@ -2528,9 +2544,9 @@
       "name": "Champion's Path Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0124
     },
     {
@@ -2550,9 +2566,9 @@
       "name": "Vivid Voltage Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0084
     },
     {
@@ -2560,9 +2576,9 @@
       "name": "Vivid Voltage Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0194
     },
     {
@@ -2582,9 +2598,9 @@
       "name": "Shining Fates Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0519
     },
     {
@@ -2605,9 +2621,9 @@
       "name": "Battle Styles Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0174
     },
     {
@@ -2615,9 +2631,9 @@
       "name": "Battle Styles Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0603
     },
     {
@@ -2625,9 +2641,9 @@
       "name": "Chilling Reign Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0192
     },
     {
@@ -2635,9 +2651,9 @@
       "name": "Chilling Reign Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.051
     },
     {
@@ -2647,9 +2663,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0269
     },
     {
@@ -2657,9 +2673,9 @@
       "name": "Evolving Skies Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0198
     },
     {
@@ -2667,9 +2683,9 @@
       "name": "Fusion Strike Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0324
     },
     {
@@ -2679,9 +2695,9 @@
       "flags": [
         "gappy"
       ],
-      "observations": 48,
+      "observations": 49,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0121
     },
     {
@@ -2689,9 +2705,9 @@
       "name": "Fusion Strike Booster Pack",
       "type": "pack",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0765
     },
     {
@@ -2701,9 +2717,9 @@
       "flags": [
         "late"
       ],
-      "observations": 40,
+      "observations": 41,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0074
     },
     {
@@ -2737,9 +2753,9 @@
       "flags": [
         "late"
       ],
-      "observations": 40,
+      "observations": 41,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.012
     },
     {
@@ -2747,9 +2763,9 @@
       "name": "Evolutions Booster Box",
       "type": "booster-box",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0399
     },
     {
@@ -2760,9 +2776,9 @@
         "late",
         "gappy"
       ],
-      "observations": 39,
+      "observations": 40,
       "first": "2026-10-10",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0229
     },
     {
@@ -2770,9 +2786,9 @@
       "name": "Black Bolt Booster Bundle",
       "type": "bundle",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.0392
     },
     {
@@ -2780,9 +2796,9 @@
       "name": "Black Bolt Elite Trainer Box",
       "type": "etb",
       "flags": [],
-      "observations": 49,
+      "observations": 50,
       "first": "2026-09-25",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "maxAbsReturn": 0.032
     }
   ],
@@ -2798,7 +2814,7 @@
         "gappy"
       ],
       "reasons": [
-        "No fresh price within 2 days of 2026-12-02. Last observation 2026-10-23.",
+        "No fresh price within 2 days of 2026-12-03. Last observation 2026-10-23.",
         "Missing at least one observed day between its first and last price.",
         "First price is more than 3 days after the series starts.",
         "Not in the current quarter basket, so it does not move this line."
@@ -2816,7 +2832,7 @@
         "late"
       ],
       "reasons": [
-        "No fresh price within 2 days of 2026-12-02. Last observation 2026-10-13.",
+        "No fresh price within 2 days of 2026-12-03. Last observation 2026-10-13.",
         "First price is more than 3 days after the series starts.",
         "Not in the current quarter basket, so it does not move this line."
       ],
@@ -2833,7 +2849,7 @@
         "late"
       ],
       "reasons": [
-        "No fresh price within 2 days of 2026-12-02. Last observation 2026-11-28.",
+        "No fresh price within 2 days of 2026-12-03. Last observation 2026-11-28.",
         "First price is more than 3 days after the series starts.",
         "Not in the current quarter basket, so it does not move this line."
       ],
@@ -2849,7 +2865,7 @@
         "stale"
       ],
       "reasons": [
-        "No fresh price within 2 days of 2026-12-02. Last observation 2026-10-03.",
+        "No fresh price within 2 days of 2026-12-03. Last observation 2026-10-03.",
         "Leaving it out moves the median index by 0.1 points."
       ],
       "influence": 0.1,
@@ -2959,20 +2975,6 @@
     },
     {
       "rank": 11,
-      "id": "sm35-etb",
-      "name": "Shining Legends Elite Trainer Box",
-      "type": "etb",
-      "flags": [
-        "stale"
-      ],
-      "reasons": [
-        "No fresh price within 2 days of 2026-12-02. Last observation 2026-11-20."
-      ],
-      "influence": 0,
-      "recommendation": "Review only. This product was not removed."
-    },
-    {
-      "rank": 12,
       "id": "sv1-booster-box",
       "name": "Scarlet & Violet Base Booster Box",
       "type": "booster-box",
@@ -2989,7 +2991,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 13,
+      "rank": 12,
       "id": "sv10-pc-etb",
       "name": "Destined Rivals Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3006,7 +3008,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 14,
+      "rank": 13,
       "id": "sv2-bundle",
       "name": "Paldea Evolved Booster Bundle",
       "type": "bundle",
@@ -3023,7 +3025,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 15,
+      "rank": 14,
       "id": "sv3-bundle",
       "name": "Obsidian Flames Booster Bundle",
       "type": "bundle",
@@ -3040,7 +3042,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 16,
+      "rank": 15,
       "id": "sv4-bundle",
       "name": "Paradox Rift Booster Bundle",
       "type": "bundle",
@@ -3057,7 +3059,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 17,
+      "rank": 16,
       "id": "sv4pt5-pack",
       "name": "Paldean Fates Booster Pack",
       "type": "pack",
@@ -3074,7 +3076,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 18,
+      "rank": 17,
       "id": "sv4pt5-pc-etb",
       "name": "Paldean Fates Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3091,7 +3093,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 19,
+      "rank": 18,
       "id": "sv6-pc-etb",
       "name": "Twilight Masquerade Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3108,7 +3110,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 20,
+      "rank": 19,
       "id": "sv6pt5-pc-etb",
       "name": "Shrouded Fable Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3125,7 +3127,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 21,
+      "rank": 20,
       "id": "sv7-pc-etb",
       "name": "Stellar Crown Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3142,7 +3144,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 22,
+      "rank": 21,
       "id": "sv8-pc-etb",
       "name": "Surging Sparks Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3159,7 +3161,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 23,
+      "rank": 22,
       "id": "sv9-pc-etb",
       "name": "Journey Together Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3176,7 +3178,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 24,
+      "rank": 23,
       "id": "swsh11-bundle",
       "name": "Lost Origin Booster Bundle",
       "type": "bundle",
@@ -3193,10 +3195,27 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 25,
+      "rank": 24,
       "id": "swsh12-bundle",
       "name": "Silver Tempest Booster Bundle",
       "type": "bundle",
+      "flags": [
+        "late",
+        "gappy"
+      ],
+      "reasons": [
+        "Missing at least one observed day between its first and last price.",
+        "First price is more than 3 days after the series starts.",
+        "Not in the current quarter basket, so it does not move this line."
+      ],
+      "influence": null,
+      "recommendation": "Review only. This product was not removed."
+    },
+    {
+      "rank": 25,
+      "id": "swsh12pt5-pack",
+      "name": "Crown Zenith Booster Pack",
+      "type": "pack",
       "flags": [
         "late",
         "gappy"

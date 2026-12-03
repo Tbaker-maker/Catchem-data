@@ -1,4 +1,4 @@
-# Script research scan — 2026-12-02
+# Script research scan — 2026-12-03
 
 Leads from files the nightly already fetched. No web search, no AI. Verify before publishing.
 
@@ -13,6 +13,7 @@ Leads from files the nightly already fetched. No web search, no AI. Verify befor
 - 2026-12-04 30th Celebration: Binder Collection — possible move: 2026-09-16 (Serebii), 2026-09-16 (TCGCSV group) (https://www.serebii.net/card/30thcelebration ; https://tcgcsv.com/tcgplayer/3/groups)
 - 2026-12-04 Unova Heavy Hitters Premium Collection — no second source in tonight's files
 - 2026-12-04 Mega Forces Tins (Mega Dragonite ex / Mega Darkrai ex / Mega Zeraora ex) — retailer Dec 4 date — no second source in tonight's files
+- 2026-12-11 Mega Greninja ex League Battle Deck — no second source in tonight's files
 - 2027-01-15 Pokémon TCG Valentine's Box — no second source in tonight's files
 
 ## Left for the weekly AI review

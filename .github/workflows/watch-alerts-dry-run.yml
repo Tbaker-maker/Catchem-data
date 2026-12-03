@@ -1,0 +1,55 @@
+# Watch alerts dry run. Runs after a successful "Update sealed prices" run.
+# Reads committed files only. No email, no Discord, no network call, no secret, no push.
+# WATCH_ALERTS stays off. Both steps are continue-on-error, so a failure here never
+# touches the nightly (this is a separate workflow and runs after it has finished).
+# Logs in this repo are public, so the summary prints counts only. The full ledger
+# (ledger.json, ledger.csv, summary.md) is built in catchem-data-private by its own job
+# from this repo's public history. Rule: docs/tools/WATCH-ALERTS-RULE.md.
+name: Watch alerts dry run
+on:
+  workflow_run:
+    workflows: ["Update sealed prices"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: watch-alerts-dry-run
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WATCH_ALERTS: "0"
+    steps:
+      # The triggering run's head SHA is from when it started, not the data it pushed.
+      # Always read current main.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Dry run (nothing is sent)
+        continue-on-error: true
+        run: node scripts/watch-alerts-dry-run.mjs
+      - name: Ledger rebuild in the runner (counts only in the log)
+        continue-on-error: true
+        run: |
+          node scripts/watch-alerts-ledger.mjs --out out/watch-alerts-ledger | tee /tmp/ledger-line.txt
+          {
+            echo "### Watch alerts dry run"
+            echo ""
+            echo "No sends. WATCH_ALERTS off. Counts only."
+            echo ""
+            echo '```'
+            cat /tmp/ledger-line.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

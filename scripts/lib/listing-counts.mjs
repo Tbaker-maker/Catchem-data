@@ -25,7 +25,9 @@ const SEALED_EXCLUDE = [/\bcase\b/i, /\bopened\b/i, /\bempty\b/i, /\bno cards\b/
 export const QUERY_NEGATIVES = { single: "-lot -psa -cgc -bgs -graded -proxy", sealed: "-lot -case -opened -empty" };
 
 export function keepTitle(kind, title = "", item = null) {
-  const rules = [...COMMON_EXCLUDE, ...(kind === "sealed" ? SEALED_EXCLUDE : SINGLE_EXCLUDE)];
+  // A product that is itself a case ("Knock Out Collection Case") must not lose its own listings to the case filter.
+  const ownCase = kind === "sealed" && /\bcase\b/i.test(String(item?.name || item?.title || ""));
+  const rules = [...COMMON_EXCLUDE, ...(kind === "sealed" ? SEALED_EXCLUDE.filter((r) => !(ownCase && r.source === "\\bcase\\b")) : SINGLE_EXCLUDE)];
   if (rules.some((r) => r.test(title))) return false;
   if (item && !costcoListingOk({ ...item, kind: item.kind || kind }, title)) return false;
   return true;
@@ -33,7 +35,12 @@ export function keepTitle(kind, title = "", item = null) {
 
 export function buildQuery(item) {
   const clean = (s) => String(s || "").replace(/[()[\]{}"]/g, " ").replace(/\s+/g, " ").trim();
-  if (item.kind === "sealed") return `pokemon ${clean(item.searchQuery || item.name)} ${QUERY_NEGATIVES.sealed}`.trim();
+  if (item.kind === "sealed") {
+    const q = clean(item.searchQuery || item.name);
+    // "-case" would cancel the product's own name when the product is a case.
+    const negatives = /\bcase\b/i.test(q) ? QUERY_NEGATIVES.sealed.replace(" -case", "") : QUERY_NEGATIVES.sealed;
+    return `pokemon ${q} ${negatives}`.trim();
+  }
   const base = clean(String(item.name || "").split(" - ")[0]);
   const num = clean(item.number).replace(/^0+(?=\d)/, "");
   return `pokemon ${base} ${num} ${QUERY_NEGATIVES.single}`.replace(/\s+/g, " ").trim();
