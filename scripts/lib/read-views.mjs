@@ -4,7 +4,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { releaseEra } from "./read-thin-data.mjs";
-import { pulseFreshnessFails } from "./sealed-market-pulse.mjs";
+import { pulseFreshnessFails, pulseAsOfStale } from "./sealed-market-pulse.mjs";
 
 export const ROW_VIEWS = ["facts", "reads", "patterns", "news"];
 export const SUMMARY_VIEWS = ["top", "facts", "movers", "reads", "patterns", "releases", "news"];
@@ -220,6 +220,19 @@ function pack(count, fileAsOf, readsAsOf) {
   return { count, asOf: day, ship };
 }
 
+// The release calendar comes from data/release-radar.json, which the research
+// job writes on its own clock (about 14:00 UTC). The nightly build runs before
+// that, so its day is normally one behind the reads. It ships while it is
+// within RELEASES_MAX_DAYS of the reads day, the same age rule as the heatmap.
+// An older calendar ships false and the other views are not held for it.
+export const RELEASES_MAX_DAYS = 2;
+
+export function releasesView(count, checked, readsAsOf) {
+  const day = String(checked || "").slice(0, 10);
+  const stale = !DAY.test(day) || pulseAsOfStale(day, readsAsOf, RELEASES_MAX_DAYS);
+  return { count, asOf: day, ship: count > 0 && !stale };
+}
+
 // Movers use the four capped lists (rising and falling, singles and sealed).
 // The longer singles and sealed arrays repeat rows those lists already carry.
 // feed/meta up and down are a whole-catalog count, not this view.
@@ -246,7 +259,7 @@ export function buildViews(doc, sources = {}) {
     movers: pack(Number(sources.moversCount) || 0, sources.moversAsOf, readsAsOf),
     reads: pack(counts.reads, readsAsOf, readsAsOf),
     patterns: pack(counts.patterns, readsAsOf, readsAsOf),
-    releases: pack(Number(sources.releasesCount) || 0, sources.releasesAsOf, readsAsOf),
+    releases: releasesView(Number(sources.releasesCount) || 0, sources.releasesAsOf, readsAsOf),
     news: pack(counts.news, readsAsOf, readsAsOf),
   };
   if (sources.pulse) views.heatmap = heatmapView(readsAsOf, sources.pulse);
