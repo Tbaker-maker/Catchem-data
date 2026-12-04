@@ -120,7 +120,9 @@ jobs:
             echo "No new TCGCSV day or catalog."
           else
             git commit -m "data: tcgcsv day $(date -u +'%Y-%m-%d')"
-            sh scripts/git-push-retry.sh
+            # Warn and exit 0 if the push is still rejected, so this step
+            # does not stall the run. The price commit below carries the day file.
+            GIT_PUSH_RETRY_MODE=day GIT_PUSH_RETRY_DAY="$(date -u +'%Y-%m-%d')" sh scripts/git-push-retry.sh
           fi
 
       - name: Preflight patch guard-audit (deep script lookback + registered env bridge)
@@ -453,7 +455,10 @@ jobs:
             echo "No price changes to commit."
           else
             git commit -m "data: sealed prices $(date -u +'%Y-%m-%d')"
-            sh scripts/git-push-retry.sh
+            # An unresolved rebase conflict warns and exits 0, the same as the
+            # old "|| true" path, so publish still runs. The warning is also
+            # written to the run summary.
+            GIT_PUSH_RETRY_MODE=price sh scripts/git-push-retry.sh
           fi
 
       - name: Re-check fill-source robots
