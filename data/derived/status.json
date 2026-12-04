@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-04",
- "generatedAt": "2026-12-04T08:48:48.912Z",
+ "generatedAt": "2026-12-04T23:56:35.950Z",
  "checks": [
   {
    "id": "price-day",
@@ -12,9 +12,9 @@
   {
    "id": "listings-counted",
    "path": "data/derived/listing-counts/latest.json",
-   "date": "2026-12-03",
-   "ok": false,
-   "detail": "dated 2026-12-03"
+   "date": "2026-12-04",
+   "ok": true,
+   "detail": "fresh"
   },
   {
    "id": "reads",
@@ -32,7 +32,6 @@
   }
  ],
  "failures": [
-  "listings-counted",
   "reads",
   "scanner"
  ],
