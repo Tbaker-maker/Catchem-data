@@ -68,11 +68,17 @@ export function poolFromData({ catalogue, sealed, skip = null } = {}) {
     const priced = (set.prices || []).filter((p) => Number(p?.price) > 0 && !(skip && skip.has(String(p?.id || ""))));
     const top = [...priced].filter((p) => String(p?.name || "").trim()).sort((a, b) => b.price - a.price).slice(0, 3);
     if (top.length) {
+      const rawIds = top.map((p) => String(p.id || ""));
+      const cardIds = rawIds.every((id) => /^tcgcsv-\d+$/.test(id)) ? rawIds : [];
+      const cardLinks = cardIds.length ? top.map((p) => ({ id: String(p.id), name: cardTitle(p.name, p.number) || String(p.name || "").trim() })) : [];
       reads.push({
         id: `set-${set.slug}-${day}`,
         set: set.slug,
         era: set.era || eraOf(set.name || ""),
         kind: "single",
+        name: String(set.name || "").trim(),
+        cardIds,
+        cardLinks,
         price: Number(top[0].price) || 0,
         line: `${set.name}: top cards on TCGplayer market are ${top.map((p) => `${cardTitle(p.name, p.number) || p.name} at ${money(p.price)}`).join(", ")}, as of ${when}.`,
       });
@@ -230,6 +236,18 @@ export function buildOutbox({ follows = [], pool = { day: "", reads: [] }, news 
 }
 
 // One sample line per picker chip. No member ids. The site embeds this file.
+// A line reaches /reads only with a title, a date, and a linked product id.
+export function previewReady(read, day) {
+  const name = String(read?.name || "").trim();
+  const ids = Array.isArray(read?.cardIds) && read.cardIds.length
+    ? read.cardIds.map((id) => String(id || ""))
+    : [String(read?.cardId || "")];
+  const line = String(read?.line || "");
+  const when = String(day || "").slice(0, 10);
+  if (!name || !ids.length || ids.some((id) => !/^tcgcsv-\d+$/.test(id))) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(when) || !line.includes("as of ") || !isClean(line)) return false;
+  return true;
+}
 export const PREVIEW_PICKS = [
   ["set:me-30th-celebration", { sets: ["me-30th-celebration"], kinds: ["single"] }],
   ["set:me-ascended-heroes", { sets: ["me-ascended-heroes"], kinds: ["single"] }],
@@ -253,18 +271,33 @@ export const PREVIEW_PICKS = [
 
 export function previewLines(pool) {
   const reads = pool?.reads || [];
+  const day = pool?.day || "";
   const lines = {};
+  const links = {};
   for (const [key, follow] of PREVIEW_PICKS) {
     const hit = reads
-      .filter((read) => memberMatch(follow, read) && isClean(read.line))
+      .filter((read) => previewReady(read, day) && memberMatch(follow, read))
       .sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0))[0];
-    if (hit) lines[key] = hit.line;
+    if (hit) {
+      lines[key] = hit.line;
+      links[key] = linkRows(hit);
+    }
   }
   const sealed = reads
-    .filter((read) => read.kind === "sealed" && isClean(read.line))
+    .filter((read) => read.kind === "sealed" && previewReady(read, day))
     .sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0))[0];
-  if (sealed) lines["product:sealed"] = sealed.line;
-  return { asOf: pool?.day || "", lines };
+  if (sealed) {
+    lines["product:sealed"] = sealed.line;
+    links["product:sealed"] = linkRows(sealed);
+  }
+  return { asOf: day, lines, links };
+}
+
+function linkRows(read) {
+  if (Array.isArray(read?.cardLinks) && read.cardLinks.length) return read.cardLinks;
+  const id = String(read?.cardId || "");
+  const name = String(read?.name || "").trim();
+  return /^tcgcsv-\d+$/.test(id) && name ? [{ id, name }] : [];
 }
 
 export async function fetchFollows({ base, token, fetchImpl = fetch }) {

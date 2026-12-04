@@ -21,6 +21,11 @@ export async function run() {
   const codes = poolFromData({ catalogue: { asOf: "2026-10-23", sets: [{ slug: "me-30th-celebration", name: "ME: 30th Celebration", released: true, prices: [{ id: "c1", name: "Mew - R/RGB", number: "R/RGB", price: 4824.92 }, { id: "c2", number: "B/RGB", price: 9000 }, { id: "c3", name: "Lugia", number: "149/147", price: 211.6 }] }] } });
   const codeLine = codes.reads.find((r) => r.kind === "single")?.line || "";
   t("set lines show card name plus number, never a bare code", codeLine.includes("Mew R/RGB at $4,824.92") && codeLine.includes("Lugia 149/147") && !codeLine.includes("#") && codeLine.includes("as of Oct 23"));
+  const shown = previewLines(pool);
+  t("the reads preview names the cards and the date", shown.lines["set:me-30th-celebration"].includes("Pikachu 001/100") && shown.lines["set:me-30th-celebration"].includes("as of Oct 18") && shown.links["set:me-30th-celebration"].some((row) => row.id === "tcgcsv-1" && row.name.includes("Pikachu")));
+  t("a read missing a product id never reaches the preview", !previewLines(codes).lines["set:me-30th-celebration"]);
+  const nameless = poolFromData({ catalogue: { asOf: "2026-10-23", sets: [{ slug: "me-30th-celebration", name: "ME: 30th Celebration", released: true, prices: [{ id: "tcgcsv-9", number: "R/RGB", price: 10 }] }] } });
+  t("a read missing a title never reaches the preview", !previewLines(nameless).lines["set:me-30th-celebration"]);
   const wfp = readFileSync(new URL("../../.github/workflows/update-sealed-prices.yml", import.meta.url), "utf8");
   t("set lines are built before the public-data publish", wfp.indexOf("node scripts/build-post-office-catalogue.mjs") > -1 && wfp.indexOf("node scripts/build-post-office-catalogue.mjs") < wfp.indexOf("node scripts/publish-public-data.mjs") && wfp.includes("git add research/assets/public/reads-preview.json"));
   const sunday = "2026-10-18";
