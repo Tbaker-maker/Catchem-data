@@ -104,9 +104,13 @@ export function indexChange(series, days = 30) {
   return p == null ? null : { pct: p, from: start[0], to: end[0] };
 }
 
-// Listings counted now vs the oldest dated count within 7 days.
+// Listings counted on asOf, or the newest day on file when asOf is blank.
+// The comparison is the oldest earlier count within 7 days of that day.
+// A day after asOf is left out, so a read and a card for the same day
+// share one count. A read built a day earlier keeps that earlier day.
 export function listingsFact(byDay, asOf) {
-  const days = Object.keys(byDay || {}).filter((d) => Number.isInteger(byDay[d]) && byDay[d] >= 0).sort();
+  const end = iso(asOf);
+  const days = Object.keys(byDay || {}).filter((d) => iso(d) && Number.isInteger(byDay[d]) && byDay[d] >= 0 && (!end || d <= end)).sort();
   if (!days.length) return null;
   const last = days.at(-1);
   const out = { n: byDay[last], date: last };

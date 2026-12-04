@@ -26,6 +26,12 @@ t("high, low, days since high, % from high", hl.high.date === "2026-07-15" && hl
 }
 t("band needs 5 items", band([{ pct: 1, from: "a", to: "b" }]) === null && band([1, 2, -3, 4, 5].map((p) => ({ pct: p, from: "2026-09-14", to: "2026-10-14" }))).median === 2);
 t("listings change from the oldest count within 7 days", JSON.stringify(listingsFact({ "2026-10-05": 9, "2026-10-08": 20, "2026-10-14": 15 })) === JSON.stringify({ n: 15, date: "2026-10-14", prev: 20, prevDate: "2026-10-08", pct: -25, span: 6 }));
+const listed = { "2026-11-24": 33, "2026-11-25": 32, "2026-12-01": 33, "2026-12-02": 36, "2026-12-03": 9 };
+const onDec1 = listingsFact(listed, "2026-12-01");
+const onDec2 = listingsFact(listed, "2026-12-02");
+const onDec2Again = listingsFact(listed, "2026-12-02");
+t("a day after asOf is not the count", onDec1.n === 33 && onDec1.date === "2026-12-01" && onDec1.prev === 33 && onDec1.prevDate === "2026-11-24");
+t("same series and same day match for the read and the card", JSON.stringify(onDec2) === JSON.stringify(onDec2Again) && onDec2.n === 36 && onDec2.date === "2026-12-02" && onDec2.prev === 32 && onDec2.prevDate === "2026-11-25");
 t("pattern without a base rate never shows", matchPattern([{ id: "x", keys: ["set_age=under_1y"], testRate: 0.3, testN: 50, horizon: 7 }], ["set_age=under_1y"]) === null);
 t("most specific passed pattern wins", matchPattern([
   { id: "a", keys: ["set_age=under_1y"], testRate: 0.3, baseRate: 0.2, testN: 50, horizon: 7 },
@@ -59,11 +65,12 @@ await w("data/derived/singles-asks.json", { rows: [{ id: "tcgcsv-1", ebay: 50, l
 await w("data/derived/rip-roi.json", { asOf: "2026-10-14", rows: [{ id: "tcgcsv-900", price: 73.87, contentsEV: 60, roiPct: -18.8, beatChance: 22, median: 50 }] });
 await w("data/derived/year-patterns.json", { asOf: "2026-10-14", patterns: [{ id: "p", keys: ["set_age=1_to_3y", "rotation_stage=previous"], testN: 3503, testRate: 0.25, baseRate: 0.2076, horizon: 7 }] });
 await writeFile(join(root, "data/derived/listing-counts/history/2026-10-13.json.gz"), gzipSync(JSON.stringify({ date: "2026-10-13", rows: [{ id: "tcgcsv-1", listingsCounted: 10 }] })));
+await writeFile(join(root, "data/derived/listing-counts/history/2026-10-15.json.gz"), gzipSync(JSON.stringify({ date: "2026-10-15", rows: [{ id: "tcgcsv-1", listingsCounted: 99 }] })));
 
 const { facts } = await buildReadFacts(root);
 const single = facts["backto-tcgcsv-1"];
 t("single: 30-day and 1Y change", single?.change?.d30?.pct === -20 && single?.change?.y1?.from === "2025-10-14");
-t("single: listings counted with dated change", single?.listings?.n === 12 && single.listings.prev === 10 && single.listings.prevDate === "2026-10-13");
+t("single: listings counted with dated change", single?.listings?.n === 12 && single.listings.date === "2026-10-14" && single.listings.prev === 10 && single.listings.prevDate === "2026-10-13");
 t("single: eBay vs TCGplayer gap, both dated", single?.gap?.ebay === 50 && single.gap.tcgDate === "2026-10-14");
 t("single: rank in set and variants", single?.rank?.rank === 1 && single.rank.of === 5 && single?.variants?.length === 2);
 t("single: rarity and artist bands", single?.rarityBand?.n === 5 && single?.artistBand?.artist === "Okacheke");
@@ -80,6 +87,7 @@ t("set read joins on the bare set name", facts["rarity-dr"]?.setMomentum?.set ==
 const all = await buildReadFacts(root, { items: true });
 const shard = all.items.get("sv10-destined-rivals");
 t("item reads cover every priced row, grouped by set", shard && Object.keys(shard).length === 5 && all.items.get("me03-perfect-order")?.["tcgcsv-900"]);
+t("item and read listings match on the same day", shard["tcgcsv-1"].listings.n === single.listings.n && shard["tcgcsv-1"].listings.date === single.listings.date && shard["tcgcsv-1"].listings.prevDate === single.listings.prevDate);
 t("item read has 7/30/90/1Y fields when dated", shard["tcgcsv-1"].change.d30.pct === -20 && shard["tcgcsv-1"].change.y1);
 t("sealed item read joins its eBay ask by tcgPlayerId", all.items.get("me03-perfect-order")["tcgcsv-900"].gap?.ebay === 76.66);
 t("item reads skip bands and similar (kept small)", !shard["tcgcsv-1"].rarityBand && !shard["tcgcsv-1"].similar);
