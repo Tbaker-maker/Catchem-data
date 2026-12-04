@@ -1,6 +1,6 @@
 // Intel #014. Fixture numbers only. Live thresholds stay in catchem-data-private.
 import { readFileSync } from "node:fs";
-import { findings, synthesizeReads, validSynth, spanDays, headlinePricePct } from "../lib/read-synthesis.mjs";
+import { findings, synthesizeReads, validSynth, spanDays, headlinePricePct, alignChangeToHeadline } from "../lib/read-synthesis.mjs";
 import { qualifyChips } from "../lib/signal-chips.mjs";
 import { ripReads } from "../lib/rich-reads.mjs";
 import { productPriceState, PRICE_CHECKING } from "../lib/price-trust.mjs";
@@ -119,6 +119,8 @@ export async function run() {
   t("a to, from headline is not a pair", headlinePricePct("Faux Card #1/10. TCGplayer market: $15.12 (Dec 2), from $13.11 (Nov 25).") === null);
   t("a set total is not a second price", headlinePricePct("Faux Card is $15.12 on TCGplayer market. Faux Set has 12 priced cards that add up to $400.00.") === null);
   t("two different pairs are ambiguous", headlinePricePct("Faux Card went from $10.00 to $12.00. Last night it went from $11.00 to $12.00.") === null);
+  t("a stored change that disagrees with the one headline pair is replaced", alignChangeToHeadline({ headline: "Faux Card went from $50.58 on Nov 25 to $71.65 on Dec 2.", changePct: 94.1 }).changePct === 41.7);
+  t("a headline with no single pair keeps its stored change", alignChangeToHeadline({ headline: "Up 42% in a week.", changePct: 94.1 }).changePct === 94.1);
   const flipCtx = { ...emptyCtx(new Map([["faux-set", { total: 400, priced: 12 }]])), series, rows, setRel: new Map([["faux-set", "2024-03-01"]]) };
   const toFrom = {
     id: "move-tcgcsv-1-7", sku: "tcgcsv-1", readKind: "single", kind: "single", name: "Faux Card", asOf,

@@ -142,6 +142,10 @@ export async function run() {
   const twice = applyTrend(once.reads, series, "2026-10-13", { flatAbs: band });
   t("a second pass does not repeat the line", twice.reads[0].lines.filter((row) => row === climbed.line).length === 1);
   t("slow_climb labels are separate from the public line", once.labeled.some((row) => row.itemId === "tcgcsv-3" && row.path === "slow_climb") && once.reads.every((row) => !/slow[ _-]?climb/i.test(String(row.trend || ""))));
+  const dated = applyTrend([
+    { id: "rec", sku: "tcgcsv-1", asOf: "2026-10-13", startDate: "2026-08-31", endDate: "2026-10-13", headline: "Recovery", lines: ["Peak $80.00 on Aug 31."] },
+  ], series, "2026-10-13", { flatAbs: band });
+  t("a read with its own window does not gain a line from another span", dated.reads[0].lines.length === 1 && dated.reads[0].lines[0] === "Peak $80.00 on Aug 31." && !dated.reads[0].trend);
 
   const src = readFileSync(join(ROOT, "scripts/build-feed.mjs"), "utf8");
   const hook = src.indexOf("stampTrendContext");

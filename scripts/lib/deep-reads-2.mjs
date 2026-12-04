@@ -8,7 +8,7 @@ import { monthDay } from "./takes.mjs";
 import { addDays, dateLabel } from "./history-reads.mjs";
 import { jumpyQuote } from "./jumpy-price.mjs";
 import { speciesToken } from "./fact-reads.mjs";
-import { row, valueOn, sparkOf, scopedHref } from "./deep-reads.mjs";
+import { row, valueOn, sparkOf, scopedHref, deepReadId } from "./deep-reads.mjs";
 import { barLabel, cardTitle, tcgAmount } from "./card-face.mjs";
 import { assessThin } from "./thin-trading.mjs";
 
@@ -112,7 +112,7 @@ export function everyPrinting(cards, tagsOf, { asOf, max = 12, jumpy = null, ser
       ...cardLines,
       `Most common labels: ${mix}.`,
       `TCGplayer market, ${monthDay(asOf)}. Each label is the card's own rarity in its set.`,
-    ], asOf, `TCGplayer market, ${asOf}; rarity from TCGplayer and the catalogue`, { href: `/search?q=${encodeURIComponent(g.t)}`, chart: { label: `Top ${g.t} cards, $`, bars: g.rs.slice(0, 6).map((r) => [`${short(r.c.set)}`.slice(0, 16), Math.round(r.z)]) }, weight: g.total });
+    ], asOf, `TCGplayer market, ${asOf}; rarity from TCGplayer and the catalogue`, { href: `/feed/r/${deepReadId("printings", g.t)}`, chart: { label: `Top ${g.t} cards, $`, bars: g.rs.slice(0, 6).map((r) => [`${short(r.c.set)}`.slice(0, 16), Math.round(r.z)]) }, weight: g.total });
     if (rr) out.push(rr);
   }
   return out;

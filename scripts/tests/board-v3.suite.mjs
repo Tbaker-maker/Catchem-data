@@ -183,6 +183,7 @@ export async function run() {
     rows[1].to = 12;
     const two = setBreadthReads(rows, { start: "2026-01-01", end: "2026-01-08" })[0];
     t("two risers read 2 chase cards", Boolean(two && two.headline.includes("2 chase cards up 8% or more")));
+    t("a set read names the cards priced on both dates and opens its own page", Boolean(two && two.headline.includes("16 chase cards priced on both dates") && two.href === "/feed/r/breadth-set-sv01-fake-set" && !String(two.href).includes("f=set")));
   }
   return fail;
 }

@@ -665,6 +665,15 @@ export function headlinePricePct(text) {
   return changePctFromPrices(from, to);
 }
 
+// The stored change and the one dollar pair in the headline are the same move.
+export function alignChangeToHeadline(read) {
+  if (!read || typeof read !== "object") return read;
+  const pct = headlinePricePct(read.headline);
+  if (pct == null) return read;
+  if (Number(read.changePct) === pct) return read;
+  return { ...read, changePct: pct };
+}
+
 function leadPricePair(lead) {
   const n = lead?.nums;
   if (!n || typeof n !== "object") return null;
@@ -879,15 +888,15 @@ export function synthesizeReads(reads, ctx, cfg) {
   const used = { total: items.length, byType: new Map() };
   const report = { item: items.length, rewritten: 0, kept: 0, keptForShape: 0 };
   const out = reads.map((r) => {
-    if (!isItemRead(r)) return r;
+    if (!isItemRead(r)) return alignChangeToHeadline(r);
     // A turned read already names the week and the nights that went the other
     // way. Replacing it with the week lead hides that turn.
-    if (String(r.readKind || r.kind || "") === "turned") { report.kept += 1; return r; }
+    if (String(r.readKind || r.kind || "") === "turned") { report.kept += 1; return alignChangeToHeadline(r); }
     const item = itemOf(r, ctx);
-    if (!item) { report.kept += 1; return r; }
+    if (!item) { report.kept += 1; return alignChangeToHeadline(r); }
     const fs = findings(item, ctx, cfg);
     const got = compose(item, fs, cfg, used);
-    if (!got) { report.kept += 1; return r; }
+    if (!got) { report.kept += 1; return alignChangeToHeadline(r); }
     report.rewritten += 1;
     const lead = got.lead;
     // A lead price read keeps its TCGplayer market headline; the summary is its lead line.
@@ -936,7 +945,7 @@ export function synthesizeReads(reads, ctx, cfg) {
     const spoken = speakRead(next);
     const kept = keepContract(spoken, r);
     if (kept === r) { report.rewritten -= 1; report.kept += 1; report.keptForShape += 1; }
-    return attachWindowPrices(kept, lead);
+    return alignChangeToHeadline(attachWindowPrices(kept, lead));
   });
   return { reads: out, report };
 }

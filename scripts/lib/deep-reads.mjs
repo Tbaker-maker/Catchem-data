@@ -352,7 +352,7 @@ export function sealedGapDeep(products, histories, cards, rawProducts, { asOf, m
     const hp = (histories.get(p.id) || []).filter((x) => x?.market > 0).map((x) => [x.date, x.market]);
     if (!chase || hp.length < 7) continue;
     const cm = new Map(chase.pts);
-    const paired = hp.filter((x) => cm.has(x[0])).map((x) => ({ date: x[0], sealed: x[1], card: cm.get(x[0]) }));
+    const paired = hp.filter((x) => Number(x[1]) > 0 && Number(cm.get(x[0])) > 0).map((x) => ({ date: x[0], sealed: x[1], card: cm.get(x[0]) }));
     if (paired.length < 7) continue;
     const a = paired[0], z = paired.at(-1);
     // Rounded from the exact dollar pair. Never invert a ratio that was already rounded.

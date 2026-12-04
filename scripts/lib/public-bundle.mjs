@@ -1047,8 +1047,8 @@ export function windowBounds(points, toDate) {
   let hi = use[0];
   let lo = use[0];
   for (const p of use) {
-    if (cents(p[1]) > cents(hi[1]) || (cents(p[1]) === cents(hi[1]) && p[0] > hi[0])) hi = p;
-    if (cents(p[1]) < cents(lo[1]) || (cents(p[1]) === cents(lo[1]) && p[0] > lo[0])) lo = p;
+    if (cents(p[1]) > cents(hi[1])) hi = p;
+    if (cents(p[1]) < cents(lo[1])) lo = p;
   }
   return {
     high: hi[1],
