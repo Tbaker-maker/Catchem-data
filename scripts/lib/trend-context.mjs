@@ -248,6 +248,25 @@ function seriesOf(series, id) {
   return series.get(pid) || series.get(id) || [];
 }
 
+function spanLabel(iso) {
+  const s = String(iso || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return "";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${months[Number(s.slice(5, 7)) - 1]} ${Number(s.slice(8, 10))}`;
+}
+
+// A line that names "from Mon D to Mon D" belongs on a read only when that is the read's own window.
+function lineFitsWindow(line, read) {
+  const start = spanLabel(read?.startDate);
+  const end = spanLabel(read?.endDate);
+  if (!start || !end) return true;
+  const m = String(line || "").match(/\bfrom\s+([A-Z][a-z]{2}\s+\d{1,2})(?:\s+to\s+([A-Z][a-z]{2}\s+\d{1,2}))?/);
+  if (!m) return true;
+  if (m[1] !== start) return false;
+  if (m[2] && m[2] !== end) return false;
+  return true;
+}
+
 function withLine(read, line) {
   const prev = typeof read?.trend === "string" ? read.trend : "";
   if (!line) {
@@ -288,7 +307,8 @@ export function applyTrend(reads, series, asOf, { flatAbs = null } = {}) {
       if (lead.span < MIN_SPAN_DAYS) shortSpan += 1;
       else if (Math.abs(lead.changePct) < MIN_MOVE_PCT) smallMove += 1;
     }
-    const line = lead?.line || "";
+    const raw = lead?.line || "";
+    const line = raw && lineFitsWindow(raw, read) ? raw : "";
     if (line) lined += 1;
     return withLine(read, line);
   });

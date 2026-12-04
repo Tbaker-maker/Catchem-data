@@ -157,6 +157,10 @@ export async function run() {
   const renamed = everyPrinting(cards, () => [], { asOf: "2026-10-13", max: 2 });
   t("the headline counts every card we price", renamed.length === 1 && renamed[0].deep === "printings" && renamed[0].headline === "Every Pikachu card we price: 6 cards, from $10.00 to $15.00 tonight.");
   t("the renamed read has no printing word", renamed.every((r) => [r.headline, r.chart?.label, ...r.lines].every((s) => !/\bprintings?\b/i.test(String(s || "")))));
+  const cheap = { ...cards[0], id: "tcgcsv-99", pts: [["2025-10-13", 0.2], ["2026-10-13", 0.36]] };
+  const withCheap = everyPrinting([...cards, cheap], () => [], { asOf: "2026-10-13", max: 2 });
+  t("a card under $2 is outside the counted set and cannot pull the stated low down", withCheap.length === 1 && withCheap[0].headline === "Every Pikachu card we price: 6 cards, from $10.00 to $15.00 tonight." && !withCheap[0].headline.includes("0.36"));
+  t("every card read opens its own page", renamed[0] && renamed[0].href === "/feed/r/deep-printings-pikachu" && !String(renamed[0].href || "").includes("/search"));
 
   const feed = readFileSync(join(ROOT, "scripts/build-feed.mjs"), "utf8");
   t("build-feed collects span reads before the board", feed.includes("collectSpanReads") && feed.indexOf("collectSpanReads") < feed.indexOf("await buildBoardV3") && feed.includes("spanReads"));

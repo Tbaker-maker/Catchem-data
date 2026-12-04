@@ -72,5 +72,18 @@ export async function run() {
   const latePack = late.find((r) => r.sku === "pack");
   t("a read still builds when the last paired day is 2 days before asOf", latePack && latePack.headline.includes("on Oct 30") && latePack.headline.includes("from 50x on Sep 26"));
   t("the headline and both dollar lines name the paired day, not asOf", latePack && latePack.lines[0].includes("Oct 30") && latePack.lines[1].includes("Oct 30") && !latePack.headline.includes("Nov 1") && !latePack.lines[0].includes("Nov 1") && !latePack.lines[1].includes("Nov 1"));
+
+  const zeroDays = ["2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02"];
+  const zeroChase = { id: "tcgcsv-9", name: "Gastly", set: "SV05: Temporal Forces", number: "177/162", rarity: "Special Illustration Rare", printing: "Holofoil", pts: zeroDays.map((d, i) => [d, i === 0 ? 0 : (i === zeroDays.length - 1 ? 70 : 50)]) };
+  const zeroHist = zeroDays.map((d) => ({ date: d, market: 10 }));
+  const zeroGap = sealedGapDeep(
+    [{ id: "pack", name: "Temporal Forces Booster Pack", set: "SV05: Temporal Forces", tcgPlayerId: 9 }],
+    new Map([["pack", zeroHist]]),
+    [zeroChase],
+    new Map([[9, { group: "SV05: Temporal Forces" }]]),
+    { asOf: "2026-10-02" },
+  );
+  const zeroPack = zeroGap.find((r) => r.sku === "pack");
+  t("a day with no card price is not a pair and does not drop the later read", zeroPack && !zeroPack.headline.includes("Sep 25") && /from [\d.]+x on Sep 26/.test(zeroPack.headline) && zeroPack.lines[0].includes("$10.00") && zeroPack.lines[1].includes("$50.00") && zeroPack.lines[1].includes("$70.00"));
   return fail;
 }
