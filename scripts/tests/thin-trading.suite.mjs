@@ -1,6 +1,7 @@
 // Thin trading: Lugia EX Full Art 134/135 (tcgcsv-86916) real nightly series,
 // and the Delta Reign Booster Bundle date line.
-import { readFile } from "node:fs/promises";
+import { readFile, mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { whyPlain } from "../lib/read-quality.mjs";
@@ -13,14 +14,29 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ASOF = "2026-10-26";
 const LINE = "Few price changes lately: moved in 3 steps since Oct 3.";
 
-async function dayPrice(id, day) {
+async function dayRow(id, day, root = ROOT) {
   try {
-    const doc = JSON.parse(await readFile(join(ROOT, "data/history/tcgcsv-daily", `${day}.json`), "utf8"));
-    const row = (doc.prices || []).find((item) => item.id === id);
-    return row ? row.market : null;
+    const doc = JSON.parse(await readFile(join(root, "data/history/tcgcsv-daily", `${day}.json`), "utf8"));
+    return (doc.prices || []).find((item) => item.id === id) || null;
   } catch {
     return null;
   }
+}
+
+async function dayPrice(id, day, root = ROOT) {
+  const row = await dayRow(id, day, root);
+  return row ? row.market : null;
+}
+
+// The shape before 2026-10-04 was on file. A missing day is not a change
+// and does not extend a flat run. Prices are the prints already asserted below.
+function gapSeries() {
+  const rows = [];
+  for (const day of ["2026-09-26", "2026-09-27", "2026-09-28", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-03"]) rows.push([day, 938.5]);
+  for (let day = 5; day <= 21; day += 1) rows.push([`2026-10-${String(day).padStart(2, "0")}`, 1344.25]);
+  for (const day of ["2026-10-22", "2026-10-23", "2026-10-24"]) rows.push([day, 2219.24]);
+  rows.push(["2026-10-25", 2717.32], ["2026-10-26", 2717.32]);
+  return rows;
 }
 
 function flatCard(id, price) {
@@ -47,10 +63,19 @@ export async function run() {
   const lugia = nights.points.get(86916) || [];
   const got = Object.fromEntries(lugia);
   t("Lugia keeps the opening print through Oct 3", got["2026-09-26"] === 938.5 && got["2026-10-03"] === 938.5);
-  t("Oct 4 is not a day on file", got["2026-10-04"] == null && (await dayPrice(86916, "2026-10-04")) == null);
+  const missingDay = gapSeries();
+  const gapRoot = await mkdtemp(join(tmpdir(), "thin-gap-"));
+  await mkdir(join(gapRoot, "data/history/tcgcsv-daily"), { recursive: true });
+  await writeFile(join(gapRoot, "data/history/tcgcsv-daily/2026-10-03.json"), JSON.stringify({ prices: [{ id: 86916, market: 938.5 }] }));
+  t("Oct 4 is not a day on file", !missingDay.some(([day]) => day === "2026-10-04") && (await dayPrice(86916, "2026-10-04", gapRoot)) == null && (await dayPrice(86916, "2026-10-03", gapRoot)) === 938.5);
+  await rm(gapRoot, { recursive: true, force: true });
+  const oct4 = await dayRow(86916, "2026-10-04");
+  t("filled Oct 4 is the archive print", oct4 && oct4.market === 1344.25 && oct4.date === "2026-10-04" && oct4.source === "tcgcsv-archive" && got["2026-10-04"] === 1344.25);
   t("Lugia steps are the real nightly prints", got["2026-10-05"] === 1344.25 && got["2026-10-21"] === 1344.25 && got["2026-10-22"] === 2219.24 && got["2026-10-24"] === 2219.24 && got["2026-10-25"] === 2717.32 && got["2026-10-26"] === 2717.32);
+  const held = priceSteps(missingDay, ASOF);
+  t("three real changes, longest flat run 17 days, since Oct 3", held.changes === 3 && held.longest === 17 && held.since === "2026-10-03" && held.jumps.length === 3);
   const steps = priceSteps(lugia, ASOF);
-  t("three real changes, longest flat run 17 days, since Oct 3", steps.changes === 3 && steps.longest === 17 && steps.since === "2026-10-03" && steps.jumps.length === 3);
+  t("the filled Oct 4 day keeps three changes since Oct 3 and a flat run of 18", steps.changes === 3 && steps.longest === 18 && steps.since === "2026-10-03" && steps.jumps.length === 3 && steps.jumps[0].date === "2026-10-04");
   t("two jumps are over 30% and the last is not", steps.jumps[0].pct > 30 && steps.jumps[1].pct > 30 && steps.jumps[2].pct < 30 && steps.maxJumpPct > 30);
 
   const backed = assessThin(lugia, ASOF, { market: 2717.32, low: nights.low.get(86916) });

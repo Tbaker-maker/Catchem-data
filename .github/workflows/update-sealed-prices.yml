@@ -93,10 +93,11 @@ jobs:
       - name: Write today's TCGCSV catalog day
         # Before the guard audit and the unit tests, so a fail-fast step above
         # the price commit can no longer skip the day (09-28, 09-30, 10-01,
-        # 10-02 and 10-04 were lost that way). Those five days stay gaps. Do not
-        # backfill them. The later "Full Pokémon catalog
-        # (TCGCSV)" step still runs and rewrites the same day. continue-on-error
-        # so a TCGCSV outage cannot stop the run.
+        # 10-02 and 10-04 were lost that way).
+        # Fill a date when the archive has it.
+        # Do not invent a day the archive does not have.
+        # The later "Full Pokémon catalog (TCGCSV)" step still runs and rewrites
+        # the same day. continue-on-error so a TCGCSV outage cannot stop the run.
         id: tcgcsv-day
         continue-on-error: true
         run: node scripts/fetch-tcgcsv-catalog.mjs
@@ -109,7 +110,6 @@ jobs:
         # This step runs even when the day file is unchanged, because a rerun
         # still has to commit the catalog rebuilt from the published day.
         if: always()
-        continue-on-error: true
         run: |
           git config user.name "catchem-bot"
           git config user.email "bot@catchem.app"
@@ -120,15 +120,7 @@ jobs:
             echo "No new TCGCSV day or catalog."
           else
             git commit -m "data: tcgcsv day $(date -u +'%Y-%m-%d')"
-            pushed=0
-            for i in 1 2 3; do
-              if git push; then pushed=1; break; fi
-              echo "push rejected (attempt $i). Rebasing onto moved main."
-              git pull --rebase --autostash origin main || node scripts/resolve-listing-counts-conflict.mjs || true
-            done
-            if [ "$pushed" != "1" ]; then
-              echo "::warning::TCGCSV day was committed locally but not pushed after 3 tries. The price commit push below carries it."
-            fi
+            sh scripts/git-push-retry.sh
           fi
 
       - name: Preflight patch guard-audit (deep script lookback + registered env bridge)
@@ -461,11 +453,7 @@ jobs:
             echo "No price changes to commit."
           else
             git commit -m "data: sealed prices $(date -u +'%Y-%m-%d')"
-            for i in 1 2 3; do
-              git push && break
-              echo "push rejected (attempt $i) — rebasing onto moved main"
-              git pull --rebase --autostash origin main || node scripts/resolve-listing-counts-conflict.mjs || true
-            done
+            sh scripts/git-push-retry.sh
           fi
 
       - name: Re-check fill-source robots
@@ -897,18 +885,11 @@ jobs:
             echo "No price changes to commit."
           else
             git commit -m "Update sealed prices ($(date -u +'%Y-%m-%d'))"
-            # Race-hardened push (v2.1): tonight's lesson — a mid-run push to main
-            # rejected our push. Rebase our one data commit onto the moved tip and
-            # retry, up to 3 times, before giving up.
-            for i in 1 2 3; do
-              git push && break
-              echo "push rejected (attempt $i) — rebasing onto moved main"
-              # --autostash: an unlisted written file must never strand the
-              # data commit (2026-08-22 run 32547010842: corrections.html was
-              # written-but-unadded and the retry rebase refused to run)
-              git pull --rebase --autostash origin main || node scripts/resolve-listing-counts-conflict.mjs || exit 1
-              sleep 5
-            done
+            # Retry the push up to 3 times. A failed push exits 1.
+            # --autostash: an unlisted written file must never strand the
+            # data commit (2026-08-22 run 32547010842: corrections.html was
+            # written-but-unadded and the retry rebase refused to run)
+            sh scripts/git-push-retry.sh
           fi
 
       - name: Trigger app rebuild (fresh landers)

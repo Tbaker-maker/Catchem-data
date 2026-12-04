@@ -62,7 +62,9 @@ export async function run() {
   //     (live sweep Nov 25). Soft so a failed release or rebuild keeps the first
   //     build; the rebuild restores research/assets/public from its snapshot.
   // 42: Pathway forward ledger is soft so a private ledger miss cannot drop the price commit.
-  t("the price workflow still has 42 continue-on-error flags", flags.length === 42, String(flags.length));
+  // 41: Commit today's TCGCSV day is not soft. A push that is still rejected
+  //     after 3 tries exits 1, so a missed day fails the job instead of leaving a gap.
+  t("the price workflow still has 41 continue-on-error flags", flags.length === 41, String(flags.length));
   const gateAt = workflow.indexOf("node scripts/check-publish-writes.mjs");
   const gateHead = workflow.slice(workflow.lastIndexOf("- name:", gateAt), gateAt)
     .split("\n").filter((line) => !line.trim().startsWith("#")).join("\n");
