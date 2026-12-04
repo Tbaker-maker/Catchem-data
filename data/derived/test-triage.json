@@ -23,12 +23,11 @@
       "tests": [
         {
           "name": "read-views.suite.mjs",
-          "detail": "3 failed",
+          "detail": "2 failed",
           "section": "feature suites",
           "inner": [
             "full build: withheld is only the rip row",
-            "full build: same-day views ship",
-            "full build: heatmap ship follows the 2 day rule"
+            "full build: same-day views ship"
           ]
         }
       ]
@@ -50,6 +49,6 @@
     "research/assets/public/feed/facts.json",
     "research/assets/public/feed/today"
   ],
-  "summary": "Prices fetch, commit and publish tonight.\nWithheld: reads. The site keeps the last good copy of research/assets/public/reads.json, research/assets/public/today.json, research/assets/public/reads-preview.json, research/assets/public/signal-chips.json, research/assets/public/feed/item-reads, research/assets/public/feed/read-synth.json, research/assets/public/feed/extra-reads.json, research/assets/public/feed/read-library.json, research/assets/public/feed/lead-order.json, research/assets/public/feed/facts, research/assets/public/feed/facts.json, research/assets/public/feed/today. Failing tests:\n- read-views.suite.mjs (full build: withheld is only the rip row; full build: same-day views ship; full build: heatmap ship follows the 2 day rule)",
-  "at": "2026-12-04T12:26:46.595Z"
+  "summary": "Prices fetch, commit and publish tonight.\nWithheld: reads. The site keeps the last good copy of research/assets/public/reads.json, research/assets/public/today.json, research/assets/public/reads-preview.json, research/assets/public/signal-chips.json, research/assets/public/feed/item-reads, research/assets/public/feed/read-synth.json, research/assets/public/feed/extra-reads.json, research/assets/public/feed/read-library.json, research/assets/public/feed/lead-order.json, research/assets/public/feed/facts, research/assets/public/feed/facts.json, research/assets/public/feed/today. Failing tests:\n- read-views.suite.mjs (full build: withheld is only the rip row; full build: same-day views ship)",
+  "at": "2026-12-04T22:19:59.710Z"
 }

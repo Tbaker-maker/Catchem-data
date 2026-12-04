@@ -5,10 +5,10 @@ Video outline. Same parts every week. Do not say a name is a move to make.
 ## Heat
 - Stellar Crown Booster Bundle: Hot
 - Obsidian Flames Pokemon Center Elite Trainer Box: Hot
+- Guardians Rising Elite Trainer Box: Hot
 - Chilling Reign Pokemon Center Elite Trainer Box: Hot
 - Unbroken Bonds Booster Box: Hot
 - Paradox Rift Pokemon Center Elite Trainer Box: Hot
-- Forbidden Light Booster Box: Hot
 
 ## Keeps showing up
 Status: building history
