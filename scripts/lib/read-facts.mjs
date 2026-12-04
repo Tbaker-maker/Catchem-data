@@ -55,16 +55,22 @@ export function changeOver(hist, days, asOf) {
 
 export function highLow(hist, asOf) {
   if (hist.length < 2) return null;
-  let hi = hist[0], lo = hist[0];
-  for (const pt of hist) { if (pt[1] >= hi[1]) hi = pt; if (pt[1] < lo[1]) lo = pt; }
-  // Most recent day at the high, not the first.
+  const cents = (n) => Math.round(Number(n) * 100);
+  // First day the price hit the high. A later day at the same price is carried, not a new high.
+  let firstHigh = hist[0], lastHigh = hist[0], lo = hist[0];
+  for (const pt of hist) {
+    const c = cents(pt[1]);
+    if (c > cents(firstHigh[1])) { firstHigh = pt; lastHigh = pt; }
+    else if (c === cents(firstHigh[1])) lastHigh = pt;
+    if (c < cents(lo[1])) lo = pt;
+  }
   const now = hist[hist.length - 1];
   return {
     from: hist[0][0],
-    high: { price: hi[1], date: hi[0] },
+    high: { price: firstHigh[1], date: firstHigh[0] },
     low: { price: lo[1], date: lo[0] },
-    daysSinceHigh: asOf ? Math.max(0, daysBetween(hi[0], asOf)) : null,
-    fromHighPct: pct(hi[1], now[1]),
+    daysSinceHigh: asOf ? Math.max(0, daysBetween(lastHigh[0], asOf)) : null,
+    fromHighPct: pct(firstHigh[1], now[1]),
     now: { price: now[1], date: now[0] },
   };
 }
