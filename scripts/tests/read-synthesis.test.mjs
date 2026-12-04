@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { leadWindowPrices, findings, validSynth, loadContext, synthesizeReads, openingKey, isItemRead, capHeadline, HEADLINE_MAX, splitReceipts, SYNTH_FILE, compose, findingDir, retargetMarketSpan, weekSamples, itemOf, sameHomeSet, isFoldedSection, isAttachedSealed, setFacts } from "../lib/read-synthesis.mjs";
+import { leadWindowPrices, attachWindowPrices, findings, validSynth, loadContext, synthesizeReads, openingKey, isItemRead, capHeadline, HEADLINE_MAX, splitReceipts, SYNTH_FILE, compose, findingDir, retargetMarketSpan, weekSamples, itemOf, sameHomeSet, isFoldedSection, isAttachedSealed, setFacts } from "../lib/read-synthesis.mjs";
 
 import { hasBannedWord } from "../lib/copy-rules.mjs";
 import { dayNum, addDays } from "../lib/history-reads.mjs";
@@ -70,6 +70,13 @@ t("missing limits do not load", validSynth({}) === null && validSynth({ ...CFG, 
 t("the lead window start and end price become fields", (() => { const w = leadWindowPrices({ nums: { lead: { from: ["2025-12-04", 449.54], to: ["2026-12-02", 3010.39] } } }); return w && w.fromPrice === 449.54 && w.toPrice === 3010.39; })());
 t("a high and now pair is not a window, so no start price field", leadWindowPrices({ nums: { hi: ["2026-10-01", 80], now: ["2026-11-01", 20] } }) === null);
 t("a zero price is not a start price", leadWindowPrices({ nums: { lead: { from: ["2025-12-04", 0], to: ["2026-12-02", 3] } } }) === null);
+{
+  const kept = { id: "high-tcgcsv-86916", board: "hist", readKind: "high", kind: "high", startDate: "2025-12-04", endDate: "2026-12-02", asOf: "2026-12-02", headline: "Up 570% in 363 days: Sample went from $449.54 on Dec 4, 2025 to $3,010.39 on Dec 2." };
+  const lead = { nums: { lead: { days: 363, from: ["2025-12-04", 449.54], to: ["2026-12-02", 3010.39], pct: 569.6600969880321 } } };
+  const stamped = attachWindowPrices(kept, lead);
+  t("a kept high read still carries the lead window prices", stamped.fromPrice === 449.54 && stamped.toPrice === 3010.39 && stamped.changePct === 569.7);
+  t("a lead for a different window is not copied onto the read", attachWindowPrices({ ...kept, startDate: "2024-02-08" }, lead).fromPrice == null);
+}
 
 t("a short headline stays whole", capHeadline("Up 4% over 7 days.") === "Up 4% over 7 days.");
 const longLead = "Up 214% on the year: Lugia went from $9.85 on Oct 30, 2025 to $30.90 on Oct 29.";
