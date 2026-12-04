@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-03",
- "generatedAt": "2026-12-03T06:07:58.122Z",
+ "asOf": "2026-12-04",
+ "generatedAt": "2026-12-04T11:42:02.300Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -22,21 +22,21 @@
  "summary": {
   "byType": {
    "RELEASE_DATE_CHANGE": 4,
-   "PRICE_MOVE": 5,
-   "NEWS_SOURCE_FAILING": 2,
-   "NEWS_LEAD": 2,
+   "PRICE_MOVE": 4,
+   "NEWS_SOURCE_FAILING": 4,
    "DATA_GAP": 1,
    "ODD_PRICE": 68,
    "READ_TYPE_EMPTY": 8,
-   "YOUTUBE_LEAD": 11
+   "YOUTUBE_DISAGREE": 1,
+   "YOUTUBE_LEAD": 10
   },
   "bySeverity": {
-   "high": 2,
-   "medium": 19,
+   "high": 0,
+   "medium": 20,
    "low": 80
   }
  },
- "newTonight": 12,
+ "newTonight": 0,
  "flags": [
   {
    "type": "RELEASE_DATE_CHANGE",
@@ -104,32 +104,16 @@
   },
   {
    "type": "PRICE_MOVE",
-   "severity": "high",
-   "key": "move:86905:2026-12-03",
-   "line": "Lugia (Aquapolis): $500.00 (2026-12-02) to $4500.00 (2026-12-03) on TCGplayer market, up 800%.",
+   "severity": "medium",
+   "key": "move:84562:2026-12-04",
+   "line": "Dark Ampharos (EX Team Rocket Returns): $34.99 (2026-12-03) to $132.74 (2026-12-04) on TCGplayer market, up 279%.",
    "data": {
-    "id": "tcgcsv-86905",
-    "from": 500,
-    "to": 4500,
-    "fromDay": "2026-12-02",
-    "toDay": "2026-12-03",
-    "pct": 800,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "high",
-   "key": "move:88269:2026-12-03",
-   "line": "Poliwrath (9) (Neo Discovery): $36.48 (2026-12-02) to $155.97 (2026-12-03) on TCGplayer market, up 328%.",
-   "data": {
-    "id": "tcgcsv-88269",
-    "from": 36.48,
-    "to": 155.97,
-    "fromDay": "2026-12-02",
-    "toDay": "2026-12-03",
-    "pct": 327.5,
+    "id": "tcgcsv-84562",
+    "from": 34.99,
+    "to": 132.74,
+    "fromDay": "2026-12-03",
+    "toDay": "2026-12-04",
+    "pct": 279.4,
     "kind": "single"
    },
    "new": false
@@ -137,15 +121,15 @@
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:87599:2026-12-03",
-   "line": "Mr. Mime ex - 111/112 (EX FireRed & LeafGreen): $28.08 (2026-12-02) to $116.22 (2026-12-03) on TCGplayer market, up 314%.",
+   "key": "move:131090:2026-12-04",
+   "line": "Oricorio - SM19 (Prerelease) [Staff] (SM Promos): $19.33 (2026-12-03) to $102.64 (2026-12-04) on TCGplayer market, up 431%.",
    "data": {
-    "id": "tcgcsv-87599",
-    "from": 28.08,
-    "to": 116.22,
-    "fromDay": "2026-12-02",
-    "toDay": "2026-12-03",
-    "pct": 313.9,
+    "id": "tcgcsv-131090",
+    "from": 19.33,
+    "to": 102.64,
+    "fromDay": "2026-12-03",
+    "toDay": "2026-12-04",
+    "pct": 431,
     "kind": "single"
    },
    "new": false
@@ -153,15 +137,15 @@
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:84611:2026-12-03",
-   "line": "Dark Houndoom - 005/109 (EX Team Rocket Returns): $50.00 (2026-12-02) to $96.64 (2026-12-03) on TCGplayer market, up 93%.",
+   "key": "move:89207:2026-12-04",
+   "line": "Sigilyph (Plasma Freeze): $98.99 (2026-12-03) to $162.12 (2026-12-04) on TCGplayer market, up 64%.",
    "data": {
-    "id": "tcgcsv-84611",
-    "from": 50,
-    "to": 96.64,
-    "fromDay": "2026-12-02",
-    "toDay": "2026-12-03",
-    "pct": 93.3,
+    "id": "tcgcsv-89207",
+    "from": 98.99,
+    "to": 162.12,
+    "fromDay": "2026-12-03",
+    "toDay": "2026-12-04",
+    "pct": 63.8,
     "kind": "single"
    },
    "new": false
@@ -169,16 +153,28 @@
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:87716:2026-12-03",
-   "line": "Nidoran F (82) (Skyridge): $27.68 (2026-12-02) to $47.10 (2026-12-03) on TCGplayer market, up 70%.",
+   "key": "move:86018:2026-12-04",
+   "line": "Hariyama ex (EX Deoxys): $29.00 (2026-12-03) to $69.98 (2026-12-04) on TCGplayer market, up 141%.",
    "data": {
-    "id": "tcgcsv-87716",
-    "from": 27.68,
-    "to": 47.1,
-    "fromDay": "2026-12-02",
-    "toDay": "2026-12-03",
-    "pct": 70.2,
+    "id": "tcgcsv-86018",
+    "from": 29,
+    "to": 69.98,
+    "fromDay": "2026-12-03",
+    "toDay": "2026-12-04",
+    "pct": 141.3,
     "kind": "single"
+   },
+   "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "medium",
+   "key": "news-fail:Bulbagarden",
+   "line": "News source failed: Bulbagarden (HTTP 403: page blocked the fetch).",
+   "data": {
+    "source": "Bulbagarden",
+    "url": "https://bulbagarden.net/home/index.rss",
+    "error": "HTTP 403: page blocked the fetch"
    },
    "new": false
   },
@@ -208,41 +204,25 @@
    "new": false
   },
   {
-   "type": "NEWS_LEAD",
+   "type": "NEWS_SOURCE_FAILING",
    "severity": "low",
-   "key": "news:NEW_SET:https://bulbagarden.net/threads/legend-of-the-silver-ocean-expansion-now-officially-announced-for-pokemon-tcg-pocket-launching-december-15-16-new-events-for-next-month-announced.312148/",
-   "line": "NEW_SET: “Legend of the Silver Ocean” expansion now officially announced for Pokémon TCG Pocket, launching December 15/16, New events for next month announced (Bulbagarden, 2026-12-02).",
+   "key": "news-empty:Bulbagarden",
+   "line": "News source returned nothing: Bulbagarden.",
    "data": {
-    "type": "NEW_SET",
-    "date": "2026-12-02",
-    "title": "“Legend of the Silver Ocean” expansion now officially announced for Pokémon TCG Pocket, launching December 15/16, New events for next month announced",
     "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/threads/legend-of-the-silver-ocean-expansion-now-officially-announced-for-pokemon-tcg-pocket-launching-december-15-16-new-events-for-next-month-announced.312148/"
+    "url": "https://bulbagarden.net/home/index.rss",
+    "items": 0,
+    "skipped": "HTTP 403: page blocked the fetch"
    },
-   "new": true
-  },
-  {
-   "type": "NEWS_LEAD",
-   "severity": "low",
-   "key": "news:NEW_SET:https://bulbagarden.net/threads/legend-of-the-silver-ocean-the-next-expansion-for-pokemon-tcg-pocket-inadvertently-revealed-via-the-english-pokemon-youtube-channel.312143/",
-   "line": "NEW_SET: “Legend of the Silver Ocean”, the next expansion for Pokémon TCG Pocket, inadvertently revealed via the English Pokémon YouTube channel (Bulbagarden, 2026-12-01).",
-   "data": {
-    "type": "NEW_SET",
-    "date": "2026-12-01",
-    "title": "“Legend of the Silver Ocean”, the next expansion for Pokémon TCG Pocket, inadvertently revealed via the English Pokémon YouTube channel",
-    "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/threads/legend-of-the-silver-ocean-the-next-expansion-for-pokemon-tcg-pocket-inadvertently-revealed-via-the-english-pokemon-youtube-channel.312143/"
-   },
-   "new": true
+   "new": false
   },
   {
    "type": "DATA_GAP",
    "severity": "low",
-   "key": "gap:2026-11-03,2026-11-04,2026-11-05",
-   "line": "No TCGCSV price file for 3 day(s) in the last 31 (since the first daily file): 2026-11-03, 2026-11-04, 2026-11-05.",
+   "key": "gap:2026-11-04,2026-11-05",
+   "line": "No TCGCSV price file for 2 day(s) in the last 31 (since the first daily file): 2026-11-04, 2026-11-05.",
    "data": {
     "missing": [
-     "2026-11-03",
      "2026-11-04",
      "2026-11-05"
     ]
@@ -283,7 +263,7 @@
     "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -307,7 +287,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -319,7 +299,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -391,7 +371,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -403,7 +383,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -499,7 +479,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -655,7 +635,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -703,7 +683,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -847,7 +827,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1036,7 +1016,7 @@
     "ratio": 16.13,
     "source": "data/derived/card-rating-held.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1084,17 +1064,6 @@
    "line": "Read type \"low\" produced nothing tonight.",
    "data": {
     "kind": "low",
-    "lastNight": 0
-   },
-   "new": false
-  },
-  {
-   "type": "READ_TYPE_EMPTY",
-   "severity": "low",
-   "key": "empty:year",
-   "line": "Read type \"year\" produced nothing tonight.",
-   "data": {
-    "kind": "year",
     "lastNight": 0
    },
    "new": false
@@ -1157,6 +1126,17 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
+   "key": "empty:listings",
+   "line": "Read type \"listings\" produced nothing tonight.",
+   "data": {
+    "kind": "listings",
+    "lastNight": 0
+   },
+   "new": false
+  },
+  {
+   "type": "READ_TYPE_EMPTY",
+   "severity": "low",
    "key": "empty:sealedchase",
    "line": "Read type \"sealedchase\" produced nothing tonight.",
    "data": {
@@ -1166,10 +1146,20 @@
    "new": false
   },
   {
+   "type": "YOUTUBE_DISAGREE",
+   "severity": "low",
+   "key": "yt:data:2026-12-04",
+   "line": "1 creator claims were contradicted by TCGplayer prices tonight (2026-12-04).",
+   "data": {
+    "count": 1
+   },
+   "new": false
+  },
+  {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24722:2026-12-03",
-   "line": "ME: 30th Celebration: 6 creator videos on 4 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:set_attention:24722:2026-12-04",
+   "line": "ME: 30th Celebration: 6 creator videos on 4 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24722,
@@ -1177,16 +1167,16 @@
     "channels": 4,
     "videos": 6,
     "weighted": 4,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-03",
-   "line": "Print runs: 5 creator videos on 4 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:print_run:Print runs:2026-12-04",
+   "line": "Print runs: 5 creator videos on 4 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "print_run",
     "ref": null,
@@ -1194,16 +1184,16 @@
     "channels": 4,
     "videos": 5,
     "weighted": 5,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24269:2026-12-03",
-   "line": "SV10: Destined Rivals: 5 creator videos on 4 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:set_attention:24269:2026-12-04",
+   "line": "SV10: Destined Rivals: 5 creator videos on 4 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24269,
@@ -1211,16 +1201,16 @@
     "channels": 4,
     "videos": 5,
     "weighted": 4,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:23821:2026-12-03",
-   "line": "SV: Prismatic Evolutions: 4 creator videos on 2 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:set_attention:23821:2026-12-04",
+   "line": "SV: Prismatic Evolutions: 4 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23821,
@@ -1228,16 +1218,16 @@
     "channels": 2,
     "videos": 4,
     "weighted": 2,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:sealed_attention:453470:2026-12-03",
-   "line": "Crown Zenith Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:sealed_attention:453470:2026-12-04",
+   "line": "Crown Zenith Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "sealed_attention",
     "ref": 453470,
@@ -1245,16 +1235,16 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:sealed_attention:624676:2026-12-03",
-   "line": "Destined Rivals Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:sealed_attention:624676:2026-12-04",
+   "line": "Destined Rivals Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "sealed_attention",
     "ref": 624676,
@@ -1262,16 +1252,16 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-03",
-   "line": "ME01: Mega Evolution: 2 creator videos on 2 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:set_attention:24380:2026-12-04",
+   "line": "ME01: Mega Evolution: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24380,
@@ -1279,16 +1269,16 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-03",
-   "line": "ME: Ascended Heroes: 2 creator videos on 2 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:set_attention:24541:2026-12-04",
+   "line": "ME: Ascended Heroes: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24541,
@@ -1296,16 +1286,16 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:23120:2026-12-03",
-   "line": "SV02: Paldea Evolved: 2 creator videos on 2 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:set_attention:23120:2026-12-04",
+   "line": "SV02: Paldea Evolved: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23120,
@@ -1313,33 +1303,16 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:23353:2026-12-03",
-   "line": "SV: Paldean Fates: 2 creator videos on 2 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 23353,
-    "label": "SV: Paldean Fates",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:17688:2026-12-03",
-   "line": "SWSH: Crown Zenith: 2 creator videos on 2 channels, 2026-11-27 to 2026-12-03 (unverified lead).",
+   "key": "yt:set_attention:17688:2026-12-04",
+   "line": "SWSH: Crown Zenith: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 17688,
@@ -1347,8 +1320,8 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-11-27",
-    "to": "2026-12-03"
+    "from": "2026-11-28",
+    "to": "2026-12-04"
    },
    "new": false
   }
