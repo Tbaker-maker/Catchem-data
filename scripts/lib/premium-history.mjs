@@ -205,11 +205,133 @@ export function backfillUnitJumps(series, guard) {
     }
     const sorted = [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     for (let i = 1; i < sorted.length; i += 1) {
+      // Older nightly steps were already accepted. Judge a pair only when an archive day is in it.
+      if (!sorted[i].archive && !sorted[i - 1].archive) continue;
       const ratio = Number(sorted[i].market) / Number(sorted[i - 1].market);
       if (ratio > hi || ratio < lo) jumps.push(String(id));
     }
   }
   return { failed: jumps.length > 0, missingBound: false, jumps: any ? jumps : [] };
+}
+
+function boundReady(guard) {
+  const hi = Number(guard?.stepHi);
+  const lo = Number(guard?.stepLo);
+  return hi > 1 && lo > 0 && lo < 1;
+}
+
+function rowsByDate(rows) {
+  const byDate = new Map();
+  for (const row of rows || []) {
+    if (!(Number(row?.market) > 0) || !row?.date) continue;
+    const prev = byDate.get(row.date);
+    if (!prev || (prev.archive && !row.archive)) byDate.set(row.date, row);
+  }
+  return [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
+// Hold the archive day that jumps against a neighbour. Nightly days stay.
+// Two archive days that jump hold the later day. A missing bound fails closed.
+export function holdArchiveRows(series, guard) {
+  let anyArchive = false;
+  for (const [, rows] of series || []) {
+    if ((rows || []).some((row) => row?.archive && Number(row?.market) > 0)) anyArchive = true;
+  }
+  if (!boundReady(guard)) return { missingBound: anyArchive, holds: [], kept: [] };
+  const hi = Number(guard.stepHi);
+  const lo = Number(guard.stepLo);
+  const holds = [];
+  const kept = [];
+  for (const [id, rows] of series || []) {
+    const sorted = rowsByDate(rows);
+    const bad = new Set();
+    for (let i = 1; i < sorted.length; i += 1) {
+      const prev = sorted[i - 1];
+      const next = sorted[i];
+      if (!prev.archive && !next.archive) continue;
+      const ratio = Number(next.market) / Number(prev.market);
+      if (!(ratio > hi || ratio < lo)) continue;
+      if (next.archive && prev.archive) bad.add(next.date);
+      else if (next.archive) bad.add(next.date);
+      else if (prev.archive) bad.add(prev.date);
+    }
+    for (const row of sorted) {
+      if (bad.has(row.date) && row.archive) holds.push({ id: String(id), date: row.date });
+      else kept.push({ id: String(id), date: row.date, archive: !!row.archive });
+    }
+  }
+  return { missingBound: false, holds, kept };
+}
+
+// Stop only when every judged price point is held. An empty series does not stop.
+export function archiveHoldStops(series, holds) {
+  const held = new Set((holds || []).map((row) => `${row.id}|${row.date}`));
+  let points = 0;
+  let left = 0;
+  for (const [id, rows] of series || []) {
+    for (const row of rowsByDate(rows)) {
+      points += 1;
+      if (!held.has(`${id}|${row.date}`)) left += 1;
+    }
+  }
+  return points > 0 && left === 0;
+}
+
+// Day files stay as they are. Public history drops a held id and date before it writes.
+export function publicHistoryWithoutHolds(days, holds) {
+  const held = new Set((holds || []).map((row) => `${row.id}|${row.date}`));
+  const series = new Map();
+  for (const day of days || []) {
+    const date = String(day?.date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    for (const row of day?.prices || []) {
+      const id = String(row?.id ?? "");
+      const market = Number(row?.market);
+      if (!id || !(market > 0)) continue;
+      if (held.has(`${id}|${date}`)) continue;
+      if (!series.has(id)) series.set(id, []);
+      series.get(id).push([date, market]);
+    }
+  }
+  return series;
+}
+
+// Same series the publish gate judges. Archive folder first, then nightly days.
+export async function loadArchiveJumpSeries(root) {
+  const series = new Map();
+  const archiveIds = new Set();
+  const dailyDir = join(root, "data/history/tcgcsv-daily");
+  const folders = [join(dailyDir, "archive"), dailyDir];
+  for (const folder of folders) {
+    let names = [];
+    try { names = (await readdir(folder)).filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)); } catch { continue; }
+    const fromArchive = folder.endsWith("/archive");
+    for (const name of names) {
+      let day = null;
+      try { day = JSON.parse(await readFile(join(folder, name), "utf8")); } catch { continue; }
+      const date = String(day?.date || name.slice(0, 10));
+      for (const row of day?.prices || []) {
+        const id = String(row?.id || "");
+        const market = Number(row?.market);
+        if (!(market > 0) || !id) continue;
+        const archive = fromArchive || row?.source === ARCHIVE_SOURCE;
+        if (archive) archiveIds.add(id);
+        if (!archive && !archiveIds.has(id)) continue;
+        if (!series.has(id)) series.set(id, []);
+        series.get(id).push({ date, market, archive });
+      }
+    }
+  }
+  return { series, archiveIds };
+}
+
+// Holds for the public history writer. A missing bound fails closed when any archive point exists.
+export async function archiveHoldsForPublish(root) {
+  const { series, archiveIds } = await loadArchiveJumpSeries(root);
+  if (!archiveIds.size) return { missingBound: false, holds: [] };
+  const guard = await loadSanityBound(root);
+  if (!boundReady(guard)) return { missingBound: true, holds: [] };
+  return { missingBound: false, holds: holdArchiveRows(series, guard).holds };
 }
 
 export async function loadHistoryDays(dir) {
