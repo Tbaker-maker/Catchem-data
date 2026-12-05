@@ -20,9 +20,10 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { tiers, pickRun, roleSlice, missingTop, ptDate, listingFileDay, mergeDayRows, used24, nightlyBudget, buildQuery, summarize, EBAY_BROWSE_DAILY_LIMIT, TAIL_FLOOR, RUNS_PER_DAY, applyTotalCaps, vintageHeldBack } from "./lib/listing-counts.mjs";
+import { tiers, pickRun, roleSlice, missingTop, ptDate, listingFileDay, mergeDayRows, used24, nightlyBudget, buildQuery, summarize, listingBrowseParams, publicBuyItNowDoc, EBAY_BROWSE_DAILY_LIMIT, TAIL_FLOOR, RUNS_PER_DAY, applyTotalCaps, vintageHeldBack } from "./lib/listing-counts.mjs";
 import { browseCallsLeft, countWithinBudget, loadBrowseReserve } from "./lib/ebay-browse-budget.mjs";
 import { LISTING_CALL_BUDGET, browseBudgetAlert, mergeAlerts } from "./lib/limits-watch.mjs";
+import { cheapestBuyItNow, loadSellerMin } from "./lib/real-listing.mjs";
 import { addMissingRows, sealedStepIndex, sealedStepRowsForDay } from "./lib/sealed-listing-coverage.mjs";
 import { readdir } from "node:fs/promises";
 
@@ -123,13 +124,14 @@ export async function runListingCounts({ afterSealedStep = false, now = new Date
   }
 
   const tok = await token().catch((e) => { console.log(`listing counts: ${e.message}`); return null; });
+  const sellerMin = await loadSellerMin(ROOT);
   const latestPath = join(ROOT, "data/derived/listing-counts/latest.json");
   const latest = await J(latestPath, { rows: {} });
   latest.rows ||= {};
   let failures = 0;
   const client = async (it) => {
     const kind = it.kind === "sealed" ? "sealed" : "single";
-    const params = new URLSearchParams({ q: buildQuery(it), category_ids: CAT[kind], filter: `conditionIds:{${COND[kind]}},priceCurrency:USD,itemLocationCountry:US`, limit: "50" });
+    const params = listingBrowseParams({ query: buildQuery(it), categoryId: CAT[kind], conditionId: COND[kind] });
     try {
       const res = await fetch(`${SEARCH}?${params}`, { signal: AbortSignal.timeout(30000), headers: { Authorization: `Bearer ${tok}`, "X-EBAY-C-MARKETPLACE-ID": "EBAY_US" } });
       if (res.status === 429) { failures += 1; return { stop: true, fail: true }; }
@@ -137,6 +139,10 @@ export async function runListingCounts({ afterSealedStep = false, now = new Date
       const d = await res.json();
       const summaries = d.itemSummaries || [];
       const row = { id: it.id, kind, tier: it.tier, date: today, ...summarize(kind, d.total, summaries.map((x) => x.title || ""), summaries, it) };
+      const bin = cheapestBuyItNow(summaries, { kind, market: "US", sellerMin, conditionIds: [COND[kind]], isPack: it.subtype === "booster-pack" });
+      if (bin && Number.isInteger(row.listingsCounted) && row.listingsCounted >= 1) {
+        row.buyItNow = { ...bin, date: today, listingsCounted: row.listingsCounted };
+      }
       return { row };
     } catch { failures += 1; return { fail: true }; }
     finally { await sleep(DELAY_MS); }
@@ -158,6 +164,8 @@ export async function runListingCounts({ afterSealedStep = false, now = new Date
   latest.note = "Listings counted: eBay US listings, same filters every night (no lots, cases or graded for raw). An estimate from eBay's total and a sampled page. Not supply.";
   await mkdir(join(ROOT, "data/derived/listing-counts/history"), { recursive: true });
   await writeFile(latestPath, JSON.stringify(latest) + "\n");
+  const buyDoc = publicBuyItNowDoc(latest.rows, latest.asOf || today);
+  await writeFile(join(ROOT, "data/derived/listing-counts/buy-it-now.json"), JSON.stringify(buyDoc) + "\n");
   if (capped.length) {
     const historyPath = join(ROOT, `data/derived/listing-counts/history/${today}.json.gz`);
     let prev = [];

@@ -61,6 +61,39 @@ export function roundMoney(n) {
   return Math.round(Number(n) * 100) / 100;
 }
 
+export function cheapestBuyItNow(items, opts = {}) {
+  const kind = opts.kind === "single" ? "single" : "sealed";
+  const allowed = new Set((opts.conditionIds || (kind === "single" ? ["4000"] : ["1000"])).map(String));
+  const kept = [];
+  for (const item of items || []) {
+    const names = Array.isArray(item?.buyingOptions) ? item.buyingOptions.map((o) => String(o || "").toUpperCase()) : [];
+    if (!names.includes("FIXED_PRICE")) continue;
+    if (item?.price?.currency && item.price.currency !== "USD") continue;
+    const costs = (item.shippingOptions || [])
+      .map((o) => Number(o?.shippingCost?.value))
+      .filter((n) => n >= 0 && Number.isFinite(n));
+    if (!costs.length) continue;
+    const price = Number(item?.price?.value ?? item?.price);
+    if (!(price > 0)) continue;
+    const conditionId = String(item?.conditionId ?? "");
+    if (conditionId && !allowed.has(conditionId)) continue;
+    if (!conditionId) {
+      const name = String(item?.condition || "").trim();
+      const namedOk = kind === "single" ? /^ungraded$/i.test(name) : /^new$/i.test(name);
+      if (name && !namedOk) continue;
+    }
+    const probe = kind === "single" ? { ...item, conditionId: "1000", condition: "New" } : item;
+    if (rejectRealListing(probe, { isPack: !!opts.isPack, market: opts.market || "US", sellerMin: opts.sellerMin || null })) continue;
+    const shipping = roundMoney(Math.min(...costs));
+    const base = roundMoney(price);
+    kept.push({ price: base, shipping, total: roundMoney(base + shipping), url: String(item?.itemWebUrl || item?.url || "").trim() });
+  }
+  kept.sort((a, b) => a.total - b.total || a.price - b.price || a.url.localeCompare(b.url));
+  const top = kept[0];
+  if (!top || !/^https:\/\/www\.ebay\.com\/itm\/[0-9]+/.test(top.url)) return null;
+  return { price: top.price, shipping: top.shipping, total: top.total, url: top.url };
+}
+
 export function landedPrice(item) {
   if (!item || typeof item !== "object") return null;
   if (item.price?.currency && item.price.currency !== "USD") return null;

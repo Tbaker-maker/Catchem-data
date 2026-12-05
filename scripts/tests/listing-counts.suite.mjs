@@ -1,4 +1,4 @@
-import { guardianOrder, guardianRank, tiers, pickRun, runSlice, roleSlice, missingTop, ptDate, used24, nightlyBudget, buildQuery, keepTitle, summarize, vintageHeldBack } from "../lib/listing-counts.mjs";
+import { guardianOrder, guardianRank, tiers, pickRun, runSlice, roleSlice, missingTop, ptDate, used24, nightlyBudget, buildQuery, keepTitle, summarize, listingBrowseParams, pageOrderChangesCount, publicBuyItNowDoc, vintageHeldBack } from "../lib/listing-counts.mjs";
 import { readFile } from "node:fs/promises";
 
 export async function run() {
@@ -68,6 +68,16 @@ export async function run() {
   const s = summarize("single", 200, ["Charizard NM", "PSA 9 Charizard", "Charizard", "Charizard lot"]);
   t("count scales the eBay total by the kept share", s.listingsCounted === 100 && s.sampleKept === 2);
   t("no total means no count", summarize("single", undefined, ["a"]).listingsCounted === null);
+  const params = listingBrowseParams({ query: "pokemon box", categoryId: "2536", conditionId: "1000" });
+  t("the nightly search does not set sort", params.has("sort") === false && params.get("limit") === "50" && params.get("filter").includes("priceCurrency:USD"));
+  t("a different page changes the listings count when the eBay total stays", pageOrderChangesCount("sealed", 100, ["Booster Box", "Booster Box", "Booster Box", "opened box"], ["opened box", "opened box", "Booster Box Case", "lot of boxes"]));
+  const pub = publicBuyItNowDoc({
+    a: { id: "a", buyItNow: { price: 12.99, shipping: 2, total: 14.99, url: "https://www.ebay.com/itm/1", date: "2026-12-04", listingsCounted: 56, seller: "hidden" } },
+    b: { id: "b", buyItNow: { price: 9, shipping: 0, total: 9, url: "https://www.ebay.com/itm/2", date: "2026-12-03", listingsCounted: 4 } },
+  }, "2026-12-04");
+  t("the derived doc keeps today's total and drops the seller", pub.rows.a.total === 14.99 && pub.rows.a.listingsCounted === 56 && !pub.rows.b && !JSON.stringify(pub).includes("hidden") && !JSON.stringify(pub).includes("seller"));
+  const fetchSrc = await readFile(new URL("../fetch-listing-counts.mjs", import.meta.url), "utf8");
+  t("the nightly file is derived, not a public file", fetchSrc.includes("data/derived/listing-counts/buy-it-now.json") && !fetchSrc.includes("research/assets/public/buy-it-now.json"));
   const spread = summarize("sealed", 40, ["Booster Box", "Booster Box"], [
     { title: "Booster Box", seller: { username: "alice-seller" } },
     { title: "Booster Box", seller: { username: "alice-seller" } },

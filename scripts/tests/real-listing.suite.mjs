@@ -1,6 +1,6 @@
 // sv3pt5-upc: junk floor, opened, and damaged lose. A clean listing wins.
 // A $12 history point is under 0.3x the robust median and is dropped.
-import { selectRealListings, cleanHistory, gateSealedProduct, askBoxLines, medianFacts, realTitleBad, floorAboveMedianOf, floorDropReason, EBAY_MEDIAN_LABEL, TCG_LISTED_NOTE, TCG_MARKET_NOTE, ebayMedianNote } from "../lib/real-listing.mjs";
+import { selectRealListings, cleanHistory, gateSealedProduct, askBoxLines, medianFacts, realTitleBad, floorAboveMedianOf, floorDropReason, cheapestBuyItNow, EBAY_MEDIAN_LABEL, TCG_LISTED_NOTE, TCG_MARKET_NOTE, ebayMedianNote } from "../lib/real-listing.mjs";
 import { scoreAskFacts, scoreItems } from "../lib/tracker.mjs";
 
 const item = (title, price, extra = {}) => ({
@@ -92,5 +92,31 @@ export async function run() {
   const ask = scoreAskFacts([{ id: "sv3pt5-upc", ebayMedianAsk: 936.99, ebayMedianCount: 133, tcgListedMedian: 1090, gapPct: -9.3 }], { proven: false });
   t("ask facts stay out of the tracker score until proven", scored.length === 0 && ask.feedScore === false && ask.rows[0].ebayMedianAsk === 936.99);
   t("proven flag is the only way into the score", scoreAskFacts(ask.rows, { proven: true }).feedScore === true);
+  const ship = (price, shipping, extra = {}) => item("Pokemon 151 Ultra Premium Collection UPC sealed", price, {
+    url: extra.url,
+    shippingOptions: [{ shippingCost: { value: String(shipping) } }],
+    ...extra,
+  });
+  const landed = cheapestBuyItNow([
+    ship(10, 9, { url: "https://www.ebay.com/itm/10" }),
+    ship(12.99, 2, { url: "https://www.ebay.com/itm/12" }),
+  ], { kind: "sealed", conditionIds: ["1000"] });
+  t("landed total beats a lower price with higher shipping", landed?.url === "https://www.ebay.com/itm/12" && landed.price === 12.99 && landed.shipping === 2 && landed.total === 14.99);
+  const auctionOnly = cheapestBuyItNow([
+    ship(5, 0, { url: "https://www.ebay.com/itm/5", buyingOptions: ["AUCTION"] }),
+    ship(20, 1, { url: "https://www.ebay.com/itm/20" }),
+  ], { kind: "sealed", conditionIds: ["1000"] });
+  t("an auction-only item is skipped", auctionOnly?.url === "https://www.ebay.com/itm/20");
+  const foreign = cheapestBuyItNow([
+    ship(4, 0, { url: "https://www.ebay.com/itm/4", price: { value: "4", currency: "EUR" } }),
+  ], { kind: "sealed", conditionIds: ["1000"] });
+  t("a non-USD item is skipped", foreign === null);
+  t("no qualifying item is null", cheapestBuyItNow([], { kind: "sealed" }) === null);
+  const byPrice = [ship(10, 20, { url: "https://www.ebay.com/itm/30" }), ship(15, 0, { url: "https://www.ebay.com/itm/15" })]
+    .slice().sort((a, b) => Number(a.price.value) - Number(b.price.value)).map((row) => row.itemWebUrl);
+  t("item price order is not landed total order", byPrice[0] === "https://www.ebay.com/itm/30" && cheapestBuyItNow([
+    ship(10, 20, { url: "https://www.ebay.com/itm/30" }),
+    ship(15, 0, { url: "https://www.ebay.com/itm/15" }),
+  ], { kind: "sealed", conditionIds: ["1000"] })?.url === "https://www.ebay.com/itm/15");
   return fail;
 }
