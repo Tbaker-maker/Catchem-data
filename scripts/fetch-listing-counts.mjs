@@ -165,8 +165,7 @@ export async function runListingCounts({ afterSealedStep = false, now = new Date
   await mkdir(join(ROOT, "data/derived/listing-counts/history"), { recursive: true });
   await writeFile(latestPath, JSON.stringify(latest) + "\n");
   const buyDoc = publicBuyItNowDoc(latest.rows, latest.asOf || today);
-  await mkdir(join(ROOT, "research/assets/public"), { recursive: true });
-  await writeFile(join(ROOT, "research/assets/public/buy-it-now.json"), JSON.stringify(buyDoc) + "\n");
+  await writeFile(join(ROOT, "data/derived/listing-counts/buy-it-now.json"), JSON.stringify(buyDoc) + "\n");
   if (capped.length) {
     const historyPath = join(ROOT, `data/derived/listing-counts/history/${today}.json.gz`);
     let prev = [];

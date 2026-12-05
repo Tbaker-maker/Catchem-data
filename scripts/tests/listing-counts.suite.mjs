@@ -75,7 +75,9 @@ export async function run() {
     a: { id: "a", buyItNow: { price: 12.99, shipping: 2, total: 14.99, url: "https://www.ebay.com/itm/1", date: "2026-12-04", listingsCounted: 56, seller: "hidden" } },
     b: { id: "b", buyItNow: { price: 9, shipping: 0, total: 9, url: "https://www.ebay.com/itm/2", date: "2026-12-03", listingsCounted: 4 } },
   }, "2026-12-04");
-  t("the public file keeps today's total and drops the seller", pub.rows.a.total === 14.99 && pub.rows.a.listingsCounted === 56 && !pub.rows.b && !JSON.stringify(pub).includes("hidden") && !JSON.stringify(pub).includes("seller"));
+  t("the derived doc keeps today's total and drops the seller", pub.rows.a.total === 14.99 && pub.rows.a.listingsCounted === 56 && !pub.rows.b && !JSON.stringify(pub).includes("hidden") && !JSON.stringify(pub).includes("seller"));
+  const fetchSrc = await readFile(new URL("../fetch-listing-counts.mjs", import.meta.url), "utf8");
+  t("the nightly file is derived, not a public file", fetchSrc.includes("data/derived/listing-counts/buy-it-now.json") && !fetchSrc.includes("research/assets/public/buy-it-now.json"));
   const spread = summarize("sealed", 40, ["Booster Box", "Booster Box"], [
     { title: "Booster Box", seller: { username: "alice-seller" } },
     { title: "Booster Box", seller: { username: "alice-seller" } },

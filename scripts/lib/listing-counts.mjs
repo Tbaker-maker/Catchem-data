@@ -210,6 +210,8 @@ export function pageOrderChangesCount(kind, total, titlesA, titlesB, subject = n
   return a.listingsCounted !== b.listingsCounted && a.browseTotal === b.browseTotal;
 }
 
+// Derived only. Not a public file. The price block also shows TCGplayer market,
+// and a nightly file is older than eBay's six hour display rule.
 export function publicBuyItNowDoc(rows, asOf) {
   const out = {};
   const day = String(asOf || "");
