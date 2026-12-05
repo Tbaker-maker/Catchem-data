@@ -190,3 +190,44 @@ export function summarize(kind, total, titles, items, subject = null) {
   if (!spread) return base;
   return { ...base, sellers: spread.sellers, topShare: spread.topShare, top2Share: spread.top2Share };
 }
+
+// The nightly search does not send sort. eBay's default is Best Match.
+// sort=price orders by the item price, not price plus shipping, and a
+// different first page changes listingsCounted even when the result total
+// stays the same. That part stays held.
+export function listingBrowseParams({ query, categoryId, conditionId }) {
+  return new URLSearchParams({
+    q: String(query || ""),
+    category_ids: String(categoryId || ""),
+    filter: `conditionIds:{${conditionId}},priceCurrency:USD,itemLocationCountry:US`,
+    limit: "50",
+  });
+}
+
+export function pageOrderChangesCount(kind, total, titlesA, titlesB, subject = null) {
+  const a = summarize(kind, total, titlesA, [], subject);
+  const b = summarize(kind, total, titlesB, [], subject);
+  return a.listingsCounted !== b.listingsCounted && a.browseTotal === b.browseTotal;
+}
+
+// Derived only. Not a public file. The price block also shows TCGplayer market,
+// and a nightly file is older than eBay's six hour display rule.
+export function publicBuyItNowDoc(rows, asOf) {
+  const out = {};
+  const day = String(asOf || "");
+  for (const row of Object.values(rows || {})) {
+    const bin = row?.buyItNow;
+    if (!row?.id || !bin || String(bin.date) !== day) continue;
+    if (!(Number(bin.price) > 0) || !Number.isFinite(Number(bin.shipping)) || !(Number(bin.total) > 0)) continue;
+    if (!Number.isInteger(bin.listingsCounted) || bin.listingsCounted < 1) continue;
+    out[row.id] = {
+      price: bin.price,
+      shipping: bin.shipping,
+      total: bin.total,
+      url: bin.url,
+      date: bin.date,
+      listingsCounted: bin.listingsCounted,
+    };
+  }
+  return { asOf: day, source: "eBay Browse item_summary/search, same call as listings counted", rows: out };
+}
