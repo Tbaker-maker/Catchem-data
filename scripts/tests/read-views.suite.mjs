@@ -7,7 +7,10 @@ import {
   applyReadViews, viewOf, productOf, eraOf, setSlugOf, priceAsOfOf, dirOf,
   indexLogos, indexDates, ROW_VIEWS, ERA_CODES, hasDash, sealedCondition,
   buildViews, moverCount, releaseCount, heatmapView, filledPulseRows, officialLogo,
+  releasesView, RELEASES_MAX_DAYS,
 } from "../lib/read-views.mjs";
+import { V3_KINDS, HIST_KINDS, publicBoardKindOk } from "../lib/read-quality.mjs";
+import { pulseFreshnessFails } from "../lib/sealed-market-pulse.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const EM = /[\u2014\u2013]/;
@@ -89,11 +92,25 @@ export async function run() {
   const sealed = row({ id: "sealed-faux", kind: "sealed", href: "/p/faux-tin", headline: "Faux Tin: $40.00 to $42.00. Up 5%.", name: "Faux Tin" });
   t("a product href is sealed", productOf(sealed) === "sealed");
   t("a sealed row has no condition label", sealedCondition({ ...sealed, product: "sealed" }) === false);
-  const doc = { asOf: "2026-12-02", reads: [high, old, rip, quiet, news, breadth, sealed, down] };
+  // Every public board kind gets a view, except rip. A scanner row has
+  // family equal to its kind and no pathway (run 47028151633 withheld 6).
+  const noView = [...V3_KINDS, ...HIST_KINDS].filter((k) => k !== "rip" && viewOf({ id: `faux-${k}`, kind: k, family: k, href: "/c/faux-1", headline: "Faux line." }) === "");
+  t("every public board kind except rip has a view", noView.length === 0);
+  const forming = row({ id: "scan-pattern-forming-slow-climb-faux-1", kind: "pattern-forming", readKind: "pattern-forming", family: "pattern-forming", board: "v3", signals: [] });
+  const ending = row({ id: "scan-pattern-ending-recovery-faux-1", kind: "pattern-ending", readKind: "pattern-ending", family: "pattern-ending", board: "v3", signals: [] });
+  const cases = row({ id: "scan-past-cases-recovery-forming-single-up-30", kind: "past-cases", readKind: "past-cases", family: "past-cases", board: "v3", href: "", set: "", signals: [] });
+  delete cases.price;
+  t("scanner rows pass the public kind gate", publicBoardKindOk(forming) && publicBoardKindOk(ending) && publicBoardKindOk(cases));
+  t("a scanner pattern row is reads", viewOf(forming) === "reads" && viewOf(ending) === "reads");
+  t("a past cases row is reads", viewOf(cases) === "reads");
+  t("a market move row is reads", viewOf(row({ id: "mktmove-faux-upc", kind: "mktmove", readKind: "mktmove", family: undefined, href: "/p/faux-upc" })) === "reads");
+  t("a history low row is a fact", viewOf(row({ id: "low-faux", kind: "low", readKind: "low", family: "price", board: "hist" })) === "facts");
+  const doc = { asOf: "2026-12-02", reads: [high, old, rip, quiet, news, breadth, sealed, down, forming, ending, cases] };
   applyReadViews(doc, ctx);
   const kept = doc.reads.filter((r) => r.view);
   t("every kept row has a view", kept.every((r) => ROW_VIEWS.includes(r.view)));
   t("the rip row is withheld", doc.viewWithheld.some((w) => w.id === "rip-faux-box" && w.reason === "rip value") && !rip.view);
+  t("only the rip row is withheld from the fixture board", doc.viewWithheld.map((w) => w.id).join(",") === "rip-faux-box");
   t("no sealed product carries a condition label", kept.every((r) => !sealedCondition(r)));
   t("every era is in the list or empty", kept.every((r) => r.era === "" || ERA_CODES.includes(r.era)));
   t("no set slug has a colon or a capital", kept.every((r) => !r.setSlug || (r.setSlug === r.setSlug.toLowerCase() && !r.setSlug.includes(":"))));
@@ -126,13 +143,23 @@ export async function run() {
   const counts = { facts: 0, reads: 0, patterns: 0, news: 0 };
   for (const r of liveKept) counts[r.view] += 1;
   t("full build: counts match a recount", live.views.facts.count === counts.facts && live.views.reads.count === counts.reads && live.views.patterns.count === counts.patterns && live.views.news.count === counts.news && live.views.top.count === liveKept.length && live.views.movers.count === moverCount(movers) && live.views.releases.count === releaseCount(releases));
-  t("full build: same-day views ship", live.views.facts.ship === true && live.views.movers.ship === true && live.views.releases.ship === true && live.views.top.ship === true);
+  t("full build: same-day views ship", live.views.facts.ship === true && live.views.movers.ship === true && live.views.top.ship === true);
+  // The release calendar is written by the research job on its own clock, so
+  // its day can trail the reads. It follows the 2 day rule, not the same day.
+  const relDay = String(releases.checked || releases.asOf || "").slice(0, 10);
+  const relAge = Math.round((Date.parse(live.asOf + "T00:00:00Z") - Date.parse(relDay + "T00:00:00Z")) / 86400000);
+  t("full build: releases ship follows the 2 day rule", live.views.releases.ship === (releaseCount(releases) > 0 && Number.isFinite(relAge) && relAge <= RELEASES_MAX_DAYS));
   console.log("  field counts " + JSON.stringify(live.views));
   const empty = buildViews({ asOf: "2026-12-02", reads: [] }, { moversCount: 0, moversAsOf: "2026-12-02", releasesCount: 0, releasesAsOf: "2026-12-02" });
   t("an empty view ships false", empty.facts.ship === false && empty.movers.ship === false && empty.releases.ship === false && empty.top.ship === false);
   const stale = buildViews({ asOf: "2026-12-02", reads: [{ view: "facts" }] }, { moversCount: 4, moversAsOf: "2026-11-01", releasesCount: 1, releasesAsOf: "2026-11-01" });
   t("a stale movers asOf ships false", stale.movers.ship === false && stale.releases.ship === false);
   t("facts still ship when their own day matches", stale.facts.ship === true && stale.facts.count === 1);
+  t("a release calendar 1 day older ships", releasesView(5, "2026-12-01", "2026-12-02").ship === true);
+  t("a release calendar 2 days older ships", releasesView(5, "2026-12-01", "2026-12-03").ship === true);
+  t("a release calendar 3 days older does not ship", releasesView(5, "2026-11-30", "2026-12-03").ship === false);
+  t("an undated or empty release calendar does not ship", releasesView(5, "", "2026-12-03").ship === false && releasesView(0, "2026-12-03", "2026-12-03").ship === false);
+  t("an older release calendar leaves the reads views shipping", (() => { const v = buildViews({ asOf: "2026-12-03", reads: [{ view: "facts" }, { view: "reads" }] }, { moversCount: 4, moversAsOf: "2026-12-03", releasesCount: 5, releasesAsOf: "2026-11-20" }); return v.releases.ship === false && v.facts.ship === true && v.reads.ship === true && v.movers.ship === true && v.top.ship === true; })());
   t("mover count uses the four capped lists", moverCount({ singles: [1, 2], singlesRising: [1], singlesFalling: [], sealedRising: [1], sealedFalling: [1] }) === 3);
   t("a release with no price still counts", releaseCount({ releases: [{ name: "Faux Drop", date: "2026-12-04" }] }) === 1);
   const near = heatmapView("2026-12-02", { asOf: "2026-12-01", rows: [{ id: "a", cells: [{ price: 1 }] }] });
@@ -144,7 +171,7 @@ export async function run() {
   const pulse = JSON.parse(await readFile(join(ROOT, "research/assets/public/sealed-market-pulse.json"), "utf8"));
   const heat = heatmapView(live.asOf, pulse);
   t("full build: heatmap uses the published pulse", heat.count === (pulse.rows || []).length && heat.asOf === pulse.asOf);
-  t("full build: heatmap ship follows the 2 day rule", heat.ship === (heat.count > 0 && heat.asOf === live.asOf));
+  t("full build: heatmap ship follows the 2 day rule", heat.ship === (heat.count > 0 && !pulseFreshnessFails(pulse, heat.asOf, live.asOf, 2)));
   console.log("  pulse filled " + filledPulseRows(pulse) + " of " + (pulse.rows || []).length);
   const rot = row({
     id: "rotation-set-faux-set", kind: "rotation", family: "rotation",
