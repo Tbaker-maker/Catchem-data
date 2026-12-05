@@ -205,11 +205,76 @@ export function backfillUnitJumps(series, guard) {
     }
     const sorted = [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     for (let i = 1; i < sorted.length; i += 1) {
+      // Older nightly steps were already accepted. Judge a pair only when an archive day is in it.
+      if (!sorted[i].archive && !sorted[i - 1].archive) continue;
       const ratio = Number(sorted[i].market) / Number(sorted[i - 1].market);
       if (ratio > hi || ratio < lo) jumps.push(String(id));
     }
   }
   return { failed: jumps.length > 0, missingBound: false, jumps: any ? jumps : [] };
+}
+
+function boundReady(guard) {
+  const hi = Number(guard?.stepHi);
+  const lo = Number(guard?.stepLo);
+  return hi > 1 && lo > 0 && lo < 1;
+}
+
+function rowsByDate(rows) {
+  const byDate = new Map();
+  for (const row of rows || []) {
+    if (!(Number(row?.market) > 0) || !row?.date) continue;
+    const prev = byDate.get(row.date);
+    if (!prev || (prev.archive && !row.archive)) byDate.set(row.date, row);
+  }
+  return [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
+// Hold the archive day that jumps against a neighbour. Nightly days stay.
+// Two archive days that jump hold the later day. A missing bound fails closed.
+export function holdArchiveRows(series, guard) {
+  let anyArchive = false;
+  for (const [, rows] of series || []) {
+    if ((rows || []).some((row) => row?.archive && Number(row?.market) > 0)) anyArchive = true;
+  }
+  if (!boundReady(guard)) return { missingBound: anyArchive, holds: [], kept: [] };
+  const hi = Number(guard.stepHi);
+  const lo = Number(guard.stepLo);
+  const holds = [];
+  const kept = [];
+  for (const [id, rows] of series || []) {
+    const sorted = rowsByDate(rows);
+    const bad = new Set();
+    for (let i = 1; i < sorted.length; i += 1) {
+      const prev = sorted[i - 1];
+      const next = sorted[i];
+      if (!prev.archive && !next.archive) continue;
+      const ratio = Number(next.market) / Number(prev.market);
+      if (!(ratio > hi || ratio < lo)) continue;
+      if (next.archive && prev.archive) bad.add(next.date);
+      else if (next.archive) bad.add(next.date);
+      else if (prev.archive) bad.add(prev.date);
+    }
+    for (const row of sorted) {
+      if (bad.has(row.date) && row.archive) holds.push({ id: String(id), date: row.date });
+      else kept.push({ id: String(id), date: row.date, archive: !!row.archive });
+    }
+  }
+  return { missingBound: false, holds, kept };
+}
+
+// Stop only when every judged price point is held. An empty series does not stop.
+export function archiveHoldStops(series, holds) {
+  const held = new Set((holds || []).map((row) => `${row.id}|${row.date}`));
+  let points = 0;
+  let left = 0;
+  for (const [id, rows] of series || []) {
+    for (const row of rowsByDate(rows)) {
+      points += 1;
+      if (!held.has(`${id}|${row.date}`)) left += 1;
+    }
+  }
+  return points > 0 && left === 0;
 }
 
 export async function loadHistoryDays(dir) {

@@ -12,7 +12,7 @@ import { loadFeedFloor } from "./lib/feed-floor.mjs";
 import { leadIds, leadKey, rememberLeadDay } from "./lib/feed-rank.mjs";
 import { applyModelSpec } from "./lib/model-spec.mjs";
 import { boosterBoxFlagGap } from "./lib/premium-ratio.mjs";
-import { ARCHIVE_SOURCE, backfillUnitJumps, loadSanityBound } from "./lib/premium-history.mjs";
+import { ARCHIVE_SOURCE, archiveHoldStops, backfillUnitJumps, holdArchiveRows, loadSanityBound } from "./lib/premium-history.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUB = join(ROOT, "research/assets/public");
@@ -149,11 +149,18 @@ if (premiumDoc && Array.isArray(productList)) {
   if (archiveIds.size) {
     const guard = await loadSanityBound(ROOT);
     const jump = backfillUnitJumps(jumpSeries, guard);
-    if (jump.failed) {
-      console.error(jump.missingBound
-        ? "publish gate: a backfilled series is present and the private sanity bound is missing"
-        : "publish gate: a backfilled series jumps past the private sanity bound");
+    if (jump.missingBound) {
+      console.error("publish gate: a backfilled series is present and the private sanity bound is missing");
       process.exit(1);
+    }
+    const held = holdArchiveRows(jumpSeries, guard);
+    for (const row of held.holds) console.log(`gate hold archive-jump ${row.id} ${row.date}`);
+    if (archiveHoldStops(jumpSeries, held.holds)) {
+      console.error("publish gate: mostly empty after archive holds. Not publishing.");
+      process.exit(1);
+    }
+    if (!check && held.holds.length) {
+      await writeFile(join(ROOT, "data/derived/archive-jump-holds.json"), JSON.stringify({ holds: held.holds.map((row) => ({ id: row.id, date: row.date })) }, null, 1) + "\n");
     }
   }
 }
