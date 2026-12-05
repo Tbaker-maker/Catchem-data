@@ -1,9 +1,9 @@
-# Catch'Em Trending \u2014 2026-12-04
+# Catch'Em Trending \u2014 2026-12-05
 
 Product: Catch'Em Trending \u2014 sealed floor board
-asOf: 2026-12-04T16:45:00Z
+asOf: 2026-12-05T16:45:00Z
 
-**First play:** none. No Fill. Destined Rivals still in play. Prismatic still in play. Perfect Order still flowing. Evolving Skies ~13% above low. 151 ETB ~9% but no held confirmation. Prismatic PC-ETB market above prior low but still in play.
+**First play:** none. No Fill. Destined Rivals still in play. Prismatic still in play. Perfect Order still flowing. Evolving Skies ~14% above low. 151 ETB ~9% but no held confirmation. Prismatic PC-ETB market above prior low but still in play.
 
 ## Rules
 
@@ -13,12 +13,12 @@ asOf: 2026-12-04T16:45:00Z
 - Fill only if near-clock (set left play) + higher-low forming + exhaust + within 8% of the low + low is >= 8 days old
 - No FORCE in this run. No Fill locked.
 
-Markets from public TCGPlayer product pages and aggregators (thelabtcg, TCG product snapshots) 2026-12-04. Unopened English. Infinite-api product sold endpoints not accessible for full solds. No solds invented. Junk ignored. Carried prior sold3m where full quarter snapshot incomplete. Recent 7d/30d velocity from thelabtcg snapshots noted.
+Markets from public TCGPlayer product pages and aggregators (thelabtcg, TCG product snapshots) 2026-12-05. Unopened English. Infinite-api product sold endpoints not accessible for full solds. No solds invented. Junk ignored. Carried prior sold3m where full quarter snapshot incomplete. Recent 7d/30d velocity from thelabtcg snapshots noted.
 
 ## Board
 
 **Destined Rivals Booster Box** \u2014 Wait
-Market $394.84. 3m sold carried 670. Recent 135/251 7d/30d. Low $244.99 not a new cut. About 61% above the low. Still in play.
+Market $394.84. 3m sold carried 670. Recent 77/246 7d/30d. Low $244.99 not a new cut. About 61% above the low. Still in play.
 Turns into Fill if: set leaves play, the $244.99 low stops cutting and holds, solds exhaust, market within 8%.
 
 **Destined Rivals ETB** \u2014 Wait
@@ -38,7 +38,7 @@ Market $488.81. 3m sold carried 224. Recent 32/100 7d/30d. Low $449.98. About 9%
 Turns into Fill if: 151 stays off clock, clean low holds and is not cutting for 8+ days, solds exhaust, market stays within 8%.
 
 **Prismatic ETB** \u2014 Wait
-Market $127.45. Carried quarter sold 3877. Recent 616/1880 7d/30d. Printed low $3.01 is junk, not a floor. Still in play.
+Market $123.33. Carried quarter sold 3877. Recent 352/1860 7d/30d. Printed low $3.01 is junk, not a floor. Still in play.
 Turns into Fill if: a clean low ages 8+ days, left-play, solds thin, 8% band.
 
 **Prismatic Bundle** \u2014 Wait
@@ -62,7 +62,7 @@ Market $62.71. Carried quarter sold 1155. Recent 200/570 7d/30d. Low $49.97. Sti
 Turns into Fill if: left-play + higher-low 8+ days + solds dry + within 8%.
 
 **Evolving Skies Box** \u2014 Watch
-Left play. Market $2237.48. 3m sold carried 63. Recent 5/25 7d/30d. Low ~$1975. About 13% above. Outside strict 8%. Higher-low not confirmed held.
+Left play. Market $2247.48. 3m sold carried 63. Recent 6/26 7d/30d. Low ~$1975. About 14% above. Outside strict 8%. Higher-low not confirmed held.
 Turns into Fill if: higher-low holds 8+ days without cutting, solds exhaust, market stays within 8% of the clean low.
 
 No Fill. No invented solds. Editor untouched.
