@@ -154,6 +154,7 @@ if (premiumDoc && Array.isArray(productList)) {
       process.exit(1);
     }
     const held = holdArchiveRows(jumpSeries, guard);
+    console.log(`publish gate: archive holds ${held.holds.length}`);
     for (const row of held.holds) console.log(`gate hold archive-jump ${row.id} ${row.date}`);
     if (archiveHoldStops(jumpSeries, held.holds)) {
       console.error("publish gate: mostly empty after archive holds. Not publishing.");

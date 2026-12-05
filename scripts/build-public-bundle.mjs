@@ -29,6 +29,7 @@ import { etbPacks } from "./lib/rip-roi.mjs";
 import { bundleKeepsFeed } from "./lib/feed-owner.mjs";
 import { writePromoFile } from "./build-promos.mjs";
 import { loadJump } from "./lib/price-jump.mjs";
+import { archiveHoldsForPublish } from "./lib/premium-history.mjs";
 
 assertFolds();
 
@@ -103,6 +104,13 @@ try {
   }
 } catch { /* watchlist history is optional */ }
 let dailyStart = "";
+const decidedHolds = await archiveHoldsForPublish(ROOT);
+if (decidedHolds.missingBound) {
+  console.error("public history: a backfilled series is present and the private sanity bound is missing");
+  process.exit(1);
+}
+const heldArchive = new Set(decidedHolds.holds.map((row) => `${row.id}|${row.date}`));
+if (heldArchive.size) console.log(`public history: held archive rows left out ${heldArchive.size}`);
 try {
   for (const file of (await readdir(join(ROOT, "data/history/tcgcsv-daily"))).sort()) {
     if (!file.endsWith(".json")) continue;
@@ -110,6 +118,7 @@ try {
     if (!dailyStart) dailyStart = day;
     const doc = JSON.parse(await readFile(join(ROOT, "data/history/tcgcsv-daily", file), "utf8"));
     for (const row of doc.prices || []) {
+      if (heldArchive.has(`${String(row?.id || "")}|${day}`)) continue;
       addPoint(series, row.id, day, row.market);
       addDaily(row.id, day, row);
     }

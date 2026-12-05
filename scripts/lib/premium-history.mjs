@@ -277,6 +277,63 @@ export function archiveHoldStops(series, holds) {
   return points > 0 && left === 0;
 }
 
+// Day files stay as they are. Public history drops a held id and date before it writes.
+export function publicHistoryWithoutHolds(days, holds) {
+  const held = new Set((holds || []).map((row) => `${row.id}|${row.date}`));
+  const series = new Map();
+  for (const day of days || []) {
+    const date = String(day?.date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    for (const row of day?.prices || []) {
+      const id = String(row?.id ?? "");
+      const market = Number(row?.market);
+      if (!id || !(market > 0)) continue;
+      if (held.has(`${id}|${date}`)) continue;
+      if (!series.has(id)) series.set(id, []);
+      series.get(id).push([date, market]);
+    }
+  }
+  return series;
+}
+
+// Same series the publish gate judges. Archive folder first, then nightly days.
+export async function loadArchiveJumpSeries(root) {
+  const series = new Map();
+  const archiveIds = new Set();
+  const dailyDir = join(root, "data/history/tcgcsv-daily");
+  const folders = [join(dailyDir, "archive"), dailyDir];
+  for (const folder of folders) {
+    let names = [];
+    try { names = (await readdir(folder)).filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)); } catch { continue; }
+    const fromArchive = folder.endsWith("/archive");
+    for (const name of names) {
+      let day = null;
+      try { day = JSON.parse(await readFile(join(folder, name), "utf8")); } catch { continue; }
+      const date = String(day?.date || name.slice(0, 10));
+      for (const row of day?.prices || []) {
+        const id = String(row?.id || "");
+        const market = Number(row?.market);
+        if (!(market > 0) || !id) continue;
+        const archive = fromArchive || row?.source === ARCHIVE_SOURCE;
+        if (archive) archiveIds.add(id);
+        if (!archive && !archiveIds.has(id)) continue;
+        if (!series.has(id)) series.set(id, []);
+        series.get(id).push({ date, market, archive });
+      }
+    }
+  }
+  return { series, archiveIds };
+}
+
+// Holds for the public history writer. A missing bound fails closed when any archive point exists.
+export async function archiveHoldsForPublish(root) {
+  const { series, archiveIds } = await loadArchiveJumpSeries(root);
+  if (!archiveIds.size) return { missingBound: false, holds: [] };
+  const guard = await loadSanityBound(root);
+  if (!boundReady(guard)) return { missingBound: true, holds: [] };
+  return { missingBound: false, holds: holdArchiveRows(series, guard).holds };
+}
+
 export async function loadHistoryDays(dir) {
   const out = [];
   const take = async (folder, nightly) => {
