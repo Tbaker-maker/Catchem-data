@@ -7,7 +7,9 @@ import {
   applyReadViews, viewOf, productOf, eraOf, setSlugOf, priceAsOfOf, dirOf,
   indexLogos, indexDates, ROW_VIEWS, ERA_CODES, hasDash, sealedCondition,
   buildViews, moverCount, releaseCount, heatmapView, filledPulseRows, officialLogo,
+  releasesView, RELEASES_MAX_DAYS,
 } from "../lib/read-views.mjs";
+import { pulseFreshnessFails } from "../lib/sealed-market-pulse.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const EM = /[\u2014\u2013]/;
@@ -108,7 +110,13 @@ export async function run() {
   applyReadViews(live, liveCtx);
   const liveKept = live.reads.filter((r) => r.view);
   t("full build: every kept row has a view", liveKept.every((r) => ROW_VIEWS.includes(r.view)) && live.reads.every((r) => r.view || live.viewWithheld.some((w) => w.id === r.id)));
-  t("full build: withheld is only the rip row", live.viewWithheld.map((w) => w.id).join(",") === "rip-sm9-booster-box");
+  // Rip rows are withheld for their value. Scanner and other board kinds with
+  // no view yet (pattern-forming, past-cases and the rest) are withheld with
+  // "no view": they stay off the feed until they get a reviewed view, and they
+  // do not hold back the rows that pass. Any other withheld row is a failure.
+  const NO_VIEW_YET = new Set(["pattern-forming", "pattern-ending", "past-cases", "listings-vs-price", "low", "year", "plain", "set", "mktmove"]);
+  const kindById = new Map(live.reads.map((r) => [String(r.id || ""), String(r.kind || "")]));
+  t("full build: withheld is only rip rows or kinds with no view yet", live.viewWithheld.every((w) => w.reason === "rip value" || (w.reason === "no view" && NO_VIEW_YET.has(kindById.get(w.id)))));
   t("full build: no sealed condition label", liveKept.every((r) => !sealedCondition(r)));
   t("full build: eras are in the list or empty", liveKept.every((r) => !r.era || ERA_CODES.includes(r.era)));
   t("full build: slugs have no colon or capital", liveKept.every((r) => !r.setSlug || (r.setSlug === r.setSlug.toLowerCase() && !r.setSlug.includes(":") && !EM.test(r.setSlug))));
@@ -126,13 +134,23 @@ export async function run() {
   const counts = { facts: 0, reads: 0, patterns: 0, news: 0 };
   for (const r of liveKept) counts[r.view] += 1;
   t("full build: counts match a recount", live.views.facts.count === counts.facts && live.views.reads.count === counts.reads && live.views.patterns.count === counts.patterns && live.views.news.count === counts.news && live.views.top.count === liveKept.length && live.views.movers.count === moverCount(movers) && live.views.releases.count === releaseCount(releases));
-  t("full build: same-day views ship", live.views.facts.ship === true && live.views.movers.ship === true && live.views.releases.ship === true && live.views.top.ship === true);
+  t("full build: same-day views ship", live.views.facts.ship === true && live.views.movers.ship === true && live.views.top.ship === true);
+  // The release calendar is written by the research job on its own clock, so
+  // its day can trail the reads. It follows the 2 day rule, not the same day.
+  const relDay = String(releases.checked || releases.asOf || "").slice(0, 10);
+  const relAge = Math.round((Date.parse(live.asOf + "T00:00:00Z") - Date.parse(relDay + "T00:00:00Z")) / 86400000);
+  t("full build: releases ship follows the 2 day rule", live.views.releases.ship === (releaseCount(releases) > 0 && Number.isFinite(relAge) && relAge <= RELEASES_MAX_DAYS));
   console.log("  field counts " + JSON.stringify(live.views));
   const empty = buildViews({ asOf: "2026-12-02", reads: [] }, { moversCount: 0, moversAsOf: "2026-12-02", releasesCount: 0, releasesAsOf: "2026-12-02" });
   t("an empty view ships false", empty.facts.ship === false && empty.movers.ship === false && empty.releases.ship === false && empty.top.ship === false);
   const stale = buildViews({ asOf: "2026-12-02", reads: [{ view: "facts" }] }, { moversCount: 4, moversAsOf: "2026-11-01", releasesCount: 1, releasesAsOf: "2026-11-01" });
   t("a stale movers asOf ships false", stale.movers.ship === false && stale.releases.ship === false);
   t("facts still ship when their own day matches", stale.facts.ship === true && stale.facts.count === 1);
+  t("a release calendar 1 day older ships", releasesView(5, "2026-12-01", "2026-12-02").ship === true);
+  t("a release calendar 2 days older ships", releasesView(5, "2026-12-01", "2026-12-03").ship === true);
+  t("a release calendar 3 days older does not ship", releasesView(5, "2026-11-30", "2026-12-03").ship === false);
+  t("an undated or empty release calendar does not ship", releasesView(5, "", "2026-12-03").ship === false && releasesView(0, "2026-12-03", "2026-12-03").ship === false);
+  t("an older release calendar leaves the reads views shipping", (() => { const v = buildViews({ asOf: "2026-12-03", reads: [{ view: "facts" }, { view: "reads" }] }, { moversCount: 4, moversAsOf: "2026-12-03", releasesCount: 5, releasesAsOf: "2026-11-20" }); return v.releases.ship === false && v.facts.ship === true && v.reads.ship === true && v.movers.ship === true && v.top.ship === true; })());
   t("mover count uses the four capped lists", moverCount({ singles: [1, 2], singlesRising: [1], singlesFalling: [], sealedRising: [1], sealedFalling: [1] }) === 3);
   t("a release with no price still counts", releaseCount({ releases: [{ name: "Faux Drop", date: "2026-12-04" }] }) === 1);
   const near = heatmapView("2026-12-02", { asOf: "2026-12-01", rows: [{ id: "a", cells: [{ price: 1 }] }] });
@@ -144,7 +162,7 @@ export async function run() {
   const pulse = JSON.parse(await readFile(join(ROOT, "research/assets/public/sealed-market-pulse.json"), "utf8"));
   const heat = heatmapView(live.asOf, pulse);
   t("full build: heatmap uses the published pulse", heat.count === (pulse.rows || []).length && heat.asOf === pulse.asOf);
-  t("full build: heatmap ship follows the 2 day rule", heat.ship === (heat.count > 0 && heat.asOf === live.asOf));
+  t("full build: heatmap ship follows the 2 day rule", heat.ship === (heat.count > 0 && !pulseFreshnessFails(pulse, heat.asOf, live.asOf, 2)));
   console.log("  pulse filled " + filledPulseRows(pulse) + " of " + (pulse.rows || []).length);
   const rot = row({
     id: "rotation-set-faux-set", kind: "rotation", family: "rotation",
