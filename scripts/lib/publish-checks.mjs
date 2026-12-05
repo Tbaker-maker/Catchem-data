@@ -2,6 +2,7 @@
 // (config/publish-checks.json). This file stores no numbers. No limits, no push:
 // the site keeps last night's data and the job goes red.
 import { execFile } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -46,6 +47,37 @@ function dayDiff(a, b) {
   return Math.round((Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / 86400000);
 }
 
+// A reads-group withhold puts last committed reads.json and today.json back.
+// Those copies can be older than maxAgeDays. Prices (counts, movers) still
+// have to be fresh. Only those two names are excused, and only when the
+// nightly triage says the reads group was withheld and lists the path.
+const HELD_DATED = new Set(["reads.json", "today.json"]);
+
+export function datedNamesHeldBack(doc) {
+  const withheld = Array.isArray(doc?.withheld) ? doc.withheld : [];
+  if (!withheld.some((row) => row && row.key === "reads")) return new Set();
+  const names = new Set();
+  const prefix = "research/assets/public/";
+  for (const p of Array.isArray(doc?.paths) ? doc.paths : []) {
+    if (typeof p !== "string" || p.includes("..") || !p.startsWith(prefix)) continue;
+    const rel = p.slice(prefix.length);
+    if (HELD_DATED.has(rel)) names.add(rel);
+  }
+  return names;
+}
+
+function heldDatedNames(explicit) {
+  if (explicit instanceof Set) return explicit;
+  if (Array.isArray(explicit)) return new Set(explicit);
+  if (process.env.CATCHEM_NIGHTLY_WITHHOLD !== "1") return new Set();
+  try {
+    const path = process.env.CATCHEM_TRIAGE_FILE || "data/derived/test-triage.json";
+    return datedNamesHeldBack(JSON.parse(readFileSync(path, "utf8")));
+  } catch {
+    return new Set();
+  }
+}
+
 // A long nightly job can start on one UTC day and reach publish on the next.
 // Age is dated against the run's start day in that case, not the wall clock
 // at the publish step, so a 11-12 run that slips to 11-13 UTC is not refused
@@ -60,7 +92,7 @@ export function effectivePublishDay(today, runDay) {
 
 // files: Map name -> { size, text? } for the new build (names relative to research/assets/public).
 // before: array of names on the current public-data tip (same relative form), or null.
-export function checkBuild({ files, before, cfg, today, runDay }) {
+export function checkBuild({ files, before, cfg, today, runDay, withheldDated }) {
   const problems = [];
   if (!cfg) return ["publish limits not loaded from catchem-data-private"];
   for (const name of REQUIRED) {
@@ -75,6 +107,7 @@ export function checkBuild({ files, before, cfg, today, runDay }) {
     if (gone.length > cfg.maxDroppedFiles) problems.push(`${gone.length} files would disappear from the site`);
   }
   const publishDay = effectivePublishDay(today, runDay);
+  const heldDated = heldDatedNames(withheldDated);
   for (const [name, key] of Object.entries(DATED)) {
     const f = files.get(name);
     if (!f?.text) continue;
@@ -82,7 +115,7 @@ export function checkBuild({ files, before, cfg, today, runDay }) {
     try { doc = JSON.parse(f.text); } catch { problems.push(`${name} is not valid JSON`); continue; }
     const day = String(doc?.[key] || "").slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) problems.push(`${name} has no day`);
-    else if (dayDiff(publishDay, day) > cfg.maxAgeDays) problems.push(`${name} is dated ${day}, too old`);
+    else if (dayDiff(publishDay, day) > cfg.maxAgeDays && !heldDated.has(name)) problems.push(`${name} is dated ${day}, too old`);
     if (name === "reads.json") {
       const n = Array.isArray(doc?.reads) ? doc.reads.length : 0;
       if (n < cfg.minReads || n > cfg.maxReads) problems.push(`reads.json has ${n} reads, outside the expected range`);
