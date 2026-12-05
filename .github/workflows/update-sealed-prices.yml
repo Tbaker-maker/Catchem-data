@@ -160,8 +160,10 @@ jobs:
           echo "── rebuild ──" >> /tmp/rebuild.log
           ok=0; bad=0
           step() {
-            if node "scripts/$1" > /tmp/rebuild-step.log 2>&1; then ok=$((ok+1)); echo "  ✓ rebuild: $1" >> /tmp/rebuild.log
-            else bad=$((bad+1)); tail -20 /tmp/rebuild-step.log; grep -E "Error|FAIL" /tmp/rebuild-step.log | head -5 | sed 's/^/    FAIL /' >> /tmp/rebuild.log; echo "  ✗ rebuild: $1" >> /tmp/rebuild.log; fi
+            local t0 now
+            t0=$(date +%s)
+            if node "scripts/$1" > /tmp/rebuild-step.log 2>&1; then ok=$((ok+1)); now=$(date +%s); echo "  ✓ rebuild: $1 ($((now - t0))s)" >> /tmp/rebuild.log
+            else bad=$((bad+1)); now=$(date +%s); tail -20 /tmp/rebuild-step.log; grep -E "Error|FAIL" /tmp/rebuild-step.log | head -5 | sed 's/^/    FAIL /' >> /tmp/rebuild.log; echo "  ✗ rebuild: $1 ($((now - t0))s)" >> /tmp/rebuild.log; fi
           }
           step build-tcgcsv-catalogue-map.mjs
           step build-premium-ratio.mjs
