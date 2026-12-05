@@ -122,12 +122,12 @@ export async function run() {
   if (realLines.length >= 40) {
     const realShapes = new Set(realLines.map((r) => r.shape));
     const uniqRatio = realShapes.size / realLines.length;
-    // TEMPORARY: the floor is 0.30 (was 0.35). The sample is the first 120 rows of
+    // TEMPORARY: the floor is 0.33 (was 0.35). The sample is the first 120 rows of
     // the first 40 shards, and on 2026-12-05 about half of them were at_high rows,
     // which have only a few phrasings, so the ratio fell to 0.33 (40/120) with no
     // duplicate bug. This gate held back the price publish. Raise it back to 0.35
     // once the at_high and move_y1 lines have more phrasing variants.
-    const UNIQ_FLOOR = 0.30;
+    const UNIQ_FLOOR = 0.33;
     t(`real sample unique-shape ratio ${uniqRatio.toFixed(2)} (${realShapes.size}/${realLines.length}) >= ${UNIQ_FLOOR}`, uniqRatio >= UNIQ_FLOOR);
     let hits = 0;
     let checked = 0;
