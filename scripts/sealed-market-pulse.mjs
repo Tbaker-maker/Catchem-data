@@ -164,6 +164,11 @@ function loadDaily(want) {
   const dir = join(ROOT, "data/history/tcgcsv-daily");
   const byTcg = new Map();
   if (!existsSync(dir)) return byTcg;
+  const heldArchive = new Set();
+  try {
+    const holdDoc = readJson(join(ROOT, "data/derived/archive-jump-holds.json"));
+    for (const row of holdDoc?.holds || []) heldArchive.add(`${row.id}|${row.date}`);
+  } catch { /* no hold list yet */ }
   const files = readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort();
   for (const name of files) {
     const j = readJson(join(dir, name));
@@ -172,6 +177,7 @@ function loadDaily(want) {
     for (const p of j.prices || []) {
       if (!p || p.id == null || p.market == null || !Number.isFinite(p.market)) continue;
       const id = String(p.id);
+      if (heldArchive.has(`${id}|${date}`)) continue;
       if (want && !want.has(id)) continue;
       const list = grouped.get(id) || [];
       list.push(p);

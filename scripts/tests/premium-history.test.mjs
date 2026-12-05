@@ -1,8 +1,8 @@
 // Premium history backfill. Fixture bounds only. The live bound stays private.
 import { readFileSync } from "node:fs";
 import {
-  ARCHIVE_SOURCE, H_BLOCK, applyArchiveDay, backfillUnitJumps, crossUnitDropKeys,
-  decideArchiveStop, dropOutliers, foldPriceDays, pickMarket, scopeProducts, seriesForPremium,
+  ARCHIVE_SOURCE, H_BLOCK, applyArchiveDay, archiveHoldStops, backfillUnitJumps, crossUnitDropKeys,
+  decideArchiveStop, dropOutliers, foldPriceDays, holdArchiveRows, pickMarket, publicHistoryWithoutHolds, scopeProducts, seriesForPremium,
 } from "../lib/premium-history.mjs";
 import { foldSet } from "../lib/premium-ratio.mjs";
 
@@ -64,6 +64,35 @@ t("the gate passes a smooth backfilled series", backfillUnitJumps(good, guard).f
 t("the gate ignores a nightly series", backfillUnitJumps(new Map([["9", [{ date: "2024-06-01", market: 12, archive: false }, { date: "2024-06-08", market: 100, archive: false }]]]), guard).failed === false);
 t("a backfilled series with no bound fails closed", backfillUnitJumps(good, null).failed === true && backfillUnitJumps(good, null).missingBound === true);
 t("no archive points do not fail", backfillUnitJumps(new Map(), null).failed === false);
+
+const older = new Map([["9", [
+  { date: "2024-06-01", market: 100, archive: false },
+  { date: "2024-06-08", market: 500, archive: false },
+  { date: "2024-06-09", market: 480, archive: true },
+]]]);
+t("an accepted older day plus a clean new archive day passes", backfillUnitJumps(older, guard).failed === false && holdArchiveRows(older, guard).holds.length === 0);
+const jumped = new Map([["9", [
+  { date: "2024-06-01", market: 100, archive: false },
+  { date: "2024-06-08", market: 12, archive: true },
+  { date: "2024-06-09", market: 101, archive: false },
+]]]);
+const heldJump = holdArchiveRows(jumped, guard);
+t("a new day past the bound is held and the rest stays", heldJump.holds.length === 1 && heldJump.holds[0].id === "9" && heldJump.holds[0].date === "2024-06-08" && heldJump.kept.map((row) => row.date).join(",") === "2024-06-01,2024-06-09");
+t("the whole gate stops only when nothing remains", archiveHoldStops(jumped, heldJump.holds) === false && archiveHoldStops(new Map([["9", [{ date: "2024-06-08", market: 12, archive: true }]]]), [{ id: "9", date: "2024-06-08" }]) === true && archiveHoldStops(new Map(), []) === false);
+t("a missing bound holds nothing and fails closed", holdArchiveRows(jumped, null).missingBound === true && holdArchiveRows(jumped, null).holds.length === 0);
+const bothArchive = holdArchiveRows(new Map([["9", [{ date: "2024-06-01", market: 100, archive: true }, { date: "2024-06-08", market: 12, archive: true }]]]), guard);
+t("two archive days that jump hold the later day", bothArchive.holds.length === 1 && bothArchive.holds[0].date === "2024-06-08" && bothArchive.kept.some((row) => row.date === "2024-06-01"));
+const historyDays = [
+  { date: "2024-06-01", prices: [{ id: "9", market: 100, source: "nightly" }] },
+  { date: "2024-06-08", prices: [{ id: "9", market: 12, source: ARCHIVE_SOURCE }, { id: "8", market: 40, source: ARCHIVE_SOURCE }] },
+  { date: "2024-06-09", prices: [{ id: "9", market: 101, source: "nightly" }] },
+];
+const built = publicHistoryWithoutHolds(historyDays, [{ id: "9", date: "2024-06-08" }]);
+t("a held archive row is absent and its neighbours stay", built.get("9").map((row) => row[0]).join(",") === "2024-06-01,2024-06-09" && !built.get("9").some((row) => row[1] === 12));
+t("a clean archive day passes through", built.get("8").map((row) => row.join(":")).join(",") === "2024-06-08:40");
+const bundleSrc = readFileSync(new URL("../build-public-bundle.mjs", import.meta.url), "utf8");
+const gateSrc = readFileSync(new URL("../publish-gate.mjs", import.meta.url), "utf8");
+t("the public bundle drops held rows before it writes and the check prints the count", bundleSrc.includes("archiveHoldsForPublish") && bundleSrc.includes("heldArchive.has") && bundleSrc.includes("private sanity bound is missing") && bundleSrc.includes("process.exit(1)") && gateSrc.includes("publish gate: archive holds ") && gateSrc.includes("private sanity bound is missing") && gateSrc.includes("mostly empty after archive holds") && gateSrc.includes("process.exit(1)"));
 
 t("one Normal printing is the price", pickMarket([{ marketPrice: 5, subTypeName: "Normal", midPrice: 4 }, { marketPrice: 9, subTypeName: "Holofoil" }])?.market === 5 && pickMarket([{ marketPrice: 5, subTypeName: "Normal", midPrice: 4 }])?.listedMedian === 4);
 t("two Normal rows are a gap", pickMarket([{ marketPrice: 5, subTypeName: "Normal" }, { marketPrice: 6, subTypeName: "Normal" }]) == null);
