@@ -747,6 +747,10 @@ jobs:
         if: ${{ success() && steps.staleguard.outputs.skip == 'false' }}
         env:
           PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}
+          # Reads withhold restores last committed reads.json and today.json.
+          # checkBuild excuses only those two names, and only when this is 1
+          # and data/derived/test-triage.json says the reads group was withheld.
+          CATCHEM_NIGHTLY_WITHHOLD: "1"
         run: node scripts/publish-public-data.mjs --push
 
       - name: Check the live data version

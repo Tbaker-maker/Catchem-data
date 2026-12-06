@@ -1,9 +1,9 @@
 // Guarded public-data publish. Fixture limits only. The live limits stay in the private repo.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkBuild, checkLive, judgeTip, validChecks } from "../lib/publish-checks.mjs";
+import { checkBuild, checkLive, datedNamesHeldBack, judgeTip, validChecks } from "../lib/publish-checks.mjs";
 import { BACKUP_REF, guardedPublish } from "../publish-public-data.mjs";
 
 let fail = 0;
@@ -55,6 +55,43 @@ t("a run two UTC days late does not extend the window", checkBuild({ files: file
   }
 }
 
+function mixedFiles(readsDay, priceDay) {
+  const doc = (o) => { const text = JSON.stringify(o); return { size: text.length, text }; };
+  return new Map([
+    ["reads.json", doc({ asOf: readsDay, reads: [{ id: 1 }, { id: 2 }, { id: 3 }] })],
+    ["today.json", doc({ asOf: readsDay })],
+    ["counts.json", doc({ asOf: priceDay })],
+    ["movers.json", doc({ asOf: priceDay })],
+    ["signal-chips.json", { size: 5 }],
+    ["releases.json", { size: 5 }],
+  ]);
+}
+const HELD = ["reads.json", "today.json"];
+t("old reads still block publish when nothing was withheld", checkBuild({ files: mixedFiles("2026-12-02", "2026-12-05"), before: null, cfg: CFG, today: "2026-12-05" }).some((p) => /reads.json is dated 2026-12-02, too old/.test(p)));
+t("a reads withhold lets last-good reads and today publish with fresh prices", checkBuild({ files: mixedFiles("2026-12-02", "2026-12-05"), before: null, cfg: CFG, today: "2026-12-05", withheldDated: HELD }).length === 0);
+t("a reads withhold does not excuse an old price file", checkBuild({ files: mixedFiles("2026-12-02", "2026-12-02"), before: null, cfg: CFG, today: "2026-12-05", withheldDated: HELD }).some((p) => /counts.json is dated 2026-12-02, too old/.test(p)) && checkBuild({ files: mixedFiles("2026-12-02", "2026-12-02"), before: null, cfg: CFG, today: "2026-12-05", withheldDated: HELD }).some((p) => /movers.json is dated 2026-12-02, too old/.test(p)));
+t("triage excuses only reads.json and today.json", datedNamesHeldBack({ withheld: [{ key: "reads" }], paths: ["research/assets/public/reads.json", "research/assets/public/today.json", "research/assets/public/movers.json", "../secrets"] }).size === 2);
+t("another group's withhold does not excuse reads", datedNamesHeldBack({ withheld: [{ key: "cutouts" }], paths: ["research/assets/public/reads.json"] }).size === 0);
+{
+  const dir = mkdtempSync(join(tmpdir(), "triage-"));
+  const triage = join(dir, "triage.json");
+  writeFileSync(triage, JSON.stringify({ withheld: [{ key: "reads" }], paths: ["research/assets/public/reads.json", "research/assets/public/today.json"] }));
+  const prevFlag = process.env.CATCHEM_NIGHTLY_WITHHOLD;
+  const prevFile = process.env.CATCHEM_TRIAGE_FILE;
+  process.env.CATCHEM_NIGHTLY_WITHHOLD = "1";
+  process.env.CATCHEM_TRIAGE_FILE = triage;
+  try {
+    t("the nightly flag reads the triage file", checkBuild({ files: mixedFiles("2026-12-02", "2026-12-05"), before: null, cfg: CFG, today: "2026-12-05" }).length === 0);
+  } finally {
+    if (prevFlag == null) delete process.env.CATCHEM_NIGHTLY_WITHHOLD;
+    else process.env.CATCHEM_NIGHTLY_WITHHOLD = prevFlag;
+    if (prevFile == null) delete process.env.CATCHEM_TRIAGE_FILE;
+    else process.env.CATCHEM_TRIAGE_FILE = prevFile;
+  }
+}
+const publishStep = readFileSync(new URL("../../.github/workflows/update-sealed-prices.yml", import.meta.url), "utf8");
+const publishAt = publishStep.indexOf("node scripts/publish-public-data.mjs --push");
+t("the publish step turns the withhold excuse on", publishAt > 0 && /CATCHEM_NIGHTLY_WITHHOLD:\s*"1"/.test(publishStep.slice(Math.max(0, publishAt - 500), publishAt)));
 
 const fake = (tipSha, asOf, status = 200) => async (url) => {
   if (url.includes("api.github.com")) return { ok: true, json: async () => ({ commit: { sha: tipSha } }) };
