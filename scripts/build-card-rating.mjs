@@ -5,7 +5,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { listingsBySet, series } from "./lib/ir-cycle.mjs";
-import { groupIndex, pullTable, peerPools, shardOf, buildRatings, ratingReads, RATING_WEIGHTS, FACTOR_LABEL, GROUPS, FIRST_ED, MIN_PEERS, ratingSpecReady } from "./lib/card-rating.mjs";
+import { groupIndex, pullTable, peerPools, shardOf, buildRatings, ratingReads, RATING_WEIGHTS, FACTOR_LABEL, GROUPS, FIRST_ED, MIN_PEERS, ratingSpecReady, rolesFromCatalogue } from "./lib/card-rating.mjs";
 import { monName } from "./lib/popular-pokemon.mjs";
 
 // Index names use each card's real rarity: the TCGplayer rarity, with the variant tag where it says more.
@@ -40,7 +40,10 @@ try {
   const pullDoc = JSON.parse(await readFile(join(PUB, "../../../data/pull-rates.json"), "utf-8").catch(() => "{}"));
   const pullRates = pullDoc.rows || [];
   const pulls = pullTable(pullDoc, rows);
-  const list = buildRatings({ rows, longRows, variants, searchMons, readHits, bySet, rot, today, pullRates, pulls });
+  const mapDoc = JSON.parse(await readFile(join(PUB, "../../../data/tcgcsv-to-catalogue.json"), "utf-8").catch(() => "null"));
+  const attrDoc = JSON.parse(await readFile(join(PUB, "../../../data/card-attrs.json"), "utf-8").catch(() => "null"));
+  const roles = rolesFromCatalogue(mapDoc, attrDoc);
+  const list = buildRatings({ rows, longRows, variants, searchMons, readHits, bySet, rot, today, pullRates, pulls, roles });
   const reads = ratingReads(list, { asOf: today });
   const groups = {};
   for (const r of list) groups[r.group] = (groups[r.group] || 0) + 1;

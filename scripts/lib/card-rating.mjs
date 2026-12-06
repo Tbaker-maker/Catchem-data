@@ -58,6 +58,39 @@ export function ownHistoryBacks(pts, today) {
 }
 export const NOT_FAIR = "Not enough similar cards for a fair comparison";
 
+// Card type from data/card-attrs.json sc, via the tcgcsv catalogue map.
+// Unknown stays its own pool. It is never folded into Pokemon.
+export function cardRole(sc) {
+  const s = String(sc || "");
+  if (s === "Pokémon" || s === "Pokemon") return "pokemon";
+  if (s === "Trainer") return "trainer";
+  if (s === "Energy") return "energy";
+  return "unknown";
+}
+export function rolesFromCatalogue(map, attrs) {
+  const roles = new Map();
+  for (const m of map?.mapped || []) {
+    if (!m?.id) continue;
+    roles.set(String(m.id), cardRole(attrs?.cards?.[m.catalogueId]?.sc));
+  }
+  return roles;
+}
+function roleOf(id, roles) {
+  const r = roles?.get?.(String(id || ""));
+  return r === "pokemon" || r === "trainer" || r === "energy" ? r : "unknown";
+}
+function peerNames(g, role) {
+  if (role !== "pokemon" && role !== "trainer" && role !== "energy") return { groupLabel: g.label, groupOne: g.one };
+  const word = role === "pokemon" ? "Pokemon" : role === "trainer" ? "Trainer" : "Energy";
+  const groupLabel = /\bcards$/.test(g.label) ? g.label.replace(/\bcards$/, word + " cards") : `${g.label} (${word})`;
+  const groupOne = /\bcard$/.test(g.one) ? g.one.replace(/\bcard$/, word + " card") : `${g.one} (${word})`;
+  return { groupLabel, groupOne };
+}
+// English Gold Trainers trade below Gold Pokemon as a class. No "priced below" verdict or read.
+function englishGoldTrainer(group, role, setName) {
+  return group === "gold" && role === "trainer" && !/japanese|japan/i.test(String(setName || ""));
+}
+
 const LOWR = new Set(["Common", "Uncommon", "Promo", ""]);
 const WOTC_END = "2003-06-01";
 const EX_START = "2003-06-01";
@@ -231,7 +264,7 @@ export function pullTable(doc, rows) {
   }
   return out;
 }
-export function buildRatings({ rows, longRows = {}, variants = {}, searchMons = new Map(), readHits = new Map(), bySet = null, rot = null, today, pullRates = [], pulls = null }) {
+export function buildRatings({ rows, longRows = {}, variants = {}, searchMons = new Map(), readHits = new Map(), bySet = null, rot = null, today, pullRates = [], pulls = null, roles = new Map() }) {
   if (!ratingSpecReady()) throw new Error("card rating needs the private model spec");
   const bands = pullBands(pullRates);
   const cards = [];
@@ -242,7 +275,7 @@ export function buildRatings({ rows, longRows = {}, variants = {}, searchMons = 
     const now = priceAt(pts, today, 3);
     if (!now) continue;
     const tags = new Set(variants[r.id]?.tags || []);
-    const c = { printing: r.printing || "", id: r.id, name: r.name, num: r.num, set: r.set, setSlug: r.setSlug, rarity: r.rarity || "", artist: illustratorCredit(r.artist), release: r.release, tags, pts, price: now[1], date: now[0], printings: r.printings || [], mon: monName(r.name) };
+    const c = { printing: r.printing || "", id: r.id, name: r.name, num: r.num, set: r.set, setSlug: r.setSlug, rarity: r.rarity || "", artist: illustratorCredit(r.artist), release: r.release, tags, pts, price: now[1], date: now[0], printings: r.printings || [], mon: monName(r.name), role: roleOf(r.id, roles) };
     c.group = (GROUPS.find((g) => g.test(c)) || {}).key || "";
     cards.push(c);
   }
@@ -277,7 +310,7 @@ export function buildRatings({ rows, longRows = {}, variants = {}, searchMons = 
   for (const x of rated) {
     x.rarity = x.firstEd ? "Holo Rare" : x.c.rarity;
     x.era = eraOfCard(x.c);
-    x.idx = [x.g.key, slugify(x.rarity), slugify(x.era)].join("~");
+    x.idx = [x.g.key, slugify(x.rarity), slugify(x.era), x.c.role || "unknown"].join("~");
     const tag = PR_TAG[x.g.key] || "";
     x.pr = x.firstEd ? null : bands.get(x.c.setSlug + "|" + x.rarity + "|" + tag) || null;
   }
@@ -316,12 +349,13 @@ export function buildRatings({ rows, longRows = {}, variants = {}, searchMons = 
     const check = printOdd || (ratio != null && (ratio < 1 / CHECK || (ratio > CHECK && !ownHistoryBacks(x.pts, today))));
     const f = {};
     const pv = peerValue(x.price, med);
-    if (pv != null && !check && matched) f.peer = { v: pv, fact: `${money(x.price)} (${dl(x.date)}) vs a typical ${money(med)} for ${g.label} (${others.length} cards, ${peerBasis})` };
+    const labs = peerNames(g, c.role || "unknown");
+    if (pv != null && !check && matched) f.peer = { v: pv, fact: `${money(x.price)} (${dl(x.date)}) vs a typical ${money(med)} for ${labs.groupLabel} (${others.length} cards, ${peerBasis})` };
     f.popularity = { v: clamp((popShare(x.pop.weight) ?? 0) * 0.7 + (searchMons.get(c.mon) ? 0.3 * Math.min(1, Math.log10(searchMons.get(c.mon)) / 2) : 0)), fact: `${x.pop.tags.length ? x.pop.tags.map((t) => POP_LABEL[t] || t).join(", ") : "Not on the popularity list"}; ${searchMons.get(c.mon) || 0} ${title(c.mon)} cards in our search` };
     const pf = pullFactor(c, pulls);
     if (pf) f.pull = { v: pf.v, fact: `${pf.k.rarity}: 1 in ${pf.k.oneIn} packs for any of the ${pf.k.cards} in the set, about 1 in ${pf.k.perCard.toLocaleString("en-US")} for this card if split evenly (${pf.k.source}${pf.k.asOf ? `, ${dl(pf.k.asOf)}` : ""})` };
     const sc = scarcity(c, byMon);
-    if (sc) f.scarcity = { v: sc.v, fact: `${sc.total} ${title(c.mon)} cards in the catalogue, ${sc.same} in this group, ${sc.commons} commons or uncommons${sc.first ? `. The first ${g.one} of ${title(c.mon)} on file` : ""}` };
+    if (sc) f.scarcity = { v: sc.v, fact: `${sc.total} ${title(c.mon)} cards in the catalogue, ${sc.same} in this group, ${sc.commons} commons or uncommons${sc.first ? `. The first ${labs.groupOne} of ${title(c.mon)} on file` : ""}` };
     const ar = artists.get(c.artist);
     if (ar) f.artist = { v: ar.v, fact: `Cards by ${c.artist} have a TCGplayer market price ${ar.premium.toFixed(2)}x that of similar cards from the same set and rarity (${ar.n} cards)` };
     const age = days(c.release, today);
@@ -344,11 +378,13 @@ export function buildRatings({ rows, longRows = {}, variants = {}, searchMons = 
     let w = 0, s = 0;
     for (const k of Object.keys(f)) { w += RATING_WEIGHTS[k]; s += RATING_WEIGHTS[k] * f[k].v; }
     const score = w ? Math.round((s / w) * 100) : null;
+    let verdict = check || !matched ? null : verdictOf(ratio);
+    if (englishGoldTrainer(g.key, c.role, c.set) && verdict === "Priced below similar cards") verdict = null;
     out.push({
-      id: c.id, name: c.name, num: c.num, set: c.set, setSlug: c.setSlug, group: g.key, band: x.band, prBand: x.pr ? x.pr.band : null, groupLabel: g.label, groupOne: g.one,
+      id: c.id, name: c.name, num: c.num, set: c.set, setSlug: c.setSlug, group: g.key, role: c.role || "unknown", band: x.band, prBand: x.pr ? x.pr.band : null, groupLabel: labs.groupLabel, groupOne: labs.groupOne,
       printing: x.printingName || "", firstEd: !!x.firstEd, hasHist: !!x.pts, price: { price: x.price, date: x.date, source: "TCGplayer market" },
       peers: med ? { median: Math.round(med * 100) / 100, n: others.length, basis: peerBasis, matched, pool: poolKey, ratio: Math.round(ratio * 100) / 100 } : (others.length ? { n: others.length, basis: peerBasis, matched: false, pool: poolKey } : null),
-      verdict: check || !matched ? null : verdictOf(ratio),
+      verdict: verdict,
       verdictNote: !check && !matched ? NOT_FAIR : undefined, reason,
       rarity: x.rarity, era: x.era, index: x.idx, pullRate: x.pr || undefined,
       nearHigh: x.pos != null && x.pos >= 90 ? { price: x.rg.high.price, date: x.rg.high.date } : undefined, check: check || undefined, score: check ? null : score, coverage: w,
@@ -407,7 +443,10 @@ export function ratingReads(list, { asOf, max = 3 } = {}) {
   for (const r of list) if (r.peers && !r.check && r.verdict && r.peers.n >= MIN_PEERS && r.price.date >= addDaysIso(asOf, -3)) { if (!byGroup.has(r.group)) byGroup.set(r.group, []); byGroup.get(r.group).push(r); }
   for (const [g, rs] of byGroup) {
     for (const side of ["below", "above"]) {
-      const pick = rs.filter((r) => (side === "below" ? r.peers.ratio <= RATING_BANDS.below : r.peers.ratio >= RATING_BANDS.above)).sort((a, b) => (side === "below" ? a.peers.ratio - b.peers.ratio : b.peers.ratio - a.peers.ratio) || (b.score - a.score));
+      const pick = rs.filter((r) => {
+        if (side === "below" && englishGoldTrainer(r.group, r.role, r.set)) return false;
+        return side === "below" ? r.peers.ratio <= RATING_BANDS.below : r.peers.ratio >= RATING_BANDS.above;
+      }).sort((a, b) => (side === "below" ? a.peers.ratio - b.peers.ratio : b.peers.ratio - a.peers.ratio) || (b.score - a.score));
       for (let i = pick.length - 1; i >= 0; i--) if (!cleanCopy(bare(pick[i].name)) || !cleanCopy(pick[i].set)) pick.splice(i, 1);
       if (!pick.length) continue;
       const top = pick[0];
