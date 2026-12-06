@@ -49,6 +49,7 @@ import { runReadTagTests } from "./read-tags.test.mjs";
 import { runHighValueSpikeTests } from "./high-value-spike.test.mjs";
 import { runPriceTrustTests } from "./price-trust.test.mjs";
 import { runListingSampleTests } from "./listing-sample.test.mjs";
+import "./packs-ripped.test.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const J = async (p) => JSON.parse(await readFile(join(ROOT, p), "utf-8"));
