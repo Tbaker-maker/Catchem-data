@@ -35,7 +35,44 @@ t("a missing required file is refused", checkBuild({ files: missing, before: nul
 t("many vanished files are refused", checkBuild({ files: files(3), before: ["a", "b", "reads.json"], cfg: CFG, today: DAY }).some((p) => /disappear/.test(p)));
 t("rotating read files may vanish", checkBuild({ files: files(3), before: ["feed/facts/a.json", "feed/facts/b.json", "feed/item-reads/03.json", "reads.json"], cfg: CFG, today: DAY }).length === 0);
 t("rotating watch cool heat shards may vanish", checkBuild({ files: files(3), before: ["feed/watch/1.json", "feed/cool/4.json", "feed/heat/1.json", "reads.json"], cfg: CFG, today: DAY }).length === 0);
-t("stable files still count when read files rotate", checkBuild({ files: files(3), before: ["feed/facts/a.json", "a", "b", "reads.json"], cfg: CFG, today: DAY }).some((p) => /2 files would disappear/.test(p)));
+t("stable files still count when read files rotate", checkBuild({ files: files(3), before: ["feed/facts/a.json", "a", "b", "reads.json"], cfg: CFG, today: DAY }).some((p) => /2 files would disappear/.test(p) && p.includes("(root): 2") && p.includes("\na") && p.includes("\nb")));
+t("a typeline rename under rating index and peers does not count", checkBuild({
+  files: files(3, DAY, {
+    "feed/rating/index/gold--hyper-rare--scarlet-and-violet--pokemon--all.json": { size: 8 },
+    "feed/rating/peers/gold~hyper-rare~scarlet-and-violet~pokemon~all.json": { size: 8 },
+  }),
+  before: [
+    "feed/rating/index/gold--hyper-rare--scarlet-and-violet--all.json",
+    "feed/rating/peers/gold~hyper-rare~scarlet-and-violet~all.json",
+    "reads.json",
+  ],
+  cfg: CFG,
+  today: DAY,
+}).length === 0);
+t("fewer today down and up pages do not count", checkBuild({
+  files: files(3, DAY, {
+    "feed/today/0.json": { size: 4 },
+    "feed/down/0.json": { size: 4 },
+    "feed/up/0.json": { size: 4 },
+  }),
+  before: [
+    "feed/today/0.json", "feed/today/7.json", "feed/today/8.json", "feed/today/9.json",
+    "feed/down/0.json", "feed/down/2.json", "feed/down/3.json",
+    "feed/up/0.json", "feed/up/5.json",
+    "reads.json",
+  ],
+  cfg: CFG,
+  today: DAY,
+}).length === 0);
+{
+  const listed = checkBuild({
+    files: files(3),
+    before: ["feed/rating/00.json", "feed/rating/index-list.json", "feed/facts/a.json", "reads.json"],
+    cfg: CFG,
+    today: DAY,
+  });
+  t("a rating shard and index-list still count and the refusal lists them", listed.some((p) => /2 files would disappear/.test(p) && p.includes("feed/rating: 2") && p.includes("feed/rating/00.json") && p.includes("feed/rating/index-list.json") && !p.includes("feed/facts/")));
+}
 t("one vanished file is allowed", checkBuild({ files: files(3), before: ["a", "reads.json"], cfg: CFG, today: DAY }).length === 0);
 
 const CFG1 = validChecks({ maxDroppedFiles: 1, minReads: 2, maxReads: 9, maxAgeDays: 3, liveWaitSec: 0 });

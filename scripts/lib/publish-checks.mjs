@@ -9,11 +9,24 @@ import { join } from "node:path";
 const KEYS = ["maxDroppedFiles", "minReads", "maxReads", "maxAgeDays", "liveWaitSec"];
 // Files the site cannot work without. Each must be present and not empty.
 export const REQUIRED = ["reads.json", "counts.json", "today.json", "movers.json", "signal-chips.json", "releases.json"];
+// Folders rebuilt from scratch every night. A vanished shard, a shorter page
+// list, or a renamed rating key is not a missing page. minReads and maxReads
+// guard volume. These paths do not count toward maxDroppedFiles.
+// Rating shards (feed/rating/NN.json) and feed/rating/index-list.json are not
+// in this list. A stable file still counts.
+export const ROTATING = [
+  "feed/facts/",
+  "feed/item-reads/",
+  "feed/watch/",
+  "feed/cool/",
+  "feed/heat/",
+  "feed/today/",
+  "feed/up/",
+  "feed/down/",
+  "feed/rating/index/",
+  "feed/rating/peers/",
+];
 // Files whose day must be fresh, and where the day is kept.
-// Folders rebuilt from scratch every night, one file per read or per shard.
-// Reads and watch/cool/heat shards rotate nightly; minReads and maxReads guard
-// volume. They do not count toward maxDroppedFiles.
-export const ROTATING = ["feed/facts/", "feed/item-reads/", "feed/watch/", "feed/cool/", "feed/heat/"];
 const DATED = { "reads.json": "asOf", "counts.json": "asOf", "today.json": "asOf", "movers.json": "asOf" };
 
 export function validChecks(cfg) {
@@ -90,6 +103,25 @@ export function effectivePublishDay(today, runDay) {
   return today;
 }
 
+// One problem string: the count, then a count per folder, then every path.
+// The next refusal can be read from the log without a tree diff.
+export function disappearNote(gone) {
+  const byFolder = new Map();
+  for (const name of gone) {
+    const cut = name.lastIndexOf("/");
+    const folder = cut === -1 ? "(root)" : name.slice(0, cut);
+    if (!byFolder.has(folder)) byFolder.set(folder, []);
+    byFolder.get(folder).push(name);
+  }
+  const folders = [...byFolder.keys()].sort();
+  const lines = [`${gone.length} files would disappear from the site`];
+  for (const folder of folders) lines.push(`${folder}: ${byFolder.get(folder).length}`);
+  for (const folder of folders) {
+    for (const name of byFolder.get(folder).sort()) lines.push(name);
+  }
+  return lines.join("\n");
+}
+
 // files: Map name -> { size, text? } for the new build (names relative to research/assets/public).
 // before: array of names on the current public-data tip (same relative form), or null.
 export function checkBuild({ files, before, cfg, today, runDay, withheldDated }) {
@@ -104,7 +136,7 @@ export function checkBuild({ files, before, cfg, today, runDay, withheldDated })
   if (Array.isArray(before) && before.length) {
     const now = new Set(files.keys());
     const gone = before.filter((n) => !now.has(n) && !ROTATING.some((d) => n.startsWith(d)));
-    if (gone.length > cfg.maxDroppedFiles) problems.push(`${gone.length} files would disappear from the site`);
+    if (gone.length > cfg.maxDroppedFiles) problems.push(disappearNote(gone));
   }
   const publishDay = effectivePublishDay(today, runDay);
   const heldDated = heldDatedNames(withheldDated);
