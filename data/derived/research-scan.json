@@ -1,43 +1,9 @@
 {
- "asOf": "2026-12-04",
- "generatedAt": "2026-12-04T21:25:27.925Z",
+ "asOf": "2026-12-06",
+ "generatedAt": "2026-12-06T04:05:59.612Z",
  "method": "Script. Reads news.json (fetched nightly from free feeds), release-radar.json, TCGCSV groups. Leads only; never edits the radar.",
  "newsLeads": [],
  "radar": [
-  {
-   "date": "2026-12-04",
-   "name": "30th Celebration: Sylveon ex & Greninja ex Tins",
-   "confidence": "verified",
-   "status": "possible move: 2026-09-16 (Serebii), 2026-09-16 (TCGCSV group)",
-   "urls": [
-    "https://www.serebii.net/card/30thcelebration",
-    "https://tcgcsv.com/tcgplayer/3/groups"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "name": "30th Celebration: Binder Collection",
-   "confidence": "verified",
-   "status": "possible move: 2026-09-16 (Serebii), 2026-09-16 (TCGCSV group)",
-   "urls": [
-    "https://www.serebii.net/card/30thcelebration",
-    "https://tcgcsv.com/tcgplayer/3/groups"
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "name": "Unova Heavy Hitters Premium Collection",
-   "confidence": "single-source",
-   "status": "no second source in tonight's files",
-   "urls": []
-  },
-  {
-   "date": "2026-12-04",
-   "name": "Mega Forces Tins (Mega Dragonite ex / Mega Darkrai ex / Mega Zeraora ex) — retailer Dec 4 date",
-   "confidence": "unconfirmed",
-   "status": "no second source in tonight's files",
-   "urls": []
-  },
   {
    "date": "2026-12-11",
    "name": "Mega Greninja ex League Battle Deck",
@@ -53,44 +19,7 @@
    "urls": []
   }
  ],
- "radarLeads": [
-  {
-   "type": "DATE_CHANGE",
-   "name": "30th Celebration: Sylveon ex & Greninja ex Tins",
-   "radarDate": "2026-12-04",
-   "seenDate": "2026-09-16",
-   "source": "Serebii",
-   "url": "https://www.serebii.net/card/30thcelebration",
-   "confidence": "single-source"
-  },
-  {
-   "type": "DATE_CHANGE",
-   "name": "30th Celebration: Sylveon ex & Greninja ex Tins",
-   "radarDate": "2026-12-04",
-   "seenDate": "2026-09-16",
-   "source": "TCGCSV group",
-   "url": "https://tcgcsv.com/tcgplayer/3/groups",
-   "confidence": "single-source"
-  },
-  {
-   "type": "DATE_CHANGE",
-   "name": "30th Celebration: Binder Collection",
-   "radarDate": "2026-12-04",
-   "seenDate": "2026-09-16",
-   "source": "Serebii",
-   "url": "https://www.serebii.net/card/30thcelebration",
-   "confidence": "single-source"
-  },
-  {
-   "type": "DATE_CHANGE",
-   "name": "30th Celebration: Binder Collection",
-   "radarDate": "2026-12-04",
-   "seenDate": "2026-09-16",
-   "source": "TCGCSV group",
-   "url": "https://tcgcsv.com/tcgplayer/3/groups",
-   "confidence": "single-source"
-  }
- ],
+ "radarLeads": [],
  "leftForAi": [
   "Japanese product pages with no feed (pokemon-card.com product posts beyond the news list).",
   "Second-source confirmation for single-source dates.",

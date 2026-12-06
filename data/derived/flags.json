@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-04",
- "generatedAt": "2026-12-04T21:25:27.925Z",
+ "asOf": "2026-12-06",
+ "generatedAt": "2026-12-06T04:05:59.612Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -21,99 +21,65 @@
  },
  "summary": {
   "byType": {
-   "RELEASE_DATE_CHANGE": 4,
-   "PRICE_MOVE": 4,
-   "NEWS_SOURCE_FAILING": 4,
-   "DATA_GAP": 1,
-   "ODD_PRICE": 85,
-   "READ_TYPE_EMPTY": 5,
-   "YOUTUBE_DISAGREE": 1,
-   "YOUTUBE_LEAD": 11
+   "PRICE_MOVE": 6,
+   "NEWS_SOURCE_FAILING": 3,
+   "STALE_FILE": 1,
+   "ODD_PRICE": 90,
+   "READ_TYPE_EMPTY": 6,
+   "YOUTUBE_LEAD": 5
   },
   "bySeverity": {
-   "high": 0,
-   "medium": 21,
-   "low": 94
+   "high": 3,
+   "medium": 10,
+   "low": 98
   }
  },
- "newTonight": 1,
+ "newTonight": 0,
  "flags": [
   {
-   "type": "RELEASE_DATE_CHANGE",
-   "severity": "medium",
-   "key": "scan:DATE_CHANGE:30th Celebration: Sylveon ex & Greninja ex Tins:2026-09-16",
-   "line": "Serebii lists 30th Celebration: Sylveon ex & Greninja ex Tins on 2026-09-16; the radar says 2026-12-04 (single source).",
+   "type": "PRICE_MOVE",
+   "severity": "high",
+   "key": "move:106999:2026-12-06",
+   "line": "Charizard (Base Set (Shadowless)): $350.00 (2026-12-05) to $2204.18 (2026-12-06) on TCGplayer market, up 530%.",
    "data": {
-    "type": "DATE_CHANGE",
-    "name": "30th Celebration: Sylveon ex & Greninja ex Tins",
-    "radarDate": "2026-12-04",
-    "seenDate": "2026-09-16",
-    "source": "Serebii",
-    "url": "https://www.serebii.net/card/30thcelebration",
-    "confidence": "single-source"
-   },
-   "new": false
-  },
-  {
-   "type": "RELEASE_DATE_CHANGE",
-   "severity": "medium",
-   "key": "scan:DATE_CHANGE:30th Celebration: Sylveon ex & Greninja ex Tins:2026-09-16",
-   "line": "TCGCSV group lists 30th Celebration: Sylveon ex & Greninja ex Tins on 2026-09-16; the radar says 2026-12-04 (single source).",
-   "data": {
-    "type": "DATE_CHANGE",
-    "name": "30th Celebration: Sylveon ex & Greninja ex Tins",
-    "radarDate": "2026-12-04",
-    "seenDate": "2026-09-16",
-    "source": "TCGCSV group",
-    "url": "https://tcgcsv.com/tcgplayer/3/groups",
-    "confidence": "single-source"
-   },
-   "new": false
-  },
-  {
-   "type": "RELEASE_DATE_CHANGE",
-   "severity": "medium",
-   "key": "scan:DATE_CHANGE:30th Celebration: Binder Collection:2026-09-16",
-   "line": "Serebii lists 30th Celebration: Binder Collection on 2026-09-16; the radar says 2026-12-04 (single source).",
-   "data": {
-    "type": "DATE_CHANGE",
-    "name": "30th Celebration: Binder Collection",
-    "radarDate": "2026-12-04",
-    "seenDate": "2026-09-16",
-    "source": "Serebii",
-    "url": "https://www.serebii.net/card/30thcelebration",
-    "confidence": "single-source"
-   },
-   "new": false
-  },
-  {
-   "type": "RELEASE_DATE_CHANGE",
-   "severity": "medium",
-   "key": "scan:DATE_CHANGE:30th Celebration: Binder Collection:2026-09-16",
-   "line": "TCGCSV group lists 30th Celebration: Binder Collection on 2026-09-16; the radar says 2026-12-04 (single source).",
-   "data": {
-    "type": "DATE_CHANGE",
-    "name": "30th Celebration: Binder Collection",
-    "radarDate": "2026-12-04",
-    "seenDate": "2026-09-16",
-    "source": "TCGCSV group",
-    "url": "https://tcgcsv.com/tcgplayer/3/groups",
-    "confidence": "single-source"
+    "id": "tcgcsv-106999",
+    "from": 350,
+    "to": 2204.18,
+    "fromDay": "2026-12-05",
+    "toDay": "2026-12-06",
+    "pct": 529.8,
+    "kind": "single"
    },
    "new": false
   },
   {
    "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:84562:2026-12-04",
-   "line": "Dark Ampharos (EX Team Rocket Returns): $34.99 (2026-12-03) to $132.74 (2026-12-04) on TCGplayer market, up 279%.",
+   "severity": "high",
+   "key": "move:89170:2026-12-06",
+   "line": "Shining Steelix (Neo Destiny): $562.50 (2026-12-05) to $874.99 (2026-12-06) on TCGplayer market, up 56%.",
    "data": {
-    "id": "tcgcsv-84562",
-    "from": 34.99,
-    "to": 132.74,
-    "fromDay": "2026-12-03",
-    "toDay": "2026-12-04",
-    "pct": 279.4,
+    "id": "tcgcsv-89170",
+    "from": 562.5,
+    "to": 874.99,
+    "fromDay": "2026-12-05",
+    "toDay": "2026-12-06",
+    "pct": 55.6,
+    "kind": "single"
+   },
+   "new": false
+  },
+  {
+   "type": "PRICE_MOVE",
+   "severity": "high",
+   "key": "move:85718:2026-12-06",
+   "line": "Giovanni's Nidoking (Gym Challenge): $210.00 (2026-12-05) to $324.99 (2026-12-06) on TCGplayer market, up 55%.",
+   "data": {
+    "id": "tcgcsv-85718",
+    "from": 210,
+    "to": 324.99,
+    "fromDay": "2026-12-05",
+    "toDay": "2026-12-06",
+    "pct": 54.8,
     "kind": "single"
    },
    "new": false
@@ -121,15 +87,15 @@
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:131090:2026-12-04",
-   "line": "Oricorio - SM19 (Prerelease) [Staff] (SM Promos): $19.33 (2026-12-03) to $102.64 (2026-12-04) on TCGplayer market, up 431%.",
+   "key": "move:85165:2026-12-06",
+   "line": "Electrode ex (EX FireRed & LeafGreen): $132.25 (2026-12-05) to $199.99 (2026-12-06) on TCGplayer market, up 51%.",
    "data": {
-    "id": "tcgcsv-131090",
-    "from": 19.33,
-    "to": 102.64,
-    "fromDay": "2026-12-03",
-    "toDay": "2026-12-04",
-    "pct": 431,
+    "id": "tcgcsv-85165",
+    "from": 132.25,
+    "to": 199.99,
+    "fromDay": "2026-12-05",
+    "toDay": "2026-12-06",
+    "pct": 51.2,
     "kind": "single"
    },
    "new": false
@@ -137,15 +103,15 @@
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:89207:2026-12-04",
-   "line": "Sigilyph (Plasma Freeze): $98.99 (2026-12-03) to $162.12 (2026-12-04) on TCGplayer market, up 64%.",
+   "key": "move:84561:2026-12-06",
+   "line": "Dark Ampharos (Neo Destiny): $120.00 (2026-12-05) to $184.99 (2026-12-06) on TCGplayer market, up 54%.",
    "data": {
-    "id": "tcgcsv-89207",
-    "from": 98.99,
-    "to": 162.12,
-    "fromDay": "2026-12-03",
-    "toDay": "2026-12-04",
-    "pct": 63.8,
+    "id": "tcgcsv-84561",
+    "from": 120,
+    "to": 184.99,
+    "fromDay": "2026-12-05",
+    "toDay": "2026-12-06",
+    "pct": 54.2,
     "kind": "single"
    },
    "new": false
@@ -153,28 +119,16 @@
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:86018:2026-12-04",
-   "line": "Hariyama ex (EX Deoxys): $29.00 (2026-12-03) to $69.98 (2026-12-04) on TCGplayer market, up 141%.",
+   "key": "move:85495:2026-12-06",
+   "line": "Flareon (POP Series 3): $55.31 (2026-12-05) to $21.61 (2026-12-06) on TCGplayer market, down 61%.",
    "data": {
-    "id": "tcgcsv-86018",
-    "from": 29,
-    "to": 69.98,
-    "fromDay": "2026-12-03",
-    "toDay": "2026-12-04",
-    "pct": 141.3,
+    "id": "tcgcsv-85495",
+    "from": 55.31,
+    "to": 21.61,
+    "fromDay": "2026-12-05",
+    "toDay": "2026-12-06",
+    "pct": -60.9,
     "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "NEWS_SOURCE_FAILING",
-   "severity": "medium",
-   "key": "news-fail:Bulbagarden",
-   "line": "News source failed: Bulbagarden (HTTP 403: page blocked the fetch).",
-   "data": {
-    "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/home/index.rss",
-    "error": "HTTP 403: page blocked the fetch"
    },
    "new": false
   },
@@ -206,26 +160,26 @@
   {
    "type": "NEWS_SOURCE_FAILING",
    "severity": "low",
-   "key": "news-empty:Bulbagarden",
-   "line": "News source returned nothing: Bulbagarden.",
+   "key": "news-empty:ICv2",
+   "line": "News source returned nothing: ICv2.",
    "data": {
-    "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/home/index.rss",
+    "source": "ICv2",
+    "url": "https://icv2.com/rss",
     "items": 0,
-    "skipped": "HTTP 403: page blocked the fetch"
+    "skipped": "page had no titled items"
    },
    "new": false
   },
   {
-   "type": "DATA_GAP",
-   "severity": "low",
-   "key": "gap:2026-11-04,2026-11-05",
-   "line": "No TCGCSV price file for 2 day(s) in the last 31 (since the first daily file): 2026-11-04, 2026-11-05.",
+   "type": "STALE_FILE",
+   "severity": "medium",
+   "key": "stale:cardRating",
+   "line": "research/assets/public/feed/card-rating.json is 2 days old (dated 2026-12-04, allowed 1).",
    "data": {
-    "missing": [
-     "2026-11-04",
-     "2026-11-05"
-    ]
+    "file": "research/assets/public/feed/card-rating.json",
+    "date": "2026-12-04",
+    "age": 2,
+    "limit": 1
    },
    "new": false
   },
@@ -257,10 +211,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh8-pack",
-   "line": "Floor left off for Fusion Strike Booster Pack: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Fusion Strike Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh8-pack",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -292,11 +246,23 @@
   {
    "type": "ODD_PRICE",
    "severity": "low",
+   "key": "floor-dropped:sv8pt5-pack",
+   "line": "Floor left off for Prismatic Evolutions Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "sv8pt5-pack",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
    "key": "floor-dropped:sv9-pack",
-   "line": "Floor left off for Journey Together Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Journey Together Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv9-pack",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -545,10 +511,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv6pt5-pc-etb",
-   "line": "Floor left off for Shrouded Fable Pokemon Center Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Shrouded Fable Pokemon Center Elite Trainer Box: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv6pt5-pc-etb",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -641,10 +607,22 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:me5-bb",
-   "line": "Floor left off for Pitch Black Booster Bundle: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Pitch Black Booster Bundle: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me5-bb",
-    "reason": "floor from 3 listing(s), under the proven minimum of 5",
+    "reason": "floor from 4 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
+   "key": "floor-dropped:me5-pc-etb",
+   "line": "Floor left off for Pitch Black Pokemon Center Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "me5-pc-etb",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -677,10 +655,22 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:me3-bb",
-   "line": "Floor left off for Perfect Order Booster Bundle: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Perfect Order Booster Bundle: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me3-bb",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
+   "key": "floor-dropped:me2pt5-etb",
+   "line": "Floor left off for Ascended Heroes Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "me2pt5-etb",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -749,10 +739,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv8pt5-etb",
-   "line": "Floor left off for Prismatic Evolutions Elite Trainer Box: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Prismatic Evolutions Elite Trainer Box: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv8pt5-etb",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -821,10 +811,22 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv3pt5-etb",
-   "line": "Floor left off for 151 Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for 151 Elite Trainer Box: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv3pt5-etb",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
+   "key": "floor-dropped:sv3pt5-upc",
+   "line": "Floor left off for 151 Ultra Premium Collection: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "sv3pt5-upc",
+    "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -881,10 +883,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv4-booster-box",
-   "line": "Floor left off for Paradox Rift Booster Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Paradox Rift Booster Box: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv4-booster-box",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -917,10 +919,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv6pt5-bb",
-   "line": "Floor left off for Shrouded Fable Booster Bundle: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Shrouded Fable Booster Bundle: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv6pt5-bb",
-    "reason": "floor from 3 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -932,6 +934,18 @@
    "line": "Floor left off for Chaos Rising Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me4-pack",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
+   "key": "floor-dropped:me5-pack",
+   "line": "Floor left off for Pitch Black Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "me5-pack",
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
@@ -1001,10 +1015,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv6-pack",
-   "line": "Floor left off for Twilight Masquerade Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Twilight Masquerade Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv6-pack",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1013,10 +1027,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh10-pack",
-   "line": "Floor left off for Astral Radiance Booster Pack: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Astral Radiance Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh10-pack",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1025,10 +1039,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh12-pack",
-   "line": "Floor left off for Silver Tempest Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Silver Tempest Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh12-pack",
-    "reason": "floor from 3 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1073,10 +1087,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh4-pack",
-   "line": "Floor left off for Vivid Voltage Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Vivid Voltage Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh4-pack",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1275,21 +1289,10 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "empty:plain",
-   "line": "Read type \"plain\" produced nothing tonight.",
+   "key": "empty:year",
+   "line": "Read type \"year\" produced nothing tonight.",
    "data": {
-    "kind": "plain",
-    "lastNight": 0
-   },
-   "new": false
-  },
-  {
-   "type": "READ_TYPE_EMPTY",
-   "severity": "low",
-   "key": "empty:set",
-   "line": "Read type \"set\" produced nothing tonight.",
-   "data": {
-    "kind": "set",
+    "kind": "year",
     "lastNight": 0
    },
    "new": false
@@ -1317,20 +1320,32 @@
    "new": false
   },
   {
-   "type": "YOUTUBE_DISAGREE",
+   "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "yt:data:2026-12-04",
-   "line": "1 creator claims were contradicted by TCGplayer prices tonight (2026-12-04).",
+   "key": "empty:listings",
+   "line": "Read type \"listings\" produced nothing tonight.",
    "data": {
-    "count": 1
+    "kind": "listings",
+    "lastNight": 0
+   },
+   "new": false
+  },
+  {
+   "type": "READ_TYPE_EMPTY",
+   "severity": "low",
+   "key": "empty:sealedchase",
+   "line": "Read type \"sealedchase\" produced nothing tonight.",
+   "data": {
+    "kind": "sealedchase",
+    "lastNight": 0
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-04",
-   "line": "Print runs: 7 creator videos on 5 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
+   "key": "yt:print_run:Print runs:2026-12-06",
+   "line": "Print runs: 7 creator videos on 5 channels, 2026-11-30 to 2026-12-06 (unverified lead).",
    "data": {
     "kind": "print_run",
     "ref": null,
@@ -1338,84 +1353,67 @@
     "channels": 5,
     "videos": 7,
     "weighted": 7,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
+    "from": "2026-11-30",
+    "to": "2026-12-06"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24722:2026-12-04",
-   "line": "ME: 30th Celebration: 8 creator videos on 4 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
+   "key": "yt:set_attention:24380:2026-12-06",
+   "line": "ME01: Mega Evolution: 6 creator videos on 5 channels, 2026-11-30 to 2026-12-06 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24380,
+    "label": "ME01: Mega Evolution",
+    "channels": 5,
+    "videos": 6,
+    "weighted": 5,
+    "from": "2026-11-30",
+    "to": "2026-12-06"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24722:2026-12-06",
+   "line": "ME: 30th Celebration: 6 creator videos on 4 channels, 2026-11-30 to 2026-12-06 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24722,
     "label": "ME: 30th Celebration",
     "channels": 4,
-    "videos": 8,
+    "videos": 6,
     "weighted": 4,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
+    "from": "2026-11-30",
+    "to": "2026-12-06"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-04",
-   "line": "ME01: Mega Evolution: 5 creator videos on 4 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24380,
-    "label": "ME01: Mega Evolution",
-    "channels": 4,
-    "videos": 5,
-    "weighted": 4,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24269:2026-12-04",
-   "line": "SV10: Destined Rivals: 5 creator videos on 4 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
+   "key": "yt:set_attention:24269:2026-12-06",
+   "line": "SV10: Destined Rivals: 3 creator videos on 3 channels, 2026-11-30 to 2026-12-06 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24269,
     "label": "SV10: Destined Rivals",
-    "channels": 4,
-    "videos": 5,
-    "weighted": 4,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-04",
-   "line": "ME: Ascended Heroes: 3 creator videos on 3 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24541,
-    "label": "ME: Ascended Heroes",
     "channels": 3,
     "videos": 3,
     "weighted": 3,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
+    "from": "2026-11-30",
+    "to": "2026-12-06"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:23821:2026-12-04",
-   "line": "SV: Prismatic Evolutions: 5 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
+   "key": "yt:set_attention:23821:2026-12-06",
+   "line": "SV: Prismatic Evolutions: 5 creator videos on 2 channels, 2026-11-30 to 2026-12-06 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23821,
@@ -1423,93 +1421,8 @@
     "channels": 2,
     "videos": 5,
     "weighted": 2,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:sealed_attention:668496:2026-12-04",
-   "line": "Ascended Heroes Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
-   "data": {
-    "kind": "sealed_attention",
-    "ref": 668496,
-    "label": "Ascended Heroes Elite Trainer Box",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
-   },
-   "new": true
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:sealed_attention:453470:2026-12-04",
-   "line": "Crown Zenith Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
-   "data": {
-    "kind": "sealed_attention",
-    "ref": 453470,
-    "label": "Crown Zenith Elite Trainer Box",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:sealed_attention:624676:2026-12-04",
-   "line": "Destined Rivals Elite Trainer Box: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
-   "data": {
-    "kind": "sealed_attention",
-    "ref": 624676,
-    "label": "Destined Rivals Elite Trainer Box",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:23120:2026-12-04",
-   "line": "SV02: Paldea Evolved: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 23120,
-    "label": "SV02: Paldea Evolved",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:17688:2026-12-04",
-   "line": "SWSH: Crown Zenith: 2 creator videos on 2 channels, 2026-11-28 to 2026-12-04 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 17688,
-    "label": "SWSH: Crown Zenith",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-11-28",
-    "to": "2026-12-04"
+    "from": "2026-11-30",
+    "to": "2026-12-06"
    },
    "new": false
   }
