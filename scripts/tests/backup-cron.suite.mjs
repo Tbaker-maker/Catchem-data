@@ -190,6 +190,7 @@ export async function run() {
   let guardSrc = "";
   try { guardSrc = await readFile(join(ROOT, GUARD_SCRIPT), "utf8"); } catch { guardSrc = ""; }
   t("the guard script stays local", guardSrc.includes("skipBackup") && !/\bfetch\s*\(|\bcurl\b|\bnpm\b|https?:\/\/|\bgit\s+(push|pull|fetch)\b|node:https|node:http/.test(guardSrc));
+  t("pre-test rebuild records seconds for each script", /✓ rebuild: \$1 \(\$\(\(now - t0\)\)s\)/.test(src));
   t("new lines have no em dash or en dash", !/[\u2014\u2013]/.test([
     guardSrc,
     await readFile(new URL("../lib/backup-cron.mjs", import.meta.url), "utf8").catch(() => ""),
