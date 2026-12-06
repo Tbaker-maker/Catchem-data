@@ -58,20 +58,28 @@ export async function run() {
   const names = (await readdir(dir)).filter((name) => name.endsWith(".json")).sort();
   let mismatch = 0;
   const gaps = ["2026-09-28", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-04"];
-  let filled = 0;
+  const filled = [];
   for (const name of names) {
     const doc = JSON.parse(await readFile(join(dir, name), "utf8"));
     const again = pickSealedLine(doc.items, doc.name);
     if (JSON.stringify(doc.sealedLine) !== JSON.stringify(again)) mismatch += 1;
-    for (const point of [...(doc.singleIndex || []), ...(doc.sealedIndex || [])]) {
-      if (gaps.includes(point.d) && point.v !== null) filled += 1;
+    const setId = doc.slug || name.replace(/\.json$/, "");
+    for (const [index, points] of [["singles", doc.singleIndex], ["sealed", doc.sealedIndex]]) {
+      for (const point of points || []) {
+        if (gaps.includes(point.d) && point.v !== null) {
+          filled.push({ setId, index, day: point.d, value: point.v });
+        }
+      }
     }
+  }
+  if (filled.length) {
+    for (const row of filled) console.error(`  gap filled set ${row.setId} index ${row.index} day ${row.day} value ${row.value}`);
   }
   t("every published set uses the sealed line rule", mismatch === 0);
   t("published set count follows the catalog", setCountFollowsCatalog(names.length, catalogSetCount(catalog)));
   const baseDoc = JSON.parse(await readFile(join(dir, "base-set.json"), "utf8"));
   t("Base Set is not the 1st Edition Shadowless pack", baseDoc.sealedLine && baseDoc.sealedLine.id !== "tcgcsv-138132" && baseDoc.sealedLine.id === "tcgcsv-138130");
-  t("the five missing days stay null on set indexes", filled === 0);
+  t("the five missing days stay null on set indexes", filled.length === 0);
   return fail;
 }
 

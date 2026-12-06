@@ -18,7 +18,7 @@ import { catalogueProductMap } from "./lib/catalogue-product-map.mjs";
 import { writeSparks } from "./build-sparks.mjs";
 import { hiddenSealedPids, isBrowseHidden } from "./lib/browse-hidden.mjs";
 import { ATTACH_SEALED, FOLD_GROUPS, assertFolds, assertWritable, cardPrintings, completionCounts } from "./lib/set-master.mjs";
-import { indexLine as indexLineFull } from "./lib/public-index-line.mjs";
+import { indexLine as indexLineFull, CATALOG_GAP_DAYS } from "./lib/public-index-line.mjs";
 import { loadFillMap, withFill } from "./lib/fill-history.mjs";
 import { pickSealedLine } from "./lib/sealed-line.mjs";
 import { registerMissingSets } from "./lib/set-logo-register.mjs";
@@ -30,6 +30,7 @@ import { bundleKeepsFeed } from "./lib/feed-owner.mjs";
 import { writePromoFile } from "./build-promos.mjs";
 import { loadJump } from "./lib/price-jump.mjs";
 import { archiveHoldsForPublish } from "./lib/premium-history.mjs";
+import { priceForPublicDay } from "./lib/price-gap-archive.mjs";
 
 assertFolds();
 
@@ -64,12 +65,15 @@ function numLeft(n) {
   const m = s.match(/^0*(\d+)/);
   return m ? String(Number(m[1])) : "";
 }
-function addPoint(map, pid, date, market) {
+function addPoint(map, pid, date, market, source) {
   const id = Number(pid);
-  const v = Number(market);
-  if (!id || !/^\d{4}-\d{2}-\d{2}$/.test(String(date || "")) || !(v > 0)) return;
+  const day = String(date || "");
+  if (!id || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
   if (!map.has(id)) map.set(id, new Map());
-  map.get(id).set(String(date), Math.round(v * 100) / 100);
+  const days = map.get(id);
+  const next = priceForPublicDay(days.get(day), market, source);
+  if (!(Number(next) > 0)) return;
+  days.set(day, next);
 }
 function addDaily(pid, date, row) {
   const id = Number(pid);
@@ -98,7 +102,7 @@ try {
     const doc = JSON.parse(await readFile(join(ROOT, "data/history/tcgplayer-market", file), "utf8"));
     for (const pt of doc.points || []) {
       if (pt?.source && !/tcgcsv|tcgplayer market/i.test(String(pt.source))) continue;
-      addPoint(series, doc.tcgplayerProductId, pt.date, pt.market);
+      addPoint(series, doc.tcgplayerProductId, pt.date, pt.market, pt.source);
       if (pt.low > 0) lowByPid.set(Number(doc.tcgplayerProductId), Number(pt.low));
     }
   }
@@ -119,7 +123,7 @@ try {
     const doc = JSON.parse(await readFile(join(ROOT, "data/history/tcgcsv-daily", file), "utf8"));
     for (const row of doc.prices || []) {
       if (heldArchive.has(`${String(row?.id || "")}|${day}`)) continue;
-      addPoint(series, row.id, day, row.market);
+      addPoint(series, row.id, day, row.market, row.source || doc.source);
       addDaily(row.id, day, row);
     }
   }
@@ -532,7 +536,7 @@ await mkdir(join(OUT, "buckets"), { recursive: true });
 await mkdir(join(OUT, "artists"), { recursive: true });
 
 function indexLine(list) {
-  return indexLineFull(list).points;
+  return indexLineFull(list, { gapDays: CATALOG_GAP_DAYS }).points;
 }
 
 const setIndex = [];
