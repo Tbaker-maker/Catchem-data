@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-06",
- "generatedAt": "2026-12-06T14:09:50.543Z",
+ "generatedAt": "2026-12-06T18:01:42.234Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -24,14 +24,14 @@
    "PRICE_MOVE": 6,
    "NEWS_SOURCE_FAILING": 5,
    "STALE_FILE": 1,
-   "ODD_PRICE": 90,
+   "ODD_PRICE": 92,
    "READ_TYPE_EMPTY": 4,
-   "YOUTUBE_LEAD": 5
+   "YOUTUBE_LEAD": 7
   },
   "bySeverity": {
    "high": 3,
-   "medium": 11,
-   "low": 97
+   "medium": 13,
+   "low": 99
   }
  },
  "newTonight": 0,
@@ -135,24 +135,24 @@
   {
    "type": "NEWS_SOURCE_FAILING",
    "severity": "medium",
-   "key": "news-fail:Bulbagarden",
-   "line": "News source failed: Bulbagarden (HTTP 403: page blocked the fetch).",
-   "data": {
-    "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/home/index.rss",
-    "error": "HTTP 403: page blocked the fetch"
-   },
-   "new": false
-  },
-  {
-   "type": "NEWS_SOURCE_FAILING",
-   "severity": "medium",
    "key": "news-fail:PokeBeach",
    "line": "News source failed: PokeBeach (HTTP 403).",
    "data": {
     "source": "PokeBeach",
     "url": "https://www.pokebeach.com/forums/forum/front-page-news.18/",
     "error": "HTTP 403"
+   },
+   "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "medium",
+   "key": "news-fail:Victory Road",
+   "line": "News source failed: Victory Road (fetch failed).",
+   "data": {
+    "source": "Victory Road",
+    "url": "https://victoryroad.pro/feed/",
+    "error": "fetch failed"
    },
    "new": false
   },
@@ -172,19 +172,6 @@
   {
    "type": "NEWS_SOURCE_FAILING",
    "severity": "low",
-   "key": "news-empty:Bulbagarden",
-   "line": "News source returned nothing: Bulbagarden.",
-   "data": {
-    "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/home/index.rss",
-    "items": 0,
-    "skipped": "HTTP 403: page blocked the fetch"
-   },
-   "new": false
-  },
-  {
-   "type": "NEWS_SOURCE_FAILING",
-   "severity": "low",
    "key": "news-empty:ICv2",
    "line": "News source returned nothing: ICv2.",
    "data": {
@@ -192,6 +179,19 @@
     "url": "https://icv2.com/rss",
     "items": 0,
     "skipped": "page had no titled items"
+   },
+   "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "low",
+   "key": "news-empty:Victory Road",
+   "line": "News source returned nothing: Victory Road.",
+   "data": {
+    "source": "Victory Road",
+    "url": "https://victoryroad.pro/feed/",
+    "items": 0,
+    "skipped": "fetch failed"
    },
    "new": false
   },
@@ -224,10 +224,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh7-pack",
-   "line": "Floor left off for Evolving Skies Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Evolving Skies Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh7-pack",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -296,10 +296,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv9-pack",
-   "line": "Floor left off for Journey Together Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Journey Together Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv9-pack",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -320,10 +320,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:me1-pack",
-   "line": "Floor left off for Mega Evolution Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Mega Evolution Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me1-pack",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -356,9 +356,21 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:me3-pack",
-   "line": "Floor left off for Perfect Order Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Perfect Order Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me3-pack",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
+   "key": "floor-dropped:zsv10pt5-etb",
+   "line": "Floor left off for Black Bolt Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "zsv10pt5-etb",
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
@@ -380,10 +392,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:rsv10pt5-etb",
-   "line": "Floor left off for White Flare Elite Trainer Box: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for White Flare Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "rsv10pt5-etb",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -392,10 +404,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:rsv10pt5-bundle",
-   "line": "Floor left off for White Flare Booster Bundle: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for White Flare Booster Bundle: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "rsv10pt5-bundle",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -668,10 +680,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:me4-bb",
-   "line": "Floor left off for Chaos Rising Booster Bundle: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Chaos Rising Booster Bundle: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me4-bb",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -691,11 +703,23 @@
   {
    "type": "ODD_PRICE",
    "severity": "low",
+   "key": "floor-dropped:me3-etb",
+   "line": "Floor left off for Perfect Order Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "me3-etb",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
    "key": "floor-dropped:me3-bb",
-   "line": "Floor left off for Perfect Order Booster Bundle: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Perfect Order Booster Bundle: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me3-bb",
-    "reason": "floor from 3 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -823,6 +847,18 @@
   {
    "type": "ODD_PRICE",
    "severity": "low",
+   "key": "floor-dropped:sv8-booster-box",
+   "line": "Floor left off for Surging Sparks Booster Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "sv8-booster-box",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
    "key": "floor-dropped:sv7-etb",
    "line": "Floor left off for Stellar Crown Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
@@ -852,18 +888,6 @@
    "data": {
     "id": "sv6-etb",
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
-    "source": "data/sealed-prices.json"
-   },
-   "new": false
-  },
-  {
-   "type": "ODD_PRICE",
-   "severity": "low",
-   "key": "floor-dropped:sv3pt5-etb",
-   "line": "Floor left off for 151 Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
-   "data": {
-    "id": "sv3pt5-etb",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -968,10 +992,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv6pt5-bb",
-   "line": "Floor left off for Shrouded Fable Booster Bundle: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Shrouded Fable Booster Bundle: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv6pt5-bb",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1088,10 +1112,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh12-pack",
-   "line": "Floor left off for Silver Tempest Booster Pack: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Silver Tempest Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh12-pack",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1112,10 +1136,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh3-pack",
-   "line": "Floor left off for Darkness Ablaze Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Darkness Ablaze Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh3-pack",
-    "reason": "floor from 3 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1346,14 +1370,14 @@
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
    "key": "yt:print_run:Print runs:2026-12-06",
-   "line": "Print runs: 8 creator videos on 6 channels, 2026-11-30 to 2026-12-06 (unverified lead).",
+   "line": "Print runs: 9 creator videos on 6 channels, 2026-11-30 to 2026-12-06 (unverified lead).",
    "data": {
     "kind": "print_run",
     "ref": null,
     "label": "Print runs",
     "channels": 6,
-    "videos": 8,
-    "weighted": 8,
+    "videos": 9,
+    "weighted": 9,
     "from": "2026-11-30",
     "to": "2026-12-06"
    },
@@ -1421,6 +1445,40 @@
     "label": "SV: Prismatic Evolutions",
     "channels": 2,
     "videos": 5,
+    "weighted": 2,
+    "from": "2026-11-30",
+    "to": "2026-12-06"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24325:2026-12-06",
+   "line": "SV: Black Bolt: 2 creator videos on 2 channels, 2026-11-30 to 2026-12-06 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24325,
+    "label": "SV: Black Bolt",
+    "channels": 2,
+    "videos": 2,
+    "weighted": 2,
+    "from": "2026-11-30",
+    "to": "2026-12-06"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24326:2026-12-06",
+   "line": "SV: White Flare: 2 creator videos on 2 channels, 2026-11-30 to 2026-12-06 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24326,
+    "label": "SV: White Flare",
+    "channels": 2,
+    "videos": 2,
     "weighted": 2,
     "from": "2026-11-30",
     "to": "2026-12-06"
