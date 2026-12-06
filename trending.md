@@ -1,68 +1,82 @@
-# Catch'Em Trending \u2014 2026-12-05
+# Catch'Em Trending — sealed floor board
 
-Product: Catch'Em Trending \u2014 sealed floor board
-asOf: 2026-12-05T16:45:00Z
+asOf: 2026-12-06T16:30:00Z
 
-**First play:** none. No Fill. Destined Rivals still in play. Prismatic still in play. Perfect Order still flowing. Evolving Skies ~14% above low. 151 ETB ~9% but no held confirmation. Prismatic PC-ETB market above prior low but still in play.
+source: Markets from public TCGPlayer product pages and aggregators (thelabtcg, TCG product snapshots) 2026-12-06. Unopened English. Infinite-api product sold endpoints not accessible for full solds. No solds invented. Junk ignored. Carried prior sold3m where full quarter snapshot incomplete. Recent 7d/30d velocity from thelabtcg snapshots noted.
+
+## First play
+
+**No Fill** — Wait
+
+No SKU cleared left-play + higher-low + exhaust + within 8% + low aged 8 days. Destined Rivals still in play. Prismatic still in play. Perfect Order still flowing. Evolving Skies ~14% above low. 151 ETB ~8% but no held confirmation. Prismatic PC-ETB market above prior low but still in play.
 
 ## Rules
 
-- Still cutting (new low in the last 3 days) = Wait
-- Climax-only = never Fill
-- Set still in play = Watch the floor at most
-- Fill only if near-clock (set left play) + higher-low forming + exhaust + within 8% of the low + low is >= 8 days old
-- No FORCE in this run. No Fill locked.
+- still cutting (new low in last 3 days) = Wait
+- climax-only = never Fill
+- set still in play = Watch the floor at most
+- Fill only if near-clock (set left play) + higher-low/forming + exhaust + within 8% of the low + low is ≥8 days old
+- Watch must name what turns it into Fill
+- Tyler does not lock a play unless the prompt starts with FORCE:
 
-Markets from public TCGPlayer product pages and aggregators (thelabtcg, TCG product snapshots) 2026-12-05. Unopened English. Infinite-api product sold endpoints not accessible for full solds. No solds invented. Junk ignored. Carried prior sold3m where full quarter snapshot incomplete. Recent 7d/30d velocity from thelabtcg snapshots noted.
+## Plays
 
-## Board
+### Destined Rivals Booster Box
+Market $392.99 | sold3m 670 (carried) | 7d/30d 64/251 | low $244.99 | Wait
+Still in play. ~60% above low. Not a floor.
+Watch turns Fill if: Set leaves play, the $244.99 low stops cutting and holds, solds exhaust, market within 8% of that low.
 
-**Destined Rivals Booster Box** \u2014 Wait
-Market $394.84. 3m sold carried 670. Recent 77/246 7d/30d. Low $244.99 not a new cut. About 61% above the low. Still in play.
-Turns into Fill if: set leaves play, the $244.99 low stops cutting and holds, solds exhaust, market within 8%.
+### Destined Rivals Elite Trainer Box
+Market $113.78 | sold3m 2708 (carried) | 7d/30d 185/800 | low $91.00 | Wait
+Still in play. ~25% above low. Not a floor.
+Watch turns Fill if: Left-play + higher-low 8+ days + solds exhaust + within 8% of that low.
 
-**Destined Rivals ETB** \u2014 Wait
-Market $112.84. Carried 3m sold 2708. Recent 202/823 7d/30d. Low $91.00. About 24% above. Still in play.
-Turns into Fill if: left-play + higher-low 8+ days + solds exhaust + within 8%.
+### Destined Rivals Booster Bundle
+Market $64.73 | sold3m 1243 (carried) | 7d/30d 161/452 | low $44.00 (recent cut) | Wait
+Still in play. ~47% above. Not a floor.
+Watch turns Fill if: The $44.00 low stops cutting and holds 8+ days, set leaves play, solds exhaust, market within 8% of that low.
 
-**Destined Rivals Bundle** \u2014 Wait
-Market $64.72. Carried quarter sold 1243. Recent 161/452 7d/30d. Low $44.00. Recent cut. About 47% above. Still in play.
-Turns into Fill if: the $44.00 low stops cutting and holds 8+ days, set leaves play, solds exhaust, market within 8%.
+### 151 Booster Bundle
+Market $164.71 | sold3m 1121 (carried) | 7d/30d 94/413 | low $145 | Wait
+Far above low. Copies not dried. Not within 8%. Not a Fill.
+Watch turns Fill if: Copies dry after a held higher-low. Fill only after left-play, that low holds 8+ days, within 8% of clean low.
 
-**151 Booster Bundle** \u2014 Wait
-Market $163.48. Carried quarter sold 1121. Recent 95/407 7d/30d. Low $145 (prior junk ignored). Far above. Copies not dried. Outside 8%.
-Turns into Fill if: copies dry after a held higher-low. Fill only after left-play, 8+ days on clean low, within 8%.
+### 151 Elite Trainer Box
+Market $487.08 | sold3m 224 (carried) | 7d/30d 27/98 | low $449.98 | Watch
+~8% above low. Within band but no confirmation higher-low held 8+ days or exhaust. Not a Fill.
+Watch turns Fill if: 151 stays off clock, clean low holds and is not cutting for 8+ days, solds exhaust, market stays within 8%.
 
-**151 ETB** \u2014 Watch
-Market $488.81. 3m sold carried 224. Recent 32/100 7d/30d. Low $449.98. About 9% above. Within band but no held confirmation. Not a Fill.
-Turns into Fill if: 151 stays off clock, clean low holds and is not cutting for 8+ days, solds exhaust, market stays within 8%.
+### Prismatic Evolutions Elite Trainer Box
+Market $127.26 | sold3m 3877 (carried) | 7d/30d 335/1876 | junk low $3.01 | Wait
+Still in play. Not a floor.
+Watch turns Fill if: A clean low ages 8+ days, left-play, solds thin, market within 8% of that clean low.
 
-**Prismatic ETB** \u2014 Wait
-Market $123.33. Carried quarter sold 3877. Recent 352/1860 7d/30d. Printed low $3.01 is junk, not a floor. Still in play.
-Turns into Fill if: a clean low ages 8+ days, left-play, solds thin, 8% band.
+### Prismatic Evolutions Booster Bundle
+Market $79.00 | sold3m 2521 (carried) | 7d/30d 383/1374 | low $54.99 | Wait
+~44% above. Still in play. Not a floor.
+Watch turns Fill if: Left-play + clean higher-low 8+ days + exhaust + within 8%.
 
-**Prismatic Bundle** \u2014 Wait
-Market $80.28. Carried quarter sold 2521. Recent 363/1383 7d/30d. Low $54.99. About 46% above. Still in play.
-Turns into Fill if: left-play + clean higher-low 8+ days + exhaust + within 8%.
+### Prismatic Evolutions Pokemon Center ETB
+Market $369.03 | sold3m 119 (carried) | 7d/30d 35/103 | prior low $350.00 | Wait
+Still in play. Not a floor. Not a Fill.
+Watch turns Fill if: Left-play, new low holds 8+ days and is not cut further, solds exhaust, market stays within 8%.
 
-**Prismatic PC-ETB** \u2014 Wait
-Not the retail ETB. Market $369.03. Carried quarter sold 119. Recent 39/103 7d/30d. Prior low $350. Market above. Still in play, so Wait.
-Turns into Fill if: left-play, new low holds 8+ days and is not cut, solds exhaust, market stays within 8%.
+### Surging Sparks Booster Box
+Market $302.06 | sold3m 356 (carried) | 7d/30d 42/152 | low $279 | Wait
+~8% above low. Still in play. Case is the wrong SKU.
+Watch turns Fill if: Set leaves play, the $279 low holds 8+ days, solds thin, market within 8% of that low.
 
-**Surging Sparks Box** \u2014 Wait
-Market $301.42. Carried quarter sold 356. Recent 55/155 7d/30d. Low $279 not a new cut. About 8% above. Case is the wrong SKU.
-Turns into Fill if: set leaves play, the $279 low holds 8+ days, solds thin, market within 8%.
+### Perfect Order Booster Box
+Market $173.23 | sold3m 1410 (carried) | 7d/30d 203/548 | low $152.99 | Wait
+Set still in play. ~13% above. Flow, not a floor.
+Watch turns Fill if: Set leaves play, daily solds dry up, higher-low 8+ days, within 8% of that low.
 
-**Perfect Order Booster Box** \u2014 Wait
-Market $173.66. Carried quarter sold 1410. Recent 173/505 7d/30d. Low $152.99. About 13% above. Still in play. Flow.
-Turns into Fill if: set leaves play, daily solds dry up, higher-low 8+ days, within 8% of that low.
+### Perfect Order Elite Trainer Box
+Market $63.55 | sold3m 1155 (carried) | 7d/30d 188/598 | low $49.97 | Wait
+~27% above. Still in play. Not a floor.
+Watch turns Fill if: Left-play + higher-low 8+ days + solds dry + within 8%.
 
-**Perfect Order ETB** \u2014 Wait
-Market $62.71. Carried quarter sold 1155. Recent 200/570 7d/30d. Low $49.97. Still in play. About 26% above the low.
-Turns into Fill if: left-play + higher-low 8+ days + solds dry + within 8%.
-
-**Evolving Skies Box** \u2014 Watch
-Left play. Market $2247.48. 3m sold carried 63. Recent 6/26 7d/30d. Low ~$1975. About 14% above. Outside strict 8%. Higher-low not confirmed held.
-Turns into Fill if: higher-low holds 8+ days without cutting, solds exhaust, market stays within 8% of the clean low.
-
-No Fill. No invented solds. Editor untouched.
+### Evolving Skies Booster Box
+Market $2247.48 | sold3m 63 (carried) | 7d/30d 6/26 | low ~$1975 | Watch
+Left play (SWSH07). ~14% above. Outside strict 8%. Higher-low forming not confirmed as held base. Not a Fill.
+Watch turns Fill if: Higher-low holds 8+ days without cutting, solds exhaust, market stays within 8% of the clean low.
