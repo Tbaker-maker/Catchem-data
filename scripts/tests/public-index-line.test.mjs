@@ -90,8 +90,9 @@ const ten = (rows) => Array.from({ length: 10 }, () => card(rows));
 }
 
 {
-  const r = indexLine(ten([["2026-10-31", 10], ["2026-11-01", 11]]));
-  t("november 1 is not one of the five catalog gaps", r.points[1].d === "2026-11-01" && r.points[1].v === 110, JSON.stringify(r.points[1]));
+  const r = indexLine(ten([["2026-10-31", 10], ["2026-11-01", 11], ["2026-11-06", 12]]));
+  const by = Object.fromEntries(r.points.map((p) => [p.d, p]));
+  t("november 1 to 5 stay null because those files are archive fills", by["2026-11-01"].v === null && by["2026-11-06"].v === 120 && by["2026-11-06"].from === "2026-10-31", JSON.stringify(by["2026-11-01"]));
 }
 
 if (fail) { console.error(`public-index-line: ${fail} failed`); process.exit(1); }

@@ -76,6 +76,23 @@ export async function scrubHeldOutputs(root) {
     }
   }
 
+  const feedSections = ["today", "up", "down", "watch", "cook", "cool", "heat"];
+  for (const part of feedSections) {
+    const dir = join(root, "research/assets/public/feed", part);
+    let names = [];
+    try { names = await readdir(dir); } catch { continue; }
+    for (const name of names) {
+      if (!name.endsWith(".json")) continue;
+      const path = join(dir, name);
+      const doc = await readJson(path);
+      if (!Array.isArray(doc)) continue;
+      const next = doc.filter((row) => row && !mentionsHeld(row, held));
+      if (next.length === doc.length) continue;
+      for (const row of doc) if (row?.id && !next.includes(row)) dropped.push(row.id);
+      await writeFile(path, JSON.stringify(next));
+    }
+  }
+
   const extraPath = join(root, "research/assets/public/feed/extra-reads.json");
   const extra = await readJson(extraPath);
   if (extra && Array.isArray(extra.reads)) {

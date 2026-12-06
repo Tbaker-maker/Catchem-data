@@ -45,7 +45,9 @@ export async function run() {
     try {
       const pub = join(tmp, "research/assets/public");
       await mkdir(join(pub, "feed/rating"), { recursive: true });
+      await mkdir(join(pub, "feed/watch"), { recursive: true });
       await mkdir(join(pub, "feed/item-reads"), { recursive: true });
+      await writeFile(join(pub, "feed/watch/0.json"), JSON.stringify([{ id: "move-tcgcsv-9-30", sku: "tcgcsv-9", price: 4 }, { id: "move-tcgcsv-8-30", sku: "tcgcsv-8", price: 5 }]));
       await writeFile(join(pub, "feed/rating/06.json"), JSON.stringify({ rows: [{ id: "tcgcsv-9", check: true }, { id: "tcgcsv-8" }] }));
       await writeFile(join(pub, "reads.json"), JSON.stringify({ count: 2, reads: [{ id: "deep-set-x", family: "deep", lines: ["tcgcsv-9 up"] }, { id: "ok", family: "move", sku: "tcgcsv-8" }] }));
       await writeFile(join(pub, "signal-chips.json"), JSON.stringify({ byId: { "move-tcgcsv-9-30": { s: 1 }, "move-tcgcsv-8-30": { s: 1 } }, samples: [] }));
@@ -54,7 +56,9 @@ export async function run() {
       const reads = JSON.parse(await readFile(join(pub, "reads.json"), "utf8"));
       const chips = JSON.parse(await readFile(join(pub, "signal-chips.json"), "utf8"));
       const items = JSON.parse(await readFile(join(pub, "feed/item-reads/09.json"), "utf8"));
+      const watch = JSON.parse(await readFile(join(pub, "feed/watch/0.json"), "utf8"));
       t("a card flagged by the rating leaves reads, chips and item reads", reads.reads.length === 1 && reads.reads[0].id === "ok" && !chips.byId["move-tcgcsv-9-30"] && !!chips.byId["move-tcgcsv-8-30"] && !items.items["tcgcsv-9"] && !!items.items["tcgcsv-8"]);
+      t("a held card leaves the feed shard too", watch.length === 1 && watch[0].id === "move-tcgcsv-8-30");
     } finally {
       await rm(tmp, { recursive: true, force: true });
     }
