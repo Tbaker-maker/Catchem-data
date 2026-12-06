@@ -4,6 +4,7 @@
 // The unit jump bound stays in the private index guard. This file has no cutoff.
 
 import { readFile, readdir } from "node:fs/promises";
+import { CATALOG_GAP_DAYS } from "./public-index-line.mjs";
 import { join } from "node:path";
 import { foldSet, skipBoxName } from "./premium-ratio.mjs";
 
@@ -230,6 +231,18 @@ function rowsByDate(rows) {
   return [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
 
+// Catalog gap days are archive fills for the whole file. They are not a price
+// move, so they are not judged and they are not held.
+export function dropCatalogGapPoints(series, days = CATALOG_GAP_DAYS) {
+  const gap = new Set(days || []);
+  const out = new Map();
+  for (const [id, rows] of series || []) {
+    const next = (rows || []).filter((row) => !gap.has(String(row?.date || "").slice(0, 10)));
+    if (next.length) out.set(id, next);
+  }
+  return out;
+}
+
 // Hold the archive day that jumps against a neighbour. Nightly days stay.
 // Two archive days that jump hold the later day. A missing bound fails closed.
 export function holdArchiveRows(series, guard) {
@@ -331,7 +344,7 @@ export async function archiveHoldsForPublish(root) {
   if (!archiveIds.size) return { missingBound: false, holds: [] };
   const guard = await loadSanityBound(root);
   if (!boundReady(guard)) return { missingBound: true, holds: [] };
-  return { missingBound: false, holds: holdArchiveRows(series, guard).holds };
+  return { missingBound: false, holds: holdArchiveRows(dropCatalogGapPoints(series), guard).holds };
 }
 
 export async function loadHistoryDays(dir) {

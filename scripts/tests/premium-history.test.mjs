@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import {
   ARCHIVE_SOURCE, H_BLOCK, applyArchiveDay, archiveHoldStops, backfillUnitJumps, crossUnitDropKeys,
-  decideArchiveStop, dropOutliers, foldPriceDays, holdArchiveRows, pickMarket, publicHistoryWithoutHolds, scopeProducts, seriesForPremium,
+  decideArchiveStop, dropCatalogGapPoints, dropOutliers, foldPriceDays, holdArchiveRows, pickMarket, publicHistoryWithoutHolds, scopeProducts, seriesForPremium,
 } from "../lib/premium-history.mjs";
 import { foldSet } from "../lib/premium-ratio.mjs";
 
@@ -82,6 +82,12 @@ t("the whole gate stops only when nothing remains", archiveHoldStops(jumped, hel
 t("a missing bound holds nothing and fails closed", holdArchiveRows(jumped, null).missingBound === true && holdArchiveRows(jumped, null).holds.length === 0);
 const bothArchive = holdArchiveRows(new Map([["9", [{ date: "2024-06-01", market: 100, archive: true }, { date: "2024-06-08", market: 12, archive: true }]]]), guard);
 t("two archive days that jump hold the later day", bothArchive.holds.length === 1 && bothArchive.holds[0].date === "2024-06-08" && bothArchive.kept.some((row) => row.date === "2024-06-01"));
+const gapSeries = dropCatalogGapPoints(new Map([["9", [
+  { date: "2026-10-31", market: 100, archive: false },
+  { date: "2026-11-03", market: 12, archive: true },
+  { date: "2026-11-06", market: 101, archive: false },
+]]]));
+t("a catalog gap day is not a hold", !gapSeries.get("9").some((row) => row.date === "2026-11-03") && holdArchiveRows(gapSeries, guard).holds.length === 0);
 const historyDays = [
   { date: "2024-06-01", prices: [{ id: "9", market: 100, source: "nightly" }] },
   { date: "2024-06-08", prices: [{ id: "9", market: 12, source: ARCHIVE_SOURCE }, { id: "8", market: 40, source: ARCHIVE_SOURCE }] },

@@ -805,7 +805,11 @@ export function tilesFor(read, all, ctx = {}, rules = {}) {
   if (move && move.dir === "dash") {
     tiles.price = { dash: true, source: src, asOf };
   } else if (rw > 0 && rw <= SHORT_MAX && Number.isFinite(rp) && rnow > 0) {
-    const ends = exactEnds(daily.length ? daily : cleanPoints(ctx.points), rw);
+    const longer = cleanPoints(ctx.points);
+    let ends = exactEnds(daily.length ? daily : longer, rw);
+    // The 30 day spark stops at 29 days back. A real older point on the window
+    // start is used. A missing start day is still not invented.
+    if (!ends && daily.length && longer.length) ends = exactEnds(longer, rw);
     if (ends) tiles.price = priceTile(rp, rw, ends.then[1], ends.then[0]);
   } else if (!(rw > 0) && move && move.days > 0 && move.days <= SHORT_MAX && move.nowDate === asOf && dayNum(move.nowDate) - dayNum(move.thenDate) === move.days) {
     const t = priceTile(move.dir === "flat" ? 0 : (move.dir === "down" ? -move.pct : move.pct), move.days, move.then, move.thenDate || "");
