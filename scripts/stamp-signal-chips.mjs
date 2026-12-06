@@ -229,6 +229,48 @@ function monthsUntil(status, asOf) {
   return (when - now) / (86400000 * 30.44);
 }
 
+async function dropFeedIds(root, ids) {
+  if (!ids || !ids.size) return 0;
+  let n = 0;
+  for (const part of FEED_PARTS) {
+    const dir = join(root, "research/assets/public/feed", part);
+    let names = [];
+    try { names = await readdir(dir); } catch { continue; }
+    for (const name of names) {
+      if (!name.endsWith(".json")) continue;
+      const path = join(dir, name);
+      const doc = await readJson(path);
+      if (!Array.isArray(doc)) continue;
+      const next = doc.filter((row) => row && !ids.has(row.id));
+      if (next.length === doc.length) continue;
+      n += doc.length - next.length;
+      await writeFile(path, JSON.stringify(next));
+    }
+  }
+  return n;
+}
+
+async function dropHeldFeed(root, held) {
+  if (!held || !held.size) return 0;
+  let n = 0;
+  for (const part of FEED_PARTS) {
+    const dir = join(root, "research/assets/public/feed", part);
+    let names = [];
+    try { names = await readdir(dir); } catch { continue; }
+    for (const name of names) {
+      if (!name.endsWith(".json")) continue;
+      const path = join(dir, name);
+      const doc = await readJson(path);
+      if (!Array.isArray(doc)) continue;
+      const next = doc.filter((row) => row && !mentionsHeld(row, held));
+      if (next.length === doc.length) continue;
+      n += doc.length - next.length;
+      await writeFile(path, JSON.stringify(next));
+    }
+  }
+  return n;
+}
+
 export async function stampSignalChips({ root = ROOT, rules, writeReads = false } = {}) {
   const readsPath = join(root, "research/assets/public/reads.json");
   const bundle = await readJson(readsPath);
@@ -384,6 +426,7 @@ export async function stampSignalChips({ root = ROOT, rules, writeReads = false 
       receipt: read.receipt,
       asOf: read.asOf || asOf,
       endDate: read.endDate || "",
+      release: String(setRow?.release || read.release || "").slice(0, 10),
       signals: made.built?.signals || [],
       tiles: made.built?.tiles || null,
     };
@@ -474,6 +517,7 @@ export async function stampSignalChips({ root = ROOT, rules, writeReads = false 
     bundle.reads = reads.filter((row) => row && !dropIds.has(row.id));
     bundle.count = bundle.reads.length;
   }
+  if (dropIds.size) await dropFeedIds(root, dropIds);
   const samples = [];
   const take = (pred) => {
     for (const read of reads) {
@@ -497,8 +541,11 @@ export async function stampSignalChips({ root = ROOT, rules, writeReads = false 
     samples,
   };
   const scored = Object.values(byRead).filter((row) => row.strength).length;
-  const cleaned = dropHeldChips(out, await loadHeldIds(root));
+  const heldNow = await loadHeldIds(root);
+  const cleaned = dropHeldChips(out, heldNow);
   if (cleaned.dropped) console.log(`signal chips: ${cleaned.dropped} held chip(s) left out`);
+  const heldFeed = await dropHeldFeed(root, heldNow);
+  if (heldFeed) console.log(`signal chips: ${heldFeed} held feed row(s) left out`);
   await writeFile(join(root, "research/assets/public/signal-chips.json"), `${JSON.stringify(cleaned.doc)}\n`);
   if (writeReads) {
     const prior = await loadReadFlags(root, asOf);

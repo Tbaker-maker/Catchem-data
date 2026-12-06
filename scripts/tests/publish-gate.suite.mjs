@@ -1,5 +1,6 @@
 // Publish gate and the Oct 19 reads check bugs. Made up numbers only.
 import { checkRead, gateReads, checkMeter, refuseMissingBoard } from "../lib/publish-gate.mjs";
+import { readSignals } from "../lib/signal-chips.mjs";
 import { staleOneStep } from "../lib/read-quality.mjs";
 import { backToRead } from "../lib/history-reads.mjs";
 import { sealedGapDeep, cardStories } from "../lib/deep-reads.mjs";
@@ -33,6 +34,16 @@ export async function run() {
   t("priced sealed read with no tiles drops", rule({ ...base, kind: "sealed", price: 107, href: "/p/example-box" }, { chips: {} }).includes("tiles"));
   t("a price tile keeps the read", !rule({ ...base, kind: "single", price: 46.89, href: "/c/tcgcsv-90105" }, { chips: { x: { tiles: { price: { dir: "up", days: 7, pct: 15.4 } } } } }).includes("tiles"));
   t("a data tile keeps the read", !rule({ ...base, kind: "single", price: 10, href: "/c/tcgcsv-2" }, { chips: { x: { tiles: { data: { bars: 3, of: 5 } } } } }).includes("tiles"));
+  const builtDays = [["2026-11-06", 10], ["2026-11-13", 11], ["2026-12-06", 12]];
+  const built = readSignals({ id: "x", sku: "tcgcsv-1", name: "Card", kind: "single", href: "/c/tcgcsv-1", asOf: "2026-12-06", price: 12, changePct: 20, windowDays: 30 }, {
+    asOf: "2026-12-06",
+    points: builtDays,
+    daily: [["2026-12-06", 12]],
+    counts: { prices: 3, recent: 2, since: "2026-11-06" },
+  }, { move: { flatAbs: 1, preferDays: [30], minDays: 2 }, confidence: { cuts: [2, 8], depth: { spanCuts: [10, 40, 150, 500], priceCuts: [2, 5, 12, 100] } } });
+  t("the real builder gives a priced 30 day read a tile", built.tiles && (built.tiles.price || built.tiles.data));
+  t("a priced read built by the real builder passes the tile rule", !rule({ ...base, kind: "single", price: 12, href: "/c/tcgcsv-1", windowDays: 30, changePct: 20 }, { chips: { x: built } }).includes("tiles"));
+  t("a priced read with empty tiles still drops", rule({ ...base, kind: "single", price: 12, href: "/c/tcgcsv-1" }, { chips: { x: { tiles: {} } } }).includes("tiles"));
   t("price being checked is not required to have tiles", !rule({ ...base, kind: "single", price: 10, href: "/c/tcgcsv-3", headline: "Price being checked." }, { chips: {} }).includes("tiles"));
   t("an unpriced deep read is not required to have tiles", !rule({ ...base, kind: "deep" }, { chips: {} }).includes("tiles"));
   t("a new read kind stays private", rule({ ...base, kind: "sold-gap", readKind: "sold-gap", headline: "A private pathway fact." }).includes("kind"));
@@ -43,6 +54,7 @@ export async function run() {
   t("bare pattern rate under 50 drops", rule({ ...base, readKind: "pattern-forming", headline: "Items matching this pattern were right 29.1% of the time 7 days later, vs 20.8% normally." }).includes("pattern-rate"));
   t("lift lead keeps a later rate", !rule({ ...base, readKind: "pattern-forming", headline: "1.4x more likely than usual to rise and finish above the usual move within 7 days. 29.1% of 2,962 past cases vs 20.8% for all items." }).includes("pattern-rate"));
   t("down 17 price headline is not a pattern rate", !rule({ ...base, headline: "Box: Down 17%." }).includes("pattern-rate"));
+  t("a master ball finish under 50 is not a pattern rate", !rule({ ...base, kind: "single", price: 1.86, href: "/c/tcgcsv-1", headline: "Krookodile (Master Ball Pattern) is down 7.1% this week, from $2.00 to $1.86." }, { chips: { x: { tiles: { data: { bars: 2, of: 5 } } } } }).includes("pattern-rate"));
   t("bare 55 is not under 50", !rule({ ...base, readKind: "pattern-forming", headline: "This pattern was right 55% of the time." }).includes("pattern-rate"));
   t("clean read passes", rule(base).length === 0);
 

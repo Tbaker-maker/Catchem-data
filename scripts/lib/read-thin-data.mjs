@@ -6,6 +6,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { THIN_JUMP_REASON, cleanJumpPoints, loadJumpSync, thinJumpDates } from "./price-jump.mjs";
+import { eraTagOf } from "./signal-chips.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -302,7 +303,13 @@ function eraHit(read, cfg) {
   const era = releaseEra(setName);
   if (!era) return null;
   const ok = allowed.map((item) => String(item || "").toUpperCase()).includes(era);
-  return ok ? null : hit("era-mismatch");
+  if (ok) return null;
+  // The chip tag is the release date's era. A matching date is not a wrong badge.
+  // The prefix list still blocks a tag that disagrees with the date, or a tag
+  // with no date (an EX set badged Modern).
+  const release = String(read?.release || thin.release || "").slice(0, 10);
+  if (DAY.test(release) && eraTagOf(release) === tag) return null;
+  return hit("era-mismatch");
 }
 
 function hasTrendChip(read) {

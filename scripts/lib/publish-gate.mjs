@@ -140,6 +140,9 @@ function bareLowPattern(read) {
     const m = first.match(/(\d+(?:\.\d+)?)\s*%/);
     if (!m || !(Number(m[1]) < 50)) continue;
     const kind = String(read.readKind || read.kind || "");
+    const patternSentence = /^pattern/i.test(kind) || bit === read?.pattern?.line || /\b(were right|was right|past cases|normally|this pattern)\b/i.test(head);
+    // "Master Ball Pattern" is a finish in the card name, not a pattern-rate line.
+    if (/\((?:master ball|poke ball) pattern\)/i.test(head) && !patternSentence) continue;
     if (/^pattern/i.test(kind) || /\b(were right|was right|past cases|normally|this pattern|pattern)\b/i.test(head) || bit === read?.pattern?.line) return true;
   }
   return false;

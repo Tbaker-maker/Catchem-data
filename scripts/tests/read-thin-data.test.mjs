@@ -107,6 +107,23 @@ const enoughListings = { id: "move-tcgcsv-2-7", signal: "mover", name: "Other Ca
 t("a mover with one listing counted is not published", thinReadBlock(oneListing, FIX)?.rule === "mover-listings");
 t("a mover with a count at the fixture floor stays", thinReadBlock(enoughListings, FIX) == null);
 t("an EX era card tagged Modern is blocked", thinReadBlock(salamenceEx, FIX)?.rule === "era-mismatch");
+t("a Classic tag that matches the release date stays when the prefix list is old", thinReadBlock({
+  id: "move-tcgcsv-9-30",
+  name: "Card",
+  set: "SM - Team Up",
+  release: "2019-02-01",
+  headline: "Card is up.",
+  price: 12,
+  signals: [{ kind: "era", tag: "Classic" }],
+}, { ...FIX, eraTags: { ...FIX.eraTags, Classic: ["EX"] } }) == null);
+t("the same set tagged Modern with no date is still blocked", thinReadBlock({
+  id: "move-tcgcsv-9-30",
+  name: "Card",
+  set: "SM - Team Up",
+  headline: "Card is up.",
+  price: 12,
+  signals: [{ kind: "era", tag: "Modern" }],
+}, { ...FIX, eraTags: { ...FIX.eraTags, Classic: ["EX"], Modern: ["SV"] } })?.rule === "era-mismatch");
 t("a 30th Celebration card tagged Modern stays", thinReadBlock(salamenceMe, FIX) == null);
 t("a Journey Together card tagged Modern stays", thinReadBlock(salamenceSv, FIX) == null);
 t("a chase name with an EX prefix tagged Modern is blocked", thinReadBlock(chase, FIX)?.rule === "era-mismatch");

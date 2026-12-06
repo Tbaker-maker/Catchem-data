@@ -8,11 +8,13 @@
 // A day with no file, or fewer than MIN_LINKS cards priced on it and on the
 // last day on the line, is a gap: v is null and nothing is carried forward.
 // So is a thin day, with under 60% of a usual day's priced members.
-// The five catalog gap days are left out by default. A price on those days
+// The catalog gap days are left out by default. A price on those days
 // is an archive fill, not a catalog day. v stays null and the level is not
-// carried across them. A caller can pass gapDays to replace that list.
-// Pass gapDays: [] to keep every dated price.
-export const CATALOG_GAP_DAYS = ["2026-09-28", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-04"];
+// carried across them. Nov 1 to Nov 5 are the same kind of file as the five
+// September and October gaps: every row is the tcgcsv archive, and the
+// nights on either side are observed catalog days. A caller can pass gapDays
+// to replace that list. Pass gapDays: [] to keep every dated price.
+export const CATALOG_GAP_DAYS = ["2026-09-28", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-04", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05"];
 // The level is kept unrounded between days; only the published value is rounded.
 // A small group (a set with only 4 sealed products) needs links from most of its
 // members, not a flat 8: the bar is 60% of the priced members, at least 2, at most 8.
