@@ -71,6 +71,30 @@ export async function run() {
   t("every factor is 0 to 1", list.every((r) => Object.values(r.factors).every((f) => f.v >= 0 && f.v <= 1)));
   const reads = ratingReads(list, { asOf: today });
   t("group read path", reads.some((r) => /^Priced below similar Special Illustration Rares: Mon1/.test(r.headline)));
+  {
+    // English Gold Trainers sit far below Gold Pokemon by type, not because one card is cheap.
+    // Fake names and prices. Parcel Pass must not ship as priced below its Pokemon peers.
+    const todayG = "2026-10-12";
+    const gold = (i, price, name) => ({ id: `tcgcsv-${700 + i}`, name, num: `${i}/191`, kind: "single", rarity: "Hyper Rare", set: "SV: Fixture Set", setSlug: "sv-fix", release: "2024-11-08", printing: "Holofoil", printings: [], hist: [["2026-07-10", price], ["2026-10-12", price]], asOf: todayG });
+    const trainers = [gold(1, 1.5, "Parcel Pass"), ...Array.from({ length: 6 }, (_, i) => gold(10 + i, 8, `Field Pass ${i}`))];
+    const pokemon = [gold(2, 8, "Velvet Moth"), ...Array.from({ length: 6 }, (_, i) => gold(20 + i, 40, `Moss Beetle ${i}`))];
+    const rowsG = [...trainers, ...pokemon];
+    const variants = Object.fromEntries(rowsG.map((r) => [r.id, { tags: ["Gold"] }]));
+    const roles = new Map([...trainers.map((r) => [r.id, "trainer"]), ...pokemon.map((r) => [r.id, "pokemon"])]);
+    const prG = [{ setSlug: "sv-fix", rarity: "Hyper Rare", tag: "Gold", pct: 1.1, sourceUrl: "https://example.test/pull", published: "2024-01-01" }];
+    const listG = buildRatings({ rows: rowsG, variants, roles, today: todayG, pullRates: prG });
+    const trainer = listG.find((r) => r.name === "Parcel Pass");
+    const poke = listG.find((r) => r.name === "Velvet Moth");
+    const pools = peerPools(listG);
+    const trainerPool = pools[Object.keys(pools).find((k) => k.startsWith(trainer.index + "~") && k.endsWith("~all"))] || [];
+    const readsG = ratingReads(listG, { asOf: todayG });
+    const below = readsG.filter((r) => r.id === "deep-rating-gold-below");
+    t("a trainer peer index is not a pokemon index", !!trainer && !!poke && trainer.index !== poke.index && /~trainer$/.test(trainer.index) && /~pokemon$/.test(poke.index));
+    t("trainer peers include no pokemon", trainerPool.some((x) => x[0] === trainer.id) && trainerPool.every((x) => !pokemon.some((p) => p.id === x[0])));
+    t("an english gold trainer is not priced below", trainer.verdict !== "Priced below similar cards");
+    t("no priced-below read names the trainer", !below.some((r) => /Parcel Pass|Field Pass/.test(r.headline + "\n" + r.lines.join("\n"))));
+    t("a gold pokemon below gold pokemon peers still gets a below read", poke.verdict === "Priced below similar cards" && below.some((r) => /Priced below similar Gold Pokemon cards: Velvet Moth/.test(r.headline) && !/Parcel Pass|Field Pass/.test(r.headline)));
+  }
   t("reads clean and say not advice", reads.every((r) => cleanCopy(r.headline) && r.lines.every(cleanCopy) && r.lines.some((l) => /not advice/.test(l))));
   t("outlier never in a read", !reads.some((r) => /Mon20/.test(r.headline)));
   t("1st Edition below unlimited is held on that printing only", (() => { const w = { ...mk(40, 50, { rarity: "Holo Rare", set: "Jungle", setSlug: "jungle", release: "1999-06-16", printing: "1st Edition Holofoil", printings: [{ name: "1st Edition Holofoil", price: 50, asOf: today }, { name: "Unlimited Holofoil", price: 90, asOf: today }] }) }; const rows = buildRatings({ rows: [w], today }); const fe = rows.find((r) => r.firstEd); const un = rows.find((r) => !r.firstEd); return !!(fe && fe.check && un && !un.check); })());
