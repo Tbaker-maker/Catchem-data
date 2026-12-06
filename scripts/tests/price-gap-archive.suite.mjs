@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assessWrites } from "../check-publish-writes.mjs";
 import {
-  ARCHIVE_SOURCE, GAP_DATES, fillGapPrices, gapDayDocument, rowsFromPriceResults, shouldFetchArchive,
+  ARCHIVE_SOURCE, GAP_DATES, fillGapPrices, gapDayDocument, priceForPublicDay, rowsFromPriceResults, shouldFetchArchive,
 } from "../lib/price-gap-archive.mjs";
 
 export async function run() {
@@ -21,6 +21,9 @@ export async function run() {
   t("a filled row has the archive source and a gap date", filled.ok === true && filled.added.length === 1 && filled.added[0].source === ARCHIVE_SOURCE && GAP_DATES.includes(filled.added[0].date) && filled.added[0].date === "2026-09-28");
   t("an existing non-gap row is byte identical", JSON.stringify(existing[0]) === before && JSON.stringify(filled.prices[0]) === before && filled.prices[0].source == null);
   t("a nightly price is not replaced", filled.prices[0].market === 100 && filled.prices[0].id === 10);
+  t("public history keeps a nightly price when the archive row is later", priceForPublicDay(67.51, 69.72, ARCHIVE_SOURCE) === 67.51);
+  t("public history keeps an archive price when that day has no nightly price", priceForPublicDay(undefined, 69.72, ARCHIVE_SOURCE) === 69.72);
+  t("a nightly price replaces an archive price on the same day", priceForPublicDay(69.72, 70.1, "TCGplayer market price") === 70.1);
   t("a zero market stays off the file", !filled.prices.some((row) => row.id === 12));
   t("low and printings are copied onto the filled row", filled.added[0].low === 9.5 && filled.added[0].printings.length === 2 && filled.added[0].printing === "Holofoil");
 

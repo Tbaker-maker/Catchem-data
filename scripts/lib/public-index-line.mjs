@@ -8,6 +8,11 @@
 // A day with no file, or fewer than MIN_LINKS cards priced on it and on the
 // last day on the line, is a gap: v is null and nothing is carried forward.
 // So is a thin day, with under 60% of a usual day's priced members.
+// The five catalog gap days are left out by default. A price on those days
+// is an archive fill, not a catalog day. v stays null and the level is not
+// carried across them. A caller can pass gapDays to replace that list.
+// Pass gapDays: [] to keep every dated price.
+export const CATALOG_GAP_DAYS = ["2026-09-28", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-04"];
 // The level is kept unrounded between days; only the published value is rounded.
 // A small group (a set with only 4 sealed products) needs links from most of its
 // members, not a flat 8: the bar is 60% of the priced members, at least 2, at most 8.
@@ -18,8 +23,9 @@ export const METHOD = "value-weighted";
 const DAY = 86400000;
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 
-export function indexLine(list) {
-  const maps = (list || []).map((it) => new Map((it.hist || []).map((pt) => [pt[0], pt[1]])));
+export function indexLine(list, opts = {}) {
+  const gapSet = new Set(opts.gapDays === undefined ? CATALOG_GAP_DAYS : opts.gapDays);
+  const maps = (list || []).map((it) => new Map((it.hist || []).filter((pt) => !gapSet.has(String(pt[0]))).map((pt) => [pt[0], pt[1]])));
   const priced = [...new Set(maps.flatMap((m) => [...m.keys()]))].sort();
   const empty = { points: [], cards: 0, links: 0, gaps: 0 };
   if (priced.length < 2) return { ...empty, points: priced.map((d) => ({ d, v: null, n: 0 })) };

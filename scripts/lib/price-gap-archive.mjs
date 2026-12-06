@@ -33,6 +33,17 @@ export function shouldFetchArchive(status) {
 
 const money = (n) => Math.round(Number(n) * 100) / 100;
 
+// Public history: a nightly market already stored for this id and day stays.
+// An archive row does not replace it. A day with only an archive price keeps
+// that price. The set index still leaves the five catalog gap days null.
+export function priceForPublicDay(existing, market, source) {
+  const have = Number(existing);
+  if (source === ARCHIVE_SOURCE && have > 0) return have;
+  const v = Number(market);
+  if (!(v > 0)) return have > 0 ? have : null;
+  return money(v);
+}
+
 export function rowsFromPriceResults(results, allowIds) {
   const byProduct = new Map();
   for (const row of results || []) {
