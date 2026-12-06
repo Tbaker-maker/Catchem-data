@@ -1,11 +1,11 @@
 {
- "asOf": "2026-12-05",
- "generatedAt": "2026-12-06T00:42:40.059Z",
+ "asOf": "2026-12-06",
+ "generatedAt": "2026-12-06T08:28:17.487Z",
  "checks": [
   {
    "id": "price-day",
    "path": "data/history/tcgcsv-daily",
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "ok": true,
    "detail": "fresh"
   },
@@ -13,8 +13,8 @@
    "id": "listings-counted",
    "path": "data/derived/listing-counts/latest.json",
    "date": "2026-12-05",
-   "ok": true,
-   "detail": "fresh"
+   "ok": false,
+   "detail": "dated 2026-12-05"
   },
   {
    "id": "reads",
@@ -32,6 +32,7 @@
   }
  ],
  "failures": [
+  "listings-counted",
   "reads",
   "scanner"
  ],
