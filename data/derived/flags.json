@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-07",
- "generatedAt": "2026-12-07T16:25:08.759Z",
+ "generatedAt": "2026-12-07T18:10:07.729Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -22,18 +22,18 @@
  "summary": {
   "byType": {
    "PRICE_MOVE": 5,
-   "NEWS_SOURCE_FAILING": 3,
+   "NEWS_SOURCE_FAILING": 5,
    "ODD_PRICE": 90,
    "READ_TYPE_EMPTY": 3,
    "YOUTUBE_LEAD": 9
   },
   "bySeverity": {
    "high": 4,
-   "medium": 11,
-   "low": 95
+   "medium": 12,
+   "low": 96
   }
  },
- "newTonight": 0,
+ "newTonight": 2,
  "flags": [
   {
    "type": "PRICE_MOVE",
@@ -118,6 +118,18 @@
   {
    "type": "NEWS_SOURCE_FAILING",
    "severity": "medium",
+   "key": "news-fail:Bulbagarden",
+   "line": "News source failed: Bulbagarden (HTTP 403: page blocked the fetch).",
+   "data": {
+    "source": "Bulbagarden",
+    "url": "https://bulbagarden.net/home/index.rss",
+    "error": "HTTP 403: page blocked the fetch"
+   },
+   "new": true
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "medium",
    "key": "news-fail:PokeBeach",
    "line": "News source failed: PokeBeach (HTTP 403).",
    "data": {
@@ -139,6 +151,19 @@
     "skipped": "front-page news returned no items"
    },
    "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "low",
+   "key": "news-empty:Bulbagarden",
+   "line": "News source returned nothing: Bulbagarden.",
+   "data": {
+    "source": "Bulbagarden",
+    "url": "https://bulbagarden.net/home/index.rss",
+    "items": 0,
+    "skipped": "HTTP 403: page blocked the fetch"
+   },
+   "new": true
   },
   {
    "type": "NEWS_SOURCE_FAILING",
