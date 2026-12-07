@@ -1,0 +1,41 @@
+# Sealed price start watch.
+#
+# Reports when no Update sealed prices run has started by 07:00 UTC.
+# It does not start a price run. A person has to say yes before a dispatch.
+#
+# The price workflow uses concurrency group update-sealed-prices with
+# cancel-in-progress false. A run of 2 to 4 hours can make the 06:00 backup
+# wait. GitHub also drops an older pending run in that group when a newer
+# one is queued, so a long 04:00 run can delay the backup start. It does not
+# delete a run that is already going, and it cannot cancel a cron that was
+# never created. On 2026-12-07 both the 04:00 and the 06:00 schedule runs
+# were missing entirely. That fits a scheduler skip at the top of the hour,
+# not this group eating a run that never existed.
+name: Sealed price start watch
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check that a sealed price run started
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          REPO: ${{ github.repository }}
+          GITHUB_API_URL: ${{ github.api_url }}
+        run: node scripts/sealed-start-watch.mjs
