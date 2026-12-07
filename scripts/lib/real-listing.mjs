@@ -230,9 +230,7 @@ export function medianFacts(real, agg, opts = {}) {
   if (real && real.count > 0 && real.median > 0 && !realSetTooThin(real, agg, opts) && !realMedianDrifts(real, agg, opts)) {
     return { ebayMedianAsk: real.median, ebayMedianCount: real.count };
   }
-  const ebayMedianAsk = (Number(agg?.askMedian) > 0 ? Number(agg.askMedian) : null)
-    || (Number(agg?.priceMedian) > 0 ? Number(agg.priceMedian) : null)
-    || null;
+  const ebayMedianAsk = Number(agg?.askMedian) > 0 ? Number(agg.askMedian) : null;
   const ebayMedianCount = (Number(agg?.askRobustCount) > 0 ? Number(agg.askRobustCount) : null)
     || (Number(agg?.listingCount) > 0 ? Number(agg.listingCount) : null);
   return { ebayMedianAsk, ebayMedianCount };
@@ -248,7 +246,7 @@ export function moneyText(n) {
 // Cheapest is omitted when no exact listing URL qualifies.
 export function askBoxLines(product, market) {
   const lines = [];
-  const median = Number(product?.ebayMedianAsk || product?.askMedian || product?.priceMedian);
+  const median = Number(product?.ebayMedianAsk || product?.askMedian);
   const count = Number(product?.ebayMedianCount ?? product?.askRobustCount);
   const cheap = product?.cheapestReal;
   const cheapPrice = Number(cheap?.price);

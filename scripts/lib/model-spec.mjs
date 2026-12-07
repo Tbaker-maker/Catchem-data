@@ -12,6 +12,7 @@ import { setPopularitySpec } from "./popular-pokemon.mjs";
 import { setSealedSpec } from "./sealed-rating.mjs";
 import { applyTunedWeights } from "./rating-weights.mjs";
 import { meterSpecOf } from "./market-meter.mjs";
+import { setHeadlineMoveCap } from "./read-synthesis.mjs";
 
 export const SPEC_REL = "model-spec/spec.json";
 let cached = null;
@@ -22,6 +23,7 @@ export function applySpecDoc(doc, tuned = null) {
     popularity: setPopularitySpec(doc?.popularity),
     sealedRating: setSealedSpec(doc?.sealedRating),
     marketMeter: meterSpecOf(doc),
+    headlineMove: setHeadlineMoveCap(doc?.readMove?.maxHeadlinePct),
   };
   out.tuned = tuned && ratingSpecReady() ? applyTunedWeights(tuned, RATING_WEIGHTS) : { applied: false, reason: "no tuner file" };
   return out;

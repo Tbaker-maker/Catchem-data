@@ -8,6 +8,15 @@ export const SIMS = 10000;
 export const BULK_CARDS_PER_PACK = 9; // 10-card modern pack minus the rare slot
 export const RARE_SLOT = 1;
 
+// A rip median is current only when its price day is the file day.
+// An older priceAsOf is the same gate rip reads already use. It is not today's price.
+export function ripPriceCurrent(row, asOf) {
+  const day = String(row && row.priceAsOf || "").slice(0, 10);
+  const page = String(asOf || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !/^\d{4}-\d{2}-\d{2}$/.test(page)) return false;
+  return day >= page;
+}
+
 // The history file is named for the newest sealed price date in this build.
 // The singles bucket date can be older. Writing into that older name replaces a past snapshot.
 export function historyFileDay(rows, singlesAsOf = "") {

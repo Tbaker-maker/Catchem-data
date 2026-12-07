@@ -7,7 +7,7 @@ import { openPrivate } from "./lib/private-store.mjs";
 import { productPriceState } from "./lib/price-trust.mjs";
 import {
   buildSetMaps, resolveSetSlug, buildSlots, bulkFloorForSet, rareSlotAvg,
-  packsFor, productPacksOk, scoreProduct, bannedCopy, historyFileDay, ripLagsCatalog, priceSingles, SIMS, BULK_CARDS_PER_PACK,
+  packsFor, productPacksOk, scoreProduct, bannedCopy, historyFileDay, ripLagsCatalog, ripPriceCurrent, priceSingles, SIMS, BULK_CARDS_PER_PACK,
 } from "./lib/rip-roi.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -166,6 +166,8 @@ rows.length = 0;
 rows.push(...merged);
 
 const asOf = bucketAsOf || pull.updated || pull.sourceDate || new Date().toISOString().slice(0, 10);
+const stalePrice = rows.filter((row) => !ripPriceCurrent(row, asOf));
+const currentRows = rows.filter((row) => ripPriceCurrent(row, asOf));
 // A later sealed price date gets its own file. The singles date is left as it was.
 const historyDay = historyFileDay(rows, asOf);
 const catalogDay = String(catalog.asOf || "").slice(0, 10);
@@ -190,7 +192,7 @@ const doc = {
     rerun: "Every product that still scores was rescored with the trimmed-mean bulk floor and a seeded Monte Carlo. A product that was not already in the file is included only when it has a TCGplayer market price. A daily history file is written beside this one.",
   },
   pullRatesUpdated: pull.updated || pull.sourceDate,
-  count: rows.length,
+  count: currentRows.length,
   skipped: {
     noSourceCount: pull.noSourceCount ?? skippedSets.length,
     noSource: skippedSets,
@@ -198,9 +200,10 @@ const doc = {
     noPacks: dropPrior(skippedNoPacks).slice(0, 100),
     noPrice: dropPrior(skippedNoPrice).slice(0, 100),
     noSlots: dropPrior(skippedNoSlots).slice(0, 100),
+    stalePrice: stalePrice.slice(0, 100).map((row) => ({ id: row.id, priceAsOf: row.priceAsOf })),
   },
   sources: [...sourceSet.values()],
-  ranking: rows.map((r, i) => ({
+  ranking: currentRows.map((r, i) => ({
     rank: i + 1,
     id: r.id,
     name: r.name,
@@ -214,7 +217,7 @@ const doc = {
     beatChance: r.beatChance,
     median: r.median,
   })),
-  rows,
+  rows: currentRows,
 };
 
 function scrub(v) {

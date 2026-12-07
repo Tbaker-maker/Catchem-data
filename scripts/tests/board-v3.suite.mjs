@@ -159,7 +159,18 @@ export async function run() {
     const big = Array.from({ length: 60 }, (_, i) => ({ id: i, from: 10, to: i < 5 ? 12 : i < 9 ? 8 : 10.5, group: "G", kind: "Ultra Rare", era: "SV" }));
     const breadth = breadthReads(big, { start: "2025-12-26", end: "2026-01-02" });
     t("breadth counts the pool it was given", breadth.length === 1 && breadth[0].receipt.priced === 60 && breadth[0].receipt.up === 5 && breadth[0].receipt.down === 4);
-    t("breadth names the middle band when counted cards are neither 8% nor barely moved", /The rest moved 3% to 8%, or less than \$1/.test(breadth[0].headline) && breadth[0].headline.includes("5 went up 8% or more") && !/51/.test(breadth[0].headline));
+    t("breadth names the middle band and the buckets sum", (() => {
+      const rec = breadth[0].receipt;
+      const h = breadth[0].headline;
+      const sum = rec.up + rec.down + rec.flat + rec.mid + rec.unread;
+      return /The rest moved 3% to 8%, or less than \$1 \(51\)/.test(h) && h.includes("5 went up 8% or more") && !/\b51 barely\b/.test(h) && rec.mid === 51 && rec.unread === 0 && sum === rec.priced;
+    })());
+    const hole = big.concat([{ id: "none", from: 0, to: 12, group: "G" }]);
+    const holed = breadthReads(hole, { start: "2025-12-26", end: "2026-01-02" });
+    t("a card with no start price is its own bucket and the buckets still sum", (() => {
+      const rec = holed[0] && holed[0].receipt;
+      return !!rec && rec.unread === 1 && holed[0].headline.includes("1 had no reading") && rec.up + rec.down + rec.flat + rec.mid + rec.unread === rec.priced;
+    })());
     const allSharp = Array.from({ length: 60 }, (_, i) => ({ id: i, from: 10, to: i < 30 ? 12 : 8, group: "G", kind: "Ultra Rare", era: "SV" }));
     const sharp = breadthReads(allSharp, { start: "2025-12-26", end: "2026-01-02" });
     t("breadth omits the middle sentence when every counted card is in an 8% bucket", sharp.length === 1 && sharp[0].receipt.up === 30 && sharp[0].receipt.down === 30 && !/the rest moved/.test(sharp[0].headline));

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { cardInPool } from "../lib/pull-rate-pools.mjs";
 import {
   packsFor, productPacksOk, packEV, scoreProduct, bulkFloorForSet, rareSlotAvg, buildSlots, bannedCopy, SIMS, median, poolMean,
-  historyFileDay, ripLagsCatalog, resolvedMarket, priceSingles,
+  historyFileDay, ripLagsCatalog, ripPriceCurrent, resolvedMarket, priceSingles,
 } from "../lib/rip-roi.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -213,6 +213,9 @@ export async function run() {
   t("a catalog day newer than the rip day is a lag", ripLagsCatalog("2026-11-25", "2026-11-24") === true);
   t("the same catalog day is not a lag", ripLagsCatalog("2026-11-25", "2026-11-25") === false);
   t("a missing rip day is a lag", ripLagsCatalog("2026-11-25", "") === true);
+  t("a rip price from October is not current on a December file", ripPriceCurrent({ id: "old-pack", priceAsOf: "2026-10-23" }, "2026-12-07") === false && ripPriceCurrent({ id: "old-bundle", priceAsOf: "2026-10-27" }, "2026-12-07") === false);
+  t("a rip price on the file day stays", ripPriceCurrent({ id: "today-box", priceAsOf: "2026-12-07" }, "2026-12-07") === true);
+  t("a rip row with no price day is not current", ripPriceCurrent({ id: "blank" }, "2026-12-07") === false);
   const oldSnap = JSON.parse(await readFile(join(ROOT, "data/derived/rip-history/2026-10-30.json"), "utf8"));
   // Today's snapshot is named for the newest sealed price day in the build. A fixed
   // day went stale the night the sealed price day moved past it.

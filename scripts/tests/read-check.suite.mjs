@@ -1,6 +1,6 @@
 // Intel #014. Fixture numbers only. Live thresholds stay in catchem-data-private.
 import { readFileSync } from "node:fs";
-import { findings, synthesizeReads, validSynth, spanDays, headlinePricePct, alignChangeToHeadline } from "../lib/read-synthesis.mjs";
+import { findings, synthesizeReads, validSynth, spanDays, headlinePricePct, alignChangeToHeadline, setHeadlineMoveCap } from "../lib/read-synthesis.mjs";
 import { qualifyChips } from "../lib/signal-chips.mjs";
 import { ripReads } from "../lib/rich-reads.mjs";
 import { productPriceState, PRICE_CHECKING } from "../lib/price-trust.mjs";
@@ -132,6 +132,14 @@ export async function run() {
   const totalSecond = { ...toFrom, id: "move-tcgcsv-1-8", headline: "Faux Card is $71.65 on TCGplayer market. Faux Set adds up to $400.00.", changePct: 41.7 };
   const keptTotal = synthesizeReads([totalSecond], flipCtx, loose).reads[0];
   t("a set total as the second dollar figure keeps its changePct", keptTotal.changePct === 41.7);
+  t("a printing range is not a percent move", headlinePricePct("Every Faux card we price: 6 cards, from $2.25 to $9,200.00 tonight.") === null);
+  const spread = alignChangeToHeadline({ id: "deep-printings-faux", deep: "printings", headline: "Every Faux card we price: 6 cards, from $2.25 to $9,200.00 tonight.", changePct: 408788.9 });
+  t("a printing spread keeps the dollar range and drops the percent", spread && spread.changePct == null && /from \$2\.25 to \$9,200\.00/.test(spread.headline) && !/\bUp\b|\bDown\b/.test(spread.headline));
+  t("a printing spread written as Up is withheld", alignChangeToHeadline({ deep: "printings", headline: "Every Faux card we price: 6 cards, from $2.25 to $9,200.00. Up 408788.9%." }) === null);
+  setHeadlineMoveCap(80);
+  t("a stated percent over the fixture cap is withheld", alignChangeToHeadline({ headline: "Up 90% in a week: Faux Card went from $10.00 to $19.00.", changePct: 90 }) === null);
+  t("a stated percent under the fixture cap stays", alignChangeToHeadline({ headline: "Up 40% in a week: Faux Card went from $10.00 to $14.00.", changePct: 40 }).changePct === 40);
+  setHeadlineMoveCap(null);
 
   const ceiling = 500;
   const over = { id: "fake-over", name: "Over Box", setId: "over", price: 900, priceCeiling: ceiling, contentsEV: 40, priceAsOf: asOf, packs: 36 };
