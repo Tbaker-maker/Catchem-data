@@ -1,4 +1,4 @@
-# Script research scan — 2026-12-06
+# Script research scan — 2026-12-07
 
 Leads from files the nightly already fetched. No web search, no AI. Verify before publishing.
 
