@@ -32,6 +32,7 @@ export async function run() {
   t("issues can be written and actions can be read", /issues:\s*write/.test(wf) && /actions:\s*read/.test(wf));
   t("the watch does not dispatch a price run", !wf.includes("createWorkflowDispatch") && !wf.includes("workflow_id:") && !script.includes("createWorkflowDispatch"));
   t("Discord uses the existing webhook env", script.includes("DISCORD_WEBHOOK_URL") && script.includes("Update sealed prices had not started by 07:00 UTC. This check does not start a run."));
+  t("each fetch has a timeout", (script.match(/AbortSignal\.timeout\(20000\)/g) || []).length >= 2);
   t("new lines have no em dash or en dash", !/[\u2014\u2013]/.test([wf, script, lib, await readFile(new URL("./sealed-start-watch.suite.mjs", import.meta.url), "utf8")].join("\n")));
 
   return fail;

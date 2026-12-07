@@ -11,6 +11,7 @@ function apiBase() {
 async function gh(url, token, opts = {}) {
   const res = await fetch(url, {
     ...opts,
+    signal: AbortSignal.timeout(20000),
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
@@ -112,13 +113,18 @@ async function postDiscord(issueUrl) {
     return;
   }
   const content = `Update sealed prices had not started by 07:00 UTC. This check does not start a run. ${issueUrl}`;
-  const res = await fetch(hook, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ content }),
-  });
-  if (!res.ok) console.log(`Discord alert did not send (${res.status}). The issue is the signal.`);
-  else console.log("Discord alert sent.");
+  try {
+    const res = await fetch(hook, {
+      method: "POST",
+      signal: AbortSignal.timeout(20000),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content }),
+    });
+    if (!res.ok) console.log(`Discord alert did not send (${res.status}). The issue is the signal.`);
+    else console.log("Discord alert sent.");
+  } catch {
+    console.log("Discord alert did not send. The issue is the signal.");
+  }
 }
 
 export async function main() {
