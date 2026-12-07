@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { unpackLong, mergeHistory, changeOver, highLow, band, listingsFact, matchPattern, itemKeys, similar } from "../lib/read-facts.mjs";
+import { unpackLong, mergeHistory, changeOver, highLow, band, listingsFact, matchPattern, itemKeys, similar, sealedAskFromHistory } from "../lib/read-facts.mjs";
 import { buildReadFacts, factFileName } from "../build-read-facts.mjs";
 import { whatWeSee, BANNED, buildBreakdown, breakdownShape, shapeSimilarity } from "../lib/what-we-see.mjs";
 
@@ -26,6 +26,14 @@ t("high, low, days since high, % from high", hl.high.date === "2026-07-15" && hl
 }
 t("band needs 5 items", band([{ pct: 1, from: "a", to: "b" }]) === null && band([1, 2, -3, 4, 5].map((p) => ({ pct: p, from: "2026-09-14", to: "2026-10-14" }))).median === 2);
 t("listings change from the oldest count within 7 days", JSON.stringify(listingsFact({ "2026-10-05": 9, "2026-10-08": 20, "2026-10-14": 15 })) === JSON.stringify({ n: 15, date: "2026-10-14", prev: 20, prevDate: "2026-10-08", pct: -25, span: 6 }));
+t("a market history point is not a median ask", sealedAskFromHistory([{ date: "2026-12-07", price: 63.91 }]) == null);
+t("a real ask is kept and a later market point does not replace it", (() => {
+  const ask = sealedAskFromHistory([
+    { date: "2026-12-06", price: 70, ebayMedianAsk: 59.99 },
+    { date: "2026-12-07", price: 63.91 },
+  ]);
+  return ask && ask.ebay === 59.99 && ask.ebayDate === "2026-12-06";
+})());
 const listed = { "2026-11-24": 33, "2026-11-25": 32, "2026-12-01": 33, "2026-12-02": 36, "2026-12-03": 9 };
 const onDec1 = listingsFact(listed, "2026-12-01");
 const onDec2 = listingsFact(listed, "2026-12-02");
@@ -60,9 +68,9 @@ await w("research/assets/public/reads.json", { asOf: "2026-10-14", reads: [
   { id: "deep-sealedgap-me3-etb", sku: "me3-etb" },
   { id: "rarity-dr", readKind: "rarity-band", receipt: { set: "Destined Rivals" } },
 ] });
-await w("data/sealed-prices.json", { products: [{ id: "me3-etb", set: "Perfect Order", tcgPlayerId: "900", listingCount: 103, priceHistory: [{ date: "2026-10-14", price: 76.66 }] }] });
+await w("data/sealed-prices.json", { products: [{ id: "me3-etb", set: "Perfect Order", tcgPlayerId: "900", listingCount: 103, priceHistory: [{ date: "2026-10-14", price: 73.87, ebayMedianAsk: 76.66 }] }] });
 await w("data/derived/singles-asks.json", { rows: [{ id: "tcgcsv-1", ebay: 50, listings: 12, date: "2026-10-14", condition: "Ungraded" }] });
-await w("data/derived/rip-roi.json", { asOf: "2026-10-14", rows: [{ id: "tcgcsv-900", price: 73.87, contentsEV: 60, roiPct: -18.8, beatChance: 22, median: 50 }] });
+await w("data/derived/rip-roi.json", { asOf: "2026-10-14", rows: [{ id: "tcgcsv-900", price: 73.87, priceAsOf: "2026-10-14", contentsEV: 60, roiPct: -18.8, beatChance: 22, median: 50 }] });
 await w("data/derived/year-patterns.json", { asOf: "2026-10-14", patterns: [{ id: "p", keys: ["set_age=1_to_3y", "rotation_stage=previous"], testN: 3503, testRate: 0.25, baseRate: 0.2076, horizon: 7 }] });
 await writeFile(join(root, "data/derived/listing-counts/history/2026-10-13.json.gz"), gzipSync(JSON.stringify({ date: "2026-10-13", rows: [{ id: "tcgcsv-1", listingsCounted: 10 }] })));
 await writeFile(join(root, "data/derived/listing-counts/history/2026-10-15.json.gz"), gzipSync(JSON.stringify({ date: "2026-10-15", rows: [{ id: "tcgcsv-1", listingsCounted: 99 }] })));
@@ -80,8 +88,8 @@ t("single: rotation and set momentum", single?.rotation?.mark === "I" && single?
 const box = facts["deep-sealedgap-me3-etb"];
 t("sealed sku joins through tcgPlayerId", box?.item?.id === "tcgcsv-900");
 t("sealed: listings counted from the sealed file", box?.listings?.n === 30 && box.listings.prev === 33);
-t("sealed: Rip value joins", box?.rip?.contentsEV === 60);
-t("sealed: eBay ask vs TCGplayer", box?.gap?.ebay === 76.66);
+t("sealed: Rip value joins", box?.rip?.contentsEV === 60 && box.rip.asOf === "2026-10-14");
+t("sealed: eBay ask vs TCGplayer", box?.gap?.ebay === 76.66 && box.gap.tcg === 73.87);
 t("set read joins on the bare set name", facts["rarity-dr"]?.setMomentum?.set === "SV10: Destined Rivals");
 
 const all = await buildReadFacts(root, { items: true });

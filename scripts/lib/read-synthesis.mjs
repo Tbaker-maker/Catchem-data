@@ -650,7 +650,32 @@ const PAIR_DAY = "(?:\\s+(?:on\\s+)?(?:\\([^)]{1,20}\\)|[A-Z][a-z]{2,8}\\.?\\s+\
 const FROM_TO = new RegExp(`\\bfrom\\s+${PRICE}${PAIR_DAY}\\s+to\\s+${PRICE}`, "g");
 const DATED_TO = new RegExp(`${PRICE}\\s*\\([^)]{1,20}\\)\\s+to\\s+${PRICE}\\s*\\(`, "g");
 
+// A printing spread names the cheap card and the expensive card. That is not one move.
+const CROSS_ITEM_RANGE = /\d+\s+cards,\s+from\s+\$/i;
+let headlineMoveCapValue = null;
+
+export function crossItemRange(text) {
+  return CROSS_ITEM_RANGE.test(String(text || ""));
+}
+
+// The cap lives in the private spec. A missing cap does not invent one.
+export function setHeadlineMoveCap(n) {
+  const v = Number(n);
+  headlineMoveCapValue = Number.isFinite(v) && v > 0 ? v : null;
+  return headlineMoveCapValue;
+}
+
+export function headlineMoveCap() {
+  return headlineMoveCapValue;
+}
+
+function statedMovePct(text) {
+  const m = String(text || "").match(/\b(?:Up|Down)\s+(\d+(?:\.\d+)?)\s*%/);
+  return m ? Number(m[1]) : null;
+}
+
 export function headlinePricePct(text) {
+  if (crossItemRange(text)) return null;
   const money = (v) => Number(String(v).replace(/,/g, ""));
   const seen = new Map();
   for (const re of [FROM_TO, DATED_TO]) {
@@ -666,12 +691,20 @@ export function headlinePricePct(text) {
 }
 
 // The stored change and the one dollar pair in the headline are the same move.
+// A range across different cards is not a move. A stated percent over the private
+// cap does not ship. Null means the read is withheld.
 export function alignChangeToHeadline(read) {
   if (!read || typeof read !== "object") return read;
-  const pct = headlinePricePct(read.headline);
-  if (pct == null) return read;
-  if (Number(read.changePct) === pct) return read;
-  return { ...read, changePct: pct };
+  const head = String(read.headline || "");
+  if (crossItemRange(head) || read.deep === "printings") {
+    if (statedMovePct(head) != null) return null;
+    return read.changePct == null ? read : { ...read, changePct: null };
+  }
+  const pct = headlinePricePct(head);
+  const next = pct != null && Number(read.changePct) !== pct ? { ...read, changePct: pct } : read;
+  const stated = statedMovePct(next.headline);
+  if (stated != null && headlineMoveCapValue != null && stated > headlineMoveCapValue) return null;
+  return next;
 }
 
 function leadPricePair(lead) {
@@ -946,6 +979,6 @@ export function synthesizeReads(reads, ctx, cfg) {
     const kept = keepContract(spoken, r);
     if (kept === r) { report.rewritten -= 1; report.kept += 1; report.keptForShape += 1; }
     return alignChangeToHeadline(attachWindowPrices(kept, lead));
-  });
+  }).filter((row) => row);
   return { reads: out, report };
 }

@@ -6,9 +6,10 @@ import { gunzipSync } from "node:zlib";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildBreakdown } from "./lib/what-we-see.mjs";
-import { unpackLong, mergeHistory, changeOver, highLow, band, indexChange, listingsFact, matchPattern, itemKeys, similar, gapFact } from "./lib/read-facts.mjs";
+import { unpackLong, mergeHistory, changeOver, highLow, band, indexChange, listingsFact, matchPattern, itemKeys, similar, gapFact, sealedAskFromHistory } from "./lib/read-facts.mjs";
 import { priceRange } from "./lib/signal-chips.mjs";
 import { illustratorCredit } from "./lib/illustrator-credit.mjs";
+import { ripPriceCurrent } from "./lib/rip-roi.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUB = join(ROOT, "research/assets/public");
@@ -140,8 +141,8 @@ export async function buildReadFacts(root = ROOT, opts = {}) {
         const g = ask && gapFact({ tcg: row.price, tcgDate: row.asOf, ebay: ask.ebay, ebayDate: ask.date, listings: ask.listings });
         if (g) f.gap = { ...g, condition: ask.condition || "Ungraded" };
       } else if (sealed) {
-        const last = (sealed.priceHistory || []).filter((p) => p?.price > 0).at(-1);
-        const g = last && gapFact({ tcg: row.price, tcgDate: row.asOf, ebay: last.price, ebayDate: last.date, listings: sealed.listingCount });
+        const ask = sealedAskFromHistory(sealed.priceHistory);
+        const g = ask && gapFact({ tcg: row.price, tcgDate: row.asOf, ebay: ask.ebay, ebayDate: ask.ebayDate, listings: sealed.listingCount });
         if (g) f.gap = { ...g, condition: "Sealed" };
       }
       if (!lite && row.kind === "single" && row.rarity) {
@@ -156,7 +157,7 @@ export async function buildReadFacts(root = ROOT, opts = {}) {
         }
       }
       const r = ripById.get(row.id);
-      if (r && r.contentsEV > 0 && r.price > 0) f.rip = { price: r.price, contentsEV: r.contentsEV, roiPct: r.roiPct, beatChance: r.beatChance, median: r.median, asOf: rip.asOf };
+      if (r && r.contentsEV > 0 && r.price > 0 && ripPriceCurrent(r, asOf)) f.rip = { price: r.price, contentsEV: r.contentsEV, roiPct: r.roiPct, beatChance: r.beatChance, median: r.median, asOf: String(r.priceAsOf).slice(0, 10) };
       const sims = lite ? [] : similar(row, bySetKind.get(`${row.setSlug}|${row.kind}`) || []);
       if (sims.length) f.similar = sims.map((s) => ({ ...s, asOf: row.asOf || asOf }));
     }

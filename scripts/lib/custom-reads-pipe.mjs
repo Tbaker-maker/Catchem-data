@@ -108,7 +108,7 @@ export function poolFromData({ catalogue, sealed, skip = null } = {}) {
   for (const row of sealed?.products || []) {
     if (!row?.tcgPlayerId || row.dataStatus !== "live") continue;
     if (row.held === true || row.priceHeld === true || row.priceStatus === "checking" || row.priceStatus === "held") continue;
-    const ask = Number(row.askMedian || row.priceMedian || row.priceUsd);
+    const ask = Number(row.ebayMedianAsk || row.askMedian);
     const count = Number(row.listingCount);
     if (!(ask > 0) || !(count > 0)) continue;
     const home = setByName.get(bareSet(row.set)) || null;

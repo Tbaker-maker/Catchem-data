@@ -174,6 +174,15 @@ export function similar(row, peers, n = 4) {
     .map(({ p }) => ({ id: p.id, name: p.name, number: sealed ? "" : p.num || "", price: Number(p.price), image: photo(p), href: p.kind === "sealed" ? `/p/${p.id}` : `/c/${p.id}` }));
 }
 
+// A sealed history price is the TCGplayer market after the ask was cleared.
+// Only a stored ebayMedianAsk is a median ask. A missing ask is not the market.
+export function sealedAskFromHistory(history) {
+  const pts = (history || []).filter((p) => p && Number(p.ebayMedianAsk) > 0 && iso(p.date));
+  const last = pts.at(-1);
+  if (!last) return null;
+  return { ebay: Number(last.ebayMedianAsk), ebayDate: iso(last.date) };
+}
+
 export function gapFact({ tcg, tcgDate, ebay, ebayDate, listings }) {
   if (!(tcg > 0) || !(ebay > 0) || !iso(tcgDate) || !iso(ebayDate)) return null;
   return { tcg, tcgDate: iso(tcgDate), ebay, ebayDate: iso(ebayDate), diff: r2(ebay - tcg), pct: pct(tcg, ebay), listings: Number.isInteger(listings) ? listings : null };

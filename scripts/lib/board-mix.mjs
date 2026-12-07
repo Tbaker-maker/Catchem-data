@@ -489,10 +489,27 @@ export function listingLevelReads(doc, { min = 10, max = 30, asOf = "" } = {}) {
 }
 
 
-function breadthRestLine(priced, up, down, flat) {
-  const rest = Number(priced) - Number(up) - Number(down) - Number(flat);
-  if (!(rest > 0)) return "";
-  return " The rest moved 3% to 8%, or less than $1.";
+function breadthParts(rows) {
+  let up = 0, down = 0, flat = 0, mid = 0, unread = 0;
+  for (const p of rows) {
+    const from = Number(p.from);
+    const to = Number(p.to);
+    const ch = pct(from, to);
+    if (!(from > 0) || !Number.isFinite(ch) || !Number.isFinite(to)) { unread += 1; continue; }
+    const dollars = Math.abs(to - from);
+    if (dollars >= 1 && ch >= 8) up += 1;
+    else if (dollars >= 1 && ch <= -8) down += 1;
+    else if (Math.abs(ch) < 3) flat += 1;
+    else mid += 1;
+  }
+  return { up, down, flat, mid, unread, priced: rows.length };
+}
+
+function breadthRestLine(parts) {
+  const bits = [];
+  if (parts.mid > 0) bits.push(`The rest moved 3% to 8%, or less than $1 (${parts.mid}).`);
+  if (parts.unread > 0) bits.push(`${parts.unread} had no reading.`);
+  return bits.length ? " " + bits.join(" ") : "";
 }
 
 // Breadth for one set: up, down and barely moved among priced chase cards.
@@ -506,14 +523,13 @@ export function setBreadthReads(pool, { start, end, minPriced = 15, max = 40 } =
   const out = [];
   for (const [set, rows] of bySet) {
     if (rows.length < minPriced) continue;
-    const up = rows.filter((p) => p.to - p.from >= 1 && pct(p.from, p.to) >= 8).length;
-    const down = rows.filter((p) => p.from - p.to >= 1 && pct(p.from, p.to) <= -8).length;
-    const flat = rows.filter((p) => Math.abs(pct(p.from, p.to)) < 3).length;
+    const parts = breadthParts(rows);
+    const { up, down, flat } = parts;
     const id = `breadth-set-${set}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     const counted = `${rows.length} chase ${rows.length === 1 ? "card" : "cards"} priced on both dates`;
-    const headline = `${shortSet(set)} this week: ${up} chase ${up === 1 ? "card" : "cards"} up 8% or more, ${down} down 8% or more, ${flat} barely moved, of ${counted} (${monthDay(start)} to ${monthDay(end)}).${breadthRestLine(rows.length, up, down, flat)}`;
+    const headline = `${shortSet(set)} this week: ${up} chase ${up === 1 ? "card" : "cards"} up 8% or more, ${down} down 8% or more, ${flat} barely moved, of ${counted} (${monthDay(start)} to ${monthDay(end)}).${breadthRestLine(parts)}`;
     if (!cleanCopy(headline)) continue;
-    out.push({ id, readKind: "breadth", kind: "breadth", board: BOARD_TAG, family: "breadth", name: set, set, headline, path: headline, asOf: end, startDate: start, endDate: end, href: `/feed/r/${id}`, source: `TCGplayer market, ${start} and ${end}`, receipt: { set, start, end, priced: rows.length, up, down, flat }, moved: up + down });
+    out.push({ id, readKind: "breadth", kind: "breadth", board: BOARD_TAG, family: "breadth", name: set, set, headline, path: headline, asOf: end, startDate: start, endDate: end, href: `/feed/r/${id}`, source: `TCGplayer market, ${start} and ${end}`, receipt: { set, start, end, ...parts }, moved: up + down });
   }
   return out.sort((a, b) => b.moved - a.moved || b.receipt.priced - a.receipt.priced).slice(0, max);
 }
@@ -607,17 +623,16 @@ export function keepPriceRead(r) {
 export function breadthReads(pool, { start, end } = {}) {
   const priced = pool.filter((p) => p.to >= 2);
   if (priced.length < 50) return [];
-  const up = priced.filter((p) => p.to - p.from >= 1 && pct(p.from, p.to) >= 8).length;
-  const down = priced.filter((p) => p.from - p.to >= 1 && pct(p.from, p.to) <= -8).length;
-  const flat = priced.filter((p) => Math.abs(pct(p.from, p.to)) < 3).length;
-  const headline = `This week in chase cards: ${up} went up 8% or more, ${down} went down 8% or more, ${flat} barely moved. ${priced.length} counted, ${monthDay(start)} to ${monthDay(end)}.${breadthRestLine(priced.length, up, down, flat)}`;
+  const parts = breadthParts(priced);
+  const { up, down, flat } = parts;
+  const headline = `This week in chase cards: ${up} went up 8% or more, ${down} went down 8% or more, ${flat} barely moved. ${priced.length} counted, ${monthDay(start)} to ${monthDay(end)}.${breadthRestLine(parts)}`;
   if (!cleanCopy(headline)) return [];
   return [{
     id: `breadth-${end}`, readKind: "breadth", kind: "breadth", board: BOARD_TAG, family: "breadth", name: "Chase cards this week",
     headline, path: headline, asOf: end, startDate: start, endDate: end, href: "/feed?f=prices",
     source: `TCGplayer market, ${start} and ${end}`,
     why: "TCGplayer market price on the two dates shown.",
-    receipt: { start, end, priced: priced.length, up, down, flat },
+    receipt: { start, end, ...parts },
     variants: [
       `${monthDay(start)} to ${monthDay(end)}: of ${priced.length} chase cards counted, ${up} went up 8%+ and ${down} went down 8%+.`,
       `${flat} of ${priced.length} chase cards held within 3% from ${monthDay(start)} to ${monthDay(end)}. ${up} went up 8%+, ${down} went down 8%+.`,

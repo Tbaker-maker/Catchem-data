@@ -85,6 +85,12 @@ export async function run() {
     cheapestReal: { price: 849.99, url: "https://www.ebay.com/itm/850" },
   }, 786.23);
   t("box order and labels", lines[0].startsWith("Cheapest real listing") && lines[1].startsWith(EBAY_MEDIAN_LABEL) && lines[1].includes(ebayMedianNote(133)) && lines[2].includes(TCG_LISTED_NOTE) && lines[3].includes(TCG_MARKET_NOTE));
+  t("a TCGplayer market is not labeled as the median ask", (() => {
+    const onlyMarket = askBoxLines({ priceMedian: 63.91, priceUsd: 63.91 }, 63.91);
+    return onlyMarket.length === 1 && onlyMarket[0].includes(TCG_MARKET_NOTE) && !onlyMarket.join(" ").includes("Median ask");
+  })());
+  const noAsk = medianFacts(null, { priceMedian: 63.91, listingCount: 15 });
+  t("a missing ask is not filled from the market", noAsk.ebayMedianAsk == null);
   t("a median is not called an average", !lines.join(" ").toLowerCase().includes("average") && !lines.join(" ").includes("Most listed"));
   const hidden = askBoxLines({ ebayMedianAsk: 936.99, ebayMedianCount: 133, priceFloorClean: 100 }, 786.23);
   t("no url hides the cheapest line", !hidden.some((line) => line.startsWith("Cheapest")));
