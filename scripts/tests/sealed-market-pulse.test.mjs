@@ -207,6 +207,38 @@ t("script has no live cutoff numbers", (() => {
     { set: "C", cells: [{ month: "2099-05", price: 10 }] },
   ], "2099-01", "2099-05");
   t("basket is the sum and a missing month stays out", basket.products === 2 && basket.excluded.length === 1 && Math.abs(basket.pct - ((120 - 150) / 150 * 100)) < 1e-9);
+  const carriedBasket = priceBasket([
+    { set: "Kept", cells: [
+      { month: "2099-01", price: 100, priceDate: "2099-01-31" },
+      { month: "2099-05", price: 80, priceDate: "2099-05-31" },
+    ] },
+    { set: "Carried", cells: [
+      { month: "2099-01", price: 50, priceDate: "2099-01-31" },
+      { month: "2099-05", price: null, prevPrice: 50, prevDate: "2099-01-31", missing: "no new price", carried: true, reading: false },
+    ] },
+  ], "2099-01", "2099-05");
+  t("a carried month stays out of the basket and its earlier price is not added", carriedBasket.products === 1 && carriedBasket.excluded.length === 1 && carriedBasket.excluded[0] === "Carried" && Math.abs(carriedBasket.pct - ((80 - 100) / 100 * 100)) < 1e-9);
+  const freezeEnds = monthEnds([
+    { date: "2099-01-31", price: 40, source: "a" },
+    { date: "2099-02-28", price: 40, source: "a" },
+  ]);
+  const freezeChanges = changesFor(freezeEnds, ["2099-01", "2099-02"], 0.05);
+  const freezeBuilt = buildFromSeries({
+    products: [{
+      id: "box-f", name: "Frozen Box", set: "Frozen", setId: "fr1", subtype: "booster-box",
+      tcgPlayerId: "3", searchQuery: "Frozen Box", image: "f.png",
+      ends: freezeEnds, changes: freezeChanges, listings: [],
+    }],
+    eras: new Map([["fr1", "Sword & Shield"]]),
+    months: ["2099-01", "2099-02"],
+    marketChanges: new Map([["2099-01", null], ["2099-02", null]]),
+    limits: { ...fake, heatmapMonths: 2, minMonthsForZ: 3 },
+    singlesBySet: new Map(),
+    built: "2099-02-28",
+  });
+  const feb = (freezeBuilt.rows[0].cells || []).find((c) => c.month === "2099-02");
+  t("a built row keeps a carried month at no price", feb && feb.price == null && feb.priceDate == null && feb.carried === true && feb.prevPrice === 40 && feb.pct == null);
+  t("a carried month does not start a streak", streakFrom(freezeChanges, freezeEnds, 0.05) === null);
   const ago = yearAgo([{ date: "2025-10-24", price: 200 }, { date: "2026-10-24", price: 150 }]);
   t("same day one year earlier", ago.pct === -25 && ago.priorDate === "2025-10-24");
   t("a missing year stays missing", yearAgo([{ date: "2026-10-24", price: 150 }]).pct === null);
