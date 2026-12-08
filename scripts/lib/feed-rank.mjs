@@ -109,7 +109,7 @@ export function yearUpRead(read) {
   const text = `${read.headline || ""} ${read.path || ""}`;
   const days = Number(read.windowDays);
   let year = Number.isFinite(days) && days >= 300;
-  if (!year && /\b(?:past year|over a year|in a year|on the year|over the year)\b/i.test(text)) year = true;
+  if (!year && /\b(?:past year|over a year|in a year|on the year|over the year|since last year|12 months|past 12 months)\b/i.test(text)) year = true;
   if (!year) {
     for (const m of text.matchAll(/\b(\d{3,4})\s+days\b/g)) {
       if (Number(m[1]) >= 300) { year = true; break; }
@@ -126,6 +126,201 @@ export function yearUpRead(read) {
   return /\bUp\b/.test(text) && !/\bDown\b/.test(text);
 }
 
+// Kinds the mixed lead tries to carry when a real candidate already passed the gates.
+// Order is only the pass order. A kind with no candidate is left out.
+export const MIX_KINDS = ["7 day", "30 day", "down", "grading", "market", "heatmap", "pack destruction", "supply", "learning"];
+
+export function mixKinds(read) {
+  if (!read || typeof read !== "object") return [];
+  const kind = String(read.readKind || read.kind || "");
+  const family = String(read.family || "");
+  const text = `${read.headline || ""} ${read.path || ""}`;
+  const days = Number(read.windowDays);
+  let window = Number.isFinite(days) && days > 0 ? days : null;
+  if (window == null) {
+    const m = text.match(/\b(\d+)\s+days?\b/);
+    if (m) window = Number(m[1]);
+  }
+  const out = [];
+  if (window >= 6 && window <= 10) out.push("7 day");
+  if (window >= 25 && window <= 40) out.push("30 day");
+  const pct = Number(read.changePct);
+  if (pct < 0 || (/\bDown\b/.test(text) && !(pct > 0))) out.push("down");
+  if (kind === "grading" || family === "grading" || /\b(?:PSA|CGC|BGS|graded|grading)\b/.test(text)) out.push("grading");
+  if (kind === "mktmove" || kind === "breadth" || family === "market") out.push("market");
+  if (kind === "setheat" || kind === "heatmap" || family === "heatmap") out.push("heatmap");
+  if (kind === "rip" || family === "pack-destruction" || /\bpack destruction\b/i.test(text) || /\bpacks ripped\b/i.test(text)) out.push("pack destruction");
+  if (kind === "listings" || kind === "listings-vs-price" || kind === "supply" || family === "supply") out.push("supply");
+  if (kind === "learning" || family === "learning") out.push("learning");
+  return out;
+}
+
+function sameFamily(a, b) {
+  const fam = (r) => String(r?.family || r?.readKind || "");
+  return !!fam(a) && fam(a) === fam(b);
+}
+
+function sameCard(a, b) {
+  const card = (r) => String(r?.sku || "");
+  return !!card(a) && card(a) === card(b);
+}
+
+function sameSet(a, b) {
+  const set = (r) => String(r?.set || r?.setName || "");
+  return !!set(a) && set(a) === set(b);
+}
+
+function clashes(a, b) {
+  return sameFamily(a, b) || sameCard(a, b) || sameSet(a, b);
+}
+
+// Reorder one slot group so similar reads are not neighbours when another row can sit there.
+function spaceGroup(rows) {
+  const left = (rows || []).slice();
+  const out = [];
+  while (left.length) {
+    const prev = out[out.length - 1];
+    let i = 0;
+    if (prev) {
+      const alt = left.findIndex((row) => !clashes(prev, row));
+      if (alt >= 0) i = alt;
+    }
+    out.push(left.splice(i, 1)[0]);
+  }
+  return out;
+}
+
+// Place others and year-up reads so a year-up read does not lead when another
+// read exists, two year-up reads do not touch, and similar reads sit apart
+// whenever any such order exists.
+function arrange(others, years) {
+  const oRows = others || [];
+  const yRows = years || [];
+  const items = oRows.concat(yRows);
+  if (!items.length) return [];
+  if (!yRows.length) return spaceGroup(oRows);
+  if (items.length > 9) {
+    const out = [];
+    const ys = yRows.slice();
+    for (const row of spaceGroup(oRows)) {
+      out.push(row);
+      if (ys.length) out.push(ys.shift());
+    }
+    return out;
+  }
+  const yearSet = new Set(yRows);
+  const prefer = oRows[0] || null;
+  const index = new Map(items.map((row, i) => [row, i]));
+  let best = null;
+  let bestClash = Infinity;
+  let bestLead = Infinity;
+  const scratch = items.slice();
+  function lexBetter(order) {
+    for (let i = 0; i < order.length; i += 1) {
+      const d = index.get(order[i]) - index.get(best[i]);
+      if (d !== 0) return d < 0;
+    }
+    return false;
+  }
+  function consider() {
+    const order = scratch;
+    if (prefer && yearSet.has(order[0])) return;
+    let clash = 0;
+    for (let i = 1; i < order.length; i += 1) {
+      const a = order[i - 1];
+      const b = order[i];
+      if (yearSet.has(a) && yearSet.has(b)) return;
+      if (clashes(a, b)) clash += 1;
+    }
+    const leadPenalty = prefer && order[0] !== prefer ? 1 : 0;
+    if (!best || clash < bestClash || (clash === bestClash && leadPenalty < bestLead) || (clash === bestClash && leadPenalty === bestLead && lexBetter(order))) {
+      bestClash = clash;
+      bestLead = leadPenalty;
+      best = order.slice();
+    }
+  }
+  function walk(i) {
+    if (i === scratch.length) { consider(); return; }
+    for (let j = i; j < scratch.length; j += 1) {
+      const tmp = scratch[i];
+      scratch[i] = scratch[j];
+      scratch[j] = tmp;
+      walk(i + 1);
+      scratch[j] = scratch[i];
+      scratch[i] = tmp;
+    }
+  }
+  walk(0);
+  return best || items.slice();
+}
+
+export function varietyReport(rows) {
+  const list = rows || [];
+  for (let i = 1; i < list.length; i += 1) {
+    const a = list[i - 1];
+    const b = list[i];
+    if (sameFamily(a, b) || sameCard(a, b) || sameSet(a, b)) {
+      return { ok: false, reason: "Similar reads sit together because nothing else in the pool can sit between them." };
+    }
+  }
+  return { ok: true, reason: "" };
+}
+
+function yearRoom(others, yearCount, limit, share) {
+  if (!(share > 0) || others <= 0) return 0;
+  let k = Math.min(yearCount, others, Math.max(0, limit - others));
+  while (k > 0 && (k / (others + k)) > share + 1e-9) k -= 1;
+  return k;
+}
+
+// Diversity first, then the strongest remaining reads.
+// Year-up reads stay within the share, never lead when another read exists,
+// and never sit back to back when another read can separate them.
+// A short list is returned instead of filling the rest with year-up reads.
+export function orderMixedFeed(rows, share, limit) {
+  const n = Number(limit);
+  const cap = Number(share);
+  if (!Number.isFinite(n) || !(n > 0)) return { rows: [], variety: { ok: true, reason: "" } };
+  const safe = Number.isFinite(cap) && cap >= 0 && cap < 1 ? cap : 0;
+  const list = [];
+  const seen = new Set();
+  for (const row of rows || []) {
+    if (!row || !row.id || seen.has(row.id)) continue;
+    seen.add(row.id);
+    list.push(row);
+  }
+  const div = [];
+  const used = new Set();
+  for (const kind of MIX_KINDS) {
+    const cand = list.filter((row) => !used.has(row.id) && mixKinds(row).includes(kind));
+    if (!cand.length) continue;
+    const row = cand.find((item) => !yearUpRead(item)) || cand[0];
+    used.add(row.id);
+    div.push(row);
+  }
+  const divIds = new Set(div.map((row) => row.id));
+  const rank = new Map(list.map((row, i) => [row.id, i]));
+  const byRank = (a, b) => rank.get(a.id) - rank.get(b.id);
+  const others = [
+    ...div.filter((row) => !yearUpRead(row)).sort(byRank),
+    ...list.filter((row) => !yearUpRead(row) && !divIds.has(row.id)),
+  ];
+  const years = [
+    ...div.filter((row) => yearUpRead(row)).sort(byRank),
+    ...list.filter((row) => yearUpRead(row) && !divIds.has(row.id)),
+  ];
+  let best = { o: 0, k: 0 };
+  const maxO = Math.min(others.length, n);
+  for (let o = 0; o <= maxO; o += 1) {
+    const k = yearRoom(o, years.length, n, safe);
+    const len = o + k;
+    const bestLen = best.o + best.k;
+    if (len > bestLen || (len === bestLen && k > best.k)) best = { o, k };
+  }
+  const arranged = arrange(spaceGroup(others.slice(0, best.o)), years.slice(0, best.k));
+  return { rows: arranged, variety: varietyReport(arranged) };
+}
+
 // True when this mixed lead is not only year-up reads and their share is within the cap.
 // An invalid cap fails closed. A feed of only year-up reads fails.
 export function mixWithinCap(rows, share) {
@@ -136,23 +331,17 @@ export function mixWithinCap(rows, share) {
   return list.filter(yearUpRead).length / list.length <= cap + 1e-9;
 }
 
-// Keep the strongest year-up reads up to the cap and fill the rest with the best other reads.
+// Keep year-up reads inside the share and fill the rest with other reads.
 // Rows arrive in interest order. An invalid cap keeps no year-up reads.
 export function applyYearUpCap(rows, share, limit) {
-  const n = Number(limit);
-  const cap = Number(share);
-  const maxYear = Number.isFinite(n) && n > 0 && Number.isFinite(cap) && cap >= 0 && cap < 1 ? Math.floor(n * cap) : 0;
-  const out = [];
-  let years = 0;
-  for (const row of rows || []) {
-    if (out.length >= n) break;
-    if (yearUpRead(row)) {
-      if (years >= maxYear) continue;
-      years += 1;
-    }
-    out.push(row);
-  }
-  return out;
+  return orderMixedFeed(rows, share, limit).rows;
+}
+
+function rotatePreserving(rows, history, asOf, margin) {
+  const years = (rows || []).filter((row) => yearUpRead(row));
+  const others = (rows || []).filter((row) => !yearUpRead(row));
+  if (others.length < 2) return rows || [];
+  return arrange(rotateLead(others, history, asOf, margin), years);
 }
 
 export function leadIds(reads, cfg, n = 8, turn = null) {
@@ -160,25 +349,21 @@ export function leadIds(reads, cfg, n = 8, turn = null) {
   rows.sort((a, b) => interestScore(b) - interestScore(a) || String(a.id).localeCompare(String(b.id)));
   const capOn = !!(turn && Object.prototype.hasOwnProperty.call(turn, "yearUpShare"));
   const capShare = capOn ? Number(turn.yearUpShare) : null;
-  const maxYear = !capOn ? Infinity : (Number.isFinite(capShare) && capShare >= 0 && capShare < 1 ? Math.floor(n * capShare) : 0);
-  const out = [];
+  const eligible = [];
   const seen = new Set();
-  let years = 0;
   for (const row of rows) {
     const id = String(row.id);
     if (seen.has(id) || !(interestScore(row) > 0)) continue;
-    if (capOn && yearUpRead(row)) {
-      if (years >= maxYear) continue;
-      years += 1;
-    }
     seen.add(id);
-    out.push(row);
-    if (out.length >= n) break;
+    eligible.push(row);
+    if (!capOn && eligible.length >= n) break;
   }
+  const safeShare = Number.isFinite(capShare) && capShare >= 0 && capShare < 1 ? capShare : 0;
+  const ordered = capOn ? orderMixedFeed(eligible, safeShare, n).rows : eligible;
   const history = turn && Array.isArray(turn.history) ? turn.history : null;
   const asOf = turn && turn.asOf ? turn.asOf : "";
   const margin = turn && turn.margin != null ? turn.margin : cfg?.leadMargin;
-  const turned = history ? rotateLead(out, history, asOf, margin) : out;
+  const turned = history ? (capOn ? rotatePreserving(ordered, history, asOf, margin) : rotateLead(ordered, history, asOf, margin)) : ordered;
   return turned.map((row) => String(row.id));
 }
 
