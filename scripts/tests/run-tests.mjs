@@ -592,5 +592,12 @@ console.log("── feed mix cap ──");
   t("feed mix suite", n === 0, `${n} failed`);
 }
 
+console.log("── read type ──");
+{
+  const { run } = await import("./read-type.suite.mjs");
+  const n = await run();
+  t("read type suite", n === 0, `${n} failed`);
+}
+
 console.log(`\n${pass} passed · ${fail} failed`);
 if (fail) process.exit(1);
