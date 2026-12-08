@@ -456,7 +456,7 @@ async function main() {
     months: out.months,
     marketMedian: out.marketMedian,
     rows: pubRows,
-    note: "Month end is the last dated price in that calendar month. A month with no price says No reading. A month that repeats the previous price keeps that earlier date and stays out of the median. A month before release is blank. Each figure is listings counted. Mirrored history is labeled on each cell.",
+    note: "Month end is the last dated price in that calendar month. A month with no price says No reading. A month with no new price of its own shows no reading and stays out of the median. A month before release is blank. Each figure is listings counted. Mirrored history is labeled on each cell.",
   };
   const pubDest = join(ROOT, "research/assets/public/sealed-market-pulse.json");
   mkdirSync(dirname(pubDest), { recursive: true });
