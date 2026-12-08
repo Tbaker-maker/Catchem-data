@@ -11,6 +11,7 @@ import { speciesToken } from "./fact-reads.mjs";
 import { row, valueOn, sparkOf, scopedHref, deepReadId } from "./deep-reads.mjs";
 import { barLabel, cardTitle, tcgAmount } from "./card-face.mjs";
 import { assessThin } from "./thin-trading.mjs";
+import { printingSkipReason, tallyPrintings } from "./count-rule.mjs";
 
 const usd = (n) => tcgAmount(n, money);
 
@@ -76,21 +77,36 @@ function labelled(cards, tagsOf, asOf, minPrice = 1) {
   const out = [];
   for (const c of cards) {
     const z = now(c, asOf);
-    if (!z || z < minPrice) continue;
     const label = realLabel(c, tagsOf(c.id));
-    if (!label) continue;
+    if (printingSkipReason(z, label, minPrice)) continue;
     out.push({ c, z, label });
   }
   return out;
 }
 
+function countRuleFor(rows, keptCount) {
+  const tally = tallyPrintings(rows);
+  if (!tally.sums || tally.count !== keptCount) return null;
+  return { count: tally.count, loose: tally.loose, leftOut: tally.leftOut };
+}
+
 // Every printing of one Pokémon, each with its own label, tonight's price first.
 export function everyPrinting(cards, tagsOf, { asOf, max = 12, jumpy = null, seriesOf = null, lowOf = null } = {}) {
   const by = new Map();
-  for (const r of labelled(cards, tagsOf, asOf, 2)) {
-    const t = speciesToken(r.c.name);
+  const tallies = new Map();
+  for (const c of cards) {
+    const z = now(c, asOf);
+    const label = realLabel(c, tagsOf(c.id));
+    const t = speciesToken(c.name);
     if (!t || t.length < 3) continue;
-    const kept = prepare(r, asOf, jumpy, seriesOf, lowOf);
+    if (!tallies.has(t)) tallies.set(t, []);
+    const reason = printingSkipReason(z, label, 2);
+    if (reason) {
+      tallies.get(t).push({ price: z, label, kept: false });
+      continue;
+    }
+    const kept = prepare({ c, z, label }, asOf, jumpy, seriesOf, lowOf);
+    tallies.get(t).push({ price: z, label, kept: !!kept });
     if (!kept) continue;
     if (!by.has(t)) by.set(t, []);
     by.get(t).push(kept);
@@ -112,7 +128,7 @@ export function everyPrinting(cards, tagsOf, { asOf, max = 12, jumpy = null, ser
       ...cardLines,
       `Most common labels: ${mix}.`,
       `TCGplayer market, ${monthDay(asOf)}. Each label is the card's own rarity in its set.`,
-    ], asOf, `TCGplayer market, ${asOf}; rarity from TCGplayer and the catalogue`, { href: `/feed/r/${deepReadId("printings", g.t)}`, chart: { label: `Top ${g.t} cards, $`, bars: g.rs.slice(0, 6).map((r) => [`${short(r.c.set)}`.slice(0, 16), Math.round(r.z)]) }, weight: g.total });
+    ], asOf, `TCGplayer market, ${asOf}; rarity from TCGplayer and the catalogue`, { href: `/feed/r/${deepReadId("printings", g.t)}`, chart: { label: `Top ${g.t} cards, $`, bars: g.rs.slice(0, 6).map((r) => [`${short(r.c.set)}`.slice(0, 16), Math.round(r.z)]) }, weight: g.total, countRule: countRuleFor(tallies.get(g.t) || [], g.rs.length) });
     if (rr) out.push(rr);
   }
   return out;
