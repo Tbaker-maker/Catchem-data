@@ -3,12 +3,12 @@
 Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
+- Paradox Rift Booster Box: Hot
 - Phantasmal Flames Pokemon Center Elite Trainer Box: Hot
-- White Flare Elite Trainer Box: Hot
+- 151 Ultra Premium Collection: Hot
 - Burning Shadows Elite Trainer Box: Hot
-- Temporal Forces Elite Trainer Box: Hot
-- Twilight Masquerade Booster Bundle: Hot
-- Shining Fates Elite Trainer Box: Hot
+- Celebrations Elite Trainer Box: Hot
+- Stellar Crown Elite Trainer Box: Hot
 
 ## Keeps showing up
 Status: building history

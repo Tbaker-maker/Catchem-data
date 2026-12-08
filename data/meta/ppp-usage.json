@@ -8,12 +8,12 @@
     "reserve": 1000,
     "used": {
       "sealed": 0,
-      "singles": 2,
-      "total": 2
+      "singles": 0,
+      "total": 0
     },
-    "remaining": 19998,
-    "usedToday": 2,
-    "usedThisRun": 2,
+    "remaining": 13624,
+    "usedToday": 6376,
+    "usedThisRun": 0,
     "labels": {
       "used": "this run only, from x-credits-charged",
       "usedThisRun": "this run only, from x-credits-charged",
@@ -21,12 +21,17 @@
       "remaining": "daily budget minus usedToday; not the lagging x-credits-remaining header"
     },
     "lanes": {
-      "current": 2
+      "current": 2,
+      "map": 0,
+      "comps": 3480,
+      "volume": 1400,
+      "pop": 1000,
+      "history": 494
     }
   },
   "items": {
     "sealed": 0,
-    "singles": 1
+    "singles": 0
   },
   "errors": [],
   "estimate": {
@@ -39,7 +44,7 @@
     "sealedCount": 2972,
     "singlesCount": 28847,
     "mappedSealed": 2915,
-    "mappedSingles": 28790,
+    "mappedSingles": 28791,
     "singlesThisNight": 6971,
     "notes": [
       "Current-price lane is 10,000 of 20,000 daily credits; 1,000 stays in the shared reserve.",
@@ -50,12 +55,12 @@
   "note": "Public log only. No API key and no raw prices.",
   "raw": "private repo catchem-data-private",
   "run": {
-    "creditsUsed": 2,
-    "itemsDone": 1,
+    "creditsUsed": 0,
+    "itemsDone": 0,
     "itemsFailed": 0,
     "itemsBudgetSkipped": 122,
     "itemsSkipped": 122,
-    "callsSent": 43,
+    "callsSent": 0,
     "callsFailed": 0,
     "callsNotSent": 122,
     "rateLimitCount": 0,
@@ -63,8 +68,8 @@
   },
   "rawNote": "PRIVATE_DATA_TOKEN is set. Raw is written under ppp-raw-private and pushed to the private repo. It is not committed here.",
   "emptyIds": {
-    "skippedToday": 77,
-    "foundEmptyToday": 41,
+    "skippedToday": 118,
+    "foundEmptyToday": 0,
     "marked": 132,
     "recheckDays": 7,
     "note": "Lookups PPP answered with no unique product. Skipped until a week has passed, then asked once more."
@@ -82,7 +87,7 @@
     "windowDays": 7,
     "counts": {
       "pppSealed": 0,
-      "pppCards": 1,
+      "pppCards": 0,
       "pptSealed": 0,
       "pptCards": 0,
       "pptSealedOnly": 0,
