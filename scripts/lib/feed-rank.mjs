@@ -102,14 +102,75 @@ export function lowValueMove(read, cfg) {
   return m.price < cheap && m.dollars < tiny;
 }
 
+// A year-scale up move. The mix cap is not stored here.
+// A window of 300 days or more is the past year. A shorter window is not.
+export function yearUpRead(read) {
+  if (!read || typeof read !== "object") return false;
+  const text = `${read.headline || ""} ${read.path || ""}`;
+  const days = Number(read.windowDays);
+  let year = Number.isFinite(days) && days >= 300;
+  if (!year && /\b(?:past year|over a year|in a year|on the year|over the year)\b/i.test(text)) year = true;
+  if (!year) {
+    for (const m of text.matchAll(/\b(\d{3,4})\s+days\b/g)) {
+      if (Number(m[1]) >= 300) { year = true; break; }
+    }
+  }
+  if (!year) return false;
+  const pct = Number(read.changePct);
+  if (pct > 0) return true;
+  if (pct < 0) return false;
+  const rec = read.receipt && typeof read.receipt === "object" ? read.receipt : {};
+  const rp = Number(rec.pct);
+  if (rp > 0) return true;
+  if (rp < 0) return false;
+  return /\bUp\b/.test(text) && !/\bDown\b/.test(text);
+}
+
+// True when this mixed lead is not only year-up reads and their share is within the cap.
+// An invalid cap fails closed. A feed of only year-up reads fails.
+export function mixWithinCap(rows, share) {
+  const cap = Number(share);
+  const list = (rows || []).filter((row) => row && typeof row === "object");
+  if (!list.length || !(cap >= 0) || cap >= 1) return false;
+  if (list.every(yearUpRead)) return false;
+  return list.filter(yearUpRead).length / list.length <= cap + 1e-9;
+}
+
+// Keep the strongest year-up reads up to the cap and fill the rest with the best other reads.
+// Rows arrive in interest order. An invalid cap keeps no year-up reads.
+export function applyYearUpCap(rows, share, limit) {
+  const n = Number(limit);
+  const cap = Number(share);
+  const maxYear = Number.isFinite(n) && n > 0 && Number.isFinite(cap) && cap >= 0 && cap < 1 ? Math.floor(n * cap) : 0;
+  const out = [];
+  let years = 0;
+  for (const row of rows || []) {
+    if (out.length >= n) break;
+    if (yearUpRead(row)) {
+      if (years >= maxYear) continue;
+      years += 1;
+    }
+    out.push(row);
+  }
+  return out;
+}
+
 export function leadIds(reads, cfg, n = 8, turn = null) {
   const rows = (reads || []).filter((row) => row && row.id && !lowValueMove(row, cfg));
   rows.sort((a, b) => interestScore(b) - interestScore(a) || String(a.id).localeCompare(String(b.id)));
+  const capOn = !!(turn && Object.prototype.hasOwnProperty.call(turn, "yearUpShare"));
+  const capShare = capOn ? Number(turn.yearUpShare) : null;
+  const maxYear = !capOn ? Infinity : (Number.isFinite(capShare) && capShare >= 0 && capShare < 1 ? Math.floor(n * capShare) : 0);
   const out = [];
   const seen = new Set();
+  let years = 0;
   for (const row of rows) {
     const id = String(row.id);
     if (seen.has(id) || !(interestScore(row) > 0)) continue;
+    if (capOn && yearUpRead(row)) {
+      if (years >= maxYear) continue;
+      years += 1;
+    }
     seen.add(id);
     out.push(row);
     if (out.length >= n) break;

@@ -585,5 +585,12 @@ console.log("── one printing count ──");
   t("count rule suite", n === 0, `${n} failed`);
 }
 
+console.log("── feed mix cap ──");
+{
+  const { run } = await import("./feed-mix.suite.mjs");
+  const n = await run();
+  t("feed mix suite", n === 0, `${n} failed`);
+}
+
 console.log(`\n${pass} passed · ${fail} failed`);
 if (fail) process.exit(1);
