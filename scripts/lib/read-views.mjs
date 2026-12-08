@@ -5,6 +5,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { releaseEra } from "./read-thin-data.mjs";
 import { pulseFreshnessFails, pulseAsOfStale } from "./sealed-market-pulse.mjs";
+import { readTypeOf } from "./read-type.mjs";
 
 export const ROW_VIEWS = ["facts", "reads", "patterns", "news"];
 export const SUMMARY_VIEWS = ["top", "facts", "movers", "reads", "patterns", "releases", "news"];
@@ -190,6 +191,8 @@ export function applyReadViews(doc, ctx) {
       continue;
     }
     row.view = view;
+    const readType = readTypeOf(row);
+    if (readType) row.readType = readType;
     row.product = productOf(row);
     row.era = eraOf(row, ctx);
     row.setSlug = setSlugOf(row, ctx);

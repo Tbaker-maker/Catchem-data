@@ -1,5 +1,7 @@
 // Interest order for the feed lead. No cutoff numbers live here.
 // A missing dollar side or a quiet kind scores nothing, so it cannot open the feed.
+import { READ_TYPES, readTypeOf } from "./read-type.mjs";
+import { nonPriceEligible, validEligibility } from "./feed-eligible.mjs";
 
 const QUIET_KINDS = new Set(["news", "newsline", "wave", "pokemon", "rotation", "release"]);
 const MOVE_KINDS = new Set(["single", "sealed", "plain", "streak", "mover", "solddown", "soldflat", "askmove", "mktmove", "turned", "mixed", "year", "year-ago", "season", "pattern-forming", "pattern-ending", "sealedchase", "high", "backto"]);
@@ -254,6 +256,103 @@ function arrange(others, years) {
   return best || items.slice();
 }
 
+// One of each type before any type repeats.
+// Year-up rules still win: a year-up read does not lead, and two do not touch, when another read can take the slot.
+function spreadTypes(rows) {
+  const left = (rows || []).slice();
+  const out = [];
+  const nonYearTypes = [];
+  const yearOnlyTypes = [];
+  const seen = new Set();
+  for (const row of left) {
+    const type = readTypeOf(row);
+    if (!type || seen.has(type)) continue;
+    seen.add(type);
+    const hasNonYear = left.some((item) => readTypeOf(item) === type && !yearUpRead(item));
+    if (hasNonYear) nonYearTypes.push(type);
+    else yearOnlyTypes.push(type);
+  }
+  const take = (type) => {
+    let idx = left.findIndex((row) => readTypeOf(row) === type && !yearUpRead(row));
+    if (idx < 0) idx = left.findIndex((row) => readTypeOf(row) === type);
+    if (idx < 0) return null;
+    return left.splice(idx, 1)[0];
+  };
+  for (const type of nonYearTypes) {
+    const row = take(type);
+    if (row) out.push(row);
+  }
+  for (const type of yearOnlyTypes) {
+    const row = take(type);
+    if (!row) continue;
+    const prev = out[out.length - 1];
+    const blocked = (out.length === 0 && left.some((item) => !yearUpRead(item))) || (prev && yearUpRead(prev));
+    if (blocked) left.unshift(row);
+    else out.push(row);
+  }
+  const restNon = [];
+  const restYear = [];
+  for (const row of left) (yearUpRead(row) ? restYear : restNon).push(row);
+  let ni = 0;
+  let yi = 0;
+  while (ni < restNon.length || yi < restYear.length) {
+    const prev = out[out.length - 1];
+    const prevYear = !!(prev && yearUpRead(prev));
+    const nonLeft = restNon.length - ni;
+    const yearLeft = restYear.length - yi;
+    if (!prevYear && yearLeft > 0 && nonLeft >= yearLeft - 1) {
+      out.push(restYear[yi]);
+      yi += 1;
+      continue;
+    }
+    if (nonLeft > 0) {
+      out.push(restNon[ni]);
+      ni += 1;
+      continue;
+    }
+    out.push(restYear[yi]);
+    yi += 1;
+  }
+  return out;
+}
+
+function arrangementOk(rows) {
+  const list = rows || [];
+  if (!list.length) return true;
+  const hasOther = list.some((row) => !yearUpRead(row));
+  if (hasOther && yearUpRead(list[0])) return false;
+  if (hasOther) {
+    for (let i = 1; i < list.length; i += 1) {
+      if (yearUpRead(list[i - 1]) && yearUpRead(list[i])) return false;
+    }
+  }
+  const seen = new Set();
+  let firstRepeat = list.length;
+  for (let i = 0; i < list.length; i += 1) {
+    const type = readTypeOf(list[i]);
+    if (!type) continue;
+    if (seen.has(type)) { firstRepeat = i; break; }
+    seen.add(type);
+  }
+  const types = new Set();
+  for (const row of list) {
+    const type = readTypeOf(row);
+    if (type) types.add(type);
+  }
+  for (const type of types) {
+    const idx = list.findIndex((row) => readTypeOf(row) === type);
+    if (idx < 0 || idx >= firstRepeat) return false;
+  }
+  return true;
+}
+
+function canSpread(others, years) {
+  const oRows = others || [];
+  const yRows = years || [];
+  const arranged = spreadTypes(oRows.concat(yRows));
+  return arranged.length === oRows.length + yRows.length && arrangementOk(arranged);
+}
+
 export function varietyReport(rows) {
   const list = rows || [];
   for (let i = 1; i < list.length; i += 1) {
@@ -291,8 +390,8 @@ export function orderMixedFeed(rows, share, limit) {
   }
   const div = [];
   const used = new Set();
-  for (const kind of MIX_KINDS) {
-    const cand = list.filter((row) => !used.has(row.id) && mixKinds(row).includes(kind));
+  for (const type of READ_TYPES) {
+    const cand = list.filter((row) => !used.has(row.id) && readTypeOf(row) === type);
     if (!cand.length) continue;
     const row = cand.find((item) => !yearUpRead(item)) || cand[0];
     used.add(row.id);
@@ -312,12 +411,14 @@ export function orderMixedFeed(rows, share, limit) {
   let best = { o: 0, k: 0 };
   const maxO = Math.min(others.length, n);
   for (let o = 0; o <= maxO; o += 1) {
-    const k = yearRoom(o, years.length, n, safe);
+    let k = yearRoom(o, years.length, n, safe);
+    while (k >= 0 && !canSpread(others.slice(0, o), years.slice(0, k))) k -= 1;
+    if (k < 0) continue;
     const len = o + k;
     const bestLen = best.o + best.k;
     if (len > bestLen || (len === bestLen && k > best.k)) best = { o, k };
   }
-  const arranged = arrange(spaceGroup(others.slice(0, best.o)), years.slice(0, best.k));
+  const arranged = spreadTypes(arrange(spaceGroup(others.slice(0, best.o)), years.slice(0, best.k)));
   return { rows: arranged, variety: varietyReport(arranged) };
 }
 
@@ -349,11 +450,16 @@ export function leadIds(reads, cfg, n = 8, turn = null) {
   rows.sort((a, b) => interestScore(b) - interestScore(a) || String(a.id).localeCompare(String(b.id)));
   const capOn = !!(turn && Object.prototype.hasOwnProperty.call(turn, "yearUpShare"));
   const capShare = capOn ? Number(turn.yearUpShare) : null;
+  const floors = validEligibility(turn && turn.eligibility);
+  const meterPublished = !!(turn && turn.meterPublished === true);
   const eligible = [];
   const seen = new Set();
   for (const row of rows) {
     const id = String(row.id);
-    if (seen.has(id) || !(interestScore(row) > 0)) continue;
+    if (seen.has(id) || lowValueMove(row, cfg)) continue;
+    const type = readTypeOf(row);
+    const ok = type === "prices" ? interestScore(row) > 0 : nonPriceEligible(row, floors, meterPublished);
+    if (!ok) continue;
     seen.add(id);
     eligible.push(row);
     if (!capOn && eligible.length >= n) break;
@@ -363,7 +469,8 @@ export function leadIds(reads, cfg, n = 8, turn = null) {
   const history = turn && Array.isArray(turn.history) ? turn.history : null;
   const asOf = turn && turn.asOf ? turn.asOf : "";
   const margin = turn && turn.margin != null ? turn.margin : cfg?.leadMargin;
-  const turned = history ? (capOn ? rotatePreserving(ordered, history, asOf, margin) : rotateLead(ordered, history, asOf, margin)) : ordered;
+  const rotated = history ? (capOn ? rotatePreserving(ordered, history, asOf, margin) : rotateLead(ordered, history, asOf, margin)) : ordered;
+  const turned = capOn ? spreadTypes(rotated) : rotated;
   return turned.map((row) => String(row.id));
 }
 
