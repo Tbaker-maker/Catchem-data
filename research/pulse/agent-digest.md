@@ -1,15 +1,15 @@
-# What the machines noticed — 2026-12-07
+# What the machines noticed — 2026-12-08
 
-Read it with coffee. Anything urgent says so in capitals.
+The overnight shift's notes. Short on purpose.
 
 ## Our own claims
-A lot of honest shrugs on this run. The tape is young; the tests are patient.
+Not much of a verdict today. Most of our claims need more time before they can be judged, and pretending otherwise would be the actual failure.
 2 survived their own kill conditions, 7 could not be judged yet with the tape we hold.
 
 ## Our own numbers
-A product we featured has gone quiet on us. Either it stopped trading or we broke its query, and we should know which.
+We put something in front of readers and can no longer price it. That is the kind of thing worth noticing before somebody asks.
 
-50 product(s) we featured and can no longer price:
+51 product(s) we featured and can no longer price:
 - Umbreon VMAX (featured 2026-08-20)
 - Umbreon VMAX (featured 2026-08-21)
 - Charizard ex (featured 2026-08-22)
@@ -72,9 +72,9 @@ Gaps in what we watch:
 - **the cheat code** — Nothing tells a creator how a piece performed after they made it. *Ask one question after publication — did this land — and keep the answers. Even a yes/no on twenty videos would tell us which angles are worth generating.*
 
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 130 listings counted."
-- **YouTube** — Twilight Masquerade Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 130 listings counted."
-- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 99.6."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 142 listings counted."
+- **YouTube** — Shrouded Fable Booster Bundle — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 142 listings counted."
+- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 99.7."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
 
