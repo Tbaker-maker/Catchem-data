@@ -442,7 +442,7 @@ export function pokemonSpotlights(cards, { asOf, max = 15 }) {
       `Toughest year: ${cardTitle(worst.c)}, ${usd(worst.a)} to ${usd(worst.z)}.`,
       `Priciest tonight: ${cardTitle(top.c)} at ${usd(top.z)}.`,
       `${dateLabel(addDays(asOf, -365), asOf)} to ${monthDay(asOf)}, TCGplayer market, matched by product id.`,
-    ], asOf, `TCGplayer market, ${addDays(asOf, -365)} and ${asOf}`, { chart: { label: "1-year change, %", bars: rows.slice(0, 6).map((r) => [short(r.c.set).slice(0, 16), Math.round(r.ch)]) }, startDate: addDays(asOf, -365), endDate: asOf, weight: rows.length });
+    ], asOf, `TCGplayer market, ${addDays(asOf, -365)} and ${asOf}`, { chart: { label: "1-year change, %", bars: rows.slice(0, 6).map((r) => [short(r.c.set), Math.round(r.ch)]) }, startDate: addDays(asOf, -365), endDate: asOf, weight: rows.length });
     if (rr) out.push(rr);
   }
   return out.sort((x, y) => y.weight - x.weight).slice(0, max);

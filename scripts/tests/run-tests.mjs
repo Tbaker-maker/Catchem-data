@@ -578,5 +578,12 @@ console.log("── IR and SIR watch ──");
   t("IR and SIR watch suite", n === 0, `${n} failed`);
 }
 
+console.log("── one printing count ──");
+{
+  const { run } = await import("./count-rule.suite.mjs");
+  const n = await run();
+  t("count rule suite", n === 0, `${n} failed`);
+}
+
 console.log(`\n${pass} passed · ${fail} failed`);
 if (fail) process.exit(1);

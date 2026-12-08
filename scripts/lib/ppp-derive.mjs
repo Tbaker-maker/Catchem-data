@@ -185,7 +185,7 @@ export function eurPrice(detail, { kind = "single", variant = "" } = {}) {
     row = rows.find((p) => p.condition === "Near Mint" && (!variant || p.variant === variant)) || rows.find((p) => p.condition === "Near Mint");
     if (!row) return null;
   }
-  return { market: r2(Number(row.market_price)), asOf: String(row.created_at || "").slice(0, 10) };
+  return { market: r2(Number(row.market_price)), asOf: String(row.created_at || "").slice(0, 10), source: EUR_SOURCE, label: "Europe market price in EUR" };
 }
 
 // Allowed keys in a published market-depth item. The guard test checks this list.
@@ -193,7 +193,7 @@ export const PUBLIC_ITEM_KEYS = new Set(["sold", "graded", "daily", "pop", "eur"
 export const PUBLIC_SOLD_KEYS = new Set(["n", "read", "median", "p25", "p75", "first", "last", "dropped", "days", "currency", "truncated"]);
 export const PUBLIC_GRADED_KEYS = new Set(["label", "n", "median", "last"]);
 export const PUBLIC_POP_KEYS = new Set(["variant", "variants", "total", "gems", "gemRate", "graders", "asOf", "changed"]);
-export const PUBLIC_EUR_KEYS = new Set(["market", "asOf"]);
+export const PUBLIC_EUR_KEYS = new Set(["market", "asOf", "source", "label"]);
 
 export function deriveItem(raw, { asOf, kind, name, market }) {
   const out = {};
