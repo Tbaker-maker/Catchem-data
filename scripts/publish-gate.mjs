@@ -9,6 +9,7 @@ import { gateReads, RULES, checkMeter, unpublishMeter, refuseMissingBoard } from
 import { gateSealedPrices } from "./lib/real-listing.mjs";
 import { loadReadStability } from "./lib/read-stability.mjs";
 import { loadFeedFloor } from "./lib/feed-floor.mjs";
+import { loadYearUpCap } from "./lib/feed-year-up.mjs";
 import { leadIds, leadKey, rememberLeadDay } from "./lib/feed-rank.mjs";
 import { applyModelSpec } from "./lib/model-spec.mjs";
 import { boosterBoxFlagGap } from "./lib/premium-ratio.mjs";
@@ -55,6 +56,8 @@ const facts = (id) => { const p = join(PUB, "feed/facts", `${id}.json`); if (!ex
 const asOf = doc.asOf || (doc.reads || []).map((r) => r.asOf).filter(Boolean).sort().pop();
 const stability = await loadReadStability(ROOT);
 const floor = await loadFeedFloor(ROOT);
+const yearCap = await loadYearUpCap(ROOT);
+const yearUpShare = yearCap ? yearCap.maxYearUpShare : 0;
 const ctx = { chips, listings, sets, prev, facts, asOf, stability, floor };
 const { readdir } = await import("node:fs/promises");
 const feedFiles = [];
@@ -172,7 +175,7 @@ if (!check) {
   const board = finishBoard(res.kept);
   await writeFile(readsPath, JSON.stringify({ ...doc, reads: board, count: board.length, gate: { rules: RULES.map(([id]) => id), counts: res.counts, dropped: res.dropped } }, null, 1) + "\n");
   for (const [f, kept] of writes) await writeFile(f, JSON.stringify(kept) + "\n");
-  const ids = leadIds(res.kept, floor, 8, { history: (await J(join(PUB, "feed/lead-order.json"), {})).days || [], asOf: asOf || "", margin: floor?.leadMargin });
+  const ids = leadIds(res.kept, floor, 8, { history: (await J(join(PUB, "feed/lead-order.json"), {})).days || [], asOf: asOf || "", margin: floor?.leadMargin, yearUpShare });
   const winner = (res.kept || []).find((row) => row && row.id === ids[0]);
   const days = rememberLeadDay((await J(join(PUB, "feed/lead-order.json"), {})).days || [], leadKey(winner), asOf || "");
   await writeFile(join(PUB, "feed/lead-order.json"), JSON.stringify({ asOf: asOf || "", ids, days }, null, 1) + "\n");
