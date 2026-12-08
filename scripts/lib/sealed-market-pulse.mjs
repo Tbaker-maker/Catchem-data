@@ -331,19 +331,21 @@ export function changesFor(ends, months, flatAbsPct) {
     const prevMonth = i === 0 ? addMonths(month, -1) : months[i - 1];
     const prev = ends.get(prevMonth) || null;
     // The daily file reprints the last TCGplayer market every day. A later
-    // month with that same price is not a new price, so it is not 0%.
+    // month with that same price is not a new price, so it is not 0% and it
+    // is not this month's price. prevPrice keeps the earlier figure.
     if (cur && prev && Number(cur.price) === Number(prev.price)) {
       return {
         month,
         pct: null,
         direction: null,
-        price: prev.price,
-        priceDate: prev.date,
-        priceSource: prev.source || null,
+        price: null,
+        priceDate: null,
+        priceSource: null,
         prevPrice: prev.price,
         prevDate: prev.date,
         missing: "no new price",
         carried: true,
+        reading: false,
       };
     }
     const pct = cur && prev ? pctChange(prev.price, cur.price) : null;
@@ -359,6 +361,7 @@ export function changesFor(ends, months, flatAbsPct) {
       prevPrice: prev ? prev.price : null,
       prevDate: prev ? prev.date : null,
       missing,
+      reading: !!(cur && Number(cur.price) > 0),
     };
   });
 }
@@ -649,7 +652,7 @@ export function buildFromSeries({ products, eras, months, marketChanges, limits,
   const sourceById = new Map();
   const rows = [];
   for (const p of products) {
-    const pricedMonths = (p.changes || []).filter((c) => c.price != null).length;
+    const pricedMonths = (p.changes || []).filter((c) => c.price != null || c.carried === true).length;
     if (pricedMonths < limits.minMonthsToInclude) continue;
     sourceById.set(p.id, p);
     const zs = zScores(p.changes, limits.minMonthsForZ);

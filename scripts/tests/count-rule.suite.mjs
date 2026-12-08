@@ -34,6 +34,19 @@ export async function run() {
   t("a euro price names Europe and Cardmarket", eur && eur.market === 12.5 && eur.source === EUR_SOURCE && eur.label === "Europe market price in EUR" && eur.asOf === "2026-12-03");
   t("the public eur keys keep the source and the label", ["market", "asOf", "source", "label"].every((k) => PUBLIC_EUR_KEYS.has(k)));
   t("no euro row means no bare number", eurPrice({ prices: [] }, { kind: "single" }) === null);
+
+  const long = Array.from({ length: 6 }, (_, i) => ({
+    id: `tcgcsv-${300 + i}`,
+    name: `Pikachu - ${i + 1}/110`,
+    set: "EX Holon Phantoms",
+    number: `${i + 1}/110`,
+    rarity: "Rare",
+    release: "2006-05-03",
+    pts: [["2025-10-13", 20 + i], [asOf, 30 + i]],
+  }));
+  const longRead = everyPrinting(long, () => [], { asOf, max: 2 })[0];
+  const labels = (longRead && longRead.chart && longRead.chart.bars || []).map((bar) => bar[0]);
+  t("a chart label keeps the full set name", labels.includes("EX Holon Phantoms") && !labels.includes("EX Holon Phantom"));
   return fail;
 }
 

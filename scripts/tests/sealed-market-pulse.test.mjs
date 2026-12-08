@@ -60,9 +60,9 @@ const frozenCh = changesFor(frozen, ["2026-11", "2026-12"], 0.05);
 const movedCh = changesFor(moved, ["2026-11", "2026-12"], 0.05);
 const decFrozen = frozenCh[1];
 const decMoved = movedCh[1];
-t("a repeated December price is not 0 percent", decFrozen.pct === null && decFrozen.missing === "no new price" && decFrozen.price === 11950 && decFrozen.priceDate === "2026-11-30");
+t("a repeated December price is not 0 percent and not this month's price", decFrozen.pct === null && decFrozen.missing === "no new price" && decFrozen.reading === false && decFrozen.carried === true && decFrozen.price == null && decFrozen.priceDate == null && decFrozen.prevPrice === 11950 && decFrozen.prevDate === "2026-11-30");
 t("a repeated December price stays out of the median", median([decFrozen.pct, decMoved.pct]) === decMoved.pct && decFrozen.pct !== 0);
-t("a real December price still shows its change", decMoved.pct != null && decMoved.pct < 0 && decMoved.priceDate === "2026-12-03" && decMoved.missing == null);
+t("a real December price still shows its change", decMoved.pct != null && decMoved.pct < 0 && decMoved.reading === true && decMoved.price === 11725 && decMoved.priceDate === "2026-12-03" && decMoved.missing == null);
 
 const full = monthEnds([
   { date: "2026-07-31", price: 100, source: "a" },

@@ -128,7 +128,7 @@ export function everyPrinting(cards, tagsOf, { asOf, max = 12, jumpy = null, ser
       ...cardLines,
       `Most common labels: ${mix}.`,
       `TCGplayer market, ${monthDay(asOf)}. Each label is the card's own rarity in its set.`,
-    ], asOf, `TCGplayer market, ${asOf}; rarity from TCGplayer and the catalogue`, { href: `/feed/r/${deepReadId("printings", g.t)}`, chart: { label: `Top ${g.t} cards, $`, bars: g.rs.slice(0, 6).map((r) => [`${short(r.c.set)}`.slice(0, 16), Math.round(r.z)]) }, weight: g.total, countRule: countRuleFor(tallies.get(g.t) || [], g.rs.length) });
+    ], asOf, `TCGplayer market, ${asOf}; rarity from TCGplayer and the catalogue`, { href: `/feed/r/${deepReadId("printings", g.t)}`, chart: { label: `Top ${g.t} cards, $`, bars: g.rs.slice(0, 6).map((r) => [short(r.c.set), Math.round(r.z)]) }, weight: g.total, countRule: countRuleFor(tallies.get(g.t) || [], g.rs.length) });
     if (rr) out.push(rr);
   }
   return out;
@@ -170,7 +170,7 @@ export function sameLabelAcrossSets(cards, tagsOf, { asOf, max = 12, jumpy = nul
       ...cardLines,
       `Lowest: ${short(g.rs.at(-1).c.set)} at ${lowQuote}.`,
       `TCGplayer market, ${monthDay(asOf)}. Only cards whose own rarity is ${g.label}.`,
-    ].slice(0, 6), asOf, `TCGplayer market, ${asOf}; rarity from TCGplayer and the catalogue`, { href: `/search?q=${encodeURIComponent(`${g.t} ${g.label}`)}`, chart: { label: `${g.t} ${g.label} by set, $`, bars: g.rs.slice(0, 6).map((r) => [short(r.c.set).slice(0, 16), Math.round(r.z)]) }, weight: g.total });
+    ].slice(0, 6), asOf, `TCGplayer market, ${asOf}; rarity from TCGplayer and the catalogue`, { href: `/search?q=${encodeURIComponent(`${g.t} ${g.label}`)}`, chart: { label: `${g.t} ${g.label} by set, $`, bars: g.rs.slice(0, 6).map((r) => [short(r.c.set), Math.round(r.z)]) }, weight: g.total });
     if (rr) out.push(rr);
   }
   return out;
