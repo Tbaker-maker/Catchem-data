@@ -592,7 +592,7 @@ export function publishReads(lib) {
 
 // Public read kinds. A pathway id (sold-gap and the rest of the PkmnPrices
 // set) is not one of these. Those facts stay in the private log.
-const V3_KINDS = new Set(["climb", "setheat", "release", "newsline", "listings", "rotation", "pokemon", "breadth", "sealedchase", "deep", "year-range", "year-ago", "season", "pattern-forming", "pattern-ending", "listings-vs-price", "past-cases", "mixed", "rarity-band", "artist-band", "release-cycle", "rip"]);
+const V3_KINDS = new Set(["climb", "setheat", "release", "newsline", "listings", "rotation", "pokemon", "breadth", "sealedchase", "deep", "year-range", "year-ago", "season", "pattern-forming", "pattern-ending", "listings-vs-price", "past-cases", "mixed", "rarity-band", "artist-band", "release-cycle", "rip", "grading"]);
 const HIST_KINDS = new Set(["high", "low", "year", "plain", "backto", "set"]);
 const LOOSE_READ_KIND = new Set(["pull", "pokemon", "lag", "group", "supply", "outlier", "dive", "volume", "listing", "quiet", "mix", "conditions", "soldflat", "solddown", "setshare", "spread", "askmove", "mktmove", "still", "streak", "mover", "high", "set", "turned", "sealed", "release"]);
 const ONE_KIND = new Set(["single", "sealed", "pull", "pokemon", "lag", "group", "supply", "outlier", "dive", "volume", "streak", "mover", "high", "set", "turned", "release"]);

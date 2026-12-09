@@ -245,7 +245,16 @@ try {
 } catch (err) {
   console.error(`ppp reads skipped: ${err.message}`);
 }
-const boardV3 = await buildBoardV3(ROOT, { on: libraryOn() === true, spanReads, scannerReads, pppReads });
+let gradingReads = [];
+try {
+  const { collectGradingReads } = await import("./lib/grading-reads.mjs");
+  const grading = await collectGradingReads({ root: ROOT, asOf: catalog.asOf || "", items });
+  gradingReads = grading.reads || [];
+  console.log(JSON.stringify({ gradingReads: grading.summary }));
+} catch (err) {
+  console.error(`grading reads skipped: ${err.message}`);
+}
+const boardV3 = await buildBoardV3(ROOT, { on: libraryOn() === true, spanReads, scannerReads, pppReads, gradingReads });
 console.log(JSON.stringify({ boardV3 }));
 // Variant tags: rebuilt nightly here, then stamped on reads that point at one card.
 let variantSummary = null;

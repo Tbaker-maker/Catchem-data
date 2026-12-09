@@ -1,7 +1,10 @@
-// Lead gates for Markets, Liquidity and Demand.
+// Lead gates for Markets, Liquidity, Demand and Grading.
 // The numbers live in catchem-data-private (config/feed-eligibility.json).
 // This file never stores them. A missing or invalid file returns null.
-// Those three types then have no lead candidates. Prices do not read this file.
+// Those types then have no lead candidates. Prices do not read this file.
+// The grading floors are read on their own: a file written before the
+// grading gate existed still validates for the other three, and grading
+// simply has no lead candidates until its floors are on file.
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,10 +22,17 @@ export function validEligibility(cfg) {
   const minStartCount = positive(cfg?.liquidity?.minStartCount);
   const demandPriced = positive(cfg?.demand?.minPriced);
   if (minPriced == null || minStartCount == null || demandPriced == null) return null;
+  const gradedComps = positive(cfg?.grading?.minGradedCompsPerGrade);
+  const rawComps = positive(cfg?.grading?.minRawSoldComps);
+  const popTotal = positive(cfg?.grading?.minPopTotal);
+  const grading = gradedComps != null && rawComps != null && popTotal != null
+    ? { minGradedCompsPerGrade: gradedComps, minRawSoldComps: rawComps, minPopTotal: popTotal }
+    : null;
   return {
     markets: { minPriced },
     liquidity: { minStartCount },
     demand: { minPriced: demandPriced },
+    grading,
   };
 }
 
@@ -94,11 +104,29 @@ export function demandEligible(row, floors) {
   return bucketsSum(rec);
 }
 
-// Prices are decided by the caller (interestScore). Grading has no gate yet, so it stays out.
+// A grading read leads only when the counts on the read itself clear the
+// private floors: enough kept sold comps in each grade line and in the raw
+// line, and a population at or past the floor. The generator already holds
+// every grading read to the derive bars; this gate is the lead-side check
+// of the same numbers, read off the row, never recomputed.
+export function gradingEligible(row, floors) {
+  const gate = floors?.grading;
+  if (!gate) return false;
+  const g = row?.grading;
+  if (!g || typeof g !== "object") return false;
+  if (!(Number(g.psa9N) >= gate.minGradedCompsPerGrade)) return false;
+  if (!(Number(g.psa10N) >= gate.minGradedCompsPerGrade)) return false;
+  if (!(Number(g.rawN) >= gate.minRawSoldComps)) return false;
+  if (!(Number(g.pop) >= gate.minPopTotal)) return false;
+  return true;
+}
+
+// Prices are decided by the caller (interestScore).
 export function nonPriceEligible(row, floors, meterPublished) {
   const type = readTypeOf(row);
   if (type === "markets") return marketsEligible(row, floors, meterPublished);
   if (type === "liquidity") return liquidityEligible(row, floors);
   if (type === "demand") return demandEligible(row, floors);
+  if (type === "grading") return gradingEligible(row, floors);
   return false;
 }
