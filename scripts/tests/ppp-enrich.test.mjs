@@ -31,6 +31,14 @@ async function freshRaw(ledger = null) {
   return dir;
 }
 
+const sealedProducts = [{ id: "tcgcsv-9", pid: 9, kind: "sealed", name: "box9", market: 100 }];
+
+async function freshRawSealed() {
+  const dir = await mkdtemp(join(tmpdir(), "ppp-enrich-test-"));
+  await writeFile(join(dir, "id-map.json"), JSON.stringify({ single: {}, sealed: { 9: "ppp-9" } }));
+  return dir;
+}
+
 export async function runPppEnrichTests() {
   let fail = 0;
   const t = (name, cond, detail = "") => {
@@ -77,6 +85,18 @@ export async function runPppEnrichTests() {
     report = await runLanes({ client: fc.client, budget, products, lanes, now: NEXT_DAY, log: quiet, rawDir: dir });
     ledger = JSON.parse(await readFile(join(dir, "ledger.json"), "utf8"));
     t("the stop clears at the next UTC day", fc.calls.length > 0 && !ledger.stopped && ledger.day === "2026-11-13", JSON.stringify(ledger));
+
+    // The sealed comps request sends graded=false exactly like the singles one.
+    // Without it, PPP returned zero sold rows for sealed (private shard ppp/comps,
+    // Dec 9, 2026) and the published market-depth carried soldSealed: 0.
+    // The listings call charges 20; the sealed detail call that follows charges 1.
+    dir = await freshRawSealed(); dirs.push(dir);
+    const fcSealed = fakeClient((n) => (n === 1 ? 20 : 1));
+    report = await runLanes({ client: fcSealed.client, budget, products: sealedProducts, lanes, now: NOW, log: quiet, rawDir: dir });
+    const sealedCompsCall = fcSealed.calls.find((u) => u.includes("/v1/sealed/ppp-9/listings/ebay"));
+    t("the sealed comps request is made", !!sealedCompsCall, fcSealed.calls.join(" | "));
+    t("the sealed comps request sends graded=false like the singles request", !!sealedCompsCall && sealedCompsCall.includes("graded=false"), sealedCompsCall || "");
+    t("the sealed comps request keeps period 90d and limit 20", !!sealedCompsCall && sealedCompsCall.includes("period=90d") && sealedCompsCall.includes("limit=20"), sealedCompsCall || "");
 
     const plan = { ...budget, lanes: { ...budget.lanes, current: { cap: 100 } } };
     const kept = currentRunBudget(plan, { day: "2026-11-12", lanes: { comps: 30 }, stopped: { comps: { charged: 30, expected: 20 } } }, "2026-11-12");
