@@ -82,6 +82,25 @@ export async function run() {
   t("a missing cap keeps year-up reads out", leadIds(pool, null, 8, { yearUpShare: 0, eligibility: FAKE_FLOORS, meterPublished: true }).every((id) => !yearUpRead(byId.get(id))));
   t("the same input returns the same lead", JSON.stringify(leadIds(pool, null, 8, turn)) === JSON.stringify(ids));
 
+  t("a sealed chase is a prices read and a deep market count is a demand read", readTypeOf({ id: "chase", kind: "sealedchase", readKind: "sealedchase" }) === "prices" && classifyRead({ id: "dm", kind: "deep", readKind: "deep", deep: "market" }).type === "demand");
+
+  const manyPrices = [];
+  for (let i = 0; i < 12; i += 1) {
+    const to = 12 + i;
+    manyPrices.push(price("rp" + i, { changePct: (to - 10) * 10, price: to, receipt: { from: 10, to }, headline: `Up ${(to - 10) * 10}% in 7 days: Card rp${i} went from $10.00 to $${to.toFixed(2)}.` }));
+  }
+  const rotPool = [...manyPrices,
+    { ...heat, id: "heat-a" }, { ...heat, id: "heat-b" }, { ...heat, id: "heat-c" },
+    { ...listed, id: "listed-a" }, { ...listed, id: "listed-b" }, { ...listed, id: "listed-c" },
+    { ...broad, id: "broad-a" }, { ...broad, id: "broad-b" }, { ...broad, id: "broad-c" }];
+  const rotIds = leadIds(rotPool, null, 20, turn);
+  const rotById = new Map(rotPool.map((row) => [row.id, row]));
+  const rotPicked = rotIds.map((id) => rotById.get(id));
+  const rotTypes = rotPicked.map((row) => readTypeOf(row));
+  t("a skewed pool still rotates: the first 12 hold three of each eligible type", ["markets", "prices", "liquidity", "demand"].every((type) => rotTypes.slice(0, 12).filter((x) => x === type).length === 3));
+  t("the first four lead reads are four different types", new Set(rotTypes.slice(0, 4)).size === 4);
+  t("prices fill only after the other eligible types run out", rotTypes.filter((x) => x === "prices").length === 11 && rotPicked.length === 20);
+
   const live = JSON.parse(readFileSync(new URL("../../research/assets/public/reads.json", import.meta.url), "utf8"));
   const unknown = (live.reads || []).filter((row) => classifyRead(row).where === "unknown");
   t("every checked-in read is mapped or on the unmapped list", unknown.length === 0);

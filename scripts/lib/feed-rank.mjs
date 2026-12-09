@@ -20,6 +20,16 @@ function pair(a, b) {
 
 export function readMove(read) {
   const rec = read && read.receipt && typeof read.receipt === "object" ? read.receipt : {};
+  function textPair(text) {
+    const s = String(text || "");
+    if (!s) return null;
+    const mv = s.match(/\$(\d[\d,]*(?:\.\d+)?)[^$]{0,48}?\bto\b[^$]{0,24}?\$(\d[\d,]*(?:\.\d+)?)/i);
+    if (!mv) return null;
+    const tf = Number(mv[1].replace(/,/g, ""));
+    const tt = Number(mv[2].replace(/,/g, ""));
+    if (!(tf > 0) || !(tt > 0)) return null;
+    return [tf, tt];
+  }
   let got = null;
   if (typeof rec.from !== "string" && typeof rec.to !== "string") got = pair(rec.from, rec.to);
   if (!got) got = pair(rec.fromPrice, rec.toPrice);
@@ -29,45 +39,23 @@ export function readMove(read) {
   if (!got) got = pair(rec.marketFrom, rec.marketTo);
   if (!got) got = pair(rec.sealedFrom, rec.sealedTo);
   if (!got) got = pair(rec.chaseFrom, rec.chaseTo);
-  let from = got ? got[0] : 0;
-  let to = got ? got[1] : 0;
+  // The pair the read displays is canonical. On a move read the headline pair
+  // is the displayed pair, so it wins over the receipt pair. The percent is
+  // always computed from the chosen pair: a stored changePct, which can come
+  // from another window, never overrides the two prices on the read.
+  const kind = String((read && (read.readKind || read.kind)) || "");
+  const moveKind = MOVE_KINDS.has(kind) || kind === "deep" || /^move-/.test(String((read && read.id) || ""));
+  const told = textPair(read && read.headline) || textPair(read && read.path);
+  if (told && (moveKind || !got)) got = told;
+  const from = got ? got[0] : 0;
+  const to = got ? got[1] : 0;
   let price = num(read && read.price);
   if (!(price > 0) && to > 0) price = to;
   if (!(price > 0) && rec.now && typeof rec.now === "object") price = num(rec.now.price);
   if (!(price > 0)) price = num(rec.now);
   if (!(price > 0)) price = num(rec.price);
-  let dollars = from > 0 && to > 0 ? Math.abs(to - from) : 0;
-  let pct = Math.abs(num(read && read.changePct) || 0);
-  if (!(pct > 0) && from > 0 && dollars > 0) pct = Math.abs((to - from) / from) * 100;
-  if (!(pct > 0)) pct = Math.abs(num(rec.pct) || num(rec.week) || 0);
-  function textMove(text) {
-    const s = String(text || "");
-    if (!s) return null;
-    const mv = s.match(/\$(\d[\d,]*(?:\.\d+)?)[^$]{0,48}?\bto\b[^$]{0,24}?\$(\d[\d,]*(?:\.\d+)?)/i);
-    if (!mv) return null;
-    const tf = Number(mv[1].replace(/,/g, ""));
-    const tt = Number(mv[2].replace(/,/g, ""));
-    if (!(tf > 0) || !(tt > 0)) return null;
-    let tp = 0;
-    const pm = s.match(/(?:Up|Down|\()\s*([+-]?\d+(?:\.\d+)?)\s*%/i);
-    if (pm) tp = Math.abs(Number(pm[1]));
-    return { from: tf, to: tt, dollars: Math.abs(tt - tf), pct: tp };
-  }
-  const kind = String((read && (read.readKind || read.kind)) || "");
-  const moveKind = MOVE_KINDS.has(kind) || /^move-/.test(String((read && read.id) || ""));
-  let told = textMove(read && read.headline);
-  if (!told || !(told.pct > 0)) {
-    const alt = textMove(read && read.path);
-    if (alt && (alt.pct > 0 || !told)) told = alt;
-  }
-  if (told && (!(from > 0) || !(to > 0)) && (pct > 0 || told.pct > 0 || moveKind)) {
-    from = told.from;
-    to = told.to;
-    if (!(dollars > 0)) dollars = told.dollars;
-    if (!(pct > 0) && told.pct > 0) pct = told.pct;
-    if (!(pct > 0) && from > 0) pct = Math.abs((to - from) / from) * 100;
-  }
-  if (!(price > 0) && to > 0) price = to;
+  const dollars = from > 0 && to > 0 ? Math.abs(to - from) : 0;
+  const pct = from > 0 && to > 0 ? Math.abs((to - from) / from) * 100 : 0;
   return { price: price > 0 ? price : 0, dollars, pct, from, to };
 }
 
@@ -388,26 +376,29 @@ export function orderMixedFeed(rows, share, limit) {
     seen.add(row.id);
     list.push(row);
   }
-  const div = [];
-  const used = new Set();
-  for (const type of READ_TYPES) {
-    const cand = list.filter((row) => !used.has(row.id) && readTypeOf(row) === type);
-    if (!cand.length) continue;
-    const row = cand.find((item) => !yearUpRead(item)) || cand[0];
-    used.add(row.id);
-    div.push(row);
+  // Round-robin across types: the best remaining read of each type in turn,
+  // so one type cannot fill the lead while another eligible type still has
+  // candidates waiting. Rows arrive in interest order and each type keeps it.
+  function roundRobin(rowsIn) {
+    const groups = new Map();
+    for (const row of rowsIn) {
+      const type = readTypeOf(row) || "";
+      if (!groups.has(type)) groups.set(type, []);
+      groups.get(type).push(row);
+    }
+    const order = [...READ_TYPES, ""].filter((type) => groups.has(type));
+    const out = [];
+    let left = rowsIn.length;
+    while (left > 0) {
+      for (const type of order) {
+        const group = groups.get(type);
+        if (group.length) { out.push(group.shift()); left -= 1; }
+      }
+    }
+    return out;
   }
-  const divIds = new Set(div.map((row) => row.id));
-  const rank = new Map(list.map((row, i) => [row.id, i]));
-  const byRank = (a, b) => rank.get(a.id) - rank.get(b.id);
-  const others = [
-    ...div.filter((row) => !yearUpRead(row)).sort(byRank),
-    ...list.filter((row) => !yearUpRead(row) && !divIds.has(row.id)),
-  ];
-  const years = [
-    ...div.filter((row) => yearUpRead(row)).sort(byRank),
-    ...list.filter((row) => yearUpRead(row) && !divIds.has(row.id)),
-  ];
+  const others = roundRobin(list.filter((row) => !yearUpRead(row)));
+  const years = roundRobin(list.filter((row) => yearUpRead(row)));
   let best = { o: 0, k: 0 };
   const maxO = Math.min(others.length, n);
   for (let o = 0; o <= maxO; o += 1) {

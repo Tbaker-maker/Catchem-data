@@ -102,6 +102,10 @@ export async function run() {
   t("priceAsOf is present exactly when price is", kept.every((r) => (r.price != null) === (r.priceAsOf != null)));
   t("new fields have no em or en dash", kept.every((r) => !hasDash(r)) && !EM.test(JSON.stringify(doc.viewWithheld)));
   t("a quiet pathway is unchanged", quiet.pathway.version === "qh-v0" && quiet.pathway.registeredAt === "2026-01-01");
+  t("every kept row carries a public slug with no catalogue code", kept.every((r) => r.slug && /^[a-z0-9-]+$/.test(r.slug) && !/tcgcsv/i.test(r.slug)));
+  t("every kept row carries its product identity and its five-kinds type", kept.every((r) => typeof r.productId === "string" && typeof r.readType === "string" && typeof r.productKind === "string"));
+  t("the product id comes from the href when there is no sku", high.productId === "faux-1" && high.productKind === "single" && sealed.productId === "faux-tin" && sealed.productKind === "sealed");
+  t("public slugs are unique and built from the read's own words", new Set(kept.map((r) => r.slug)).size === kept.length && String(high.slug).includes("faux-drake"));
   const live = JSON.parse(await readFile(join(ROOT, "research/assets/public/reads.json"), "utf8"));
   const logoDoc = JSON.parse(await readFile(join(ROOT, "research/assets/public/set-logos.json"), "utf8"));
   const sets = JSON.parse(await readFile(join(ROOT, "research/assets/public/sets.json"), "utf8"));
@@ -120,6 +124,8 @@ export async function run() {
   t("full build: no sealed condition label", liveKept.every((r) => !sealedCondition(r)));
   t("full build: eras are in the list or empty", liveKept.every((r) => !r.era || ERA_CODES.includes(r.era)));
   t("full build: slugs have no colon or capital", liveKept.every((r) => !r.setSlug || (r.setSlug === r.setSlug.toLowerCase() && !r.setSlug.includes(":") && !EM.test(r.setSlug))));
+  t("full build: public slugs carry no catalogue code and are unique", liveKept.every((r) => r.slug && !/tcgcsv/i.test(r.slug)) && new Set(liveKept.map((r) => r.slug)).size === liveKept.length);
+  t("full build: every kept row carries product identity and type for a per-collection cut", liveKept.every((r) => typeof r.productId === "string" && typeof r.readType === "string") && liveKept.filter((r) => r.sku).every((r) => r.productId === r.sku));
   t("full build: priceAsOf matches price", liveKept.every((r) => (r.price != null) === (r.priceAsOf != null)));
   t("full build: no dash in new fields", liveKept.every((r) => !hasDash(r)));
   t("full build: quiet pathway keys stay", liveKept.filter((r) => r.pathway).every((r) => r.pathway.id && r.pathway.version && r.pathway.registeredAt));
