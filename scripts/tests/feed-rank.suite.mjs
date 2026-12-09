@@ -43,6 +43,12 @@ export async function run() {
   t("no floor means no drop", lowValueMove(cent, null) === false);
   const ids = leadIds([cent, mid, box, { id: "news-1", readKind: "news", headline: "A note." }], floor, 8);
   t("the lead ids skip the cheap move and open on the sealed read", ids[0] === "sealed-box" && ids[1] === "single-mid" && !ids.includes("solddown-cheap") && !ids.includes("news-1"));
+  const solgaleo = { id: "turned-solgaleo", readKind: "turned", kind: "turned", name: "Solgaleo GX", price: 15.5, changePct: -30.8, windowDays: 7, receipt: { from: 14.06, to: 15.5 }, headline: "Solgaleo GX went from $14.06 to $15.50." };
+  const sm = readMove(solgaleo);
+  t("the percent is computed from the displayed pair, not a stored changePct", sm.from === 14.06 && sm.to === 15.5 && Math.abs(sm.pct - 10.2) < 0.1);
+  const longWindow = { id: "high-long", readKind: "high", kind: "high", name: "Long Window", price: 104.37, changePct: 494.3, windowDays: 365, receipt: { from: 20, to: 104.37 }, headline: "Up 113% over 87 days: Card went from $49.00 to $104.37." };
+  const lm = readMove(longWindow);
+  t("the headline pair wins on a move read, so a pill cannot contradict the body", lm.from === 49 && lm.to === 104.37 && Math.abs(lm.pct - 113) < 0.2);
   const umbreon = { id: "umbreon", sku: "tcgcsv-umbreon", name: "Umbreon", price: 40, changePct: 20, fromPrice: 30, readKind: "single", receipt: { from: 30, to: 40 } };
   const golbat = { id: "golbat", sku: "tcgcsv-golbat", name: "Golbat", price: 40, changePct: 100, fromPrice: 20, readKind: "single", receipt: { from: 20, to: 40 } };
   const prior = [{ id: "tcgcsv-umbreon", on: "2026-11-03" }, { id: "tcgcsv-umbreon", on: "2026-11-04" }];

@@ -17,6 +17,7 @@ const BY_KIND = {
   "year-ago": "prices",
   season: "prices",
   "year-range": "prices",
+  sealedchase: "prices",
   listings: "liquidity",
   "listings-vs-price": "liquidity",
   breadth: "demand",
@@ -36,13 +37,18 @@ export const PRICE_DEEP = ["bigyear", "chase", "set", "tiers", "irlife", "recove
 // printings, samelabel: a price list with no dated move.
 // rating: a card against similar cards, not a dated move.
 // sealedrating, singlesvssealed, sealedgap: a multiple of sealed and chase, not one of the five gates.
-// market: a count of cards up and down, but the receipt is not the demand bucket shape, so it is not forced into demand.
-export const UNMAPPED_DEEP = ["pokemon", "quiet-high", "rotation", "prerelease", "printings", "samelabel", "rating", "sealedrating", "singlesvssealed", "sealedgap", "market"];
+// market is typed demand below: the type only names the lane, and the demand
+// eligibility gate (bucket counts that add up) still decides each row.
+export const UNMAPPED_DEEP = ["pokemon", "quiet-high", "rotation", "prerelease", "printings", "samelabel", "rating", "sealedrating", "singlesvssealed", "sealedgap"];
+
+// Deep rows that count a market breadth bucket: demand, when the gate passes.
+export const DEMAND_DEEP = ["market"];
 
 // Kinds that stay in their own view. Rip, learning, and pack destruction are other lanes.
-export const UNMAPPED_KINDS = ["newsline", "rotation", "release", "pokemon", "rip", "learning", "sealedchase", "rarity-band", "artist-band", "release-cycle", "pattern-forming", "pattern-ending", "past-cases"];
+export const UNMAPPED_KINDS = ["newsline", "rotation", "release", "pokemon", "rip", "learning", "rarity-band", "artist-band", "release-cycle", "pattern-forming", "pattern-ending", "past-cases"];
 
 const PRICE_DEEP_SET = new Set(PRICE_DEEP);
+const DEMAND_DEEP_SET = new Set(DEMAND_DEEP);
 const UNMAPPED_DEEP_SET = new Set(UNMAPPED_DEEP);
 const UNMAPPED_KIND_SET = new Set(UNMAPPED_KINDS);
 
@@ -57,6 +63,7 @@ export function classifyRead(row) {
   const deep = String(row?.deep || "");
   if (kind === "deep" || row?.readKind === "deep") {
     if (PRICE_DEEP_SET.has(deep)) return { type: "prices", where: "deep" };
+    if (DEMAND_DEEP_SET.has(deep)) return { type: "demand", where: "deep" };
     if (UNMAPPED_DEEP_SET.has(deep)) return { type: "", where: "deep-unmapped" };
     return { type: "", where: "unknown" };
   }

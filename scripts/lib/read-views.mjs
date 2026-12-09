@@ -178,8 +178,45 @@ function isBrandTile(url) {
   return !s || s.endsWith("/og.png");
 }
 
+// The public slug for /feed/r/<slug>. Built from the read's own words, never
+// from the catalogue code inside the internal id: the id stays the join key
+// for facts, lead order and links, and never reaches a public URL. A slug
+// that would collide gets a plain counter in row order.
+export function slugWords(value) {
+  return String(value || "").toLowerCase().replace(/tcgcsv-?\d*/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+export function publicSlug(row, taken) {
+  const name = String((row && row.name) || "").trim() || String((row && row.headline) || "").split(/[:.,]/)[0];
+  const kind = String((row && (row.deep ? `deep-${row.deep}` : row.kind || row.readKind)) || "read");
+  const days = Number(row && row.windowDays);
+  const parts = [kind, name, row && row.setSlug, Number.isFinite(days) && days > 0 ? `${days}d` : ""];
+  let base = parts.map(slugWords).filter(Boolean).join("-");
+  if (!base) base = slugWords(row && row.id) || "read";
+  let slug = base;
+  let n = 2;
+  while (taken && taken.has(slug)) { slug = `${base}-${n}`; n += 1; }
+  if (taken) taken.add(slug);
+  return slug;
+}
+
+// The product a read is about, so Collection assistance can filter the same
+// reads to the items a user owns. The catalogue id comes from the row's sku,
+// else from its product href, else from a catalogue code inside its id. A
+// read about a set or the whole market has no single product: "" on purpose.
+export function productIdOf(row) {
+  const sku = String((row && row.sku) || "").trim();
+  if (sku) return sku;
+  const href = String((row && row.href) || "");
+  const m = href.match(/^\/(?:c|p)\/([A-Za-z0-9-]+)/);
+  if (m) return m[1];
+  const t = String((row && row.id) || "").match(/(tcgcsv-\d+)/);
+  return t ? t[1] : "";
+}
+
 export function applyReadViews(doc, ctx) {
   const withheld = [];
+  const slugs = new Set();
   for (const row of doc?.reads || []) {
     if (isRipRow(row)) {
       withheld.push({ id: String(row.id || ""), reason: withholdReason(row) });
@@ -191,11 +228,18 @@ export function applyReadViews(doc, ctx) {
       continue;
     }
     row.view = view;
-    const readType = readTypeOf(row);
-    if (readType) row.readType = readType;
+    // Every kept read carries its five-kinds type ("" when it has none) and
+    // its product identity, so the same rows can be re-cut per collection:
+    // a user's own markets, prices, liquidity, demand and grading reads are
+    // these rows filtered to the products they own, with the same numbers.
+    row.readType = readTypeOf(row) || "";
+    if (!row.kind && row.readKind) row.kind = row.readKind;
     row.product = productOf(row);
+    row.productId = productIdOf(row);
+    row.productKind = row.product;
     row.era = eraOf(row, ctx);
     row.setSlug = setSlugOf(row, ctx);
+    row.slug = publicSlug(row, slugs);
     const priceAsOf = priceAsOfOf(row);
     if (priceAsOf) row.priceAsOf = priceAsOf;
     else delete row.priceAsOf;
