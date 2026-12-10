@@ -18,12 +18,29 @@ const BY_KIND = {
   season: "prices",
   "year-range": "prices",
   sealedchase: "prices",
+  // PkmnPrices fact reads carry their pathway id as the kind. Each is typed
+  // by the number it states: a sold or regional price set against another
+  // price is prices, the pace of sales is demand, sell-through (sold set
+  // against listings counted) is liquidity, and the population, gem rate
+  // and graded spread facts are grading.
+  "sold-gap": "prices",
+  "sold-trend": "prices",
+  "msrp-sold": "prices",
+  "eu-gap": "prices",
+  "jp-en": "prices",
+  range52: "prices",
   listings: "liquidity",
   "listings-vs-price": "liquidity",
+  "sell-through": "liquidity",
   breadth: "demand",
   set: "demand",
   climb: "demand",
+  "sold-pace": "demand",
   grading: "grading",
+  "pop-growth": "grading",
+  "gem-rate": "grading",
+  "low-pop": "grading",
+  "graded-spread": "grading",
 };
 
 // Deep rows whose headline states a dated price move, a price band, or a card's place in its own range.
