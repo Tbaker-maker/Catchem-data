@@ -118,7 +118,7 @@ export async function run() {
     readKind: "listings",
     kind: "listings",
     name: "Faux Box",
-    headline: "Faux Box: 40 listings counted on Nov 27. A listing is not a sale.",
+    headline: "Faux Box: 40 listings available on Nov 27.",
     why: "From TCGplayer market, Nov 20 and Nov 27.",
     whyItMatters: "From TCGplayer market, Nov 20 and Nov 27.",
   });

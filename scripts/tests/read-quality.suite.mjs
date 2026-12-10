@@ -415,7 +415,12 @@ export async function run() {
     t("a non-deep read with no picture still gets the tile", pictureForRead({ id: "spread-x" }, {}, true, new Map(), logos) === BRAND_TILE);
     try {
       const pub = JSON.parse(await readFile(join(dirname(fileURLToPath(import.meta.url)), "../../research/assets/public/reads.json"), "utf8"));
-      t("published reads.json: no board row has an empty image", (pub.reads || []).every((row) => typeof row.image === "string" && row.image.trim() !== ""));
+      // Since Dec 10, 2026 a board row may carry an empty image: the og.png
+      // tile is never stamped, and the site pictures a group read from its
+      // movers or its receipt. Boards from Dec 11, 2026 on are built by the
+      // new generators, so the tile must never appear in them; the committed
+      // Dec 10 board predates the change and is exempt until it rolls off.
+      t("published reads.json: no board row carries the site tile", String(pub.asOf || "") < "2026-12-11" || (pub.reads || []).every((row) => typeof row.image === "string" && !row.image.endsWith("/og.png")));
       t("published reads.json: count equals length", pub.count === (pub.reads || []).length);
     } catch { t("published reads.json is readable", false); }
   }

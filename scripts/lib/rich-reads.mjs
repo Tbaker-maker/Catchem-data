@@ -271,13 +271,13 @@ export function mixedReads({ cards, sealedPool, listings, rotation, asOf, start,
     const setId = String(p.group || "").toLowerCase();
     const hit = (rotation?.sets || []).find((s) => setId && String(s.slug || "").toLowerCase().includes(setId));
     if (hit?.status && rotation?.asOf) rot = `${hit.name} is ${hit.status} (rotation-status.json, ${rotation.asOf}).`;
-    const headline = `${p.name}: market ${money(p.from)} on ${dateLabel(priceStart, asOf)} to ${money(p.to)} on ${dateLabel(priceEnd, asOf)} (${signed(pricePct)}). Listings counted ${listFrom} on ${dateLabel(listDate, asOf)} to ${lc.n} on ${dateLabel(lc.date, asOf)}.`;
+    const headline = `${p.name}: market ${money(p.from)} on ${dateLabel(priceStart, asOf)} to ${money(p.to)} on ${dateLabel(priceEnd, asOf)} (${signed(pricePct)}). Listings available ${listFrom} on ${dateLabel(listDate, asOf)} to ${lc.n} on ${dateLabel(lc.date, asOf)}.`;
     const lines = [
       `Market ${money(p.from)} on ${dateLabel(priceStart, asOf)} to ${money(p.to)} on ${dateLabel(priceEnd, asOf)} (${signed(pricePct)}).`,
-      `Listings counted ${listFrom} on ${dateLabel(listDate, asOf)} to ${lc.n} on ${dateLabel(lc.date, asOf)}. A listing is not a sale.`,
+      `Listings available ${listFrom} on ${dateLabel(listDate, asOf)} to ${lc.n} on ${dateLabel(lc.date, asOf)}.`,
       rot,
     ].filter(Boolean);
-    const read = rowBase("mixed", `mixed-sealed-${p.id}`, p.name, headline, lines, asOf, `TCGplayer market, ${priceStart} and ${priceEnd}; eBay listings counted, ${listDate} and ${lc.date}`, {
+    const read = rowBase("mixed", `mixed-sealed-${p.id}`, p.name, headline, lines, asOf, `TCGplayer market, ${priceStart} and ${priceEnd}; eBay listings available, ${listDate} and ${lc.date}`, {
       sku: p.id, href: `/p/${p.id}`,
       why: "The market prices and the listings counted use the same dates.",
       startDate: priceStart,
@@ -335,9 +335,9 @@ export function listingsFact(product, asOf) {
   const lc = product?.listingsCounted;
   if (!lc?.date || !Number.isInteger(lc.n)) return "";
   if (lc.prev?.date && Number.isInteger(lc.prev.n)) {
-    return `Listings counted ${lc.prev.n} on ${dateLabel(lc.prev.date, asOf || lc.date)} to ${lc.n} on ${dateLabel(lc.date, asOf || lc.date)}. A listing is not a sale.`;
+    return `Listings available ${lc.prev.n} on ${dateLabel(lc.prev.date, asOf || lc.date)} to ${lc.n} on ${dateLabel(lc.date, asOf || lc.date)}.`;
   }
-  return `Listings counted ${lc.n} on ${dateLabel(lc.date, asOf || lc.date)}. A listing is not a sale.`;
+  return `Listings available ${lc.n} on ${dateLabel(lc.date, asOf || lc.date)}.`;
 }
 
 export function attachListingsFacts(reads, doc) {
@@ -350,7 +350,7 @@ export function attachListingsFacts(reads, doc) {
     const fact = listingsFact(product, r.asOf || doc?.asOf);
     if (!fact || !copyOk(fact)) continue;
     const blob = [r.headline, ...(r.lines || []), r.why].join(" ");
-    if (/listings counted/i.test(blob)) continue;
+    if (/listings (counted|available)/i.test(blob)) continue;
     let added = false;
     if (Array.isArray(r.lines)) {
       if (r.lines.length >= 6) continue;

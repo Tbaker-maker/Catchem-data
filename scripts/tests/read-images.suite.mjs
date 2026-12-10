@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { boardImage, loadBuiltImageInputs, logoUrl } from "../lib/read-library.mjs";
 import { mapReadImage, settleReadImages, allowedImageHost, isCuratedLogoUrl, headReachable, leadDeadSet } from "../lib/read-images.mjs";
-import { tileUnpictured } from "../lib/board-mix.mjs";
+import { blankUnpictured } from "../lib/board-mix.mjs";
 import { BRAND_TILE } from "../lib/read-library.mjs";
 
 export async function run() {
@@ -113,8 +113,8 @@ export async function run() {
       { id: "lead-ok", sku: "tcgcsv-424242", image: "" },
       { id: "deep-no-picture", readKind: "deep", deep: "era", image: "" },
     ], { images: {}, tcgOn: true, sealedPid: new Map(), boardMax: 1, logLines: false, reachable: () => true });
-    const published = tileUnpictured(tiled.reads);
-    t("a published row the lead check left blank gets the site tile", published.every((row) => typeof row.image === "string" && row.image.trim() !== "") && published.find((row) => row.id === "deep-no-picture").image === BRAND_TILE);
+    const published = blankUnpictured(tiled.reads);
+    t("a published row the lead check left blank stays blank, never the site tile", published.every((row) => typeof row.image === "string" && row.image !== BRAND_TILE) && published.find((row) => row.id === "deep-no-picture").image === "");
     t("a published row with a picture keeps it", published[0].id === "lead-ok" && published[0].image === "https://tcgplayer-cdn.tcgplayer.com/product/424242_in_400x400.jpg");
   }
   t("the suite makes no network request", fetches === 0);
