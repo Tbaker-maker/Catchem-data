@@ -9,7 +9,7 @@
   "rareSlot": "Median Rare / Holo Rare / Double Rare in the set × 1 rare slot per pack.",
   "hitSlot": "Mean of the priced cards in the published pool. The rate is any one of those cards. A card with no market price is left out. The median is not used.",
   "packs": "booster-pack=1, booster-bundle=6, booster-box=36, ETB=9 (SWSH=8), PC-ETB same as ETB.",
-  "monteCarlo": "10000 sims; each published rarity rate is an independent draw at that slot's mean price.",
+  "monteCarlo": "100000 sims; each published rarity rate is an independent draw at that slot's mean price.",
   "promo": "Fixed promo/contents not yet in the sealed products file; promo=0 for this build.",
   "copy": "Public label is Rip value. EV and ROI % are history-based estimates.",
   "rerun": "Every product that still scores was rescored with the trimmed-mean bulk floor and a seeded Monte Carlo. A product that was not already in the file is included only when it has a TCGplayer market price. A daily history file is written beside this one."
@@ -907,7 +907,7 @@
    "contentsEV": 5.28,
    "ev": -5.34,
    "roiPct": -50.3,
-   "beatChance": 17,
+   "beatChance": 17.6,
    "median": 1.97
   },
   {
@@ -921,7 +921,7 @@
    "contentsEV": 101.88,
    "ev": -103.76,
    "roiPct": -50.5,
-   "beatChance": 9.1,
+   "beatChance": 9.4,
    "median": 70.02
   },
   {
@@ -935,7 +935,7 @@
    "contentsEV": 4.22,
    "ev": -4.44,
    "roiPct": -51.3,
-   "beatChance": 5.2,
+   "beatChance": 5.1,
    "median": 2.14
   },
   {
@@ -949,7 +949,7 @@
    "contentsEV": 83.16,
    "ev": -89.86,
    "roiPct": -51.9,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 50.94
   },
   {
@@ -963,7 +963,7 @@
    "contentsEV": 26.64,
    "ev": -28.77,
    "roiPct": -51.9,
-   "beatChance": 9.3,
+   "beatChance": 9.8,
    "median": 11.1
   },
   {
@@ -977,7 +977,7 @@
    "contentsEV": 149.76,
    "ev": -170.25,
    "roiPct": -53.2,
-   "beatChance": 8.4,
+   "beatChance": 8.9,
    "median": 75.24
   },
   {
@@ -991,7 +991,7 @@
    "contentsEV": 5.39,
    "ev": -6.24,
    "roiPct": -53.7,
-   "beatChance": 17.4,
+   "beatChance": 17.5,
    "median": 1.78
   },
   {
@@ -1019,7 +1019,7 @@
    "contentsEV": 2.83,
    "ev": -3.47,
    "roiPct": -55.1,
-   "beatChance": 9.8,
+   "beatChance": 9.6,
    "median": 1.95
   },
   {
@@ -1047,7 +1047,7 @@
    "contentsEV": 75.24,
    "ev": -98.16,
    "roiPct": -56.6,
-   "beatChance": 1.2,
+   "beatChance": 1.4,
    "median": 44.46
   },
   {
@@ -1061,7 +1061,7 @@
    "contentsEV": 130.32,
    "ev": -170.52,
    "roiPct": -56.7,
-   "beatChance": 9.6,
+   "beatChance": 9.5,
    "median": 61.56
   },
   {
@@ -1075,7 +1075,7 @@
    "contentsEV": 25.32,
    "ev": -36.51,
    "roiPct": -59,
-   "beatChance": 5.7,
+   "beatChance": 5.2,
    "median": 12.84
   },
   {
@@ -1089,7 +1089,7 @@
    "contentsEV": 2.31,
    "ev": -3.45,
    "roiPct": -59.9,
-   "beatChance": 1.1,
+   "beatChance": 1.3,
    "median": 1.42
   },
   {
@@ -1103,7 +1103,7 @@
    "contentsEV": 118.44,
    "ev": -176.56,
    "roiPct": -59.9,
-   "beatChance": 10.2,
+   "beatChance": 10.6,
    "median": 53.64
   },
   {
@@ -1117,7 +1117,7 @@
    "contentsEV": 16.98,
    "ev": -25.41,
    "roiPct": -59.9,
-   "beatChance": 9.1,
+   "beatChance": 9.6,
    "median": 11.67
   },
   {
@@ -1131,7 +1131,7 @@
    "contentsEV": 13.86,
    "ev": -21.67,
    "roiPct": -61,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 8.49
   },
   {
@@ -1159,7 +1159,7 @@
    "contentsEV": 3.41,
    "ev": -5.33,
    "roiPct": -61,
-   "beatChance": 10.6,
+   "beatChance": 9.7,
    "median": 1.57
   },
   {
@@ -1173,7 +1173,7 @@
    "contentsEV": 144.36,
    "ev": -231.98,
    "roiPct": -61.6,
-   "beatChance": 12.3,
+   "beatChance": 12.2,
    "median": 76.32
   },
   {
@@ -1187,7 +1187,7 @@
    "contentsEV": 4.44,
    "ev": -7.16,
    "roiPct": -61.7,
-   "beatChance": 9.9,
+   "beatChance": 10,
    "median": 1.85
   },
   {
@@ -1201,7 +1201,7 @@
    "contentsEV": 27.42,
    "ev": -44.71,
    "roiPct": -62,
-   "beatChance": 1.8,
+   "beatChance": 1.7,
    "median": 11.94
   },
   {
@@ -1215,7 +1215,7 @@
    "contentsEV": 27.3,
    "ev": -44.56,
    "roiPct": -62,
-   "beatChance": 2.9,
+   "beatChance": 2.7,
    "median": 12.87
   },
   {
@@ -1229,7 +1229,7 @@
    "contentsEV": 31.68,
    "ev": -52.46,
    "roiPct": -62.3,
-   "beatChance": 17,
+   "beatChance": 17.5,
    "median": 11.79
   },
   {
@@ -1243,7 +1243,7 @@
    "contentsEV": 124.92,
    "ev": -209.2,
    "roiPct": -62.6,
-   "beatChance": 8.6,
+   "beatChance": 8.9,
    "median": 61.56
   },
   {
@@ -1257,7 +1257,7 @@
    "contentsEV": 39.96,
    "ev": -66.93,
    "roiPct": -62.6,
-   "beatChance": 9.5,
+   "beatChance": 9.9,
    "median": 16.65
   },
   {
@@ -1271,7 +1271,7 @@
    "contentsEV": 4.16,
    "ev": -6.98,
    "roiPct": -62.7,
-   "beatChance": 8.6,
+   "beatChance": 8.7,
    "median": 2.09
   },
   {
@@ -1285,7 +1285,7 @@
    "contentsEV": 3.47,
    "ev": -5.97,
    "roiPct": -63.2,
-   "beatChance": 9.2,
+   "beatChance": 8.8,
    "median": 1.71
   },
   {
@@ -1299,7 +1299,7 @@
    "contentsEV": 2.09,
    "ev": -3.59,
    "roiPct": -63.2,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 1.23
   },
   {
@@ -1313,7 +1313,7 @@
    "contentsEV": 111.96,
    "ev": -194.3,
    "roiPct": -63.4,
-   "beatChance": 9.5,
+   "beatChance": 9.3,
    "median": 67.32
   },
   {
@@ -1327,7 +1327,7 @@
    "contentsEV": 2.09,
    "ev": -3.66,
    "roiPct": -63.7,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 1.23
   },
   {
@@ -1341,7 +1341,7 @@
    "contentsEV": 3.11,
    "ev": -5.48,
    "roiPct": -63.8,
-   "beatChance": 8.7,
+   "beatChance": 9.3,
    "median": 1.87
   },
   {
@@ -1355,7 +1355,7 @@
    "contentsEV": 4.16,
    "ev": -7.4,
    "roiPct": -64,
-   "beatChance": 9,
+   "beatChance": 8.8,
    "median": 2.09
   },
   {
@@ -1369,7 +1369,7 @@
    "contentsEV": 128.52,
    "ev": -230.71,
    "roiPct": -64.2,
-   "beatChance": 1.2,
+   "beatChance": 1.4,
    "median": 55.62
   },
   {
@@ -1383,7 +1383,7 @@
    "contentsEV": 3.34,
    "ev": -6.06,
    "roiPct": -64.5,
-   "beatChance": 10.1,
+   "beatChance": 9.9,
    "median": 1.73
   },
   {
@@ -1397,7 +1397,7 @@
    "contentsEV": 171.72,
    "ev": -311.66,
    "roiPct": -64.5,
-   "beatChance": 10.6,
+   "beatChance": 10.7,
    "median": 55.44
   },
   {
@@ -1411,7 +1411,7 @@
    "contentsEV": 48.84,
    "ev": -89.68,
    "roiPct": -64.7,
-   "beatChance": 9.7,
+   "beatChance": 9.9,
    "median": 20.35
   },
   {
@@ -1425,7 +1425,7 @@
    "contentsEV": 3.62,
    "ev": -6.66,
    "roiPct": -64.8,
-   "beatChance": 9,
+   "beatChance": 8.8,
    "median": 1.71
   },
   {
@@ -1439,7 +1439,7 @@
    "contentsEV": 101.88,
    "ev": -189.8,
    "roiPct": -65.1,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 57.42
   },
   {
@@ -1453,7 +1453,7 @@
    "contentsEV": 3.29,
    "ev": -6.35,
    "roiPct": -65.9,
-   "beatChance": 11,
+   "beatChance": 10.6,
    "median": 1.49
   },
   {
@@ -1481,7 +1481,7 @@
    "contentsEV": 135.72,
    "ev": -266.36,
    "roiPct": -66.2,
-   "beatChance": 13.1,
+   "beatChance": 13.2,
    "median": 61.2
   },
   {
@@ -1523,7 +1523,7 @@
    "contentsEV": 16.06,
    "ev": -32.29,
    "roiPct": -66.8,
-   "beatChance": 10.9,
+   "beatChance": 10.8,
    "median": 2.37
   },
   {
@@ -1537,7 +1537,7 @@
    "contentsEV": 2.83,
    "ev": -5.73,
    "roiPct": -66.9,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 1.59
   },
   {
@@ -1551,7 +1551,7 @@
    "contentsEV": 20.79,
    "ev": -42.01,
    "roiPct": -66.9,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 12.74
   },
   {
@@ -1565,7 +1565,7 @@
    "contentsEV": 47.52,
    "ev": -96.14,
    "roiPct": -66.9,
-   "beatChance": 17.6,
+   "beatChance": 17.5,
    "median": 17.68
   },
   {
@@ -1579,7 +1579,7 @@
    "contentsEV": 8.67,
    "ev": -17.57,
    "roiPct": -67,
-   "beatChance": 10.7,
+   "beatChance": 11.4,
    "median": 2.24
   },
   {
@@ -1593,7 +1593,7 @@
    "contentsEV": 4.55,
    "ev": -9.28,
    "roiPct": -67.1,
-   "beatChance": 2.6,
+   "beatChance": 2.7,
    "median": 2.15
   },
   {
@@ -1621,7 +1621,7 @@
    "contentsEV": 4.77,
    "ev": -9.88,
    "roiPct": -67.4,
-   "beatChance": 10.6,
+   "beatChance": 10.7,
    "median": 1.54
   },
   {
@@ -1635,7 +1635,7 @@
    "contentsEV": 12.54,
    "ev": -26.09,
    "roiPct": -67.5,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 7.41
   },
   {
@@ -1649,7 +1649,7 @@
    "contentsEV": 1.91,
    "ev": -3.97,
    "roiPct": -67.5,
-   "beatChance": 0.8,
+   "beatChance": 0.9,
    "median": 1.2
   },
   {
@@ -1663,7 +1663,7 @@
    "contentsEV": 3.62,
    "ev": -7.52,
    "roiPct": -67.5,
-   "beatChance": 8.4,
+   "beatChance": 8.6,
    "median": 1.71
   },
   {
@@ -1677,7 +1677,7 @@
    "contentsEV": 2.31,
    "ev": -4.8,
    "roiPct": -67.5,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 1.42
   },
   {
@@ -1691,7 +1691,7 @@
    "contentsEV": 52.02,
    "ev": -108.37,
    "roiPct": -67.6,
-   "beatChance": 11.6,
+   "beatChance": 11.3,
    "median": 13.44
   },
   {
@@ -1705,7 +1705,7 @@
    "contentsEV": 15.46,
    "ev": -32.52,
    "roiPct": -67.8,
-   "beatChance": 14.5,
+   "beatChance": 14.2,
    "median": 3.22
   },
   {
@@ -1733,7 +1733,7 @@
    "contentsEV": 4.01,
    "ev": -8.55,
    "roiPct": -68.1,
-   "beatChance": 11.9,
+   "beatChance": 12.1,
    "median": 2.12
   },
   {
@@ -1775,7 +1775,7 @@
    "contentsEV": 48.51,
    "ev": -107.26,
    "roiPct": -68.9,
-   "beatChance": 17.8,
+   "beatChance": 17.7,
    "median": 15.98
   },
   {
@@ -1789,7 +1789,7 @@
    "contentsEV": 120.24,
    "ev": -267.1,
    "roiPct": -69,
-   "beatChance": 1.6,
+   "beatChance": 1.7,
    "median": 62.28
   },
   {
@@ -1803,7 +1803,7 @@
    "contentsEV": 3.34,
    "ev": -7.49,
    "roiPct": -69.2,
-   "beatChance": 2,
+   "beatChance": 1.7,
    "median": 1.73
   },
   {
@@ -1817,7 +1817,7 @@
    "contentsEV": 3.57,
    "ev": -8.13,
    "roiPct": -69.5,
-   "beatChance": 1.5,
+   "beatChance": 1.3,
    "median": 1.55
   },
   {
@@ -1831,7 +1831,7 @@
    "contentsEV": 3.47,
    "ev": -8.22,
    "roiPct": -70.3,
-   "beatChance": 8.5,
+   "beatChance": 8.7,
    "median": 1.71
   },
   {
@@ -1859,7 +1859,7 @@
    "contentsEV": 18.66,
    "ev": -44.4,
    "roiPct": -70.4,
-   "beatChance": 1.8,
+   "beatChance": 1.7,
    "median": 11.22
   },
   {
@@ -1873,7 +1873,7 @@
    "contentsEV": 3.29,
    "ev": -7.81,
    "roiPct": -70.4,
-   "beatChance": 10.9,
+   "beatChance": 10.4,
    "median": 1.49
   },
   {
@@ -1901,7 +1901,7 @@
    "contentsEV": 4.01,
    "ev": -9.63,
    "roiPct": -70.6,
-   "beatChance": 12,
+   "beatChance": 12.3,
    "median": 2.12
   },
   {
@@ -1915,7 +1915,7 @@
    "contentsEV": 4.77,
    "ev": -11.52,
    "roiPct": -70.7,
-   "beatChance": 10.4,
+   "beatChance": 10.7,
    "median": 1.54
   },
   {
@@ -1929,7 +1929,7 @@
    "contentsEV": 21.72,
    "ev": -52.57,
    "roiPct": -70.8,
-   "beatChance": 8.5,
+   "beatChance": 8.8,
    "median": 10.26
   },
   {
@@ -1943,7 +1943,7 @@
    "contentsEV": 24.96,
    "ev": -61.04,
    "roiPct": -71,
-   "beatChance": 8.7,
+   "beatChance": 8.9,
    "median": 12.54
   },
   {
@@ -1957,7 +1957,7 @@
    "contentsEV": 3.57,
    "ev": -8.77,
    "roiPct": -71.1,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 1.55
   },
   {
@@ -1971,7 +1971,7 @@
    "contentsEV": 31.23,
    "ev": -77.93,
    "roiPct": -71.4,
-   "beatChance": 9,
+   "beatChance": 8.8,
    "median": 15.39
   },
   {
@@ -1985,7 +1985,7 @@
    "contentsEV": 37.44,
    "ev": -95.1,
    "roiPct": -71.8,
-   "beatChance": 9.1,
+   "beatChance": 8.8,
    "median": 18.81
   },
   {
@@ -1999,7 +1999,7 @@
    "contentsEV": 3.11,
    "ev": -7.99,
    "roiPct": -72,
-   "beatChance": 1.5,
+   "beatChance": 1.7,
    "median": 1.87
   },
   {
@@ -2027,7 +2027,7 @@
    "contentsEV": 3.77,
    "ev": -9.76,
    "roiPct": -72.1,
-   "beatChance": 13.1,
+   "beatChance": 13.2,
    "median": 1.7
   },
   {
@@ -2041,7 +2041,7 @@
    "contentsEV": 1.91,
    "ev": -4.94,
    "roiPct": -72.1,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 1.2
   },
   {
@@ -2055,7 +2055,7 @@
    "contentsEV": 18.81,
    "ev": -48.95,
    "roiPct": -72.2,
-   "beatChance": 1.1,
+   "beatChance": 1.3,
    "median": 11.11
   },
   {
@@ -2083,7 +2083,7 @@
    "contentsEV": 140.4,
    "ev": -366.26,
    "roiPct": -72.3,
-   "beatChance": 12.1,
+   "beatChance": 12.8,
    "median": 53.64
   },
   {
@@ -2097,7 +2097,7 @@
    "contentsEV": 18.66,
    "ev": -49.35,
    "roiPct": -72.6,
-   "beatChance": 1.5,
+   "beatChance": 1.7,
    "median": 11.22
   },
   {
@@ -2111,7 +2111,7 @@
    "contentsEV": 3.25,
    "ev": -8.71,
    "roiPct": -72.8,
-   "beatChance": 3.9,
+   "beatChance": 4.1,
    "median": 1.92
   },
   {
@@ -2125,7 +2125,7 @@
    "contentsEV": 37.44,
    "ev": -100.61,
    "roiPct": -72.9,
-   "beatChance": 8.7,
+   "beatChance": 8.8,
    "median": 18.81
   },
   {
@@ -2153,7 +2153,7 @@
    "contentsEV": 21.42,
    "ev": -59.01,
    "roiPct": -73.4,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 9.27
   },
   {
@@ -2167,7 +2167,7 @@
    "contentsEV": 87.12,
    "ev": -245.25,
    "roiPct": -73.8,
-   "beatChance": 1.8,
+   "beatChance": 1.5,
    "median": 59.4
   },
   {
@@ -2181,7 +2181,7 @@
    "contentsEV": 89.64,
    "ev": -256.23,
    "roiPct": -74.1,
-   "beatChance": 5.5,
+   "beatChance": 5.1,
    "median": 58.86
   },
   {
@@ -2195,7 +2195,7 @@
    "contentsEV": 20.82,
    "ev": -60.34,
    "roiPct": -74.3,
-   "beatChance": 9,
+   "beatChance": 8.8,
    "median": 10.26
   },
   {
@@ -2237,7 +2237,7 @@
    "contentsEV": 39.82,
    "ev": -116.47,
    "roiPct": -74.5,
-   "beatChance": 8.5,
+   "beatChance": 8.9,
    "median": 18.81
   },
   {
@@ -2251,7 +2251,7 @@
    "contentsEV": 58.08,
    "ev": -172.04,
    "roiPct": -74.8,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 21.62
   },
   {
@@ -2321,7 +2321,7 @@
    "contentsEV": 59.29,
    "ev": -179.95,
    "roiPct": -75.2,
-   "beatChance": 1.1,
+   "beatChance": 1.3,
    "median": 19.52
   },
   {
@@ -2349,7 +2349,7 @@
    "contentsEV": 28.62,
    "ev": -90.42,
    "roiPct": -76,
-   "beatChance": 10.5,
+   "beatChance": 10.7,
    "median": 9.24
   },
   {
@@ -2363,7 +2363,7 @@
    "contentsEV": 2.49,
    "ev": -7.99,
    "roiPct": -76.2,
-   "beatChance": 2,
+   "beatChance": 1.8,
    "median": 1.63
   },
   {
@@ -2377,7 +2377,7 @@
    "contentsEV": 383.76,
    "ev": -1245.61,
    "roiPct": -76.4,
-   "beatChance": 4.8,
+   "beatChance": 5.3,
    "median": 159.12
   },
   {
@@ -2391,7 +2391,7 @@
    "contentsEV": 2.49,
    "ev": -8.12,
    "roiPct": -76.5,
-   "beatChance": 1.9,
+   "beatChance": 1.8,
    "median": 1.63
   },
   {
@@ -2405,7 +2405,7 @@
    "contentsEV": 3.77,
    "ev": -12.33,
    "roiPct": -76.6,
-   "beatChance": 0.6,
+   "beatChance": 0.5,
    "median": 1.42
   },
   {
@@ -2433,7 +2433,7 @@
    "contentsEV": 25.41,
    "ev": -85,
    "roiPct": -77,
-   "beatChance": 1.5,
+   "beatChance": 1.3,
    "median": 15.57
   },
   {
@@ -2447,7 +2447,7 @@
    "contentsEV": 45.76,
    "ev": -153.89,
    "roiPct": -77.1,
-   "beatChance": 9.1,
+   "beatChance": 8.8,
    "median": 22.99
   },
   {
@@ -2461,7 +2461,7 @@
    "contentsEV": 32.58,
    "ev": -110.25,
    "roiPct": -77.2,
-   "beatChance": 8.8,
+   "beatChance": 8.7,
    "median": 15.39
   },
   {
@@ -2475,7 +2475,7 @@
    "contentsEV": 3.9,
    "ev": -13.25,
    "roiPct": -77.3,
-   "beatChance": 0.5,
+   "beatChance": 0.6,
    "median": 1.49
   },
   {
@@ -2489,7 +2489,7 @@
    "contentsEV": 2.83,
    "ev": -9.63,
    "roiPct": -77.3,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 1.59
   },
   {
@@ -2531,7 +2531,7 @@
    "contentsEV": 45.76,
    "ev": -161.99,
    "roiPct": -78,
-   "beatChance": 8.7,
+   "beatChance": 8.6,
    "median": 22.99
   },
   {
@@ -2545,7 +2545,7 @@
    "contentsEV": 2.89,
    "ev": -10.26,
    "roiPct": -78,
-   "beatChance": 2.4,
+   "beatChance": 2.1,
    "median": 1.9
   },
   {
@@ -2559,7 +2559,7 @@
    "contentsEV": 27.99,
    "ev": -99.66,
    "roiPct": -78.1,
-   "beatChance": 1.6,
+   "beatChance": 1.7,
    "median": 16.83
   },
   {
@@ -2573,7 +2573,7 @@
    "contentsEV": 38.17,
    "ev": -139.03,
    "roiPct": -78.5,
-   "beatChance": 1,
+   "beatChance": 1.2,
    "median": 18.81
   },
   {
@@ -2601,7 +2601,7 @@
    "contentsEV": 104.04,
    "ev": -382.57,
    "roiPct": -78.6,
-   "beatChance": 2.2,
+   "beatChance": 2.1,
    "median": 68.22
   },
   {
@@ -2657,7 +2657,7 @@
    "contentsEV": 32.13,
    "ev": -121.24,
    "roiPct": -79.1,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 13.91
   },
   {
@@ -2685,7 +2685,7 @@
    "contentsEV": 25.47,
    "ev": -97.56,
    "roiPct": -79.3,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 14.35
   },
   {
@@ -2699,7 +2699,7 @@
    "contentsEV": 20.46,
    "ev": -78.34,
    "roiPct": -79.3,
-   "beatChance": 9.6,
+   "beatChance": 9.5,
    "median": 9.42
   },
   {
@@ -2713,7 +2713,7 @@
    "contentsEV": 37.7,
    "ev": -144.17,
    "roiPct": -79.3,
-   "beatChance": 0.7,
+   "beatChance": 0.8,
    "median": 17
   },
   {
@@ -2727,7 +2727,7 @@
    "contentsEV": 331.92,
    "ev": -1280.76,
    "roiPct": -79.4,
-   "beatChance": 4.2,
+   "beatChance": 4.4,
    "median": 97.02
   },
   {
@@ -2741,7 +2741,7 @@
    "contentsEV": 37.51,
    "ev": -144.65,
    "roiPct": -79.4,
-   "beatChance": 9.5,
+   "beatChance": 9.6,
    "median": 17.27
   },
   {
@@ -2755,7 +2755,7 @@
    "contentsEV": 25.47,
    "ev": -100.45,
    "roiPct": -79.8,
-   "beatChance": 1.1,
+   "beatChance": 1,
    "median": 14.35
   },
   {
@@ -2769,7 +2769,7 @@
    "contentsEV": 23.4,
    "ev": -93.02,
    "roiPct": -79.9,
-   "beatChance": 0.5,
+   "beatChance": 0.6,
    "median": 8.94
   },
   {
@@ -2797,7 +2797,7 @@
    "contentsEV": 19.74,
    "ev": -79.77,
    "roiPct": -80.2,
-   "beatChance": 7.4,
+   "beatChance": 7.7,
    "median": 8.94
   },
   {
@@ -2825,7 +2825,7 @@
    "contentsEV": 22.99,
    "ev": -93.61,
    "roiPct": -80.3,
-   "beatChance": 1.1,
+   "beatChance": 1.3,
    "median": 13.59
   },
   {
@@ -2867,7 +2867,7 @@
    "contentsEV": 4.08,
    "ev": -16.9,
    "roiPct": -80.6,
-   "beatChance": 2.9,
+   "beatChance": 2.8,
    "median": 1.87
   },
   {
@@ -2881,7 +2881,7 @@
    "contentsEV": 15.02,
    "ev": -62.84,
    "roiPct": -80.7,
-   "beatChance": 5,
+   "beatChance": 5.1,
    "median": 3.02
   },
   {
@@ -2937,7 +2937,7 @@
    "contentsEV": 25.47,
    "ev": -110.67,
    "roiPct": -81.3,
-   "beatChance": 1.2,
+   "beatChance": 1,
    "median": 17.51
   },
   {
@@ -2951,7 +2951,7 @@
    "contentsEV": 2.42,
    "ev": -10.51,
    "roiPct": -81.3,
-   "beatChance": 1.5,
+   "beatChance": 1.3,
    "median": 1.65
   },
   {
@@ -2979,7 +2979,7 @@
    "contentsEV": 9.22,
    "ev": -41.56,
    "roiPct": -81.8,
-   "beatChance": 4.2,
+   "beatChance": 4.5,
    "median": 2.7
   },
   {
@@ -2993,7 +2993,7 @@
    "contentsEV": 31.13,
    "ev": -140.77,
    "roiPct": -81.9,
-   "beatChance": 1,
+   "beatChance": 1.1,
    "median": 21.4
   },
   {
@@ -3007,7 +3007,7 @@
    "contentsEV": 38.24,
    "ev": -175.37,
    "roiPct": -82.1,
-   "beatChance": 0.4,
+   "beatChance": 0.5,
    "median": 11.8
   },
   {
@@ -3021,7 +3021,7 @@
    "contentsEV": 3.25,
    "ev": -14.95,
    "roiPct": -82.1,
-   "beatChance": 1.7,
+   "beatChance": 1.6,
    "median": 1.92
   },
   {
@@ -3049,7 +3049,7 @@
    "contentsEV": 3.78,
    "ev": -18.52,
    "roiPct": -83,
-   "beatChance": 0.4,
+   "beatChance": 0.5,
    "median": 2.41
   },
   {
@@ -3063,7 +3063,7 @@
    "contentsEV": 50.27,
    "ev": -246.71,
    "roiPct": -83.1,
-   "beatChance": 1.7,
+   "beatChance": 1.6,
    "median": 21.89
   },
   {
@@ -3077,7 +3077,7 @@
    "contentsEV": 31.13,
    "ev": -154.1,
    "roiPct": -83.2,
-   "beatChance": 1.1,
+   "beatChance": 1,
    "median": 17.54
   },
   {
@@ -3091,7 +3091,7 @@
    "contentsEV": 39.27,
    "ev": -196.37,
    "roiPct": -83.3,
-   "beatChance": 1.5,
+   "beatChance": 1.4,
    "median": 16.99
   },
   {
@@ -3105,7 +3105,7 @@
    "contentsEV": 2.08,
    "ev": -10.38,
    "roiPct": -83.3,
-   "beatChance": 0,
+   "beatChance": 0.1,
    "median": 1.61
   },
   {
@@ -3119,7 +3119,7 @@
    "contentsEV": 2.5,
    "ev": -12.55,
    "roiPct": -83.4,
-   "beatChance": 1.8,
+   "beatChance": 1.6,
    "median": 1.59
   },
   {
@@ -3147,7 +3147,7 @@
    "contentsEV": 31.13,
    "ev": -160.04,
    "roiPct": -83.7,
-   "beatChance": 1,
+   "beatChance": 0.9,
    "median": 17.54
   },
   {
@@ -3161,7 +3161,7 @@
    "contentsEV": 78.03,
    "ev": -405.7,
    "roiPct": -83.9,
-   "beatChance": 3,
+   "beatChance": 3.1,
    "median": 20.16
   },
   {
@@ -3203,7 +3203,7 @@
    "contentsEV": 5.06,
    "ev": -27.22,
    "roiPct": -84.3,
-   "beatChance": 1.8,
+   "beatChance": 1.6,
    "median": 2.03
   },
   {
@@ -3217,7 +3217,7 @@
    "contentsEV": 25.68,
    "ev": -141.47,
    "roiPct": -84.6,
-   "beatChance": 1.6,
+   "beatChance": 1.7,
    "median": 8.79
   },
   {
@@ -3231,7 +3231,7 @@
    "contentsEV": 19.92,
    "ev": -110.65,
    "roiPct": -84.7,
-   "beatChance": 0,
+   "beatChance": 0.1,
    "median": 13.08
   },
   {
@@ -3245,7 +3245,7 @@
    "contentsEV": 34.21,
    "ev": -194.76,
    "roiPct": -85.1,
-   "beatChance": 1.1,
+   "beatChance": 1.2,
    "median": 20.57
   },
   {
@@ -3259,7 +3259,7 @@
    "contentsEV": 256.68,
    "ev": -1475.8,
    "roiPct": -85.2,
-   "beatChance": 0.6,
+   "beatChance": 0.7,
    "median": 136.26
   },
   {
@@ -3273,7 +3273,7 @@
    "contentsEV": 26,
    "ev": -149.7,
    "roiPct": -85.2,
-   "beatChance": 1.2,
+   "beatChance": 1.4,
    "median": 15.36
   },
   {
@@ -3301,7 +3301,7 @@
    "contentsEV": 26,
    "ev": -151.72,
    "roiPct": -85.4,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 15.36
   },
   {
@@ -3315,7 +3315,7 @@
    "contentsEV": 28.68,
    "ev": -168.15,
    "roiPct": -85.4,
-   "beatChance": 0.6,
+   "beatChance": 0.5,
    "median": 8.85
   },
   {
@@ -3343,7 +3343,7 @@
    "contentsEV": 182.16,
    "ev": -1142.44,
    "roiPct": -86.2,
-   "beatChance": 1.5,
+   "beatChance": 1.7,
    "median": 73.08
   },
   {
@@ -3371,7 +3371,7 @@
    "contentsEV": 2.5,
    "ev": -15.67,
    "roiPct": -86.2,
-   "beatChance": 0.2,
+   "beatChance": 0.1,
    "median": 1.59
   },
   {
@@ -3385,7 +3385,7 @@
    "contentsEV": 5.06,
    "ev": -31.88,
    "roiPct": -86.3,
-   "beatChance": 1.7,
+   "beatChance": 1.6,
    "median": 2.03
   },
   {
@@ -3399,7 +3399,7 @@
    "contentsEV": 50.05,
    "ev": -316.79,
    "roiPct": -86.4,
-   "beatChance": 2.3,
+   "beatChance": 2.2,
    "median": 23.6
   },
   {
@@ -3413,7 +3413,7 @@
    "contentsEV": 376.56,
    "ev": -2425.43,
    "roiPct": -86.6,
-   "beatChance": 1.2,
+   "beatChance": 1.4,
    "median": 136.08
   },
   {
@@ -3427,7 +3427,7 @@
    "contentsEV": 19.36,
    "ev": -126.3,
    "roiPct": -86.7,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 13.2
   },
   {
@@ -3483,7 +3483,7 @@
    "contentsEV": 5.82,
    "ev": -39.21,
    "roiPct": -87.1,
-   "beatChance": 1.5,
+   "beatChance": 1.4,
    "median": 1.32
   },
   {
@@ -3497,7 +3497,7 @@
    "contentsEV": 36.19,
    "ev": -247.89,
    "roiPct": -87.3,
-   "beatChance": 0.3,
+   "beatChance": 0.2,
    "median": 16.39
   },
   {
@@ -3525,7 +3525,7 @@
    "contentsEV": 423,
    "ev": -2985.01,
    "roiPct": -87.6,
-   "beatChance": 0.6,
+   "beatChance": 0.7,
    "median": 113.4
   },
   {
@@ -3581,7 +3581,7 @@
    "contentsEV": 2.47,
    "ev": -18.22,
    "roiPct": -88.1,
-   "beatChance": 0.1,
+   "beatChance": 0,
    "median": 1.56
   },
   {
@@ -3609,7 +3609,7 @@
    "contentsEV": 15.02,
    "ev": -115.77,
    "roiPct": -88.5,
-   "beatChance": 0.8,
+   "beatChance": 0.9,
    "median": 3.02
   },
   {
@@ -3651,7 +3651,7 @@
    "contentsEV": 2.08,
    "ev": -16.62,
    "roiPct": -88.9,
-   "beatChance": 0.1,
+   "beatChance": 0,
    "median": 1.61
   },
   {
@@ -3665,7 +3665,7 @@
    "contentsEV": 309.6,
    "ev": -2521.69,
    "roiPct": -89.1,
-   "beatChance": 0.4,
+   "beatChance": 0.5,
    "median": 113.04
   },
   {
@@ -3693,7 +3693,7 @@
    "contentsEV": 39,
    "ev": -332.73,
    "roiPct": -89.5,
-   "beatChance": 0.5,
+   "beatChance": 0.6,
    "median": 14.9
   },
   {
@@ -3763,7 +3763,7 @@
    "contentsEV": 46.56,
    "ev": -424.65,
    "roiPct": -90.1,
-   "beatChance": 1.3,
+   "beatChance": 1.4,
    "median": 10.56
   },
   {
@@ -3777,7 +3777,7 @@
    "contentsEV": 5.82,
    "ev": -53.11,
    "roiPct": -90.1,
-   "beatChance": 1.6,
+   "beatChance": 1.4,
    "median": 1.32
   },
   {
@@ -3805,7 +3805,7 @@
    "contentsEV": 46.56,
    "ev": -441.56,
    "roiPct": -90.5,
-   "beatChance": 1.3,
+   "beatChance": 1.4,
    "median": 10.56
   },
   {
@@ -3861,7 +3861,7 @@
    "contentsEV": 95.37,
    "ev": -936.66,
    "roiPct": -90.8,
-   "beatChance": 3.1,
+   "beatChance": 3,
    "median": 24.64
   },
   {
@@ -3875,7 +3875,7 @@
    "contentsEV": 46.56,
    "ev": -458.47,
    "roiPct": -90.8,
-   "beatChance": 1.3,
+   "beatChance": 1.4,
    "median": 10.56
   },
   {
@@ -3903,7 +3903,7 @@
    "contentsEV": 38.52,
    "ev": -382.89,
    "roiPct": -90.9,
-   "beatChance": 1.6,
+   "beatChance": 1.8,
    "median": 13.19
   },
   {
@@ -3917,7 +3917,7 @@
    "contentsEV": 47.08,
    "ev": -487.84,
    "roiPct": -91.2,
-   "beatChance": 1.9,
+   "beatChance": 1.8,
    "median": 16.12
   },
   {
@@ -4015,7 +4015,7 @@
    "contentsEV": 58.2,
    "ev": -1016.59,
    "roiPct": -94.6,
-   "beatChance": 1.5,
+   "beatChance": 1.4,
    "median": 13.2
   },
   {
@@ -4057,7 +4057,7 @@
    "contentsEV": 58.2,
    "ev": -1046.79,
    "roiPct": -94.7,
-   "beatChance": 1.3,
+   "beatChance": 1.4,
    "median": 13.2
   },
   {
@@ -4109,9 +4109,9 @@
    "contentsEV": 5.28,
    "ev": -5.34,
    "roiPct": -50.3,
-   "beatChance": 17,
+   "beatChance": 17.6,
    "median": 1.97,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -4170,9 +4170,9 @@
    "contentsEV": 101.88,
    "ev": -103.76,
    "roiPct": -50.5,
-   "beatChance": 9.1,
+   "beatChance": 9.4,
    "median": 70.02,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -4231,9 +4231,9 @@
    "contentsEV": 4.22,
    "ev": -4.44,
    "roiPct": -51.3,
-   "beatChance": 5.2,
+   "beatChance": 5.1,
    "median": 2.14,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.21,
     "median": 0.21,
@@ -4292,9 +4292,9 @@
    "contentsEV": 83.16,
    "ev": -89.86,
    "roiPct": -51.9,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 50.94,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -4363,9 +4363,9 @@
    "contentsEV": 26.64,
    "ev": -28.77,
    "roiPct": -51.9,
-   "beatChance": 9.3,
+   "beatChance": 9.8,
    "median": 11.1,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.16,
@@ -4424,9 +4424,9 @@
    "contentsEV": 149.76,
    "ev": -170.25,
    "roiPct": -53.2,
-   "beatChance": 8.4,
+   "beatChance": 8.9,
    "median": 75.24,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -4485,9 +4485,9 @@
    "contentsEV": 5.39,
    "ev": -6.24,
    "roiPct": -53.7,
-   "beatChance": 17.4,
+   "beatChance": 17.5,
    "median": 1.78,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -4548,7 +4548,7 @@
    "roiPct": -54,
    "beatChance": 1.6,
    "median": 1.99,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.19,
     "median": 0.19,
@@ -4617,9 +4617,9 @@
    "contentsEV": 2.83,
    "ev": -3.47,
    "roiPct": -55.1,
-   "beatChance": 9.8,
+   "beatChance": 9.6,
    "median": 1.95,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -4680,7 +4680,7 @@
    "roiPct": -55.8,
    "beatChance": 9.6,
    "median": 56.52,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -4749,9 +4749,9 @@
    "contentsEV": 75.24,
    "ev": -98.16,
    "roiPct": -56.6,
-   "beatChance": 1.2,
+   "beatChance": 1.4,
    "median": 44.46,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.1,
@@ -4820,9 +4820,9 @@
    "contentsEV": 130.32,
    "ev": -170.52,
    "roiPct": -56.7,
-   "beatChance": 9.6,
+   "beatChance": 9.5,
    "median": 61.56,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -4891,9 +4891,9 @@
    "contentsEV": 25.32,
    "ev": -36.51,
    "roiPct": -59,
-   "beatChance": 5.7,
+   "beatChance": 5.2,
    "median": 12.84,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.21,
     "median": 0.21,
@@ -4952,9 +4952,9 @@
    "contentsEV": 2.31,
    "ev": -3.45,
    "roiPct": -59.9,
-   "beatChance": 1.1,
+   "beatChance": 1.3,
    "median": 1.42,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -5023,9 +5023,9 @@
    "contentsEV": 118.44,
    "ev": -176.56,
    "roiPct": -59.9,
-   "beatChance": 10.2,
+   "beatChance": 10.6,
    "median": 53.64,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -5094,9 +5094,9 @@
    "contentsEV": 16.98,
    "ev": -25.41,
    "roiPct": -59.9,
-   "beatChance": 9.1,
+   "beatChance": 9.6,
    "median": 11.67,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -5155,9 +5155,9 @@
    "contentsEV": 13.86,
    "ev": -21.67,
    "roiPct": -61,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 8.49,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -5228,7 +5228,7 @@
    "roiPct": -61,
    "beatChance": 1,
    "median": 43.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.11,
@@ -5287,9 +5287,9 @@
    "contentsEV": 3.41,
    "ev": -5.33,
    "roiPct": -61,
-   "beatChance": 10.6,
+   "beatChance": 9.7,
    "median": 1.57,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -5358,9 +5358,9 @@
    "contentsEV": 144.36,
    "ev": -231.98,
    "roiPct": -61.6,
-   "beatChance": 12.3,
+   "beatChance": 12.2,
    "median": 76.32,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -5429,9 +5429,9 @@
    "contentsEV": 4.44,
    "ev": -7.16,
    "roiPct": -61.7,
-   "beatChance": 9.9,
+   "beatChance": 10,
    "median": 1.85,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.16,
@@ -5490,9 +5490,9 @@
    "contentsEV": 27.42,
    "ev": -44.71,
    "roiPct": -62,
-   "beatChance": 1.8,
+   "beatChance": 1.7,
    "median": 11.94,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.19,
     "median": 0.19,
@@ -5561,9 +5561,9 @@
    "contentsEV": 27.3,
    "ev": -44.56,
    "roiPct": -62,
-   "beatChance": 2.9,
+   "beatChance": 2.7,
    "median": 12.87,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -5622,9 +5622,9 @@
    "contentsEV": 31.68,
    "ev": -52.46,
    "roiPct": -62.3,
-   "beatChance": 17,
+   "beatChance": 17.5,
    "median": 11.79,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -5683,9 +5683,9 @@
    "contentsEV": 124.92,
    "ev": -209.2,
    "roiPct": -62.6,
-   "beatChance": 8.6,
+   "beatChance": 8.9,
    "median": 61.56,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -5754,9 +5754,9 @@
    "contentsEV": 39.96,
    "ev": -66.93,
    "roiPct": -62.6,
-   "beatChance": 9.5,
+   "beatChance": 9.9,
    "median": 16.65,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.16,
@@ -5815,9 +5815,9 @@
    "contentsEV": 4.16,
    "ev": -6.98,
    "roiPct": -62.7,
-   "beatChance": 8.6,
+   "beatChance": 8.7,
    "median": 2.09,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -5876,9 +5876,9 @@
    "contentsEV": 3.47,
    "ev": -5.97,
    "roiPct": -63.2,
-   "beatChance": 9.2,
+   "beatChance": 8.8,
    "median": 1.71,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -5947,9 +5947,9 @@
    "contentsEV": 2.09,
    "ev": -3.59,
    "roiPct": -63.2,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 1.23,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.1,
@@ -6018,9 +6018,9 @@
    "contentsEV": 111.96,
    "ev": -194.3,
    "roiPct": -63.4,
-   "beatChance": 9.5,
+   "beatChance": 9.3,
    "median": 67.32,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -6089,9 +6089,9 @@
    "contentsEV": 2.09,
    "ev": -3.66,
    "roiPct": -63.7,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 1.23,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.1,
@@ -6160,9 +6160,9 @@
    "contentsEV": 3.11,
    "ev": -5.48,
    "roiPct": -63.8,
-   "beatChance": 8.7,
+   "beatChance": 9.3,
    "median": 1.87,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -6231,9 +6231,9 @@
    "contentsEV": 4.16,
    "ev": -7.4,
    "roiPct": -64,
-   "beatChance": 9,
+   "beatChance": 8.8,
    "median": 2.09,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -6292,9 +6292,9 @@
    "contentsEV": 128.52,
    "ev": -230.71,
    "roiPct": -64.2,
-   "beatChance": 1.2,
+   "beatChance": 1.4,
    "median": 55.62,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.12,
@@ -6363,9 +6363,9 @@
    "contentsEV": 3.34,
    "ev": -6.06,
    "roiPct": -64.5,
-   "beatChance": 10.1,
+   "beatChance": 9.9,
    "median": 1.73,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -6434,9 +6434,9 @@
    "contentsEV": 171.72,
    "ev": -311.66,
    "roiPct": -64.5,
-   "beatChance": 10.6,
+   "beatChance": 10.7,
    "median": 55.44,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -6505,9 +6505,9 @@
    "contentsEV": 48.84,
    "ev": -89.68,
    "roiPct": -64.7,
-   "beatChance": 9.7,
+   "beatChance": 9.9,
    "median": 20.35,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.16,
@@ -6566,9 +6566,9 @@
    "contentsEV": 3.62,
    "ev": -6.66,
    "roiPct": -64.8,
-   "beatChance": 9,
+   "beatChance": 8.8,
    "median": 1.71,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -6637,9 +6637,9 @@
    "contentsEV": 101.88,
    "ev": -189.8,
    "roiPct": -65.1,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 57.42,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -6698,9 +6698,9 @@
    "contentsEV": 3.29,
    "ev": -6.35,
    "roiPct": -65.9,
-   "beatChance": 11,
+   "beatChance": 10.6,
    "median": 1.49,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -6771,7 +6771,7 @@
    "roiPct": -66,
    "beatChance": 9.6,
    "median": 1.57,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -6840,9 +6840,9 @@
    "contentsEV": 135.72,
    "ev": -266.36,
    "roiPct": -66.2,
-   "beatChance": 13.1,
+   "beatChance": 13.2,
    "median": 61.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -6903,7 +6903,7 @@
    "roiPct": -66.2,
    "beatChance": 1.6,
    "median": 1.4,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.13,
@@ -6964,7 +6964,7 @@
    "roiPct": -66.4,
    "beatChance": 17.5,
    "median": 10.65,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -7023,9 +7023,9 @@
    "contentsEV": 16.06,
    "ev": -32.29,
    "roiPct": -66.8,
-   "beatChance": 10.9,
+   "beatChance": 10.8,
    "median": 2.37,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.22,
     "median": 0.21,
@@ -7114,9 +7114,9 @@
    "contentsEV": 2.83,
    "ev": -5.73,
    "roiPct": -66.9,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 1.59,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -7175,9 +7175,9 @@
    "contentsEV": 20.79,
    "ev": -42.01,
    "roiPct": -66.9,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 12.74,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -7246,9 +7246,9 @@
    "contentsEV": 47.52,
    "ev": -96.14,
    "roiPct": -66.9,
-   "beatChance": 17.6,
+   "beatChance": 17.5,
    "median": 17.68,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -7307,9 +7307,9 @@
    "contentsEV": 8.67,
    "ev": -17.57,
    "roiPct": -67,
-   "beatChance": 10.7,
+   "beatChance": 11.4,
    "median": 2.24,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.21,
     "median": 0.21,
@@ -7378,9 +7378,9 @@
    "contentsEV": 4.55,
    "ev": -9.28,
    "roiPct": -67.1,
-   "beatChance": 2.6,
+   "beatChance": 2.7,
    "median": 2.15,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -7441,7 +7441,7 @@
    "roiPct": -67.3,
    "beatChance": 1.1,
    "median": 1.95,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -7500,9 +7500,9 @@
    "contentsEV": 4.77,
    "ev": -9.88,
    "roiPct": -67.4,
-   "beatChance": 10.6,
+   "beatChance": 10.7,
    "median": 1.54,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -7571,9 +7571,9 @@
    "contentsEV": 12.54,
    "ev": -26.09,
    "roiPct": -67.5,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 7.41,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.1,
@@ -7642,9 +7642,9 @@
    "contentsEV": 1.91,
    "ev": -3.97,
    "roiPct": -67.5,
-   "beatChance": 0.8,
+   "beatChance": 0.9,
    "median": 1.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.11,
@@ -7703,9 +7703,9 @@
    "contentsEV": 3.62,
    "ev": -7.52,
    "roiPct": -67.5,
-   "beatChance": 8.4,
+   "beatChance": 8.6,
    "median": 1.71,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -7774,9 +7774,9 @@
    "contentsEV": 2.31,
    "ev": -4.8,
    "roiPct": -67.5,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 1.42,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -7845,9 +7845,9 @@
    "contentsEV": 52.02,
    "ev": -108.37,
    "roiPct": -67.6,
-   "beatChance": 11.6,
+   "beatChance": 11.3,
    "median": 13.44,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.21,
     "median": 0.21,
@@ -7916,9 +7916,9 @@
    "contentsEV": 15.46,
    "ev": -32.52,
    "roiPct": -67.8,
-   "beatChance": 14.5,
+   "beatChance": 14.2,
    "median": 3.22,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.27,
     "median": 0.26,
@@ -7999,7 +7999,7 @@
    "roiPct": -68.1,
    "beatChance": 1.6,
    "median": 17.91,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.19,
     "median": 0.19,
@@ -8068,9 +8068,9 @@
    "contentsEV": 4.01,
    "ev": -8.55,
    "roiPct": -68.1,
-   "beatChance": 11.9,
+   "beatChance": 12.1,
    "median": 2.12,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -8141,7 +8141,7 @@
    "roiPct": -68.4,
    "beatChance": 13.4,
    "median": 1.7,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -8202,7 +8202,7 @@
    "roiPct": -68.5,
    "beatChance": 2.8,
    "median": 19.31,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -8261,9 +8261,9 @@
    "contentsEV": 48.51,
    "ev": -107.26,
    "roiPct": -68.9,
-   "beatChance": 17.8,
+   "beatChance": 17.7,
    "median": 15.98,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -8322,9 +8322,9 @@
    "contentsEV": 120.24,
    "ev": -267.1,
    "roiPct": -69,
-   "beatChance": 1.6,
+   "beatChance": 1.7,
    "median": 62.28,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -8393,9 +8393,9 @@
    "contentsEV": 3.34,
    "ev": -7.49,
    "roiPct": -69.2,
-   "beatChance": 2,
+   "beatChance": 1.7,
    "median": 1.73,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -8464,9 +8464,9 @@
    "contentsEV": 3.57,
    "ev": -8.13,
    "roiPct": -69.5,
-   "beatChance": 1.5,
+   "beatChance": 1.3,
    "median": 1.55,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.12,
@@ -8535,9 +8535,9 @@
    "contentsEV": 3.47,
    "ev": -8.22,
    "roiPct": -70.3,
-   "beatChance": 8.5,
+   "beatChance": 8.7,
    "median": 1.71,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -8608,7 +8608,7 @@
    "roiPct": -70.4,
    "beatChance": 1.7,
    "median": 10.38,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -8677,9 +8677,9 @@
    "contentsEV": 18.66,
    "ev": -44.4,
    "roiPct": -70.4,
-   "beatChance": 1.8,
+   "beatChance": 1.7,
    "median": 11.22,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -8748,9 +8748,9 @@
    "contentsEV": 3.29,
    "ev": -7.81,
    "roiPct": -70.4,
-   "beatChance": 10.9,
+   "beatChance": 10.4,
    "median": 1.49,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -8821,7 +8821,7 @@
    "roiPct": -70.5,
    "beatChance": 8.8,
    "median": 18.81,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -8880,9 +8880,9 @@
    "contentsEV": 4.01,
    "ev": -9.63,
    "roiPct": -70.6,
-   "beatChance": 12,
+   "beatChance": 12.3,
    "median": 2.12,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -8951,9 +8951,9 @@
    "contentsEV": 4.77,
    "ev": -11.52,
    "roiPct": -70.7,
-   "beatChance": 10.4,
+   "beatChance": 10.7,
    "median": 1.54,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -9022,9 +9022,9 @@
    "contentsEV": 21.72,
    "ev": -52.57,
    "roiPct": -70.8,
-   "beatChance": 8.5,
+   "beatChance": 8.8,
    "median": 10.26,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -9093,9 +9093,9 @@
    "contentsEV": 24.96,
    "ev": -61.04,
    "roiPct": -71,
-   "beatChance": 8.7,
+   "beatChance": 8.9,
    "median": 12.54,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -9154,9 +9154,9 @@
    "contentsEV": 3.57,
    "ev": -8.77,
    "roiPct": -71.1,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 1.55,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.12,
@@ -9225,9 +9225,9 @@
    "contentsEV": 31.23,
    "ev": -77.93,
    "roiPct": -71.4,
-   "beatChance": 9,
+   "beatChance": 8.8,
    "median": 15.39,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -9296,9 +9296,9 @@
    "contentsEV": 37.44,
    "ev": -95.1,
    "roiPct": -71.8,
-   "beatChance": 9.1,
+   "beatChance": 8.8,
    "median": 18.81,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -9357,9 +9357,9 @@
    "contentsEV": 3.11,
    "ev": -7.99,
    "roiPct": -72,
-   "beatChance": 1.5,
+   "beatChance": 1.7,
    "median": 1.87,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -9430,7 +9430,7 @@
    "roiPct": -72.1,
    "beatChance": 1,
    "median": 7.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.11,
@@ -9489,9 +9489,9 @@
    "contentsEV": 3.77,
    "ev": -9.76,
    "roiPct": -72.1,
-   "beatChance": 13.1,
+   "beatChance": 13.2,
    "median": 1.7,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -9550,9 +9550,9 @@
    "contentsEV": 1.91,
    "ev": -4.94,
    "roiPct": -72.1,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 1.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.11,
@@ -9611,9 +9611,9 @@
    "contentsEV": 18.81,
    "ev": -48.95,
    "roiPct": -72.2,
-   "beatChance": 1.1,
+   "beatChance": 1.3,
    "median": 11.11,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.1,
@@ -9684,7 +9684,7 @@
    "roiPct": -72.2,
    "beatChance": 1.7,
    "median": 15.57,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -9753,9 +9753,9 @@
    "contentsEV": 140.4,
    "ev": -366.26,
    "roiPct": -72.3,
-   "beatChance": 12.1,
+   "beatChance": 12.8,
    "median": 53.64,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -9824,9 +9824,9 @@
    "contentsEV": 18.66,
    "ev": -49.35,
    "roiPct": -72.6,
-   "beatChance": 1.5,
+   "beatChance": 1.7,
    "median": 11.22,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -9895,9 +9895,9 @@
    "contentsEV": 3.25,
    "ev": -8.71,
    "roiPct": -72.8,
-   "beatChance": 3.9,
+   "beatChance": 4.1,
    "median": 1.92,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.18,
@@ -9986,9 +9986,9 @@
    "contentsEV": 37.44,
    "ev": -100.61,
    "roiPct": -72.9,
-   "beatChance": 8.7,
+   "beatChance": 8.8,
    "median": 18.81,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -10049,7 +10049,7 @@
    "roiPct": -73.4,
    "beatChance": 1,
    "median": 9.57,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -10108,9 +10108,9 @@
    "contentsEV": 21.42,
    "ev": -59.01,
    "roiPct": -73.4,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 9.27,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.12,
@@ -10179,9 +10179,9 @@
    "contentsEV": 87.12,
    "ev": -245.25,
    "roiPct": -73.8,
-   "beatChance": 1.8,
+   "beatChance": 1.5,
    "median": 59.4,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -10270,9 +10270,9 @@
    "contentsEV": 89.64,
    "ev": -256.23,
    "roiPct": -74.1,
-   "beatChance": 5.5,
+   "beatChance": 5.1,
    "median": 58.86,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -10361,9 +10361,9 @@
    "contentsEV": 20.82,
    "ev": -60.34,
    "roiPct": -74.3,
-   "beatChance": 9,
+   "beatChance": 8.8,
    "median": 10.26,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -10434,7 +10434,7 @@
    "roiPct": -74.3,
    "beatChance": 0,
    "median": 14,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.13,
@@ -10495,7 +10495,7 @@
    "roiPct": -74.4,
    "beatChance": 1.7,
    "median": 11.22,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -10564,9 +10564,9 @@
    "contentsEV": 39.82,
    "ev": -116.47,
    "roiPct": -74.5,
-   "beatChance": 8.5,
+   "beatChance": 8.9,
    "median": 18.81,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -10635,9 +10635,9 @@
    "contentsEV": 58.08,
    "ev": -172.04,
    "roiPct": -74.8,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 21.62,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -10698,7 +10698,7 @@
    "roiPct": -74.8,
    "beatChance": 1.1,
    "median": 1.49,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -10769,7 +10769,7 @@
    "roiPct": -74.8,
    "beatChance": 5.3,
    "median": 1.9,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -10860,7 +10860,7 @@
    "roiPct": -74.8,
    "beatChance": 2.3,
    "median": 14.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.13,
@@ -10971,7 +10971,7 @@
    "roiPct": -75.1,
    "beatChance": 0.5,
    "median": 1.48,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -11040,9 +11040,9 @@
    "contentsEV": 59.29,
    "ev": -179.95,
    "roiPct": -75.2,
-   "beatChance": 1.1,
+   "beatChance": 1.3,
    "median": 19.52,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -11103,7 +11103,7 @@
    "roiPct": -75.5,
    "beatChance": 0,
    "median": 8.4,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.13,
@@ -11162,9 +11162,9 @@
    "contentsEV": 28.62,
    "ev": -90.42,
    "roiPct": -76,
-   "beatChance": 10.5,
+   "beatChance": 10.7,
    "median": 9.24,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -11233,9 +11233,9 @@
    "contentsEV": 2.49,
    "ev": -7.99,
    "roiPct": -76.2,
-   "beatChance": 2,
+   "beatChance": 1.8,
    "median": 1.63,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -11324,9 +11324,9 @@
    "contentsEV": 383.76,
    "ev": -1245.61,
    "roiPct": -76.4,
-   "beatChance": 4.8,
+   "beatChance": 5.3,
    "median": 159.12,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.36,
     "median": 0.3,
@@ -11405,9 +11405,9 @@
    "contentsEV": 2.49,
    "ev": -8.12,
    "roiPct": -76.5,
-   "beatChance": 1.9,
+   "beatChance": 1.8,
    "median": 1.63,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -11496,9 +11496,9 @@
    "contentsEV": 3.77,
    "ev": -12.33,
    "roiPct": -76.6,
-   "beatChance": 0.6,
+   "beatChance": 0.5,
    "median": 1.42,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.13,
@@ -11609,7 +11609,7 @@
    "roiPct": -76.8,
    "beatChance": 1.6,
    "median": 1.65,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -11698,9 +11698,9 @@
    "contentsEV": 25.41,
    "ev": -85,
    "roiPct": -77,
-   "beatChance": 1.5,
+   "beatChance": 1.3,
    "median": 15.57,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -11769,9 +11769,9 @@
    "contentsEV": 45.76,
    "ev": -153.89,
    "roiPct": -77.1,
-   "beatChance": 9.1,
+   "beatChance": 8.8,
    "median": 22.99,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -11830,9 +11830,9 @@
    "contentsEV": 32.58,
    "ev": -110.25,
    "roiPct": -77.2,
-   "beatChance": 8.8,
+   "beatChance": 8.7,
    "median": 15.39,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -11901,9 +11901,9 @@
    "contentsEV": 3.9,
    "ev": -13.25,
    "roiPct": -77.3,
-   "beatChance": 0.5,
+   "beatChance": 0.6,
    "median": 1.49,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -11972,9 +11972,9 @@
    "contentsEV": 2.83,
    "ev": -9.63,
    "roiPct": -77.3,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 1.59,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -12035,7 +12035,7 @@
    "roiPct": -77.8,
    "beatChance": 1,
    "median": 10.8,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.11,
@@ -12096,7 +12096,7 @@
    "roiPct": -77.8,
    "beatChance": 0.5,
    "median": 53.1,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -12165,9 +12165,9 @@
    "contentsEV": 45.76,
    "ev": -161.99,
    "roiPct": -78,
-   "beatChance": 8.7,
+   "beatChance": 8.6,
    "median": 22.99,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -12226,9 +12226,9 @@
    "contentsEV": 2.89,
    "ev": -10.26,
    "roiPct": -78,
-   "beatChance": 2.4,
+   "beatChance": 2.1,
    "median": 1.9,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -12317,9 +12317,9 @@
    "contentsEV": 27.99,
    "ev": -99.66,
    "roiPct": -78.1,
-   "beatChance": 1.6,
+   "beatChance": 1.7,
    "median": 16.83,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -12388,9 +12388,9 @@
    "contentsEV": 38.17,
    "ev": -139.03,
    "roiPct": -78.5,
-   "beatChance": 1,
+   "beatChance": 1.2,
    "median": 18.81,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -12461,7 +12461,7 @@
    "roiPct": -78.5,
    "beatChance": 2.3,
    "median": 12.87,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -12520,9 +12520,9 @@
    "contentsEV": 104.04,
    "ev": -382.57,
    "roiPct": -78.6,
-   "beatChance": 2.2,
+   "beatChance": 2.1,
    "median": 68.22,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -12613,7 +12613,7 @@
    "roiPct": -78.7,
    "beatChance": 0.5,
    "median": 1.48,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -12684,7 +12684,7 @@
    "roiPct": -78.8,
    "beatChance": 1,
    "median": 14.35,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -12745,7 +12745,7 @@
    "roiPct": -78.8,
    "beatChance": 8.8,
    "median": 22.99,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -12804,9 +12804,9 @@
    "contentsEV": 32.13,
    "ev": -121.24,
    "roiPct": -79.1,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 13.91,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.12,
@@ -12877,7 +12877,7 @@
    "roiPct": -79.1,
    "beatChance": 2.9,
    "median": 18.7,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.17,
@@ -12966,9 +12966,9 @@
    "contentsEV": 25.47,
    "ev": -97.56,
    "roiPct": -79.3,
-   "beatChance": 0.9,
+   "beatChance": 1,
    "median": 14.35,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -13027,9 +13027,9 @@
    "contentsEV": 20.46,
    "ev": -78.34,
    "roiPct": -79.3,
-   "beatChance": 9.6,
+   "beatChance": 9.5,
    "median": 9.42,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -13098,9 +13098,9 @@
    "contentsEV": 37.7,
    "ev": -144.17,
    "roiPct": -79.3,
-   "beatChance": 0.7,
+   "beatChance": 0.8,
    "median": 17,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -13159,9 +13159,9 @@
    "contentsEV": 331.92,
    "ev": -1280.76,
    "roiPct": -79.4,
-   "beatChance": 4.2,
+   "beatChance": 4.4,
    "median": 97.02,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.24,
     "median": 0.22,
@@ -13240,9 +13240,9 @@
    "contentsEV": 37.51,
    "ev": -144.65,
    "roiPct": -79.4,
-   "beatChance": 9.5,
+   "beatChance": 9.6,
    "median": 17.27,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -13311,9 +13311,9 @@
    "contentsEV": 25.47,
    "ev": -100.45,
    "roiPct": -79.8,
-   "beatChance": 1.1,
+   "beatChance": 1,
    "median": 14.35,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -13372,9 +13372,9 @@
    "contentsEV": 23.4,
    "ev": -93.02,
    "roiPct": -79.9,
-   "beatChance": 0.5,
+   "beatChance": 0.6,
    "median": 8.94,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -13445,7 +13445,7 @@
    "roiPct": -80,
    "beatChance": 3.3,
    "median": 12.72,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -13514,9 +13514,9 @@
    "contentsEV": 19.74,
    "ev": -79.77,
    "roiPct": -80.2,
-   "beatChance": 7.4,
+   "beatChance": 7.7,
    "median": 8.94,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -13587,7 +13587,7 @@
    "roiPct": -80.2,
    "beatChance": 0,
    "median": 16.8,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.13,
@@ -13646,9 +13646,9 @@
    "contentsEV": 22.99,
    "ev": -93.61,
    "roiPct": -80.3,
-   "beatChance": 1.1,
+   "beatChance": 1.3,
    "median": 13.59,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.1,
@@ -13719,7 +13719,7 @@
    "roiPct": -80.4,
    "beatChance": 1.5,
    "median": 86.76,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.22,
     "median": 0.21,
@@ -13790,7 +13790,7 @@
    "roiPct": -80.4,
    "beatChance": 9.7,
    "median": 17.27,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -13859,9 +13859,9 @@
    "contentsEV": 4.08,
    "ev": -16.9,
    "roiPct": -80.6,
-   "beatChance": 2.9,
+   "beatChance": 2.8,
    "median": 1.87,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.17,
@@ -13950,9 +13950,9 @@
    "contentsEV": 15.02,
    "ev": -62.84,
    "roiPct": -80.7,
-   "beatChance": 5,
+   "beatChance": 5.1,
    "median": 3.02,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.27,
     "median": 0.25,
@@ -14033,7 +14033,7 @@
    "roiPct": -81,
    "beatChance": 0.5,
    "median": 11.92,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -14104,7 +14104,7 @@
    "roiPct": -81.1,
    "beatChance": 1,
    "median": 13.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.11,
     "median": 0.11,
@@ -14165,7 +14165,7 @@
    "roiPct": -81.2,
    "beatChance": 9.7,
    "median": 17.27,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -14234,9 +14234,9 @@
    "contentsEV": 25.47,
    "ev": -110.67,
    "roiPct": -81.3,
-   "beatChance": 1.2,
+   "beatChance": 1,
    "median": 17.51,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -14295,9 +14295,9 @@
    "contentsEV": 2.42,
    "ev": -10.51,
    "roiPct": -81.3,
-   "beatChance": 1.5,
+   "beatChance": 1.3,
    "median": 1.65,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -14388,7 +14388,7 @@
    "roiPct": -81.5,
    "beatChance": 5.4,
    "median": 4.42,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.36,
     "median": 0.3,
@@ -14467,9 +14467,9 @@
    "contentsEV": 9.22,
    "ev": -41.56,
    "roiPct": -81.8,
-   "beatChance": 4.2,
+   "beatChance": 4.5,
    "median": 2.7,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.24,
     "median": 0.22,
@@ -14548,9 +14548,9 @@
    "contentsEV": 31.13,
    "ev": -140.77,
    "roiPct": -81.9,
-   "beatChance": 1,
+   "beatChance": 1.1,
    "median": 21.4,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -14609,9 +14609,9 @@
    "contentsEV": 38.24,
    "ev": -175.37,
    "roiPct": -82.1,
-   "beatChance": 0.4,
+   "beatChance": 0.5,
    "median": 11.8,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -14680,9 +14680,9 @@
    "contentsEV": 3.25,
    "ev": -14.95,
    "roiPct": -82.1,
-   "beatChance": 1.7,
+   "beatChance": 1.6,
    "median": 1.92,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.18,
@@ -14773,7 +14773,7 @@
    "roiPct": -82.6,
    "beatChance": 1,
    "median": 17.54,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -14832,9 +14832,9 @@
    "contentsEV": 3.78,
    "ev": -18.52,
    "roiPct": -83,
-   "beatChance": 0.4,
+   "beatChance": 0.5,
    "median": 2.41,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.22,
     "median": 0.21,
@@ -14903,9 +14903,9 @@
    "contentsEV": 50.27,
    "ev": -246.71,
    "roiPct": -83.1,
-   "beatChance": 1.7,
+   "beatChance": 1.6,
    "median": 21.89,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.19,
     "median": 0.19,
@@ -14974,9 +14974,9 @@
    "contentsEV": 31.13,
    "ev": -154.1,
    "roiPct": -83.2,
-   "beatChance": 1.1,
+   "beatChance": 1,
    "median": 17.54,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -15035,9 +15035,9 @@
    "contentsEV": 39.27,
    "ev": -196.37,
    "roiPct": -83.3,
-   "beatChance": 1.5,
+   "beatChance": 1.4,
    "median": 16.99,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.13,
     "median": 0.12,
@@ -15106,9 +15106,9 @@
    "contentsEV": 2.08,
    "ev": -10.38,
    "roiPct": -83.3,
-   "beatChance": 0,
+   "beatChance": 0.1,
    "median": 1.61,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.16,
@@ -15177,9 +15177,9 @@
    "contentsEV": 2.5,
    "ev": -12.55,
    "roiPct": -83.4,
-   "beatChance": 1.8,
+   "beatChance": 1.6,
    "median": 1.59,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -15260,7 +15260,7 @@
    "roiPct": -83.6,
    "beatChance": 1.8,
    "median": 1.47,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -15329,9 +15329,9 @@
    "contentsEV": 31.13,
    "ev": -160.04,
    "roiPct": -83.7,
-   "beatChance": 1,
+   "beatChance": 0.9,
    "median": 17.54,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -15390,9 +15390,9 @@
    "contentsEV": 78.03,
    "ev": -405.7,
    "roiPct": -83.9,
-   "beatChance": 3,
+   "beatChance": 3.1,
    "median": 20.16,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.21,
     "median": 0.21,
@@ -15463,7 +15463,7 @@
    "roiPct": -84,
    "beatChance": 0.1,
    "median": 57.96,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.16,
@@ -15534,7 +15534,7 @@
    "roiPct": -84.1,
    "beatChance": 1.3,
    "median": 69.12,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.18,
@@ -15623,9 +15623,9 @@
    "contentsEV": 5.06,
    "ev": -27.22,
    "roiPct": -84.3,
-   "beatChance": 1.8,
+   "beatChance": 1.6,
    "median": 2.03,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.19,
     "median": 0.17,
@@ -15704,9 +15704,9 @@
    "contentsEV": 25.68,
    "ev": -141.47,
    "roiPct": -84.6,
-   "beatChance": 1.6,
+   "beatChance": 1.7,
    "median": 8.79,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -15775,9 +15775,9 @@
    "contentsEV": 19.92,
    "ev": -110.65,
    "roiPct": -84.7,
-   "beatChance": 0,
+   "beatChance": 0.1,
    "median": 13.08,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -15866,9 +15866,9 @@
    "contentsEV": 34.21,
    "ev": -194.76,
    "roiPct": -85.1,
-   "beatChance": 1.1,
+   "beatChance": 1.2,
    "median": 20.57,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -15937,9 +15937,9 @@
    "contentsEV": 256.68,
    "ev": -1475.8,
    "roiPct": -85.2,
-   "beatChance": 0.6,
+   "beatChance": 0.7,
    "median": 136.26,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.34,
     "median": 0.28,
@@ -16018,9 +16018,9 @@
    "contentsEV": 26,
    "ev": -149.7,
    "roiPct": -85.2,
-   "beatChance": 1.2,
+   "beatChance": 1.4,
    "median": 15.36,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.18,
@@ -16111,7 +16111,7 @@
    "roiPct": -85.3,
    "beatChance": 0.8,
    "median": 2.05,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.19,
     "median": 0.19,
@@ -16180,9 +16180,9 @@
    "contentsEV": 26,
    "ev": -151.72,
    "roiPct": -85.4,
-   "beatChance": 1.2,
+   "beatChance": 1.3,
    "median": 15.36,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.18,
     "median": 0.18,
@@ -16271,9 +16271,9 @@
    "contentsEV": 28.68,
    "ev": -168.15,
    "roiPct": -85.4,
-   "beatChance": 0.6,
+   "beatChance": 0.5,
    "median": 8.85,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -16344,7 +16344,7 @@
    "roiPct": -86,
    "beatChance": 0.1,
    "median": 57.42,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -16423,9 +16423,9 @@
    "contentsEV": 182.16,
    "ev": -1142.44,
    "roiPct": -86.2,
-   "beatChance": 1.5,
+   "beatChance": 1.7,
    "median": 73.08,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.19,
     "median": 0.17,
@@ -16506,7 +16506,7 @@
    "roiPct": -86.2,
    "beatChance": 0.7,
    "median": 3.15,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.29,
     "median": 0.26,
@@ -16575,9 +16575,9 @@
    "contentsEV": 2.5,
    "ev": -15.67,
    "roiPct": -86.2,
-   "beatChance": 0.2,
+   "beatChance": 0.1,
    "median": 1.59,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -16656,9 +16656,9 @@
    "contentsEV": 5.06,
    "ev": -31.88,
    "roiPct": -86.3,
-   "beatChance": 1.7,
+   "beatChance": 1.6,
    "median": 2.03,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.19,
     "median": 0.17,
@@ -16737,9 +16737,9 @@
    "contentsEV": 50.05,
    "ev": -316.79,
    "roiPct": -86.4,
-   "beatChance": 2.3,
+   "beatChance": 2.2,
    "median": 23.6,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -16798,9 +16798,9 @@
    "contentsEV": 376.56,
    "ev": -2425.43,
    "roiPct": -86.6,
-   "beatChance": 1.2,
+   "beatChance": 1.4,
    "median": 136.08,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.32,
     "median": 0.29,
@@ -16889,9 +16889,9 @@
    "contentsEV": 19.36,
    "ev": -126.3,
    "roiPct": -86.7,
-   "beatChance": 1.4,
+   "beatChance": 1.3,
    "median": 13.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -16982,7 +16982,7 @@
    "roiPct": -86.7,
    "beatChance": 0.7,
    "median": 3.79,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.34,
     "median": 0.28,
@@ -17063,7 +17063,7 @@
    "roiPct": -86.8,
    "beatChance": 0.5,
    "median": 14.75,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -17134,7 +17134,7 @@
    "roiPct": -86.8,
    "beatChance": 1.5,
    "median": 3.78,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.32,
     "median": 0.29,
@@ -17223,9 +17223,9 @@
    "contentsEV": 5.82,
    "ev": -39.21,
    "roiPct": -87.1,
-   "beatChance": 1.5,
+   "beatChance": 1.4,
    "median": 1.32,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -17284,9 +17284,9 @@
    "contentsEV": 36.19,
    "ev": -247.89,
    "roiPct": -87.3,
-   "beatChance": 0.3,
+   "beatChance": 0.2,
    "median": 16.39,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -17357,7 +17357,7 @@
    "roiPct": -87.5,
    "beatChance": 0.9,
    "median": 108.54,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.27,
     "median": 0.25,
@@ -17436,9 +17436,9 @@
    "contentsEV": 423,
    "ev": -2985.01,
    "roiPct": -87.6,
-   "beatChance": 0.6,
+   "beatChance": 0.7,
    "median": 113.4,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.29,
     "median": 0.26,
@@ -17509,7 +17509,7 @@
    "roiPct": -87.6,
    "beatChance": 0.6,
    "median": 3.14,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.28,
     "median": 0.25,
@@ -17580,7 +17580,7 @@
    "roiPct": -87.9,
    "beatChance": 0.1,
    "median": 73.8,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.19,
     "median": 0.19,
@@ -17651,7 +17651,7 @@
    "roiPct": -87.9,
    "beatChance": 0.2,
    "median": 16.39,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -17720,9 +17720,9 @@
    "contentsEV": 2.47,
    "ev": -18.22,
    "roiPct": -88.1,
-   "beatChance": 0.1,
+   "beatChance": 0,
    "median": 1.56,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -17813,7 +17813,7 @@
    "roiPct": -88.5,
    "beatChance": 0.2,
    "median": 16.39,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -17882,9 +17882,9 @@
    "contentsEV": 15.02,
    "ev": -115.77,
    "roiPct": -88.5,
-   "beatChance": 0.8,
+   "beatChance": 0.9,
    "median": 3.02,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.27,
     "median": 0.25,
@@ -17965,7 +17965,7 @@
    "roiPct": -88.7,
    "beatChance": 0,
    "median": 12.88,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.16,
@@ -18036,7 +18036,7 @@
    "roiPct": -88.8,
    "beatChance": 0,
    "median": 12.88,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.16,
@@ -18105,9 +18105,9 @@
    "contentsEV": 2.08,
    "ev": -16.62,
    "roiPct": -88.9,
-   "beatChance": 0.1,
+   "beatChance": 0,
    "median": 1.61,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.16,
@@ -18176,9 +18176,9 @@
    "contentsEV": 309.6,
    "ev": -2521.69,
    "roiPct": -89.1,
-   "beatChance": 0.4,
+   "beatChance": 0.5,
    "median": 113.04,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.28,
     "median": 0.25,
@@ -18249,7 +18249,7 @@
    "roiPct": -89.3,
    "beatChance": 0.1,
    "median": 2.57,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.24,
     "median": 0.23,
@@ -18318,9 +18318,9 @@
    "contentsEV": 39,
    "ev": -332.73,
    "roiPct": -89.5,
-   "beatChance": 0.5,
+   "beatChance": 0.6,
    "median": 14.9,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.14,
@@ -18391,7 +18391,7 @@
    "roiPct": -89.7,
    "beatChance": 0,
    "median": 15.95,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.14,
@@ -18472,7 +18472,7 @@
    "roiPct": -89.7,
    "beatChance": 0,
    "median": 5.65,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.43,
     "median": 0.36,
@@ -18553,7 +18553,7 @@
    "roiPct": -89.9,
    "beatChance": 1.1,
    "median": 19.03,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -18624,7 +18624,7 @@
    "roiPct": -89.9,
    "beatChance": 0.1,
    "median": 2.57,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.24,
     "median": 0.23,
@@ -18693,9 +18693,9 @@
    "contentsEV": 46.56,
    "ev": -424.65,
    "roiPct": -90.1,
-   "beatChance": 1.3,
+   "beatChance": 1.4,
    "median": 10.56,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -18754,9 +18754,9 @@
    "contentsEV": 5.82,
    "ev": -53.11,
    "roiPct": -90.1,
-   "beatChance": 1.6,
+   "beatChance": 1.4,
    "median": 1.32,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -18817,7 +18817,7 @@
    "roiPct": -90.2,
    "beatChance": 0,
    "median": 1.56,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -18906,9 +18906,9 @@
    "contentsEV": 46.56,
    "ev": -441.56,
    "roiPct": -90.5,
-   "beatChance": 1.3,
+   "beatChance": 1.4,
    "median": 10.56,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -18969,7 +18969,7 @@
    "roiPct": -90.5,
    "beatChance": 0.1,
    "median": 2.64,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.25,
     "median": 0.24,
@@ -19050,7 +19050,7 @@
    "roiPct": -90.6,
    "beatChance": 0.2,
    "median": 16.94,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -19121,7 +19121,7 @@
    "roiPct": -90.7,
    "beatChance": 1.4,
    "median": 47.52,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -19180,9 +19180,9 @@
    "contentsEV": 95.37,
    "ev": -936.66,
    "roiPct": -90.8,
-   "beatChance": 3.1,
+   "beatChance": 3,
    "median": 24.64,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.21,
     "median": 0.21,
@@ -19251,9 +19251,9 @@
    "contentsEV": 46.56,
    "ev": -458.47,
    "roiPct": -90.8,
-   "beatChance": 1.3,
+   "beatChance": 1.4,
    "median": 10.56,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -19314,7 +19314,7 @@
    "roiPct": -90.8,
    "beatChance": 0,
    "median": 56.16,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -19403,9 +19403,9 @@
    "contentsEV": 38.52,
    "ev": -382.89,
    "roiPct": -90.9,
-   "beatChance": 1.6,
+   "beatChance": 1.8,
    "median": 13.19,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -19474,9 +19474,9 @@
    "contentsEV": 47.08,
    "ev": -487.84,
    "roiPct": -91.2,
-   "beatChance": 1.9,
+   "beatChance": 1.8,
    "median": 16.12,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.14,
     "median": 0.13,
@@ -19547,7 +19547,7 @@
    "roiPct": -91.3,
    "beatChance": 0,
    "median": 12.88,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.16,
@@ -19618,7 +19618,7 @@
    "roiPct": -92.1,
    "beatChance": 0,
    "median": 12.88,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.16,
@@ -19689,7 +19689,7 @@
    "roiPct": -92.7,
    "beatChance": 0,
    "median": 92.34,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.24,
     "median": 0.23,
@@ -19760,7 +19760,7 @@
    "roiPct": -92.7,
    "beatChance": 0,
    "median": 15.16,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.17,
     "median": 0.17,
@@ -19851,7 +19851,7 @@
    "roiPct": -93.1,
    "beatChance": 0,
    "median": 23.32,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.16,
     "median": 0.16,
@@ -19922,7 +19922,7 @@
    "roiPct": -94.1,
    "beatChance": 0,
    "median": 12.48,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -20011,9 +20011,9 @@
    "contentsEV": 58.2,
    "ev": -1016.59,
    "roiPct": -94.6,
-   "beatChance": 1.5,
+   "beatChance": 1.4,
    "median": 13.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -20074,7 +20074,7 @@
    "roiPct": -94.6,
    "beatChance": 0,
    "median": 15.6,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.15,
     "median": 0.15,
@@ -20165,7 +20165,7 @@
    "roiPct": -94.7,
    "beatChance": 1.4,
    "median": 13.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -20224,9 +20224,9 @@
    "contentsEV": 58.2,
    "ev": -1046.79,
    "roiPct": -94.7,
-   "beatChance": 1.3,
+   "beatChance": 1.4,
    "median": 13.2,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.12,
     "median": 0.12,
@@ -20287,7 +20287,7 @@
    "roiPct": -95.4,
    "beatChance": 0,
    "median": 3.22,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.27,
     "median": 0.26,
@@ -20368,7 +20368,7 @@
    "roiPct": -95.6,
    "beatChance": 0,
    "median": 3.22,
-   "sims": 10000,
+   "sims": 100000,
    "bulk": {
     "perCard": 0.27,
     "median": 0.26,

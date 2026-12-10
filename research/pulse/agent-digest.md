@@ -1,15 +1,15 @@
-# What the machines noticed — 2026-12-08
+# What the machines noticed — 2026-12-10
 
-The overnight shift's notes. Short on purpose.
+Read it with coffee. Anything urgent says so in capitals.
 
 ## Our own claims
-Not much of a verdict today. Most of our claims need more time before they can be judged, and pretending otherwise would be the actual failure.
+A lot of honest shrugs on this run. The tape is young; the tests are patient.
 2 survived their own kill conditions, 7 could not be judged yet with the tape we hold.
 
 ## Our own numbers
 We put something in front of readers and can no longer price it. That is the kind of thing worth noticing before somebody asks.
 
-51 product(s) we featured and can no longer price:
+52 product(s) we featured and can no longer price:
 - Umbreon VMAX (featured 2026-08-20)
 - Umbreon VMAX (featured 2026-08-21)
 - Charizard ex (featured 2026-08-22)
@@ -71,18 +71,22 @@ Gaps in what we watch:
 - **the cheat code** — The pieces exist and are reachable, but a creator still assembles them: pick an angle here, find the card there, open the overlay separately. *ONE screen per angle: the subject, the spoken open, the numbers as a lower-third, the card ready to download, the source line, and a record checklist. Pick an angle, hit record.*
 - **the cheat code** — Nothing tells a creator how a piece performed after they made it. *Ask one question after publication — did this land — and keep the answers. Even a yes/no on twenty videos would tell us which angles are worth generating.*
 
+## What the market did
+- **product** — Phantasmal Flames Booster Pack moved 12.5% — about 7.8× its own typical daily swing. *Measured against its own 53 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
+- **product** — Ascended Heroes Booster Pack moved -14.8% — about 4.0× its own typical daily swing. *Measured against its own 53 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
+
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 138 listings counted."
-- **YouTube** — Shining Fates Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 138 listings counted."
-- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 99.7."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 144 listings counted."
+- **YouTube** — Shrouded Fable Booster Bundle — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 144 listings counted."
+- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 99.9."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
 
 ## Something is slipping
-- **stale commitment** — PENDING-AUTO-RECOVERY.md has sat untouched for 108 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BACKUP.md has sat untouched for 109 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BLIND-BOX.md has sat untouched for 108 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BLIND-PACKS.md has sat untouched for 108 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-AUTO-RECOVERY.md has sat untouched for 110 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BACKUP.md has sat untouched for 111 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BLIND-BOX.md has sat untouched for 110 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BLIND-PACKS.md has sat untouched for 110 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
 
 ## Legal standing
 Nothing has tripped. Highest live risk: **Effort-based consideration in the berry system, combined with the first live draw.** — It is the only item that is both imminent and genuinely uncertain. The IP question is larger but not triggered until revenue; registration and tax thresholds are comfortably clear at current prize values.
@@ -91,10 +95,10 @@ Nothing has tripped. Highest live risk: **Effort-based consideration in the berr
 *Legal INFORMATION, not legal advice. No lawyer has reviewed this. Sweepstakes law varies by state and changes; nothing here is a compliance opinion anyone can rely on. Its job is to make the conversation with counsel shorter and better, and to stop us doing something obviously wrong in the meantime.*
 
 ## Numbers that do not make sense for what they are
-50 value(s) are structurally fine and absurd in context.
-- **"sleeved"** killed 390 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
-- Scarlet & Violet Booster Pack: 95% rejection rate (7/150) — *largest bucket: set = 67. A single over-broad term can eat a market.*
-- 151 Booster Pack: 76% rejection rate (36/150) — *largest bucket: type = 54. A single over-broad term can eat a market.*
+49 value(s) are structurally fine and absurd in context.
+- **"sleeved"** killed 393 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
+- Scarlet & Violet Booster Pack: 95% rejection rate (8/150) — *largest bucket: set = 64. A single over-broad term can eat a market.*
+- 151 Booster Pack: 77% rejection rate (35/150) — *largest bucket: type = 49. A single over-broad term can eat a market.*
 
 ## What the agents should be asking themselves
 - **domain-plausibility** — Would you catch this today? If yes, what specifically would fire. If no, what would you need?
