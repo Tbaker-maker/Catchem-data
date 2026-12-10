@@ -155,6 +155,37 @@ export async function run() {
   ].join("\n"));
   t("a real counts failure next to a board check still blocks", mixedBoard.blocked.length === 1 && mixedBoard.withheld.length === 0);
 
+  // Upstream shape checks (run #435, 2026-12-09 and 10): a TCGplayer drop or regroup
+  // must withhold one group, never stop the price commit. Price checks stay in block.
+  const subLog = (name, ...inner) => ["── subprocess tests ──", ...inner.map((n) => `    FAIL ${n}`), `  ✗ ${name} ${sep} exit 1`];
+  const costcoDrop = triage(log(...subLog("subprocess: costco-exclusives.test.mjs", "tcgcsv-610741 is in the catalog, or TCGplayer no longer prices it on 2026-12-10")));
+  t("a Costco catalog drop withholds and does not block prices", costcoDrop.blocked.length === 0 && costcoDrop.withheld.length === 1 && costcoDrop.withheld[0].key === "costco-registry" && costcoDrop.paths.length === 0);
+  t("the summary says no file is held back", /Prices fetch, commit and publish/.test(describe(costcoDrop)) && /no file held back: Costco/.test(describe(costcoDrop)));
+  const costcoCount = triage(log(...subLog("subprocess: costco-exclusives.test.mjs", "18 sealed Costco products", "every product is priced or checking")));
+  t("the Costco row count is a registry check", costcoCount.blocked.length === 0 && costcoCount.withheld.length === 1);
+  const costcoPrice = triage(log(...subLog("subprocess: costco-exclusives.test.mjs", "tcgcsv-610741 catalog price is the TCGCSV market price on 2026-12-10")));
+  t("a Costco catalog price that is not the TCGCSV market price still blocks", costcoPrice.blocked.length === 1 && costcoPrice.withheld.length === 0);
+  const costcoMixed = triage(log(...subLog("subprocess: costco-exclusives.test.mjs", "tcgcsv-610741 is in the catalog, or TCGplayer no longer prices it on 2026-12-10", "tcgcsv-1 has no price because TCGCSV has none on 2026-12-10")));
+  t("one price check among registry checks keeps the whole file blocking", costcoMixed.blocked.length === 1 && costcoMixed.withheld.length === 0);
+  const costcoInvented = triage(log(...subLog("subprocess: costco-exclusives.test.mjs", "no invented release date")));
+  t("a copy and date rule inside the Costco file still blocks", costcoInvented.blocked.length === 1);
+  const costcoBare = triage(log(...subLog("subprocess: costco-exclusives.test.mjs")));
+  t("a Costco runnerCrash with no named test still blocks", costcoBare.blocked.length === 1);
+  const otherSub = triage(log(...subLog("subprocess: price-sanity.test.mjs", "a price outside its band is held")));
+  t("any other subprocess test still blocks", otherSub.blocked.length === 1 && otherSub.withheld.length === 0);
+  const regroup = triage(log("── set source groups ──", `  ✗ every published set holds one source group, plus allowlisted folds ${sep} sv-scarlet-and-violet-151.json: 2374 | files=sv-scarlet-and-violet-151.json,other-set.json`));
+  t("a TCGplayer regroup withholds only the set pages it touched", regroup.blocked.length === 0 && regroup.withheld.length === 1 && regroup.withheld[0].key === "set-source-groups" && regroup.paths.join() === "research/assets/public/sets/sv-scarlet-and-violet-151.json,research/assets/public/sets/other-set.json", regroup.paths.join());
+  const badFile = triage(log("── set source groups ──", `  ✗ every published set holds one source group, plus allowlisted folds ${sep} x | files=../../data/sealed-prices.json,ok.json`));
+  t("a set file name that climbs out of the sets folder is never withheld", badFile.paths.join() === "research/assets/public/sets/ok.json", badFile.paths.join());
+  const noEra = triage(log("── set source groups ──", "  ✗ every set from the catalog has a named era " + sep + " New Set"));
+  t("a set with no named era is reported and prices still publish", noEra.blocked.length === 0 && noEra.withheld.length === 1);
+  const prRegroup = triage(log("── set source groups ──", "  ✗ every published set holds one source group, plus allowlisted folds " + sep + " a.json: 1 | files=a.json"), "pr");
+  t("a pull request still blocks on a regroup", prRegroup.blocked.length === 1);
+  const prCostco = triage(log(...subLog("subprocess: costco-exclusives.test.mjs", "18 sealed Costco products")), "pr");
+  t("a pull request still blocks on the Costco registry", prCostco.blocked.length === 1);
+  const runnerCrash = triage("── reads ──\n  ✓ a\n  ✗ the test runner stopped early in \"reads\" " + sep + " uncaught error: x\n\n1 passed · 1 failed");
+  t("a runner runnerCrash is finished, named, and blocks", runnerCrash.finished === true && runnerCrash.blocked.length === 1 && /stopped early in \"reads\"/.test(describe(runnerCrash)));
+
   const pr = await readFile(new URL("../../.github/workflows/pr-tests.yml", import.meta.url), "utf8");
   t("PR CI triages in pr mode", /triage-tests\.mjs[^\n]*--mode pr/.test(pr));
   t("main's artifact freshness runs only on main, not on PRs", /Artifact freshness[\s\S]{0,500}github\.event_name != 'pull_request'/.test(pr));

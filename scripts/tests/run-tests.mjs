@@ -3,7 +3,7 @@
 // the same lib the engines ship, contract tests validate yesterday's committed
 // artifacts. Any failure kills the run before API quota burns.
 import "./hermetic-env.mjs";
-import "./sealed-market-pulse.test.mjs";
+import "./runner-tripwire.mjs";
 import { readFile, stat } from "node:fs/promises";
 import { runSlabTests } from "./ppt-slabs.test.mjs";
 import { fileURLToPath } from "node:url";
@@ -18,19 +18,8 @@ import { runCatalogueMapTests } from "./tcgcsv-catalogue-map.test.mjs";
 import { runStressTests } from "./stress.test.mjs";
 import { runPptPathTests } from "./ppt-paths.test.mjs";
 import { enterIndex } from "../lib/index-baskets.mjs";
-import "./singles-index.test.mjs";
-import "./price-sanity.test.mjs";
-import "./index-baskets.test.mjs";
-import "./tcgcsv-day-guard.test.mjs";
 import { indexLine as publicIndexLine } from "../lib/public-index-line.mjs";
 import { keepMarch31 } from "../compute-indexes.mjs";
-import "./collector-search.test.mjs";
-import "./costco-exclusives.test.mjs";
-import "./listing-count-git-backfill.test.mjs";
-import "./premium-ratio.test.mjs";
-import "./premium-history.test.mjs";
-import "./publish-checks.test.mjs";
-import "./ebay-nonblocking.test.mjs";
 import { searchItems } from "../lib/search-rank.mjs";
 import { runPrivatePptTests } from "./private-ppt.test.mjs";
 import { runSparkTests } from "./spark30.test.mjs";
@@ -58,19 +47,35 @@ const t = (name, cond, detail = "") => {
   else { fail++; console.error(`  ✗ ${name}${detail ? " — " + detail : ""}`); }
 };
 
-// Reads tests run in their own process. They used to be bare imports, so one
-// failing reads test exited the whole runner before any summary line, and the
-// nightly could not tell a reads failure from a price failure (Oct 23 to 26).
-console.log("── reads subprocess ──");
-{
+// Test files that end the process on failure (process.exit, a throw) run in
+// their own process, so one failing file is named in the summary and can never
+// kill the runner before its summary line. The reads tests moved first (Oct 23
+// to 26). The other 12 stayed bare imports until run #435 (2026-12-09), when
+// costco-exclusives.test.mjs exited at import, nothing ran after it, and the
+// nightly issue could only say "the test runner stopped before its summary line".
+// A new *.test.mjs that exits on failure goes in this list, never in a bare import.
+const HERE = dirname(fileURLToPath(import.meta.url));
+const runSubprocessTests = async (label, files) => {
   const { spawnSync } = await import("node:child_process");
-  for (const f of ["read-facts", "item-reads", "read-thin-data", "price-jump", "reads-guard", "read-synthesis"]) {
-    const r = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), `${f}.test.mjs`)], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  for (const f of files) {
+    const r = spawnSync(process.execPath, [join(HERE, `${f}.test.mjs`)], { cwd: join(HERE, "..", ".."), encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60 * 1000 });
     const out = `${r.stdout || ""}${r.stderr || ""}`;
-    for (const line of out.split("\n")) if (/FAIL|✗/.test(line)) console.error(`    ${line.trim()}`);
-    t(`reads subprocess: ${f}.test.mjs`, r.status === 0, r.status === 0 ? "" : `exit ${r.status}`);
+    const lines = out.split("\n").filter((line) => /FAIL|✗/.test(line));
+    for (const line of lines) console.error(`    ${line.trim()}`);
+    // A file that threw or timed out may print no FAIL line. Name the cause anyway.
+    if (r.status !== 0 && !lines.length) {
+      const why = r.error ? String(r.error.message || r.error) : ((r.stderr || "").trim().split("\n").filter(Boolean).slice(-1)[0] || `exit ${r.status}`);
+      console.error(`    FAIL ${f}.test.mjs did not finish: ${why.slice(0, 200)}`);
+    }
+    t(`${label}: ${f}.test.mjs`, r.status === 0, r.status === 0 ? "" : `exit ${r.status}`);
   }
-}
+};
+
+console.log("── reads subprocess ──");
+await runSubprocessTests("reads subprocess", ["read-facts", "item-reads", "read-thin-data", "price-jump", "reads-guard", "read-synthesis"]);
+
+console.log("── subprocess tests ──");
+await runSubprocessTests("subprocess", ["sealed-market-pulse", "singles-index", "price-sanity", "index-baskets", "tcgcsv-day-guard", "collector-search", "costco-exclusives", "listing-count-git-backfill", "premium-ratio", "premium-history", "publish-checks", "ebay-nonblocking"]);
 
 console.log("── price trust ──");
 {
@@ -558,7 +563,7 @@ console.log("── set source groups ──");
     const extra = foreignGroups(doc.items || [], pidGroup);
     if (extra.length) bad.push(`${f}: ${extra.slice(0, 3).join(",")}`);
   }
-  t("every published set holds one source group, plus allowlisted folds", bad.length === 0, bad.slice(0, 5).join(" | "));
+  t("every published set holds one source group, plus allowlisted folds", bad.length === 0, bad.slice(0, 5).join(" | ") + (bad.length ? " | files=" + bad.map((b) => b.split(":")[0]).join(",") : ""));
   const others = [...auditGroups(live.items).sets.values()].map((x) => x.items[0].set).filter((n) => eraOf(n) === "Other");
   t("every set from the catalog has a named era", others.length === 0, others.join(", "));
   t("vintage and POP sets sit in their era", eraOf("Skyridge") === "Original" && eraOf("POP Series 5") === "Promos and extras");

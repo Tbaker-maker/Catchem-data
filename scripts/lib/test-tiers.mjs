@@ -52,8 +52,65 @@ export const READS_BOARD_TESTS = [
   /^current reads, search, and index wrote$/i,
 ];
 
+// Checks that watch what TCGplayer lists, groups or counts, not what a price is.
+// A drop, add or regroup upstream fails one of these on a night when nothing of
+// ours broke (run #435: Costco 610741 left the catalog on 2026-12-10; Mew ex
+// Metal Card 519481 moved from group 2374 to Miscellaneous). They used to match
+// no group, and a failure in no group is price safety, so one upstream change
+// stopped the whole nightly. They withhold now: prices still fetch, commit and
+// publish, the night's issue names the test, and a pull request still blocks on
+// them (withhold is block in pr mode).
+//
+// Price checks stay in block. A leaf test that is not named here, and any test
+// that matches SAFETY_WORDS, blocks even when it sits in the same suite.
+const COSTCO_REGISTRY_LEAVES = [
+  /^18 sealed Costco products$/,
+  /^\S+ is on the sealed list$/,
+  /^\S+ is in the catalog, or TCGplayer no longer prices it on /,
+  /^\S+ nightly query requires costco$/,
+  /^\S+ stays off the matched sku list$/,
+  /^priced from the catalog$/,
+  /^every product is priced or checking$/,
+  /^costco evolving skies opens the bundle$/,
+  /^evolving skies etb is not the costco bundle$/,
+  /^151 etb is not the costco bundle$/,
+  /^costco etb (prefers a costco elite trainer product|can see an ETB abbreviation)$/,
+];
+
+/** Set page files named in a failure detail as "files=a.json,b.json". */
+function setFilesFrom(failure) {
+  const m = String(failure.detail || "").match(/files=([^|]+)$/);
+  if (!m) return [];
+  return m[1].split(",").map((x) => x.trim()).filter((x) => /^[a-z0-9][a-z0-9._-]*\.json$/i.test(x)).map((x) => PUB + "sets/" + x);
+}
+
+// Leaf level groups: a suite whose failing leaves all match one group withholds
+// that group. Any other leaf in the same suite still blocks.
+export const LEAF_GROUPS = [
+  {
+    key: "costco-registry",
+    label: "Costco exclusive registry checks",
+    match: /^subprocess: costco-exclusives\.test\.mjs$/,
+    leaves: COSTCO_REGISTRY_LEAVES,
+    paths: [],
+  },
+];
+
 // Group order matters: the first match wins.
 export const GROUPS = [
+  {
+    key: "set-source-groups",
+    label: "set pages whose cards moved to another TCGplayer group",
+    match: /^every published set holds one source group, plus allowlisted folds$|^every set from the catalog has a named era$/,
+    paths: [],
+    pathsFor: setFilesFrom,
+  },
+  {
+    key: "celebration-30-shape",
+    label: "30th Celebration catalog shape",
+    match: /^celebration-30\.suite\.mjs$/,
+    paths: [],
+  },
   {
     key: "set-value",
     label: "set value pages",
@@ -160,7 +217,11 @@ export function tierOf(failure) {
     return { tier: "withhold", group: reads };
   }
   const g = groupOf(failure.name);
-  if (g) return { tier: "withhold", group: g };
+  if (g) return { tier: "withhold", group: g, failure };
+  const leafGroup = LEAF_GROUPS.find((lg) => lg.match.test(failure.name));
+  if (leafGroup && failure.inner && failure.inner.length && failure.inner.every((n) => leafGroup.leaves.some((re) => re.test(n)))) {
+    return { tier: "withhold", group: leafGroup, failure };
+  }
   return { tier: "block" };
 }
 
@@ -183,8 +244,10 @@ export function triage(text, mode = "nightly") {
     if (r.tier === "monitor") { out.monitor.push(f); continue; }
     if (r.tier === "warning") { out.warning.push(f); continue; }
     if (r.tier === "withhold" && mode === "nightly") {
-      if (!byGroup.has(r.group.key)) byGroup.set(r.group.key, { key: r.group.key, label: r.group.label, paths: r.group.paths, tests: [] });
-      byGroup.get(r.group.key).tests.push(f);
+      if (!byGroup.has(r.group.key)) byGroup.set(r.group.key, { key: r.group.key, label: r.group.label, paths: [...r.group.paths], tests: [] });
+      const entry = byGroup.get(r.group.key);
+      entry.tests.push(f);
+      for (const p of r.group.pathsFor ? r.group.pathsFor(f) : []) if (!entry.paths.includes(p)) entry.paths.push(p);
       continue;
     }
     out.blocked.push(f);
@@ -206,7 +269,7 @@ export function describe(result) {
     lines.push("Prices fetch, commit and publish tonight.");
   }
   for (const g of result.withheld) {
-    lines.push(`Withheld: ${g.label}. The site keeps the last good copy of ${g.paths.join(", ")}. Failing tests:`);
+    lines.push(g.paths.length ? `Withheld: ${g.label}. The site keeps the last good copy of ${g.paths.join(", ")}. Failing tests:` : `Reported, no file held back: ${g.label}. Prices still publish. Failing tests:`);
     for (const f of g.tests) lines.push(`- ${names(f)}`);
   }
   for (const f of result.monitor) lines.push(`Freshness only, not blocking: ${names(f)}`);

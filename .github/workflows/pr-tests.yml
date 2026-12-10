@@ -113,7 +113,8 @@ jobs:
         # fix (PR #501) rebuilt every output first and took about 2 hours.
         # Here the suite runs on the base commit only when the PR is red, and
         # only a failure the base does not have blocks
-        # (scripts/lib/test-baseline.mjs). No finished base log = every failure blocks.
+        # (scripts/lib/test-baseline.mjs). A cut-short base log falls back to this PR's
+        # test files run on the base tree; with neither, every failure blocks.
         # Pushes to main have no base to compare with and keep the plain rule.
         env:
           FEED_FRESHNESS_WARN_ONLY: "1" # same as the nightly test gate: staleness is reported, not failed
@@ -135,7 +136,21 @@ jobs:
           (cd /tmp/base && mkdir -p data/derived && node scripts/tests/run-tests.mjs > /tmp/base-tests.log 2>&1) || true
           tail -3 /tmp/base-tests.log
           echo "::endgroup::"
-          node scripts/test-baseline.mjs /tmp/tests.log /tmp/base-tests.log
+          # A base run that stopped before its summary line (or hit the runner tripwire)
+          # is a truncated baseline. Fixing that crash would then blame the PR for every
+          # test the base never reached (PR #700, 2026-12-10). Run the PR's own test files
+          # on the base tree instead, so the baseline finishes.
+          fallback=""
+          if node scripts/test-baseline.mjs --needs-fallback /tmp/base-tests.log; then
+            echo "::group::The base run was cut short. Running this PR's test files on the base tree"
+            rm -rf /tmp/base/scripts/tests
+            cp -r "$PWD/scripts/tests" /tmp/base/scripts/tests
+            (cd /tmp/base && node scripts/tests/run-tests.mjs > /tmp/base-tests-prtests.log 2>&1) || true
+            tail -3 /tmp/base-tests-prtests.log
+            echo "::endgroup::"
+            fallback=/tmp/base-tests-prtests.log
+          fi
+          node scripts/test-baseline.mjs /tmp/tests.log /tmp/base-tests.log $fallback
       - name: Publish gate (report only)
         env:
           PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}
