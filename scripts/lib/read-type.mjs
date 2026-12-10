@@ -47,7 +47,9 @@ const BY_KIND = {
 // bigyear, chase, set, tiers, irlife, era: a percent or a from-to over a dated span.
 // recovery, slump: a fall from a high, or a climb back.
 // card, steady: tonight's price against that card's own range.
-export const PRICE_DEEP = ["bigyear", "chase", "set", "tiers", "irlife", "recovery", "slump", "card", "steady", "era"];
+// quiet-climber: a climb in small steps, a from-to over 13 weeks.
+// anniversary: a set's chase basket, a percent since a dated day.
+export const PRICE_DEEP = ["bigyear", "chase", "set", "tiers", "irlife", "recovery", "slump", "card", "steady", "era", "quiet-climber", "anniversary"];
 
 // Left out on purpose. Each one is not a lead type.
 // pokemon, quiet-high, rotation, prerelease: facts, quiet patterns, rotation, or a release note.
