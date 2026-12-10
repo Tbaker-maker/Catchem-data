@@ -30,13 +30,26 @@ t("Costco title stays on the Costco product", costcoListingOk({ exclusive: "Cost
 t("listing count drops a plain ETB for the Costco row", keepTitle("sealed", "Pokemon Evolving Skies Elite Trainer Box", { name: "Costco Pokemon Evolving Skies Elite Trainer Box and Tin", kind: "sealed" }) === false);
 t("listing count keeps a Costco title", keepTitle("sealed", "Costco Evolving Skies Elite Trainer Box and Tin", { name: "Costco Pokemon Evolving Skies Elite Trainer Box and Tin", kind: "sealed" }) === true);
 
+const dayCache = new Map();
+const dayMarket = async (date) => {
+  if (!dayCache.has(date)) {
+    const day = JSON.parse(await readFile(join(ROOT, `data/history/tcgcsv-daily/${date}.json`), "utf8"));
+    const map = new Map();
+    for (const p of day.prices || []) if (Number(p.market) > 0 && !map.has(Number(p.id))) map.set(Number(p.id), Math.round(Number(p.market) * 100) / 100);
+    dayCache.set(date, map);
+  }
+  return dayCache.get(date);
+};
 let priced = 0;
 let checking = 0;
 for (const row of rows) {
   const live = byId.get(row.id);
   const cat = catById.get(row.id);
   t(`${row.id} is on the sealed list`, !!live && live.exclusive === "Costco" && live.browse !== false);
-  t(`${row.id} is in the catalog`, !!cat && cat.kind === "sealed");
+  // TCGplayer can drop a product from its list outright (610741 on 2026-12-10).
+  // That is an upstream change, not a build fault: the row may leave the catalog
+  // only when the catalog day carries no market price for it.
+  t(`${row.id} is in the catalog, or TCGplayer no longer prices it on ${catalog.asOf}`, cat ? cat.kind === "sealed" : !(await dayMarket(catalog.asOf)).has(Number(row.tcgplayerProductId)));
   if (Number(cat?.price) > 0) priced += 1;
   else checking += 1;
   if (row.ebay === true) {
@@ -49,19 +62,9 @@ for (const row of rows) {
 // a failed night. Check each product against the TCGCSV day file instead: a
 // catalog price must be that day's market price exactly, and a product with no
 // market price that day must carry no price at all.
-const dayCache = new Map();
-const dayMarket = async (date) => {
-  if (!dayCache.has(date)) {
-    const day = JSON.parse(await readFile(join(ROOT, `data/history/tcgcsv-daily/${date}.json`), "utf8"));
-    const map = new Map();
-    for (const p of day.prices || []) if (Number(p.market) > 0 && !map.has(Number(p.id))) map.set(Number(p.id), Math.round(Number(p.market) * 100) / 100);
-    dayCache.set(date, map);
-  }
-  return dayCache.get(date);
-};
 for (const row of rows) {
   const cat = catById.get(row.id);
-  const pid = Number(cat?.tcgplayerProductId);
+  const pid = Number(cat?.tcgplayerProductId ?? row.tcgplayerProductId);
   if (Number(cat?.price) > 0) {
     const market = (await dayMarket(cat.asOf)).get(pid);
     t(`${row.id} catalog price is the TCGCSV market price on ${cat.asOf}`, market === cat.price);
