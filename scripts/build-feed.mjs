@@ -395,6 +395,13 @@ try {
   const { scrubPublished } = await import("./lib/sealed-condition.mjs");
   console.log(JSON.stringify({ sealedScrub: await scrubPublished(ROOT) }));
 } catch (err) { console.error(`sealed scrub skipped: ${err.message}`); }
+// Per-item substance layers on the published bucket and set rows, from each
+// item's own price history, listings count and sold entry. Runs last so no
+// later step rewrites the stamped files. A miss is logged, never fatal.
+try {
+  const { stampItemFiles } = await import("./lib/item-substance.mjs");
+  console.log(JSON.stringify({ itemSubstance: await stampItemFiles(ROOT) }));
+} catch (err) { console.error(`item substance skipped: ${err.message}`); }
 console.log(JSON.stringify({ extra: extraSummary, library: library.counts, health: { nightlyDay: health.nightlyDay, shards: health.shards, lose: health.lose, failures: health.failures } }));
 {
   const { freshnessExit } = await import("./lib/health-status.mjs");
