@@ -4,8 +4,10 @@
 // Adds a plain note, and the list of skipped checks from the log, to the triage
 // summary (read by the nightly test issue) and to the run summary.
 import { readFile, writeFile, appendFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
-const [triagePath = "data/derived/test-triage.json", logPath = "/tmp/tests.log"] = process.argv.slice(2);
+const [triagePath = "data/derived/test-triage.json", logPath = join(tmpdir(), "tests.log")] = process.argv.slice(2);
 let log = "";
 try { log = await readFile(logPath, "utf8"); } catch { log = ""; }
 const skipped = log.split("\n").map((l) => l.trim()).filter((l) => /^skipped (file|inline section): /.test(l));
