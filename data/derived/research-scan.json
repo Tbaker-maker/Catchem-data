@@ -1,8 +1,16 @@
 {
- "asOf": "2026-12-08",
- "generatedAt": "2026-12-08T18:28:43.170Z",
+ "asOf": "2026-12-10",
+ "generatedAt": "2026-12-10T16:30:43.282Z",
  "method": "Script. Reads news.json (fetched nightly from free feeds), release-radar.json, TCGCSV groups. Leads only; never edits the radar.",
- "newsLeads": [],
+ "newsLeads": [
+  {
+   "type": "NEW_SET",
+   "date": "2026-12-09",
+   "title": "10 New Pokemon Uniqlo T-Shirts Appear in April 2027",
+   "source": "Siliconera",
+   "url": "https://www.siliconera.com/10-new-pokemon-uniqlo-t-shirts-appear-in-april-2027/"
+  }
+ ],
  "radar": [
   {
    "date": "2026-12-11",
@@ -14,7 +22,7 @@
   {
    "date": "2027-01-15",
    "name": "Pokémon TCG Valentine's Box",
-   "confidence": "single-source",
+   "confidence": "verified",
    "status": "no second source in tonight's files",
    "urls": []
   }

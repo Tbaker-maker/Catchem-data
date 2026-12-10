@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-08",
+ "asOf": "2026-12-10",
  "source": "year-patterns",
  "alerts": false,
  "ownDataOnly": true,
@@ -187,10 +187,10 @@
    "keys": [
     "rotation_stage=rotated"
    ],
-   "testN": 25914,
-   "testRate": 0.3187,
+   "testN": 25904,
+   "testRate": 0.3186,
    "baseRate": 0.2139,
-   "line": "On later own-day windows where rotation_stage rotated, 31.9% of 25914 windows moved and finished above the median (7-day window)."
+   "line": "On later own-day windows where rotation_stage rotated, 31.9% of 25904 windows moved and finished above the median (7-day window)."
   },
   {
    "id": "yp:7d:set_age=1_to_3y+rotation_stage=previous",
@@ -349,10 +349,10 @@
    "keys": [
     "rotation_stage=rotated"
    ],
-   "testN": 5018,
+   "testN": 5016,
    "testRate": 0.3892,
    "baseRate": 0.3799,
-   "line": "On later own-day windows where rotation_stage rotated, 38.9% of 5018 windows moved and finished above the median (30-day window)."
+   "line": "On later own-day windows where rotation_stage rotated, 38.9% of 5016 windows moved and finished above the median (30-day window)."
   },
   {
    "id": "yp:30d:rotation_timing=away",
@@ -360,10 +360,10 @@
    "keys": [
     "rotation_timing=away"
    ],
-   "testN": 5018,
+   "testN": 5016,
    "testRate": 0.3892,
    "baseRate": 0.3799,
-   "line": "On later own-day windows where rotation_timing away, 38.9% of 5018 windows moved and finished above the median (30-day window)."
+   "line": "On later own-day windows where rotation_timing away, 38.9% of 5016 windows moved and finished above the median (30-day window)."
   },
   {
    "id": "yp:30d:rotation_stage=rotated+rotation_timing=away",
@@ -372,10 +372,10 @@
     "rotation_stage=rotated",
     "rotation_timing=away"
    ],
-   "testN": 5018,
+   "testN": 5016,
    "testRate": 0.3892,
    "baseRate": 0.3799,
-   "line": "On later own-day windows where rotation_stage rotated and rotation_timing away, 38.9% of 5018 windows moved and finished above the median (30-day window)."
+   "line": "On later own-day windows where rotation_stage rotated and rotation_timing away, 38.9% of 5016 windows moved and finished above the median (30-day window)."
   },
   {
    "id": "yp:30d:set_age=under_1y",

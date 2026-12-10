@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-10",
   "status": "ran",
   "reason": "Key was present. credits.used is this run only, as x-credits-charged reported it. credits.usedToday is every PPP lane this UTC day, from the shared ledger. credits.remaining is the daily plan minus usedToday, worked out here, because x-credits-remaining can lag.",
   "credits": {
@@ -11,8 +11,8 @@
       "singles": 0,
       "total": 0
     },
-    "remaining": 13624,
-    "usedToday": 6376,
+    "remaining": 13672,
+    "usedToday": 6328,
     "usedThisRun": 0,
     "labels": {
       "used": "this run only, from x-credits-charged",
@@ -21,12 +21,12 @@
       "remaining": "daily budget minus usedToday; not the lagging x-credits-remaining header"
     },
     "lanes": {
-      "current": 2,
       "map": 0,
-      "comps": 3480,
-      "volume": 1400,
+      "comps": 3476,
+      "volume": 1358,
       "pop": 1000,
-      "history": 494
+      "history": 494,
+      "current": 0
     }
   },
   "items": {
@@ -38,14 +38,14 @@
     "budget": 10000,
     "reserve": 1000,
     "daily": 20000,
-    "sealedCredits": 3029,
-    "singlesCredits": 6971,
+    "sealedCredits": 3049,
+    "singlesCredits": 6951,
     "total": 10000,
-    "sealedCount": 2972,
+    "sealedCount": 2982,
     "singlesCount": 28847,
     "mappedSealed": 2915,
     "mappedSingles": 28791,
-    "singlesThisNight": 6971,
+    "singlesThisNight": 6951,
     "notes": [
       "Current-price lane is 10,000 of 20,000 daily credits; 1,000 stays in the shared reserve.",
       "Current prices only. History is 1 credit per row and is not in the nightly refresh.",
@@ -58,19 +58,19 @@
     "creditsUsed": 0,
     "itemsDone": 0,
     "itemsFailed": 0,
-    "itemsBudgetSkipped": 122,
-    "itemsSkipped": 122,
-    "callsSent": 0,
+    "itemsBudgetSkipped": 134,
+    "itemsSkipped": 134,
+    "callsSent": 13,
     "callsFailed": 0,
-    "callsNotSent": 122,
+    "callsNotSent": 134,
     "rateLimitCount": 0,
     "retries": 0
   },
   "rawNote": "PRIVATE_DATA_TOKEN is set. Raw is written under ppp-raw-private and pushed to the private repo. It is not committed here.",
   "emptyIds": {
-    "skippedToday": 118,
-    "foundEmptyToday": 0,
-    "marked": 132,
+    "skippedToday": 117,
+    "foundEmptyToday": 13,
+    "marked": 144,
     "recheckDays": 7,
     "note": "Lookups PPP answered with no unique product. Skipped until a week has passed, then asked once more."
   },
@@ -82,7 +82,7 @@
     "note": "Ids PPP rejected with a 4xx. Skipped for a week, then asked once more. Rate limits are not cached. Successes stay on the cursor."
   },
   "compare": {
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-10",
     "note": "Counts and percent agreement only. Dollar prices stay in the private report.",
     "windowDays": 7,
     "counts": {
