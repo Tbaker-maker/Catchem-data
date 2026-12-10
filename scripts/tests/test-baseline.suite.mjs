@@ -1,5 +1,5 @@
 // PR tests compared with the base commit (scripts/lib/test-baseline.mjs).
-import { compareToBase } from "../lib/test-baseline.mjs";
+import { baseIsTruncated, compareToBase } from "../lib/test-baseline.mjs";
 
 export async function run() {
   let fail = 0;
@@ -36,5 +36,28 @@ export async function run() {
 
   r = compareToBase("── a ──\n  ✗ price trust suite — 3 failed\n\n9 passed · 1 failed", "── a ──\n  ✗ price trust suite — 1 failed\n\n9 passed · 1 failed");
   t("a suite with no inner names matches on the suite name", r.fresh.length === 0 && r.known.length === 1);
+  // A crashing base must never deadlock the pull request that fixes it (PR #700).
+  const cut = "── a ──\n  ✓ one\n";
+  const crashed = "── a ──\n  ✓ one\n  ✗ the test runner stopped early in \"a\" \u2014 process exited with code 1 before the summary line\n\n1 passed · 1 failed";
+  t("a log with no summary line is a truncated base", baseIsTruncated(cut) === true);
+  t("a log that names a runner crash is a truncated base", baseIsTruncated(crashed) === true);
+  t("a finished log is not truncated", baseIsTruncated(base) === false && baseIsTruncated("── x ──\n\n10 passed · 0 failed") === false);
+  const downstream = log(stale, ["feature-data.suite.mjs", ["set value is built from one of the two newest daily files"]].map((x) => x), ["set-quarantine.suite.mjs", ["a quarantined set stays out"]]);
+  r = compareToBase(downstream, cut);
+  t("a cut base with no fallback still fails closed", r.fresh.length >= 1 && r.baseSource === "none" && r.baseFinished === false);
+  r = compareToBase(downstream, cut, log(stale, ["set-quarantine.suite.mjs", ["a quarantined set stays out"]]));
+  t("a cut base uses the fallback run, so failures the base never reached are known", r.fresh.length === 0 && r.known.length >= 2 && r.baseSource === "pr-tests-on-base-tree" && r.baseFinished === false);
+  r = compareToBase(downstream, crashed, log(stale, ["set-quarantine.suite.mjs", ["a quarantined set stays out"]]));
+  t("a base that crashed with a finished log also uses the fallback", r.fresh.length === 0 && r.baseSource === "pr-tests-on-base-tree");
+  r = compareToBase(log(stale, ["price-trust.suite.mjs", ["a held price never ships"]]), cut, log(stale));
+  t("a failure the fallback run does not have still blocks", r.fresh.length === 1 && /a held price never ships/.test(r.fresh[0]));
+  r = compareToBase(downstream, cut, crashed);
+  t("a fallback that crashed too is no baseline", r.baseSource === "none" && r.fresh.length >= 1);
+  r = compareToBase(downstream, cut, cut);
+  t("a fallback with no summary line is no baseline", r.baseSource === "none" && r.fresh.length >= 1);
+  r = compareToBase(log(stale), log(stale).replace(/\n\n\d+ passed.*$/, ""));
+  t("a failure the cut base printed before it stopped still counts as known", r.fresh.length === 0 && r.known.length === 1);
+  r = compareToBase("── x ──\n  \u2713 a\n", cut, log(stale));
+  t("a PR whose own run is cut short still blocks, whatever the baseline", r.prFinished === false && r.fresh.length === 1);
   return fail;
 }

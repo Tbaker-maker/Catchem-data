@@ -3,7 +3,13 @@
 // outputs (a missed nightly) then stop turning every PR red, while anything the
 // PR breaks still blocks.
 //
-// Fail closed: no finished base log means no baseline, so every PR failure blocks.
+// A base log that stopped before its summary line (or names a runner crash) is a
+// truncated baseline: it only knows the failures that came before the crash. A PR
+// that fixes that crash then surfaces every failure the base never reached, and
+// all of them would count as new (run #435 and PR #700, 2026-12-09 and 10). So a
+// truncated base falls back to a second baseline: the PR's own test files run on
+// the base commit's tree (fallbackText), which finishes because the PR fixed the
+// runner. With no usable fallback it still fails closed.
 import { parseLog, triage } from "./test-tiers.mjs";
 
 /** One key per failing leaf test: "suite › test", or the suite name alone. */
@@ -12,15 +18,27 @@ export function failureKeys(failure) {
   return inner.length ? inner.map((name) => `${failure.name} › ${name}`) : [failure.name];
 }
 
+const CRASH = /^the test runner stopped early/;
+
+/** True when the base log cannot be trusted as a full baseline. */
+export function baseIsTruncated(baseText) {
+  const base = parseLog(baseText || "");
+  return !base.finished || base.failures.some((f) => CRASH.test(f.name));
+}
+
 /**
  * prText: run-tests.mjs log of the PR. baseText: the same suite on the base commit.
  * Returns the PR's blocking failures split into new (blocks) and known (already red on base).
  */
-export function compareToBase(prText, baseText) {
+export function compareToBase(prText, baseText, fallbackText = "") {
   const pr = triage(prText, "pr");
   const base = parseLog(baseText || "");
-  const out = { prFinished: pr.finished, baseFinished: base.finished, fresh: [], known: [] };
-  const baseKeys = new Set(base.finished ? base.failures.flatMap(failureKeys) : []);
+  const truncated = baseIsTruncated(baseText);
+  const fallback = parseLog(fallbackText || "");
+  const fallbackUsable = truncated && fallback.finished && !fallback.failures.some((f) => CRASH.test(f.name));
+  const out = { prFinished: pr.finished, baseFinished: !truncated, baseSource: truncated ? (fallbackUsable ? "pr-tests-on-base-tree" : "none") : "base", fresh: [], known: [] };
+  // Failures a truncated base did print are real base failures, so they always count.
+  const baseKeys = new Set([...base.failures.flatMap(failureKeys), ...(fallbackUsable ? fallback.failures.flatMap(failureKeys) : [])]);
   for (const failure of pr.blocked) {
     const keys = pr.finished ? failureKeys(failure) : ["the test runner stopped before its summary line"];
     for (const key of keys) (baseKeys.has(key) ? out.known : out.fresh).push(key);
@@ -30,7 +48,8 @@ export function compareToBase(prText, baseText) {
 
 export function describeBaseline(result) {
   const lines = [];
-  if (!result.baseFinished) lines.push("No finished test log for the base commit, so every failure counts.");
+  if (!result.baseFinished && result.baseSource === "pr-tests-on-base-tree") lines.push("The base commit's own run stopped before its summary line. The baseline is this pull request's test files run on the base commit's tree.");
+  else if (!result.baseFinished) lines.push("No finished test log for the base commit, and no fallback run, so every failure counts.");
   if (result.fresh.length) {
     lines.push(`New failures in this pull request (${result.fresh.length}):`);
     for (const key of result.fresh) lines.push(`- ${key}`);
