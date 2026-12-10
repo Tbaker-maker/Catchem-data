@@ -39,7 +39,7 @@ export const RULES = [
   ["stability", "Card story misses the private point floor or high/low bar"],
   ["back-to", "Back-to target is stale, or the return into the band is not recent"],
   ["name", "Page or card has no display name, or the name is a raw code"],
-  ["sold", "Copy says sold or sales"],
+  ["sold", "Copy says sold or sales without dated sold data on the read"],
   ["empty", "No headline and no path"],
   ["low-value", "Cheap card with a tiny dollar move"],
   ["mixed-stale", "Mixed read pairs a fresh price with stale listings counted"],
@@ -82,6 +82,21 @@ function daySpan(a, b) {
   return Math.round((right - left) / 86400000);
 }
 const SOLD_WORD = /\b(?:sold|sales)\b/i;
+// The one exception to the sold rule: the read itself carries real sold
+// data, labelled with its dates. Either a sold stats block (a comp count
+// and a last sold date) or a grading block (raw, PSA 9 and PSA 10 medians,
+// a source, and a last sold date on every line). Listings counted never
+// qualify: a listings receipt is not sold data and does not open this door.
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+export function datedSoldOnRead(r) {
+  const s = r?.sold;
+  if (s && Number(s.n) > 0 && ISO_DAY.test(String(s.last || s.date || ""))) return true;
+  const g = r?.grading;
+  if (g && Number(g.raw) > 0 && Number(g.psa9) > 0 && Number(g.psa10) > 0
+    && typeof g.source === "string" && g.source.trim() !== ""
+    && ISO_DAY.test(String(g.rawLast || "")) && ISO_DAY.test(String(g.psa9Last || "")) && ISO_DAY.test(String(g.psa10Last || ""))) return true;
+  return false;
+}
 function copyBlob(r) {
   return ["headline", "path", "blurb", "why", "whyItMatters", "whatWouldMakeThisWrong"]
     .map((k) => r?.[k])
@@ -283,7 +298,7 @@ export function checkRead(read, ctx = {}) {
       if (card && !String(card.title || card.name || "").trim()) { flags.push({ rule: "name", action: "drop", note: "blank card title" }); break; }
     }
   }
-  if (SOLD_WORD.test(copyBlob(r))) flags.push({ rule: "sold", action: "drop", note: "sold or sales" });
+  if (SOLD_WORD.test(copyBlob(r)) && !datedSoldOnRead(r)) flags.push({ rule: "sold", action: "drop", note: "sold or sales" });
   if (!String(r.headline || "").trim() && !String(r.path || "").trim()) flags.push({ rule: "empty", action: "drop", note: "no sentence" });
   if (lowValueMove(r, ctx.floor)) flags.push({ rule: "low-value", action: "drop", note: "cheap tiny move" });
   if (mixedStale(r, ctx)) flags.push({ rule: "mixed-stale", action: "drop", note: "stale listings half" });

@@ -19,7 +19,7 @@ const EM = /[\u2014\u2013]/;
 const SITE = "https://catchemtcg.com";
 
 const FACT_KINDS = new Set(["rotation", "year-range", "season", "year-ago", "pokemon", "release", "high", "backto"]);
-const READ_KINDS = new Set(["breadth", "climb", "sealedchase", "setheat", "listings", "rarity-band", "artist-band", "release-cycle", "streak", "single", "turned", "sealed", "mixed", "deep"]);
+const READ_KINDS = new Set(["breadth", "climb", "sealedchase", "setheat", "listings", "rarity-band", "artist-band", "release-cycle", "streak", "single", "turned", "sealed", "mixed", "deep", "grading"]);
 
 export function isRipRow(row) {
   const kind = String(row?.kind || "");

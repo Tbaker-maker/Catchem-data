@@ -817,7 +817,7 @@ export function tileUnpictured(reads) {
   return (reads || []).map((row) => (typeof row?.image === "string" && row.image.trim() !== "" ? row : { ...row, image: BRAND_TILE }));
 }
 
-export async function buildBoardV3(root, { on = true, spanReads = [], scannerReads = [], pppReads = [], reachable = headReachable } = {}) {
+export async function buildBoardV3(root, { on = true, spanReads = [], scannerReads = [], pppReads = [], gradingReads = [], reachable = headReachable } = {}) {
   const pub = join(root, "research/assets/public");
   const readsPath = join(pub, "reads.json");
   const doc = await readJson(readsPath);
@@ -998,8 +998,10 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
   }
   // Scanner reads first, then PkmnPrices fact reads. A passed ppp-* scanner
   // read has the same id as its fact read, so the scored one is first.
+  // Grading reads ride the same merge: kind grading is a public kind, and
+  // any row that is not one is withheld here.
   // A pathway id is not a public kind, so that row is withheld here.
-  for (const extra of [scannerReads, pppReads]) {
+  for (const extra of [scannerReads, pppReads, gradingReads]) {
     if (!Array.isArray(extra) || !extra.length) continue;
     const used = new Set();
     const seenId = new Set();

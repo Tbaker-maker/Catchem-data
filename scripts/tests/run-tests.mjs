@@ -312,6 +312,13 @@ console.log("── publish gate ──");
   t("publish gate suite", n === 0, `${n} failed`);
 }
 
+console.log("── grading reads ──");
+{
+  const { run } = await import("./grading-reads.suite.mjs");
+  const n = await run();
+  t("grading reads suite", n === 0, `${n} failed`);
+}
+
 console.log("── feed moves end near the catalogue day ──");
 {
   const { run } = await import("./feed-stale-moves.suite.mjs");
