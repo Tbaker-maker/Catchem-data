@@ -1,6 +1,7 @@
 // Five lead types. Fixture floors only. The private file is not read here.
 import { readFileSync } from "node:fs";
 import { classifyRead, readTypeOf } from "../lib/read-type.mjs";
+import { PATHWAYS } from "../lib/ppp-reads/pathways.mjs";
 import { demandEligible, liquidityEligible, marketsEligible, validEligibility } from "../lib/feed-eligible.mjs";
 import { interestScore, leadIds, yearUpRead } from "../lib/feed-rank.mjs";
 
@@ -83,6 +84,8 @@ export async function run() {
   t("the same input returns the same lead", JSON.stringify(leadIds(pool, null, 8, turn)) === JSON.stringify(ids));
 
   t("a sealed chase is a prices read and a deep market count is a demand read", readTypeOf({ id: "chase", kind: "sealedchase", readKind: "sealedchase" }) === "prices" && classifyRead({ id: "dm", kind: "deep", readKind: "deep", deep: "market" }).type === "demand");
+  t("every PkmnPrices fact pathway is typed", PATHWAYS.every((p) => classifyRead({ kind: p.id, readKind: p.id }).where !== "unknown"));
+  t("the fact pathways land in their lanes", readTypeOf({ kind: "sold-gap" }) === "prices" && readTypeOf({ kind: "range52" }) === "prices" && readTypeOf({ kind: "sold-pace" }) === "demand" && readTypeOf({ kind: "sell-through" }) === "liquidity" && readTypeOf({ kind: "graded-spread" }) === "grading" && readTypeOf({ kind: "gem-rate" }) === "grading");
 
   const manyPrices = [];
   for (let i = 0; i < 12; i += 1) {
