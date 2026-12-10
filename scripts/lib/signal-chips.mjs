@@ -975,6 +975,12 @@ export function readSignals(read, ctx = {}, rules = {}) {
   if (!signals.length) return tiles ? { signals: [], blurb: "", tiles } : { signals: [], blurb: "" };
   const lead = signals.find((chip) => chip.kind === "move" && chip.dir === "dash") || signals[0];
   let blurb = blurbFor(lead, asOf);
+  // A read carrying the substance layers (read-substance.mjs) has a plain
+  // sentence written to be the blurb: what happened, why it matters, and the
+  // number, in place of the bare "% over N days" line. The guards below
+  // still apply to it exactly as they apply to a chip blurb.
+  const plainBlurb = typeof read?.plain === "string" ? read.plain.trim() : "";
+  if (plainBlurb) blurb = plainBlurb;
   if (isSealedRead(read) && /\bNM\b|Near Mint|\bcondition\b/i.test(blurb)) blurb = "";
   if (blurb && !isClean(blurb)) {
     flagLine(blurb, { field: "blurb", id: String(read?.id || "") });
