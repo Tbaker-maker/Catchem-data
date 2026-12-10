@@ -8,6 +8,14 @@ on:
     # are not already committed on main.
     - cron: "0 6 * * *"
   workflow_dispatch: # Allows manual runs from the Actions tab
+    inputs:
+      tests_mode:
+        description: "full (default, same as every scheduled run) or price-only (break glass: only the price safety checks run, see scripts/lib/tests-mode.mjs)"
+        type: choice
+        options:
+          - full
+          - price-only
+        default: full
 
 # One price run at a time. Two runs at once raced each other's pushes on
 # Oct 15 and the second went red. A new run waits; it never cancels one mid-commit.
@@ -238,16 +246,34 @@ jobs:
         id: tests
         env:
           FEED_FRESHNESS_WARN_ONLY: "1" # staleness is checked strict after the refresh
+          TESTS_MODE_INPUT: ${{ inputs.tests_mode }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           mkdir -p data/derived
-          if node scripts/tests/run-tests.mjs > /tmp/tests-1.log 2>&1; then
+          # full unless a person dispatched this run with tests_mode: price-only.
+          MODE="$(node scripts/tests-mode.mjs)"
+          if [ "$MODE" = "price-only" ]; then
+            RUNNER="scripts/tests/price-only-tests.mjs"
+            echo "::warning::price-only break-glass mode: only the price safety checks run in this manual run."
+          else
+            RUNNER="scripts/tests/run-tests.mjs"
+          fi
+          if node "$RUNNER" > /tmp/tests-1.log 2>&1; then
             tail -5 /tmp/tests-1.log; cp /tmp/tests-1.log /tmp/tests.log
+          elif [ "$MODE" = "price-only" ] && ! grep -Eq '^[0-9]+ passed · [0-9]+ failed$' /tmp/tests-1.log; then
+            echo "::warning::price-only: the first attempt stopped before its summary line (a crash, not a flake). Not retrying."
+            cp /tmp/tests-1.log /tmp/tests.log
+            cat /tmp/tests.log
           else
             echo "::warning::Unit tests failed once; retrying to rule out a flake."
             grep -E "✗|FAIL" /tmp/tests-1.log | head -20 || true
-            node scripts/tests/run-tests.mjs > /tmp/tests.log 2>&1 || cat /tmp/tests.log
+            node "$RUNNER" > /tmp/tests.log 2>&1 || cat /tmp/tests.log
           fi
-          node scripts/triage-tests.mjs /tmp/tests.log /tmp/rebuild.log --mode nightly --out data/derived/test-triage.json
+          triage_code=0
+          node scripts/triage-tests.mjs /tmp/tests.log /tmp/rebuild.log --mode nightly --out data/derived/test-triage.json || triage_code=$?
+          # The note is written even when triage blocks, so the nightly issue says price-only was used.
+          if [ "$MODE" = "price-only" ]; then node scripts/note-price-only.mjs data/derived/test-triage.json /tmp/tests.log || true; fi
+          exit "$triage_code"
 
       - name: Note PPT run start
         continue-on-error: true
