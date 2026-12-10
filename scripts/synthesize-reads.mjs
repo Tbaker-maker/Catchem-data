@@ -12,7 +12,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const path = join(ROOT, "research/assets/public/reads.json");
 const bundle = JSON.parse(await readFile(path, "utf8"));
 const cfg = await loadSynth(ROOT);
-if (!cfg) { console.warn("read synthesis: limits not loaded, reads left as they were"); process.exit(0); }
+if (!cfg) { console.error("WARNING: read synthesis: config not loaded, reads left as they were"); process.exit(0); }
 const ctx = await loadContext(ROOT, String(bundle.asOf).slice(0, 10), cfg);
 const { reads, report } = synthesizeReads(bundle.reads || [], ctx, cfg);
 const split = splitReceipts(reads, bundle.asOf);

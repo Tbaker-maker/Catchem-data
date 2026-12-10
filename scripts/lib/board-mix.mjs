@@ -972,7 +972,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
       deepPath = pathwayReads({ singles: histCards, sealed: sealedItems, asOf: end, cfg: pathCfg, seriesOf, lowOf, lowsOf, staleMarketRule, skip: usedHist });
       for (const r of deepPath) usedHist.add(r.sku);
       console.log(`pathway reads: ${deepPath.length} (config ${pathCfg.hash.slice(0, 12)})`);
-    } else console.log("pathway reads: no valid private config, none written");
+    } else console.error("WARNING: pathway reads: no valid private config, none written tonight");
     const stories = cardStories(histCards, { asOf: end, skip: usedHist, stability, seriesOf, lowOf, lowsOf, staleMarketRule });
     for (const r of stories) usedHist.add(r.sku);
     deepPrice = stories.map((r) => ({ ...r, priceRead: true }));

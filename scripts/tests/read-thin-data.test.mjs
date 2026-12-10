@@ -260,17 +260,17 @@ try {
 
   process.env.READ_THIN_DATA_FILE = join(root, "missing-limits.json");
   clearReadThinCache();
-  const blocked = await dropThinReads([quiet], root, "2026-10-22");
+  const blocked = await dropThinReads([rayquaza], root, "2026-10-22");
   const missed = JSON.parse(await readFile(join(root, "data/derived/read-flags/2026-10-22.json"), "utf8"));
-  const row = missed.flags.find((item) => item.id === quiet.id);
-  t("a missing config file blocks the read and flags the reason", blocked.length === 0 && row?.rule === "limits-missing" && row?.reason === "thin data limits not loaded");
+  const row = missed.flags.find((item) => item.id === rayquaza.id);
+  t("a missing config file falls back to the last loaded limits", blocked.length === 0 && row?.rule === "single-price" && !missed.flags.some((item) => item.rule === "limits-missing"));
 
   await writeFile(join(root, "partial-limits.json"), JSON.stringify({ ...FIX, minListings: null }));
   process.env.READ_THIN_DATA_FILE = join(root, "partial-limits.json");
   clearReadThinCache();
-  const partialDrop = await dropThinReads([{ id: "also-quiet", name: "Also", headline: "Flat.", price: 11 }], root, "2026-10-23");
+  const partialDrop = await dropThinReads([rayquaza], root, "2026-10-23");
   const partialFlag = JSON.parse(await readFile(join(root, "data/derived/read-flags/2026-10-23.json"), "utf8"));
-  t("a config missing one limit blocks the read", partialDrop.length === 0 && partialFlag.flags[0].reason === "thin data limits not loaded");
+  t("a config missing one limit falls back to the last loaded limits", partialDrop.length === 0 && partialFlag.flags.length === 1 && partialFlag.flags[0].rule === "single-price");
 
   const board = [{ id: "keep-ok", headline: "Quiet line." }, { id: "rip-fake-box", headline: "Rip value is a share of the market price." }];
   t("no flag list drops nothing", withoutFlaggedReads(board, []).length === 2 && withoutFlaggedReads(board, null).length === 2);

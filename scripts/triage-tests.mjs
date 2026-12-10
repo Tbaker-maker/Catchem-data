@@ -1,7 +1,10 @@
 // Sorts a run-tests.mjs log into block, withhold and monitor (scripts/lib/test-tiers.mjs).
 //   node scripts/triage-tests.mjs <log> [more logs] [--mode nightly|pr] [--out triage.json]
-// Exit 1 only when something blocks. Writes the plain summary to the job
-// summary and `blocked`, `withheld` outputs for later steps.
+// Exit 1 when something blocks. In pr mode it also exits 1 when a withheld
+// group is present: the group does not block on its own, but the caller
+// still has to run the base-commit comparison that decides whether the
+// failure is new (scripts/test-baseline.mjs). Writes the plain summary
+// to the job summary and `blocked`, `withheld` outputs for later steps.
 import { readFile, writeFile, appendFile } from "node:fs/promises";
 import { triage, describe } from "./lib/test-tiers.mjs";
 
@@ -22,4 +25,5 @@ if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SU
 if (process.env.GITHUB_OUTPUT) {
   await appendFile(process.env.GITHUB_OUTPUT, `blocked=${result.blocked.length ? "1" : "0"}\nwithheld=${result.withheld.map((g) => g.key).join(",")}\n`);
 }
-process.exit(result.blocked.length ? 1 : 0);
+const undecided = mode === "pr" && result.withheld.length > 0;
+process.exit(result.blocked.length || undecided ? 1 : 0);

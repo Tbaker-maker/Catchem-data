@@ -82,7 +82,9 @@ export async function loadPathways(root) {
   for (const path of local) {
     try { const v = validPathways(JSON.parse(await readFile(path, "utf8"))); if (v) return v; } catch { /* next */ }
   }
-  return validPathways(await fetchPrivate("config/read-pathways.json"));
+  const got = validPathways(await fetchPrivate("config/read-pathways.json"));
+  if (!got) console.error("WARNING: read pathways config not loaded (missing or invalid in catchem-data-private). No pathway reads are written tonight.");
+  return got;
 }
 
 // Sealed long history (private TCGCSV archive). Map product id -> [[date, price]].
