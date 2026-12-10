@@ -42,6 +42,17 @@ import { loadReadStability } from "./read-stability.mjs";
 import { spaceFamilies } from "./reads-guard.mjs";
 import { applyPriceDayCaution, dropThinReads, listingAnnotate, loadListingIndex, loadReadFlags, loadReadThinData, releaseEra, withoutFlaggedReads } from "./read-thin-data.mjs";
 import { loadJump } from "./price-jump.mjs";
+import { addSubstanceAll } from "./read-substance.mjs";
+import { loadMarketDepth } from "./grading-reads.mjs";
+
+// Market-depth sold entries by sku, for the substance pass's sold wiring.
+// A missing folder reads as no map, and the pass simply skips the layer.
+async function loadSoldMap(root) {
+  try {
+    const depth = await loadMarketDepth(root);
+    return depth.byId.size ? depth.byId : null;
+  } catch { return null; }
+}
 
 export const BOARD_TAG = "v3";
 export const PRICE_SHARE_MAX = 1 / 3;
@@ -389,9 +400,22 @@ export function newsReads(newsDoc, asOf, { days = 7, max = 5, perSource = 2 } = 
       receipt: { url: it.url, date: it.date, source: it.source },
     });
   }
+  // One read per link: a source page picked up twice (an event page the
+  // source updates and re-feeds under a new title) would otherwise land
+  // twice with the same id and href, and the board keeps one read per
+  // link. The newest item for the link wins; it is the page's current
+  // state. (The Dec 10, 2026 board carried both Victory Road pickups of
+  // the 2027 Las Vegas page, Dec 2 and Dec 10, and failed the board's
+  // own no-duplicate-ids gate.)
+  const byId = new Map();
+  for (const r of out) {
+    const prev = byId.get(r.id);
+    if (!prev || r.asOf > prev.asOf) byId.set(r.id, r);
+  }
+  const deduped = out.filter((r) => byId.get(r.id) === r);
   // Spread sources so one feed does not take the board.
   const seen = new Map();
-  return out.filter((r) => { const n = seen.get(r.name) || 0; seen.set(r.name, n + 1); return n < perSource; }).slice(0, max);
+  return deduped.filter((r) => { const n = seen.get(r.name) || 0; seen.set(r.name, n + 1); return n < perSource; }).slice(0, max);
 }
 
 // eBay listing counts stated exactly. Skips shared-art parents and small counts.
@@ -865,7 +889,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
     const kept = unstickFamilies(dropHeldReads(base, heldIds));
     const listingIndex = await loadListingIndex(root);
     const gated = await dropThinReads(kept, root, end, listingAnnotate(listingIndex));
-    const open = withoutFlaggedReads(withoutBareReleases(gated), await loadReadFlags(root, end));
+    const open = addSubstanceAll(withoutFlaggedReads(withoutBareReleases(gated), await loadReadFlags(root, end)), { soldBySku: await loadSoldMap(root) });
     await writeFile(readsPath, JSON.stringify({ ...doc, asOf: end, reads: open, count: open.length }, null, 1) + "\n");
     return { on, price: open.length, fresh: 0 };
   }
@@ -1149,7 +1173,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
   const demoPath = join(root, "data/derived/read-image-demotions.json");
   await mkdir(dirname(demoPath), { recursive: true });
   await writeFile(demoPath, JSON.stringify({ asOf: end, log: settled.log }) + "\n");
-  const published = tileUnpictured(settled.reads);
+  const published = addSubstanceAll(tileUnpictured(settled.reads), { soldBySku: await loadSoldMap(root) });
   await writeFile(readsPath, JSON.stringify({ ...doc, asOf: end, reads: published, count: published.length }, null, 1) + "\n");
   const byKind = {};
   for (const r of stamped) byKind[r.readKind || r.kind] = (byKind[r.readKind || r.kind] || 0) + 1;
