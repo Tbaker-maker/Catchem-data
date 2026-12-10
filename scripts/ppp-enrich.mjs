@@ -160,7 +160,7 @@ export async function runLanes({ client, budget, products, lanes, scale = 1, now
       const need = 20 + (gradedToo ? 20 : 0) + (p.kind === "sealed" ? 1 : 0);
       if (!m.canSpend(need)) break;
       const base = p.kind === "sealed" ? `/v1/sealed/${map.sealed[p.pid]}` : `/v1/cards/${map.single[p.pid]}`;
-      const raw = await client.get(`${base}/listings/ebay`, { period: `${SOLD_WINDOW_DAYS}d`, limit: 20, ...(p.kind === "sealed" ? {} : { graded: "false" }) }, m, { expect: 20 });
+      const raw = await client.get(`${base}/listings/ebay`, { period: `${SOLD_WINDOW_DAYS}d`, limit: 20, graded: "false" }, m, { expect: 20 });
       if (raw.daily || raw.budget) break;
       if (!raw.ok) continue;
       const entry = { at: iso, rows: raw.body?.data || [], more: !!raw.body?.pagination?.has_more };
