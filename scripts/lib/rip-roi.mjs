@@ -4,7 +4,7 @@
 import { banGuard } from "./copy-rules.mjs";
 import { pricesForPool } from "./pull-rate-pools.mjs";
 
-export const SIMS = 10000;
+export const SIMS = 100000;
 export const BULK_CARDS_PER_PACK = 9; // 10-card modern pack minus the rare slot
 export const RARE_SLOT = 1;
 

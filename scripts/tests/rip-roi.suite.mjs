@@ -72,7 +72,7 @@ export async function run() {
     seed: 1,
   });
   t("ROI is (contentsEV/price - 1)", Math.abs(scored.roiPct - Math.round(((scored.contentsEV / 50) - 1) * 1000) / 10) < 0.01);
-  t("Monte Carlo runs 10k sims", scored.sims === SIMS && scored.beatChance >= 0 && scored.beatChance <= 100);
+  t("Monte Carlo runs 100k sims", scored.sims === SIMS && scored.beatChance >= 0 && scored.beatChance <= 100);
   t("median is finite", Number.isFinite(scored.median));
   t("label stays Rip value", scored.label == null); // label set in build script
   t("banned words caught", bannedCopy("buy this now") === true && bannedCopy("you should buy this box") === true && bannedCopy("Buy on eBay") === false && bannedCopy("Rip value estimate") === false);
