@@ -65,14 +65,18 @@ export async function loadSynth(root) {
   const paths = [process.env.READ_SYNTH_FILE, join(root, "..", "catchem-data-private", "config", "read-synthesis.json")].filter(Boolean);
   for (const p of paths) { try { const got = validSynth(JSON.parse(await readFile(p, "utf8"))); if (got) return got; } catch { /* next */ } }
   const token = process.env.PRIVATE_DATA_TOKEN || "";
-  if (!token) return null;
-  try {
-    const res = await fetch("https://api.github.com/repos/Tbaker-maker/catchem-data-private/contents/config/read-synthesis.json", {
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw", "User-Agent": "catchem-read-synthesis" },
-      signal: AbortSignal.timeout(20000),
-    });
-    return res.ok ? validSynth(await res.json()) : null;
-  } catch { return null; }
+  if (token) {
+    try {
+      const res = await fetch("https://api.github.com/repos/Tbaker-maker/catchem-data-private/contents/config/read-synthesis.json", {
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw", "User-Agent": "catchem-read-synthesis" },
+        signal: AbortSignal.timeout(20000),
+      });
+      const got = res.ok ? validSynth(await res.json()) : null;
+      if (got) return got;
+    } catch { /* fall through to the warning */ }
+  }
+  console.error("WARNING: read synthesis config not loaded (missing or invalid in catchem-data-private). Synthesis is skipped tonight and reads are left as they were.");
+  return null;
 }
 
 // The full receipt for each rewritten read (every fact and its numbers) goes to a

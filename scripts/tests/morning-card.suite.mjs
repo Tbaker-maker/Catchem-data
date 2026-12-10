@@ -17,8 +17,8 @@ const news = [
   { kind: "release", title: "Mega Evolution - Delta Reign", url: "https://www.pokeguardian.com/3231721", date: "2026-11-06", source: "PokeGuardian" },
   { kind: "news", title: "Sign-ups for the Puebla Regional are open again!", url: "https://victoryroad.pro/2027-puebla/", date: "2026-10-08", source: "Victory Road" },
 ];
-const doc = pickMorning({ reads, news, asOf: "2026-10-09", supplyOn: false });
-t("the supply line stays off", doc.supply === "off" && !doc.lines.some((line) => line.slot === "supply"));
+const doc = pickMorning({ reads, news, asOf: "2026-10-09" });
+t("the supply lane is on", doc.supply === "on" && doc.supplyOn === true);
 t("the biggest priced move leads", doc.lines[0].text.includes("74.2%"));
 t("the 6-month high is its own line", doc.lines.some((line) => line.slot === "high" && line.text.includes("6-month high")));
 t("the species fact is not called a set move", doc.lines.find((line) => line.slot === "fact").note.includes("No set move"));

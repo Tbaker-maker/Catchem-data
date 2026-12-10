@@ -2,7 +2,6 @@
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flag } from "./flags.mjs";
 import { buildSupplyLead } from "./lib/supply-lead.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -14,8 +13,7 @@ for (const file of await readdir(diveDir)) {
   const doc = JSON.parse(await readFile(join(diveDir, file), "utf8"));
   if (doc && doc.id && doc.name) names[doc.id] = doc.name;
 }
-const enabled = flag("supply.leadReads") === true;
-const doc = buildSupplyLead(heat, names, { enabled });
+const doc = buildSupplyLead(heat, names, {});
 const out = join(ROOT, "research/assets/public/feed/supply-lead.json");
 await writeFile(out, JSON.stringify(doc, null, 2) + "\n");
 console.log(JSON.stringify({

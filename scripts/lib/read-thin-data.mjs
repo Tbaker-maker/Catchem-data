@@ -1,10 +1,15 @@
 // Shared thin-data check. Every limit lives in catchem-data-private
 // (config/read-thin-data.json). This file never stores those numbers.
-// A missing config or a missing limit blocks the read. Nothing is guessed.
+// The loader falls back to the last loaded limits (lib/last-good.mjs)
+// with a loud warning when the private file cannot be read, so a config
+// hiccup cannot hold a whole read family for a night. Only when no
+// limits exist anywhere does a read block on "limits-missing". Nothing
+// is guessed: the fallback is the private file's own last good values.
 // A blocked read is left out and written to the flag file. It is not rewritten.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { recallLastGood, rememberLastGood } from "./last-good.mjs";
 import { THIN_JUMP_REASON, cleanJumpPoints, loadJumpSync, thinJumpDates } from "./price-jump.mjs";
 import { eraTagOf } from "./signal-chips.mjs";
 
@@ -72,6 +77,7 @@ export function validReadThin(cfg) {
 
 let cacheKey = "";
 let cacheVal;
+let lastGoodThin = null;
 
 export async function loadReadThinData(root = ROOT) {
   const key = `${String(root || "")}\n${process.env.READ_THIN_DATA_FILE || ""}`;
@@ -96,7 +102,19 @@ export async function loadReadThinData(root = ROOT) {
           signal: AbortSignal.timeout(20000),
         });
         if (res.ok) found = validReadThin(await res.json());
-      } catch { /* no config, no opinion */ }
+      } catch { /* fall through to the last loaded limits */ }
+    }
+  }
+  if (found) {
+    lastGoodThin = found;
+    await rememberLastGood(root, "read-thin-data", found);
+  } else {
+    const fallback = lastGoodThin || (await recallLastGood(root, "read-thin-data", validReadThin));
+    if (fallback) {
+      console.error("WARNING: thin data limits not loaded (missing or invalid in catchem-data-private). Using the last loaded limits, so reads are judged on those tonight.");
+      found = fallback;
+    } else {
+      console.error("WARNING: thin data limits not loaded and no last loaded limits are on file. Reads with day counts are held tonight (limits-missing).");
     }
   }
   cacheKey = key;
@@ -107,6 +125,7 @@ export async function loadReadThinData(root = ROOT) {
 export function clearReadThinCache() {
   cacheKey = "";
   cacheVal = undefined;
+  lastGoodThin = null;
 }
 
 function dayGap(a, b) {

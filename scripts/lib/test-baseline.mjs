@@ -28,7 +28,10 @@ export function baseIsTruncated(baseText) {
 
 /**
  * prText: run-tests.mjs log of the PR. baseText: the same suite on the base commit.
- * Returns the PR's blocking failures split into new (blocks) and known (already red on base).
+ * Returns the PR's failures split into new (blocks) and known (already red on base).
+ * Withhold-tier failures are judged the same way as blocking ones: triage
+ * reports them as named groups in pr mode, and only a group failure the
+ * base does not already have blocks the pull request.
  */
 export function compareToBase(prText, baseText, fallbackText = "") {
   const pr = triage(prText, "pr");
@@ -39,7 +42,8 @@ export function compareToBase(prText, baseText, fallbackText = "") {
   const out = { prFinished: pr.finished, baseFinished: !truncated, baseSource: truncated ? (fallbackUsable ? "pr-tests-on-base-tree" : "none") : "base", fresh: [], known: [] };
   // Failures a truncated base did print are real base failures, so they always count.
   const baseKeys = new Set([...base.failures.flatMap(failureKeys), ...(fallbackUsable ? fallback.failures.flatMap(failureKeys) : [])]);
-  for (const failure of pr.blocked) {
+  const candidates = [...pr.blocked, ...pr.withheld.flatMap((g) => g.tests)];
+  for (const failure of candidates) {
     const keys = pr.finished ? failureKeys(failure) : ["the test runner stopped before its summary line"];
     for (const key of keys) (baseKeys.has(key) ? out.known : out.fresh).push(key);
   }

@@ -20,7 +20,6 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { artistRevisits } from "./card-relations.mjs";
-import { flag } from "./flags.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -102,19 +101,17 @@ else {
   // evolvesFrom against the same data the page ships.
   const attrsAtBuild = (await J('data/card-attrs.json'))?.cards ?? {};
 
-  // Soft launch: CATCHEM_TODAY=1 bakes a Save-this-picture banner.
+  // The Save-this-picture banner bakes whenever the picture is on file.
   const TODAY_COPY = "Carvanha or Sharpedo?\n\nKusajima, 2003.";
   const TODAY_REPLY = "Carvanha — left — Ruby & Sapphire 2003\nSharpedo — right — Ruby & Sapphire 2003\n\nHajime Kusajima.\n\nwhich one did you pull first";
   let TODAY_IMG = "";
-  if (flag("editor.todayBanner")) {
-    for (const p of [
-      "/workspace/artifacts/post.jpg",
-      join(ROOT, "research/assets/post.jpg"),
-    ]) {
-      if (existsSync(p)) {
-        TODAY_IMG = "data:image/jpeg;base64," + readFileSync(p).toString("base64");
-        break;
-      }
+  for (const p of [
+    "/workspace/artifacts/post.jpg",
+    join(ROOT, "research/assets/post.jpg"),
+  ]) {
+    if (existsSync(p)) {
+      TODAY_IMG = "data:image/jpeg;base64," + readFileSync(p).toString("base64");
+      break;
     }
   }
 

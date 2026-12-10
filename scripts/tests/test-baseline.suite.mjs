@@ -55,6 +55,12 @@ export async function run() {
   t("a fallback that crashed too is no baseline", r.baseSource === "none" && r.fresh.length >= 1);
   r = compareToBase(downstream, cut, cut);
   t("a fallback with no summary line is no baseline", r.baseSource === "none" && r.fresh.length >= 1);
+  const withholdNew = ["deep-reads.suite.mjs", ["price reads are at most one third"]];
+  r = compareToBase(log(withholdNew), log(stale));
+  t("a new withheld group failure blocks a pull request", r.fresh.length === 1 && /price reads are at most one third/.test(r.fresh[0]));
+  r = compareToBase(log(withholdNew), log(withholdNew));
+  t("a withheld group failure the base already has does not block", r.fresh.length === 0 && r.known.length === 1);
+
   r = compareToBase(log(stale), log(stale).replace(/\n\n\d+ passed.*$/, ""));
   t("a failure the cut base printed before it stopped still counts as known", r.fresh.length === 0 && r.known.length === 1);
   r = compareToBase("── x ──\n  \u2713 a\n", cut, log(stale));
