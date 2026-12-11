@@ -400,9 +400,22 @@ export function newsReads(newsDoc, asOf, { days = 7, max = 5, perSource = 2 } = 
       receipt: { url: it.url, date: it.date, source: it.source },
     });
   }
+  // One read per link: a source page picked up twice (an event page the
+  // source updates and re-feeds under a new title) would otherwise land
+  // twice with the same id and href, and the board keeps one read per
+  // link. The newest item for the link wins; it is the page's current
+  // state. (The Dec 10, 2026 board carried both Victory Road pickups of
+  // the 2027 Las Vegas page, Dec 2 and Dec 10, and failed the board's
+  // own no-duplicate-ids gate.)
+  const byId = new Map();
+  for (const r of out) {
+    const prev = byId.get(r.id);
+    if (!prev || r.asOf > prev.asOf) byId.set(r.id, r);
+  }
+  const deduped = out.filter((r) => byId.get(r.id) === r);
   // Spread sources so one feed does not take the board.
   const seen = new Map();
-  return out.filter((r) => { const n = seen.get(r.name) || 0; seen.set(r.name, n + 1); return n < perSource; }).slice(0, max);
+  return deduped.filter((r) => { const n = seen.get(r.name) || 0; seen.set(r.name, n + 1); return n < perSource; }).slice(0, max);
 }
 
 // eBay listing counts stated exactly. Skips shared-art parents and small counts.

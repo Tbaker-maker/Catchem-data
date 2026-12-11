@@ -90,7 +90,7 @@ export function meaningPasses(text) {
 // ---------------------------------------------------------------------------
 // Fact extraction. Everything below reads only the row's own fields.
 // ---------------------------------------------------------------------------
-function chartStats(row) {
+export function chartStats(row) {
   const pts = (row?.chart?.points || [])
     .filter((p) => Array.isArray(p) && num(p[1]) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(p[0])))
     .map((p) => [String(p[0]), num(p[1])])
@@ -757,6 +757,30 @@ function headlineGuard(row, F, shape) {
 }
 
 // ---------------------------------------------------------------------------
+// The composer dispatch plus the copy gates, factored out so the per-item
+// pass (item-substance.mjs) composes layers through the exact same code:
+// same composers, same teach bank, same gates (copyOk on every layer, the
+// anti-tautology strip test on the meaning, the recall must end in "?").
+// Returns { plain, meaning, teach, recall, watch, numbers } or null when
+// the facts cannot be composed honestly. F.id, when present, picks the
+// teach variant (addSubstance sets it from the row id, as teachFor did).
+// ---------------------------------------------------------------------------
+export function composeLayers(F, shape) {
+  let composed = null;
+  if (F.kind === "breadth") composed = breadthCompose(F, shape);
+  else if (F.kind === "listings") composed = listingsCompose(F);
+  else if (F.kind === "grading") composed = gradingCompose(F);
+  else if (F.kind === "deep") composed = deepCompose(F, shape);
+  if (!composed) return null;
+  const teach = composed.teach || teachFor(shape, F, { id: F.id });
+  const { plain, meaning, recall, watch } = composed;
+  if (![plain, meaning, teach, recall, watch].every(copyOk)) return null;
+  if (!meaningPasses(meaning)) return null;
+  if (!recall.endsWith("?")) return null;
+  return { plain, meaning, teach, recall, watch, numbers: composed.numbers || "" };
+}
+
+// ---------------------------------------------------------------------------
 // The pass.
 // ---------------------------------------------------------------------------
 export function addSubstance(row, { soldBySku = null } = {}) {
@@ -765,6 +789,7 @@ export function addSubstance(row, { soldBySku = null } = {}) {
   if (typeof row.plain === "string" && row.plain && typeof row.shape === "string" && row.shape) return row; // already layered
   const F = factsOf(row);
   F.row = row;
+  F.id = row.id;
   const shape = shapeOf(row, F);
   if (!shape) return row;
 
@@ -786,18 +811,9 @@ export function addSubstance(row, { soldBySku = null } = {}) {
     }
   }
 
-  let composed = null;
-  if (F.kind === "breadth") composed = breadthCompose(F, shape);
-  else if (F.kind === "listings") composed = listingsCompose(F);
-  else if (F.kind === "grading") composed = gradingCompose(F);
-  else if (F.kind === "deep") composed = deepCompose(F, shape);
+  const composed = composeLayers(F, shape);
   if (!composed) return row;
-
-  const teach = composed.teach || teachFor(shape, F, row);
-  const { plain, meaning, recall, watch } = composed;
-  if (![plain, meaning, teach, recall, watch].every(copyOk)) return row;
-  if (!meaningPasses(meaning)) return row;
-  if (!recall.endsWith("?")) return row;
+  const { plain, meaning, teach, recall, watch } = composed;
 
   // Numbers segment of the path: the read's own numbers line, plus the
   // supply and sold facts where the build already attached them.

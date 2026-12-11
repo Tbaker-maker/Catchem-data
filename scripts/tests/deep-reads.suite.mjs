@@ -4,7 +4,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { valueOn, rarityTierReports, diveCoversNamed, deepReadId, setDeepDives, anniversaryReads, ordinal } from "../lib/deep-reads.mjs";
 import { realLabel, chaseLists } from "../lib/deep-reads-2.mjs";
-import { rotationSetReads } from "../lib/board-mix.mjs";
+import { rotationSetReads, newsReads } from "../lib/board-mix.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const BANNED = { test: (x) => hasBannedWord(x) };
@@ -41,6 +41,15 @@ export async function run() {
   t("no two reads share a link, so the Feed keeps every one", new Set(keys).size === keys.length);
   const ids = rows.map((r) => r.id);
   t("no duplicate ids", new Set(ids).size === ids.length);
+  const dupNews = newsReads({ filters: { news: { items: [
+    { url: "https://victoryroad.pro/2027-las-vegas/", date: "2026-12-02", source: "Victory Road", title: "Stream details and caster line-up for the Las Vegas Regional have been announced!" },
+    { url: "https://victoryroad.pro/2027-las-vegas/", date: "2026-12-10", source: "Victory Road", title: "Team, results and all info from the 2027 Las Vegas Regional Championships!" },
+    { url: "https://example.com/other-story/", date: "2026-12-09", source: "Example", title: "Another story entirely" },
+  ] } } }, "2026-12-10", { days: 10, max: 40, perSource: 6 });
+  t("a source page picked up twice lands once, as its newest item",
+    dupNews.filter((r) => r.href === "https://victoryroad.pro/2027-las-vegas/").length === 1
+    && dupNews.some((r) => r.headline.includes("Team, results and all info"))
+    && dupNews.length === 2);
   const longA = "a".repeat(100);
   const longB = "a".repeat(90) + "b".repeat(10);
   t("a short deep id is the full slug", deepReadId("tiers", "mega-evolution") === "deep-tiers-mega-evolution");
