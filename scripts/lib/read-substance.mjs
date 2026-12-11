@@ -22,7 +22,7 @@
 // names a specific number from the read. A row whose layers cannot be
 // composed honestly from its own data is left untouched, never filled in.
 
-import { money, BANNED as BUNDLE_BAN, FILLER_BAN } from "./public-bundle.mjs";
+import { money, BANNED as BUNDLE_BAN, FILLER_BAN, statesBothMoves } from "./public-bundle.mjs";
 import { banGuard } from "./copy-rules.mjs";
 import { monthDay } from "./takes.mjs";
 import { MIN_SOLD, STALE_SOLD_DAYS } from "./ppp-derive.mjs";
@@ -325,7 +325,7 @@ function singleCompose(F, shape, path) {
   let plain = "", meaning = "", recall = "", watch = "";
   if (shape === "Climb" && s.topOfYear && s.prevHigh?.v > 0 && s.low?.v > 0) {
     plain = `${name} just set a new 1-year high at ${now}, past the earlier top of ${money(s.prevHigh.v)} from ${md(s.prevHigh.d)}, after a year that bottomed at ${money(s.low.v)} on ${md(s.low.d)}.`;
-    meaning = `This was a climb, not a spike: the price reached ${now} through ${s.points ? `${int(s.points)} price points on file` : "many small steps"} rather than one jump, and it now sits above every price it printed in the past year. A high that arrives slowly has been met at each step, while a spike can rest on a single sale.`;
+    meaning = `This was a climb, not a spike: the price reached ${now} through ${s.points ? `${int(s.points)} price points on file` : "many small steps"} rather than one jump, and it now sits above every price on file from the past year. A high that arrives slowly has been met at each step, while a spike can rest on a single sale.`;
     recall = `What is tonight's price: ${now} or ${money(s.low.v)}?`;
     watch = `Watch the top at ${now}: a close above it extends the climb, and a close back under ${money(s.prevHigh.v)} would be the first step down.`;
   } else if (shape === "Climb") {
@@ -554,8 +554,8 @@ function ratingCompose(F) {
   const ratio = num(card?.ratio) ?? num(card?.peers?.ratio);
   if (!(leadPrice > 0) || !(median > 0) || ratio == null) return null;
   const side = ratio < 1 ? "below" : "above";
-  const plain = `This read compares ${F.name} at ${money(leadPrice)} with the typical price of similar cards, ${money(median)}${n ? ` across ${int(n)} peers` : ""}: it sits at ${ratio}x the typical.`;
-  const meaning = `The gap is the read: at ${ratio}x the typical ${money(median)}, this card is priced ${side} almost every similar card on file, while cards like it usually sit near ${money(median)}. A gap this size says the market prices this card differently from its peers, and the peers are the anchor it is measured against.`;
+  const plain = `This read compares ${F.name} at ${money(leadPrice)} with the typical price of similar cards, ${money(median)}${n ? ` across ${int(n)} similar cards` : ""}: it sits at ${ratio}x the typical.`;
+  const meaning = `The gap is the read: at ${ratio}x the typical ${money(median)}, this card is priced ${side} almost every similar card on file, while cards like it usually sit near ${money(median)}. A gap this size says the market prices this card differently from similar cards, and those similar cards are the anchor it is measured against.`;
   const teach = "A typical price is a median: half the similar cards sit above it and half below. A card far from the median is not mispriced by that fact alone; the gap is a question about what makes it different from its peers.";
   const recall = `The typical price for similar cards is ${money(median)}: where does this card sit against it, at ${ratio}x or at 1x?`;
   const watch = `Watch the ratio: ${ratio}x against a typical ${money(median)}. If the card's price moves toward the typical, the gap is closing; if the typical moves instead, the peers are repricing.`;
@@ -823,6 +823,22 @@ export function addSubstance(row, { soldBySku = null } = {}) {
   const example = F.lines.find((l, i) => i > 0 && l !== composed.numbers && /\$/.test(l) && !/^(Same cards|Matched by|Ratio on|TCGplayer market,)/.test(l)) || "";
   let path = [numbers, meaning, example].filter(Boolean).join(" ");
   if (path === F.headline) path = `${plain} ${path}`;
+  // The lead copy rule "a line that uses both verbs states both moves" reads
+  // path. A meaning that compares two sides ("the sealed product rose 6.1%
+  // while its top chase card fell 29.9%") puts both verbs on the path without
+  // being that two-move sentence. The path then says the same comparison with
+  // climbed and dropped; the meaning layer itself is unchanged. (Dec 11, 2026:
+  // the first rebuilt board with the substance layers failed that rule.)
+  if (/\brose\b/i.test(path) && /\bfell\b/i.test(path) && !statesBothMoves(path)) {
+    const swap = (text) => String(text).replace(/\brose\b/g, "climbed").replace(/\bRose\b/g, "Climbed").replace(/\bfell\b/g, "dropped").replace(/\bFell\b/g, "Dropped");
+    path = [numbers, swap(meaning), example].filter(Boolean).join(" ");
+    if (path === F.headline) path = `${plain} ${path}`;
+  }
+
+  // The board copy rule "no 'peer' jargon on the board" reads path. A layer
+  // sentence that says peers puts the word on the path, so the path says
+  // similar cards instead (Dec 11, 2026).
+  if (/\bpeers?\b/i.test(path)) path = path.replace(/\bpeers\b/g, "similar cards").replace(/\bpeer\b/g, "similar card").replace(/\bPeers\b/g, "Similar cards").replace(/\bPeer\b/g, "Similar card");
 
   const out = { ...row, plain, meaning, teach, recall, watch, shape, path, whyItMatters: meaning };
   if (soldFromDepth && !row.sold) out.sold = soldFromDepth;

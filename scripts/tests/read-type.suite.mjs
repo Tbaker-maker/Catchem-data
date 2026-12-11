@@ -84,6 +84,9 @@ export async function run() {
   t("the same input returns the same lead", JSON.stringify(leadIds(pool, null, 8, turn)) === JSON.stringify(ids));
 
   t("a sealed chase is a prices read and a deep market count is a demand read", readTypeOf({ id: "chase", kind: "sealedchase", readKind: "sealedchase" }) === "prices" && classifyRead({ id: "dm", kind: "deep", readKind: "deep", deep: "market" }).type === "demand");
+  // Dec 11, 2026: the rebuilt board carried a long-history "low" row the table
+  // did not know, and the nightly withheld every read.
+  t("every long-history kind the board mixes is typed", ["high", "low", "year", "plain", "backto", "set"].every((k) => classifyRead({ kind: k, readKind: k, board: "hist" }).where !== "unknown"));
   t("every PkmnPrices fact pathway is typed", PATHWAYS.every((p) => classifyRead({ kind: p.id, readKind: p.id }).where !== "unknown"));
   t("the fact pathways land in their lanes", readTypeOf({ kind: "sold-gap" }) === "prices" && readTypeOf({ kind: "range52" }) === "prices" && readTypeOf({ kind: "sold-pace" }) === "demand" && readTypeOf({ kind: "sell-through" }) === "liquidity" && readTypeOf({ kind: "graded-spread" }) === "grading" && readTypeOf({ kind: "gem-rate" }) === "grading");
 
