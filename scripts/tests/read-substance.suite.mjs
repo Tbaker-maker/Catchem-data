@@ -8,6 +8,8 @@ import { addSubstance, addSubstanceAll, meaningPasses, SHAPES, SUBSTANCE_KINDS }
 import { breadthReads, listingLevelReads, listingReads, setBreadthReads } from "../lib/board-mix.mjs";
 import { gradingRowFor } from "../lib/grading-reads.mjs";
 import { readSignals } from "../lib/signal-chips.mjs";
+import { readFileSync } from "node:fs";
+import { statesBothMoves } from "../lib/public-bundle.mjs";
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -279,6 +281,18 @@ export async function run() {
     t("blurb: a read with plain shows the plain sentence", withPlain.blurb === plainText);
     const bare = readSignals({ id: "fake-bare", name: "Fixture ex", kind: "single", href: "/c/tcgcsv-9001", asOf: "2026-10-17", price: 116, tags: ["Special Illustration Rare"] }, ctx, RULES);
     t("blurb: a read without plain keeps the chip blurb", typeof bare.blurb === "string" && bare.blurb.length > 0 && bare.blurb !== plainText && /, as of /.test(bare.blurb));
+  }
+
+  // --- the checked-in board, layered as the nightly layers it ----------------
+  // Dec 11, 2026: the first rebuilt board with these layers failed three lead
+  // copy rules (a last-step word, both verbs without both moves, peer jargon).
+  {
+    const live = JSON.parse(readFileSync(new URL("../../research/assets/public/reads.json", import.meta.url), "utf8"));
+    const layered = addSubstanceAll(clone(live.reads || []));
+    const paths = layered.filter((r) => r && r.plain).map((r) => String(r.path || ""));
+    t("checked-in board: layered paths use no last-step word", paths.every((p) => !/moved less on the latest step|bigger last step|\bprinted\b|\bstored\b|last print/i.test(p)));
+    t("checked-in board: a layered path with rose and fell states both moves", paths.every((p) => !(/\brose\b/i.test(p) && /\bfell\b/i.test(p)) || statesBothMoves(p)));
+    t("checked-in board: layered paths say similar cards, not peers", paths.every((p) => !/\bpeers?\b/i.test(p)));
   }
 
   return fail;
