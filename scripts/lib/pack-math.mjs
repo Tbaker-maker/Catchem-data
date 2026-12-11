@@ -197,7 +197,6 @@ const NOTE = [
   "Gross is the price before fees. Net is each side after the private fee rate, and is omitted when that config is not on the machine.",
   "A flag is omitted when a price is older than the private age limit, the two prices are from different days, or the loose pack listings count is missing or thin.",
   "Cards inside is the rip value average and median, and only when the pull-rate sample passes the private sample floor.",
-  "A take is our read of the numbers, not advice.",
 ].join(" ");
 
 export function publicDoc({ asOf, rows, heldCounts }) {

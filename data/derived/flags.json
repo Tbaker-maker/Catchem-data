@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-10",
- "generatedAt": "2026-12-10T18:05:54.783Z",
+ "generatedAt": "2026-12-10T23:31:39.225Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -29,12 +29,12 @@
    "YOUTUBE_LEAD": 12
   },
   "bySeverity": {
-   "high": 2,
+   "high": 1,
    "medium": 17,
-   "low": 95
+   "low": 96
   }
  },
- "newTonight": 4,
+ "newTonight": 1,
  "flags": [
   {
    "type": "PRICE_MOVE",
@@ -148,7 +148,7 @@
     "items": 0,
     "skipped": "press page returned no TCG items"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -206,10 +206,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh8-pack",
-   "line": "Floor left off for Fusion Strike Booster Pack: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Fusion Strike Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh8-pack",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -266,10 +266,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv9-pack",
-   "line": "Floor left off for Journey Together Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Journey Together Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv9-pack",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -278,10 +278,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv10-pack",
-   "line": "Floor left off for Destined Rivals Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Destined Rivals Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv10-pack",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -345,6 +345,18 @@
     "source": "data/sealed-prices.json"
    },
    "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
+   "key": "floor-dropped:rsv10pt5-etb",
+   "line": "Floor left off for White Flare Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "rsv10pt5-etb",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": true
   },
   {
    "type": "ODD_PRICE",
@@ -560,7 +572,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -626,10 +638,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:me5-etb",
-   "line": "Floor left off for Pitch Black Elite Trainer Box: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Pitch Black Elite Trainer Box: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me5-etb",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -758,10 +770,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:me1-etb",
-   "line": "Floor left off for Mega Evolution Elite Trainer Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Mega Evolution Elite Trainer Box: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me1-etb",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -777,18 +789,6 @@
     "source": "data/sealed-prices.json"
    },
    "new": false
-  },
-  {
-   "type": "ODD_PRICE",
-   "severity": "low",
-   "key": "floor-dropped:sv8pt5-bb",
-   "line": "Floor left off for Prismatic Evolutions Booster Bundle: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
-   "data": {
-    "id": "sv8pt5-bb",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
-    "source": "data/sealed-prices.json"
-   },
-   "new": true
   },
   {
    "type": "ODD_PRICE",
@@ -914,10 +914,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv6pt5-bb",
-   "line": "Floor left off for Shrouded Fable Booster Bundle: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Shrouded Fable Booster Bundle: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv6pt5-bb",
-    "reason": "floor from 3 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1277,14 +1277,14 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
+   "severity": "low",
    "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight (it had 8 last night).",
+   "line": "Read type \"pokemon\" produced nothing tonight.",
    "data": {
     "kind": "pokemon",
-    "lastNight": 8
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
@@ -1340,6 +1340,23 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
+   "key": "yt:set_attention:24831:2026-12-10",
+   "line": "ME06: Delta Reign: 4 creator videos on 4 channels, 2026-12-04 to 2026-12-10 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24831,
+    "label": "ME06: Delta Reign",
+    "channels": 4,
+    "videos": 4,
+    "weighted": 4,
+    "from": "2026-12-04",
+    "to": "2026-12-10"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
    "key": "yt:set_attention:2848:2026-12-10",
    "line": "SWSH07: Evolving Skies: 4 creator videos on 4 channels, 2026-12-04 to 2026-12-10 (unverified lead).",
    "data": {
@@ -1365,6 +1382,23 @@
     "label": "SV: Prismatic Evolutions",
     "channels": 3,
     "videos": 6,
+    "weighted": 3,
+    "from": "2026-12-04",
+    "to": "2026-12-10"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24955:2026-12-10",
+   "line": "ME07: Flowing Fists: 4 creator videos on 3 channels, 2026-12-04 to 2026-12-10 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24955,
+    "label": "ME07: Flowing Fists",
+    "channels": 3,
+    "videos": 4,
     "weighted": 3,
     "from": "2026-12-04",
     "to": "2026-12-10"
@@ -1408,23 +1442,6 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24955:2026-12-10",
-   "line": "ME07: Flowing Fists: 3 creator videos on 2 channels, 2026-12-04 to 2026-12-10 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24955,
-    "label": "ME07: Flowing Fists",
-    "channels": 2,
-    "videos": 3,
-    "weighted": 2,
-    "from": "2026-12-04",
-    "to": "2026-12-10"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
    "key": "yt:set_attention:24326:2026-12-10",
    "line": "SV: White Flare: 3 creator videos on 2 channels, 2026-12-04 to 2026-12-10 (unverified lead).",
    "data": {
@@ -1433,23 +1450,6 @@
     "label": "SV: White Flare",
     "channels": 2,
     "videos": 3,
-    "weighted": 2,
-    "from": "2026-12-04",
-    "to": "2026-12-10"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24831:2026-12-10",
-   "line": "ME06: Delta Reign: 2 creator videos on 2 channels, 2026-12-04 to 2026-12-10 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24831,
-    "label": "ME06: Delta Reign",
-    "channels": 2,
-    "videos": 2,
     "weighted": 2,
     "from": "2026-12-04",
     "to": "2026-12-10"

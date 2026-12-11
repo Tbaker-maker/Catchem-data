@@ -1,5 +1,6 @@
 // Exact-day eBay listing counts. A listing is not a sale.
-// The public read stays off until supply.leadReads is true.
+// The lane publishes every night. The count of what would qualify is
+// always written alongside the reads.
 import { banGuard } from "./copy-rules.mjs";
 
 const COPY_BAN = banGuard("listing sentence");
@@ -122,7 +123,7 @@ export function chartSegments(points, key) {
   return segments;
 }
 
-export function buildSupplyLead(rows, names = {}, { enabled = false, minPct = 15 } = {}) {
+export function buildSupplyLead(rows, names = {}, { minPct = 15 } = {}) {
   const grouped = groupListings(rows);
   const nights = [...new Set([].concat(...[...grouped.values()].map((points) => points.map((point) => point.date))))].sort();
   const latest = nights[nights.length - 1] || "";
@@ -182,8 +183,7 @@ export function buildSupplyLead(rows, names = {}, { enabled = false, minPct = 15
   }
   qualified.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct) || a.name.localeCompare(b.name));
   return {
-    enabled: enabled === true,
-    flag: "supply.leadReads",
+    enabled: true,
     asOf: latest,
     label: "eBay listings",
     rule: "Exact calendar day before that product's latest night. A missing night drops the read. Counts are active eBay listings, not sales. A read needs a change of at least 15% and both exact days.",
@@ -194,6 +194,6 @@ export function buildSupplyLead(rows, names = {}, { enabled = false, minPct = 15
     windows,
     wouldQualify: qualified.length,
     belowGate,
-    reads: enabled === true ? qualified : [],
+    reads: qualified,
   };
 }

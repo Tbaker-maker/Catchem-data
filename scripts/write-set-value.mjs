@@ -1,7 +1,6 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flag } from "./flags.mjs";
 import { buildSetValue, dayBefore } from "./lib/set-value.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,8 +32,7 @@ if (days.includes(start) && days.includes(latest)) {
     priceDays[day] = map;
   }
 }
-const enabled = flag("set.valueReads") === true;
-const doc = buildSetValue(sets, priceDays, { enabled, endDate: latest });
+const doc = buildSetValue(sets, priceDays, { endDate: latest });
 doc.priceDaysOnFile = days;
 await writeFile(join(ROOT, "research/assets/public/feed/set-value.json"), JSON.stringify(doc, null, 2) + "\n");
 console.log(JSON.stringify({

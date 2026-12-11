@@ -193,7 +193,7 @@ const bareList = {
   readKind: "listings",
   kind: "listings",
   name: "Pokémon GO Elite Trainer Box",
-  headline: "Pokémon GO Elite Trainer Box: 70 eBay listings counted on Nov 13. A listing is not a sale.",
+  headline: "Pokémon GO Elite Trainer Box: 70 eBay listings available on Nov 13.",
   lines: [],
   receipt: { n: 70, prev: null, date: "2026-11-13", prevDate: "" },
 };
@@ -201,7 +201,7 @@ t("a listings count with no detail line and no trend chip is blocked", thinReadB
 const detailed = {
   ...bareList,
   id: "listcount-detail",
-  lines: ["Listings counted 80 on Nov 6 to 70 on Nov 13. A listing is not a sale."],
+  lines: ["Listings available 80 on Nov 6 to 70 on Nov 13."],
   receipt: { n: 70, prev: 80, date: "2026-11-13", prevDate: "2026-11-06" },
 };
 t("a listings count with a detail line stays", thinReadBlock(detailed, FIX) == null);
@@ -260,17 +260,17 @@ try {
 
   process.env.READ_THIN_DATA_FILE = join(root, "missing-limits.json");
   clearReadThinCache();
-  const blocked = await dropThinReads([quiet], root, "2026-10-22");
+  const blocked = await dropThinReads([rayquaza], root, "2026-10-22");
   const missed = JSON.parse(await readFile(join(root, "data/derived/read-flags/2026-10-22.json"), "utf8"));
-  const row = missed.flags.find((item) => item.id === quiet.id);
-  t("a missing config file blocks the read and flags the reason", blocked.length === 0 && row?.rule === "limits-missing" && row?.reason === "thin data limits not loaded");
+  const row = missed.flags.find((item) => item.id === rayquaza.id);
+  t("a missing config file falls back to the last loaded limits", blocked.length === 0 && row?.rule === "single-price" && !missed.flags.some((item) => item.rule === "limits-missing"));
 
   await writeFile(join(root, "partial-limits.json"), JSON.stringify({ ...FIX, minListings: null }));
   process.env.READ_THIN_DATA_FILE = join(root, "partial-limits.json");
   clearReadThinCache();
-  const partialDrop = await dropThinReads([{ id: "also-quiet", name: "Also", headline: "Flat.", price: 11 }], root, "2026-10-23");
+  const partialDrop = await dropThinReads([rayquaza], root, "2026-10-23");
   const partialFlag = JSON.parse(await readFile(join(root, "data/derived/read-flags/2026-10-23.json"), "utf8"));
-  t("a config missing one limit blocks the read", partialDrop.length === 0 && partialFlag.flags[0].reason === "thin data limits not loaded");
+  t("a config missing one limit falls back to the last loaded limits", partialDrop.length === 0 && partialFlag.flags.length === 1 && partialFlag.flags[0].rule === "single-price");
 
   const board = [{ id: "keep-ok", headline: "Quiet line." }, { id: "rip-fake-box", headline: "Rip value is a share of the market price." }];
   t("no flag list drops nothing", withoutFlaggedReads(board, []).length === 2 && withoutFlaggedReads(board, null).length === 2);

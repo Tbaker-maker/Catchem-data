@@ -232,7 +232,7 @@ export function fixChips(read, cfg = null) {
   if (!changed.length) return { read, changed };
   const out = { ...read, signals: keep };
   if (read.tiles && changed.includes("listings")) { out.tiles = { ...read.tiles }; delete out.tiles.listings; }
-  if (changed.includes("listings") && typeof out.blurb === "string" && /listings counted/i.test(out.blurb) && !keep.some((chip) => chip.kind === "listings")) out.blurb = "";
+  if (changed.includes("listings") && typeof out.blurb === "string" && /listings (counted|available)/i.test(out.blurb) && !keep.some((chip) => chip.kind === "listings")) out.blurb = "";
   if (changed.includes("momentum") && typeof out.blurb === "string" && /momentum/i.test(out.blurb) && !keep.some((chip) => chip.kind === "momentum")) out.blurb = "";
   return { read: out, changed };
 }
@@ -334,16 +334,18 @@ export async function loadDaily(root, days = 30) {
   return out;
 }
 
-// Check our own picture host with a plain GET (the site answers HEAD with 404). A clear 404 falls back to the TCGplayer photo
-// for the same product id. A network error keeps the picture as it is.
+// Check a picture host with a plain GET (our own site answers HEAD with 404). A clear 404 falls back to the TCGplayer photo
+// for the same product id, or to no picture when the read has no product id (the og.png tile is never stamped, Dec 10, 2026).
+// A network error keeps the picture as it is. The catalogue host is checked too: the dataset can publish a card whose
+// picture was never uploaded (ME04: Chaos Rising 120 shipped a dead images.pokemontcg.io picture on Dec 10, 2026).
 export async function fixImage(read, head) {
   const img = String(read?.image || "");
-  if (!/^https:\/\/catchemtcg\.com\/data\/editor\//.test(img)) return { read, changed: false };
+  if (!/^https:\/\/catchemtcg\.com\/data\/editor\//.test(img) && !/^https:\/\/images\.pokemontcg\.io\//.test(img)) return { read, changed: false };
   let status = 0;
   try { status = await head(img); } catch { return { read, changed: false }; }
   if (status !== 404) return { read, changed: false };
   const pid = String(read?.sku || "").match(/^tcgcsv-(\d+)$/)?.[1] || (/^\d+$/.test(String(read?.tcgPlayerId || "")) ? String(read.tcgPlayerId) : "");
-  const next = pid ? `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_in_400x400.jpg` : "https://catchemtcg.com/og.png";
+  const next = pid ? `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_in_400x400.jpg` : "";
   return { read: { ...read, image: next }, changed: true };
 }
 

@@ -15,12 +15,13 @@ t("a single priced on only one day stays out of the sum", sum.count === 2 && sum
 t("8% is the line", setMove(sum) === 10 && setMove({ count: 2, start: 100, end: 107 }) === null);
 
 const sets = [{ slug: "demo", name: "Demo", ids }];
-const off = buildSetValue(sets, {
+const on = buildSetValue(sets, {
   "2026-09-09": start,
   "2026-10-09": end,
-}, { enabled: false, endDate: "2026-10-09" });
-t("flag off keeps the count and hides the sentence", off.wouldQualify === 1 && off.reads.length === 0 && off.exactStartOnFile === true);
-const missing = buildSetValue(sets, { "2026-10-09": end }, { enabled: true, endDate: "2026-10-09" });
+}, { endDate: "2026-10-09" });
+t("the lane publishes the read and keeps the count", on.enabled === true && on.wouldQualify === 1 && on.reads.length === 1 && on.exactStartOnFile === true);
+t("the doc names no flag", !("flag" in on));
+const missing = buildSetValue(sets, { "2026-10-09": end }, { endDate: "2026-10-09" });
 t("a missing exact day qualifies nothing", missing.exactStart === "2026-09-09" && missing.exactStartOnFile === false && missing.wouldQualify === 0 && missing.reads.length === 0);
 
 if (fail) console.log(fail + " failed");

@@ -1073,8 +1073,8 @@
   ],
   "byRarity": [],
   "flagCounts": {
-    "stale": 4,
-    "gappy": 102,
+    "stale": 3,
+    "gappy": 103,
     "spiky": 0,
     "late": 35
   },
@@ -1533,11 +1533,11 @@
       "name": "Guardians Rising Elite Trainer Box",
       "type": "etb",
       "flags": [
-        "stale"
+        "gappy"
       ],
-      "observations": 52,
+      "observations": 53,
       "first": "2026-09-25",
-      "last": "2026-12-06",
+      "last": "2026-12-10",
       "maxAbsReturn": 0.0197
     },
     {
@@ -3040,20 +3040,6 @@
     },
     {
       "rank": 10,
-      "id": "sm2-etb",
-      "name": "Guardians Rising Elite Trainer Box",
-      "type": "etb",
-      "flags": [
-        "stale"
-      ],
-      "reasons": [
-        "No fresh price within 2 days of 2026-12-10. Last observation 2026-12-06."
-      ],
-      "influence": 0,
-      "recommendation": "Review only. This product was not removed."
-    },
-    {
-      "rank": 11,
       "id": "sm8-booster-box",
       "name": "Lost Thunder Booster Box",
       "type": "booster-box",
@@ -3070,7 +3056,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 12,
+      "rank": 11,
       "id": "sv1-booster-box",
       "name": "Scarlet & Violet Base Booster Box",
       "type": "booster-box",
@@ -3087,7 +3073,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 13,
+      "rank": 12,
       "id": "sv10-pc-etb",
       "name": "Destined Rivals Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3104,7 +3090,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 14,
+      "rank": 13,
       "id": "sv2-bundle",
       "name": "Paldea Evolved Booster Bundle",
       "type": "bundle",
@@ -3121,7 +3107,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 15,
+      "rank": 14,
       "id": "sv3-bundle",
       "name": "Obsidian Flames Booster Bundle",
       "type": "bundle",
@@ -3138,7 +3124,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 16,
+      "rank": 15,
       "id": "sv4-bundle",
       "name": "Paradox Rift Booster Bundle",
       "type": "bundle",
@@ -3155,7 +3141,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 17,
+      "rank": 16,
       "id": "sv4pt5-pack",
       "name": "Paldean Fates Booster Pack",
       "type": "pack",
@@ -3172,7 +3158,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 18,
+      "rank": 17,
       "id": "sv4pt5-pc-etb",
       "name": "Paldean Fates Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3189,7 +3175,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 19,
+      "rank": 18,
       "id": "sv6-pc-etb",
       "name": "Twilight Masquerade Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3206,7 +3192,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 20,
+      "rank": 19,
       "id": "sv6pt5-pc-etb",
       "name": "Shrouded Fable Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3223,7 +3209,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 21,
+      "rank": 20,
       "id": "sv7-pc-etb",
       "name": "Stellar Crown Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3240,7 +3226,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 22,
+      "rank": 21,
       "id": "sv8-pc-etb",
       "name": "Surging Sparks Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3257,7 +3243,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 23,
+      "rank": 22,
       "id": "sv9-pc-etb",
       "name": "Journey Together Pokemon Center Elite Trainer Box",
       "type": "pc-etb",
@@ -3274,7 +3260,7 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 24,
+      "rank": 23,
       "id": "swsh11-bundle",
       "name": "Lost Origin Booster Bundle",
       "type": "bundle",
@@ -3291,10 +3277,27 @@
       "recommendation": "Review only. This product was not removed."
     },
     {
-      "rank": 25,
+      "rank": 24,
       "id": "swsh12-bundle",
       "name": "Silver Tempest Booster Bundle",
       "type": "bundle",
+      "flags": [
+        "late",
+        "gappy"
+      ],
+      "reasons": [
+        "Missing at least one observed day between its first and last price.",
+        "First price is more than 3 days after the series starts.",
+        "Not in the current quarter basket, so it does not move this line."
+      ],
+      "influence": null,
+      "recommendation": "Review only. This product was not removed."
+    },
+    {
+      "rank": 25,
+      "id": "swsh12pt5-pack",
+      "name": "Crown Zenith Booster Pack",
+      "type": "pack",
       "flags": [
         "late",
         "gappy"

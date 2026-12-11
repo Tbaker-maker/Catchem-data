@@ -30,9 +30,9 @@ export async function run() {
   };
   const mixed = mixedReads({ cards: [yearCard], asOf, sealedPool: [{ id: "sv9-bb", name: "Journey Together Booster Box", from: 180, to: 191.93, group: "sv9" }], listings: { products: [{ id: "sv9-bb", listingsCounted: { n: 35, date: "2026-10-13", prev: { n: 48, date: "2026-10-06" } } }] }, asOfStart: asOf, start: "2026-10-06", end: asOf });
   t("a mixed card states one 7 day window and not the year", mixed.some((r) => r.id.startsWith("mixed-card") && /\$10\.00 on Oct 6 to \$12\.00 on Oct 13 \(\+20%\)/.test(r.headline) && !/2025|Oct 13, 2025|over the year|in a year/i.test(r.headline)) && !/\b20\d{2}-\d{2}-\d{2}\b/.test(JSON.stringify(mixed.map((r) => [r.headline, r.source, ...(r.lines || [])]))));
-  t("a mixed sealed line states listings counted beside the market price", mixed.some((r) => r.readKind === "mixed" && /Listings counted 48 on Oct 6 to 35 on Oct 13/.test(r.headline) && !/\bsupply\b/i.test(r.headline)));
+  t("a mixed sealed line states listings available beside the market price", mixed.some((r) => r.readKind === "mixed" && /Listings available 48 on Oct 6 to 35 on Oct 13/.test(r.headline) && !/\bsupply\b/i.test(r.headline)));
   const staleMixed = mixedReads({ cards: [], asOf, sealedPool: [{ id: "sv9-bb", name: "Journey Together Booster Box", from: 180, to: 191.93, group: "sv9" }], listings: { products: [{ id: "sv9-bb", listingsCounted: { n: 35, date: "2026-10-01", prev: { n: 48, date: "2026-09-20" } } }] }, start: "2026-10-06", end: asOf });
-  t("a mixed sealed line with stale listings counted is skipped", !staleMixed.some((r) => r.id.startsWith("mixed-sealed")));
+  t("a mixed sealed line with stale listings is skipped", !staleMixed.some((r) => r.id.startsWith("mixed-sealed")));
   const sets = { sets: [
     { slug: "sv09-journey-together", name: "Journey Together", era: "Scarlet & Violet", release: "2026-06-01" },
     { slug: "sv08", name: "Surging Sparks", era: "Scarlet & Violet", release: "2025-06-01" },
@@ -60,7 +60,7 @@ export async function run() {
   const cardHost = [{ id: "y", sku: "tcgcsv-1", href: "/c/tcgcsv-1", readKind: "single", lines: ["One.", "Two.", "Three."], headline: "Card moved." }];
   attachListingsFacts(host, { asOf, products: [{ id: "sv9-bb", listingsCounted: { n: 35, date: "2026-10-13", prev: { n: 37, date: "2026-10-12" } } }] });
   attachListingsFacts(cardHost, { asOf, products: [{ id: "sv9-bb", listingsCounted: { n: 35, date: "2026-10-13", prev: { n: 37, date: "2026-10-12" } } }] });
-  t("a listings fact is dated on the sealed item and not on a card", /Listings counted 37 on Oct 12 to 35 on Oct 13/.test(host[0].lines.join(" ")) && !/Listings counted/.test(cardHost[0].lines.join(" ")));
+  t("a listings fact is dated on the sealed item and not on a card", /Listings available 37 on Oct 12 to 35 on Oct 13/.test(host[0].lines.join(" ")) && !/Listings available/.test(cardHost[0].lines.join(" ")));
   return fail;
 }
 

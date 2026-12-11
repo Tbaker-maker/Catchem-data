@@ -1,7 +1,11 @@
 // Lead gates for Markets, Liquidity, Demand and Grading.
 // The numbers live in catchem-data-private (config/feed-eligibility.json).
-// This file never stores them. A missing or invalid file returns null.
-// Those types then have no lead candidates. Prices do not read this file.
+// This file never stores them. A missing or invalid file falls back to
+// the last known good floors (lib/last-good.mjs) with a loud warning, so
+// one bad night in the private repo cannot silently take Markets,
+// Liquidity and Demand out of the lead. Only when no good copy exists
+// anywhere does this return null and those types have no lead
+// candidates. Prices do not read this file.
 // The grading floors are read on their own: a file written before the
 // grading gate existed still validates for the other three, and grading
 // simply has no lead candidates until its floors are on file.
@@ -9,6 +13,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readTypeOf } from "./read-type.mjs";
+import { recallLastGood, rememberLastGood } from "./last-good.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -36,29 +41,48 @@ export function validEligibility(cfg) {
   };
 }
 
+let lastGoodEligibility = null;
+
+export function clearEligibilityLastGood() {
+  lastGoodEligibility = null;
+}
+
 export async function loadEligibility(root = ROOT) {
   const candidates = [
     process.env.FEED_ELIGIBILITY_FILE,
     join(root, "..", "catchem-data-private", "config", "feed-eligibility.json"),
   ].filter(Boolean);
+  let cfg = null;
   for (const path of candidates) {
     try {
-      const cfg = validEligibility(JSON.parse(await readFile(path, "utf8")));
-      if (cfg) return cfg;
+      cfg = validEligibility(JSON.parse(await readFile(path, "utf8")));
+      if (cfg) break;
     } catch { /* next place */ }
   }
-  const token = process.env.PRIVATE_DATA_TOKEN || "";
-  if (!token) return null;
-  try {
-    const res = await fetch("https://api.github.com/repos/Tbaker-maker/catchem-data-private/contents/config/feed-eligibility.json", {
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw", "User-Agent": "catchem-feed-eligible" },
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!res.ok) return null;
-    return validEligibility(await res.json());
-  } catch {
-    return null;
+  if (!cfg) {
+    const token = process.env.PRIVATE_DATA_TOKEN || "";
+    if (token) {
+      try {
+        const res = await fetch("https://api.github.com/repos/Tbaker-maker/catchem-data-private/contents/config/feed-eligibility.json", {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw", "User-Agent": "catchem-feed-eligible" },
+          signal: AbortSignal.timeout(20000),
+        });
+        if (res.ok) cfg = validEligibility(await res.json());
+      } catch { /* fall through to the last good copy */ }
+    }
   }
+  if (cfg) {
+    lastGoodEligibility = cfg;
+    await rememberLastGood(root, "feed-eligibility", cfg);
+    return cfg;
+  }
+  const fallback = lastGoodEligibility || (await recallLastGood(root, "feed-eligibility", validEligibility));
+  if (fallback) {
+    console.error("WARNING: feed eligibility config not loaded (missing or invalid in catchem-data-private). Using the last known good floors, so Markets, Liquidity and Demand keep their lead candidates tonight.");
+    return fallback;
+  }
+  console.error("WARNING: feed eligibility config not loaded and no last known good copy is on file. Markets, Liquidity and Demand have no lead candidates tonight.");
+  return null;
 }
 
 function bucketsSum(receipt) {

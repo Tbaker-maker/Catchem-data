@@ -456,9 +456,8 @@ export function ratingReads(list, { asOf, max = 3 } = {}) {
       const lines = [
         ...pick.slice(0, max).map((r) => `${bare(r.name)}${r.firstEd ? " 1st Edition" : ""} (${shortSet(r.set)})${r.num ? ` ${r.num}` : ""}: ${tcgAmount(r.price.price, money)} (${md(r.price.date)}), ${r.peers.ratio}x the typical ${tcgAmount(r.peers.median, money)}.`),
         `TCGplayer market price, ${md(asOf)}.`,
-        "A factual comparison of prices on file, not advice.",
       ];
-      if (!cleanCopy(head) || lines.some((l) => !cleanCopy(l)) || lines.length < 3) continue;
+      if (!cleanCopy(head) || lines.some((l) => !cleanCopy(l)) || lines.length < 2) continue;
       out.push({
         id: `deep-rating-${g}-${side}`, readKind: "deep", kind: "deep", deep: "rating", board: "v3", family: "deep", name: `${bare(top.name)}${pv} (${shortSet(top.set)})${top.num ? ` ${top.num}` : ""}`, ratingGroup: label,
         sku: top.id, href: `/c/${top.id}`, headline: head, path: head, lines: lines.slice(0, 6), asOf, source: `TCGplayer market, buckets and hist-long, ${asOf}; Card Rating peers`,
