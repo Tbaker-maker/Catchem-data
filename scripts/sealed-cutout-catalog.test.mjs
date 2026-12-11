@@ -58,6 +58,25 @@ export async function run() {
   }
   t("every showable sealed id passed or is blocked", missing.length === 0, missing.slice(0, 8).join(", "));
 
+  const pulse = await load(join(ROOT, "research/assets/public/sealed-market-pulse.json"), { rows: [] });
+  const heatMissing = [];
+  for (const row of pulse.rows || []) {
+    const cut = byId.get(row.id);
+    const file = `cutouts/${row.id}.webp`;
+    const png = `cutouts/${row.id}.png`;
+    if (!cut || cut.pass !== true || cut.file !== file || cut.png !== png) {
+      heatMissing.push(row.id);
+      continue;
+    }
+    try {
+      await access(join(ROOT, "research/assets/public", file));
+      await access(join(ROOT, "research/assets/public", png));
+    } catch {
+      heatMissing.push(row.id + " missing file");
+    }
+  }
+  t("every heatmap row has a passing cutout", (pulse.rows || []).length > 0 && heatMissing.length === 0, heatMissing.slice(0, 8).join(", "));
+
   for (const id of FEED_MUST) {
     const row = [...byId.values()].find((r) => r.id === id || r.siteId === id);
     t(id + " is in the catalog", !!row);
