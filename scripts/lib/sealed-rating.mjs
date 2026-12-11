@@ -201,7 +201,6 @@ export function sealedReads(list, { asOf, max = 3 } = {}) {
     const lines = [
       ...pick.slice(0, max).map((x) => `${x.name}: ${money(x.price.price)}, top card ${x.chase.name} ${money(x.chase.price)} (${x.chase.ratio}x).`),
       `Top card is the highest-priced single in the set on ${md(asOf)}. All prices TCGplayer market.`,
-      "A factual comparison of prices on file, not advice.",
     ];
     if (!cleanCopy(head) || lines.some((l) => !cleanCopy(l))) continue;
     out.push({ id: `deep-sealedrating-${type}`, readKind: "deep", kind: "deep", deep: "sealedrating", board: "v3", family: "deep", name: top.name, ratingGroup: `Sealed Rating: ${T.label}`, sku: top.id, href: `/p/${top.id}`, headline: head, path: head, lines: lines.slice(0, 6), asOf, source: `TCGplayer market, ${asOf}; Sealed Rating, same product type`, tags: [], receipt: { type, items: pick.slice(0, max).map((x) => ({ id: x.id, price: x.price, chase: x.chase })) } });
@@ -263,7 +262,6 @@ export function singlesVsSealedReads(list, { asOf, max = 4 } = {}) {
       `${x.cards} singles: ${money(x.singlesFrom)} (${md(x.from)}) to ${money(x.singlesTo)} (${md(asOf)}).`,
       `${x.name}: ${money(x.sealedFrom)} to ${money(x.sealedTo)}, same nights.`,
       `Same basket every night: singles priced on ${md(x.from)} and ${md(asOf)}; a missing night carries the prior price.`,
-      "A factual comparison of prices on file, not advice.",
     ];
     if (!cleanCopy(head) || !lines.every(cleanCopy)) return null;
     return { id: `deep-singlesvssealed-${x.setSlug}`.slice(0, 90), readKind: "deep", kind: "deep", deep: "singlesvssealed", board: "v3", family: "deep", name: `Singles vs sealed: ${shortSet(x.set)}`, sku: x.id, href: `/p/${x.id}`, headline: head, path: head, lines, asOf, source: `TCGplayer market, ${x.from} to ${asOf}`, tags: [], chart: { label: "Singles total / sealed price", points: x.points }, startDate: x.from, endDate: asOf, receipt: { cards: x.cards, from: x.from, low: x.low, high: x.high } };

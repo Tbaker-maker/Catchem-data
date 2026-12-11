@@ -290,7 +290,7 @@ export function groupReadsFromMembers(members, { asOf, days = 30 } = {}) {
     const stillIds = still.map((row) => ({ id: row.id, name: row.name, kind: kindOfCard(row), era: eraOfSet(row.set), price: row.to, date: row.toDate }));
     const namedStill = stillIds.slice(0, 8);
     const stillBit = namedStill.length
-      ? ` A take, not a rule: ${namedStill.map((row) => `${row.name} (${row.id})`).join(", ")} have not moved${stillIds.length > namedStill.length ? `, and ${stillIds.length - namedStill.length} more sit in the full file` : ""}.`
+      ? ` ${namedStill.map((row) => `${row.name} (${row.id})`).join(", ")} have not moved${stillIds.length > namedStill.length ? `, and ${stillIds.length - namedStill.length} more sit in the full file` : ""}.`
       : "";
     const markBit = [
       ...marks.highs.slice(0, 5).map((row) => `${row.name} (${row.id}) ${row.mark} ${priceWords(row.price)} on ${monthDay(row.date)}`),

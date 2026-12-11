@@ -101,6 +101,12 @@ const imgOk = await fixImage({ sku: "tcgcsv-1", image: "https://catchemtcg.com/d
 t("a working picture stays", !imgOk.changed);
 const imgErr = await fixImage({ sku: "tcgcsv-1", image: "https://catchemtcg.com/data/editor/tcg/a/1_hires.png" }, async () => { throw new Error("net"); });
 t("a network error keeps the picture", !imgErr.changed);
+const imgCatalogue404 = await fixImage({ sku: "tcgcsv-693451", image: "https://images.pokemontcg.io/me4/120_hires.png" }, async () => 404);
+t("a dead catalogue picture falls back to the TCGplayer photo", imgCatalogue404.read.image === "https://tcgplayer-cdn.tcgplayer.com/product/693451_in_400x400.jpg");
+const imgCatalogueOk = await fixImage({ sku: "tcgcsv-1", image: "https://images.pokemontcg.io/base1/58_hires.png" }, async () => 200);
+t("a working catalogue picture stays", !imgCatalogueOk.changed);
+const imgNoPid = await fixImage({ image: "https://images.pokemontcg.io/me4/120_hires.png" }, async () => 404);
+t("a dead picture with no product id goes blank, never the site tile", imgNoPid.changed && imgNoPid.read.image === "");
 
 const out = await guardReads([rayquaza, steady, { id: "l", readKind: "listings", receipt: { n: 10, prev: 10 } }], { cfg: CFG, daily: null, heatRows: [], head: null });
 t("guard keeps the steady read only", out.keep.length === 1 && out.keep[0].id === "year-x" && out.flags.length === 2);

@@ -65,8 +65,9 @@ def flood_fg(rgb):
     if bg is None:
         return punch_holes(rgb)
     lum = float(bg.mean())
+    # Printed white on a box is not the studio. A wide tolerance ate those faces.
     if lum >= 248:
-        tol = 28
+        tol = 12
     elif lum <= 20:
         tol = 32
     else:
@@ -135,6 +136,9 @@ def punch_studio_pockets(rgb, fg):
         ys, xs = np.where(mask)
         sol = area / float(max(1, (ys.max() - ys.min() + 1) * (xs.max() - xs.min() + 1)))
         # Keep thin letter strokes. Drop chunky mats and flap gaps.
+        # A printed panel is a large share of the box, not a flap.
+        if area > max(2500, int(out.sum() * 0.012)):
+            continue
         if sol < 0.22 and area < 1800:
             continue
         out[mask] = False
@@ -142,7 +146,7 @@ def punch_studio_pockets(rgb, fg):
 
 
 def clean_rgba_pockets(im):
-    """Clear flat near-white that touches alpha, sits in an enclosed pocket, or hugs a corner."""
+    """Clear flat near-white that borders the transparent cut. Printed panels stay."""
     a = np.array(im.convert("RGBA"))
     rgb = a[:, :, :3]
     al = a[:, :, 3]
@@ -153,9 +157,6 @@ def clean_rgba_pockets(im):
     if cand.any():
         labeled, n = ndimage.label(cand)
         sizes = np.bincount(labeled.ravel())
-        ys_o, xs_o = np.where(opaque)
-        y0, y1 = int(ys_o.min()), int(ys_o.max())
-        x0, x1 = int(xs_o.min()), int(xs_o.max())
         for i in range(1, n + 1):
             area = int(sizes[i])
             if area < 40:
@@ -165,33 +166,37 @@ def clean_rgba_pockets(im):
             if std > 8.5:
                 continue
             dil = ndimage.binary_dilation(mask) & ~mask
-            touch_alpha = bool((al[dil] < 80).any()) if dil.any() else False
-            enclosed = (
-                (not touch_alpha)
-                and area >= 100
-                and std <= 6.5
-                and float(rgb[mask].min(axis=1).mean()) > 248
-            )
-            my, mx = np.where(mask)
-            near_corner = (
-                ((my <= y0 + 14).any() and (mx <= x0 + 14).any())
-                or ((my <= y0 + 14).any() and (mx >= x1 - 14).any())
-                or ((my >= y1 - 14).any() and (mx <= x0 + 14).any())
-                or ((my >= y1 - 14).any() and (mx >= x1 - 14).any())
-            )
-            if touch_alpha or enclosed or (near_corner and float(rgb[mask].min(axis=1).mean()) > 245):
-                a[mask, 3] = 0
-    # Peel a pale studio rim against alpha. Interior white art stays.
+            alpha_share = float((al[dil] < 80).mean()) if dil.any() else 0.0
+            touch_alpha = alpha_share >= 0.18
+            big_panel = area > max(2500, int(opaque.sum() * 0.012))
+            if big_panel and alpha_share < 0.18:
+                continue
+            # A flap gap borders the transparent cut. A printed panel does not.
+            if not touch_alpha:
+                continue
+            a[mask, 3] = 0
+    # Peel a pure white studio rim. Off-white cardboard and printed panels stay.
     for _ in range(14):
         fg = a[:, :, 3] > 140
         rim = ndimage.binary_dilation(~fg) & fg
-        pale = (a[:, :, :3].min(axis=2) > 232) & (
-            (a[:, :, :3].max(axis=2) - a[:, :, :3].min(axis=2)) < 30
+        pale = (a[:, :, :3].min(axis=2) > 248) & (
+            (a[:, :, :3].max(axis=2) - a[:, :, :3].min(axis=2)) < 18
         )
         edge = rim & pale
         if not edge.any():
             break
         a[edge, 3] = 0
+    # Drop disconnected dust. A real product is the large silhouette.
+    opaque = a[:, :, 3] > 160
+    labeled, n = ndimage.label(opaque)
+    if n > 1:
+        sizes = np.bincount(labeled.ravel())
+        sizes[0] = 0
+        main = int(sizes.argmax())
+        small = sizes < 40
+        small[main] = False
+        kill = np.isin(labeled, np.nonzero(small)[0])
+        a[kill, 3] = 0
     return Image.fromarray(a, "RGBA")
 
 
@@ -409,11 +414,13 @@ def leftover_white(im):
         if sol < 0.35:
             continue
         dil = ndimage.binary_dilation(mask, iterations=2) & ~mask
-        touch_alpha = bool((al[dil] < 64).any()) if dil.any() else False
+        alpha_share = float((al[dil] < 64).mean()) if dil.any() else 0.0
+        # A studio mat borders the transparent cut. Printed white does not.
+        touch_alpha = alpha_share >= 0.18
         if dil.any():
             dil_opaque = al[dil] > 160
             enclosed = (
-                (not touch_alpha)
+                alpha_share >= 0.18
                 and float(dil_opaque.mean()) > 0.9
                 and float((~cand[dil]).mean()) > 0.7
             )

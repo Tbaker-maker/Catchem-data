@@ -95,7 +95,7 @@ export async function run() {
     t("no priced-below read names the trainer", !below.some((r) => /Parcel Pass|Field Pass/.test(r.headline + "\n" + r.lines.join("\n"))));
     t("a gold pokemon below gold pokemon peers still gets a below read", poke.verdict === "Priced below similar cards" && below.some((r) => /Priced below similar Gold Pokemon cards: Velvet Moth/.test(r.headline) && !/Parcel Pass|Field Pass/.test(r.headline)));
   }
-  t("reads clean and say not advice", reads.every((r) => cleanCopy(r.headline) && r.lines.every(cleanCopy) && r.lines.some((l) => /not advice/.test(l))));
+  t("reads clean and carry no advice line", reads.every((r) => cleanCopy(r.headline) && r.lines.every(cleanCopy) && r.lines.every((l) => !/not advice/.test(l))));
   t("outlier never in a read", !reads.some((r) => /Mon20/.test(r.headline)));
   t("1st Edition below unlimited is held on that printing only", (() => { const w = { ...mk(40, 50, { rarity: "Holo Rare", set: "Jungle", setSlug: "jungle", release: "1999-06-16", printing: "1st Edition Holofoil", printings: [{ name: "1st Edition Holofoil", price: 50, asOf: today }, { name: "Unlimited Holofoil", price: 90, asOf: today }] }) }; const rows = buildRatings({ rows: [w], today }); const fe = rows.find((r) => r.firstEd); const un = rows.find((r) => !r.firstEd); return !!(fe && fe.check && un && !un.check); })());
   t("groups cover the brief", ["tagteam-alt", "tagteam", "swsh-alt", "tg", "wotc-holo", "gold-star", "shining", "prism", "radiant", "gold", "ex-era-ex"].every((k) => GROUPS.some((g) => g.key === k)));

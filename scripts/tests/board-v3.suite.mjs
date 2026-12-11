@@ -174,6 +174,9 @@ export async function run() {
     const allSharp = Array.from({ length: 60 }, (_, i) => ({ id: i, from: 10, to: i < 30 ? 12 : 8, group: "G", kind: "Ultra Rare", era: "SV" }));
     const sharp = breadthReads(allSharp, { start: "2025-12-26", end: "2026-01-02" });
     t("breadth omits the middle sentence when every counted card is in an 8% bucket", sharp.length === 1 && sharp[0].receipt.up === 30 && sharp[0].receipt.down === 30 && !/the rest moved/.test(sharp[0].headline));
+    const named = Array.from({ length: 60 }, (_, i) => ({ id: 1000 + i, name: `Card ${i}`, from: 10, to: i === 7 ? 20 : i === 3 ? 5 : i === 9 ? 13 : 10.2, group: "G", kind: "Ultra Rare", era: "SV" }));
+    const withMovers = breadthReads(named, { start: "2025-12-26", end: "2026-01-02" });
+    t("breadth names its three biggest movers with TCGplayer pictures", withMovers.length === 1 && withMovers[0].movers.length === 3 && withMovers[0].movers[0].name === "Card 7" && withMovers[0].movers[0].pctChange === 100 && withMovers[0].movers[0].image === "https://tcgplayer-cdn.tcgplayer.com/product/1007_in_400x400.jpg" && withMovers[0].movers[1].pctChange === -50);
     await writeFile(join(raw, "2026-01-02/manifest.json"), JSON.stringify({ date: "2026-01-02", productGroups: { 1: { day: "2026-01-01", count: 2 }, 2: { day: "2026-01-02", count: 2 }, 3: { day: "2025-12-31", count: 5 } } }));
     t("a group the manifest names but no file holds fails the pool closed", (await loadRawProducts(root)) === null);
     const old = await mkdtemp(join(tmpdir(), "board-raw-old-"));
