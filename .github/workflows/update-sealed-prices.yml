@@ -195,6 +195,11 @@ jobs:
           step check-board-sync.mjs
           step write-morning-card.mjs
           step write-feature-data.mjs
+          # #707 turned supply-lead and set-value on and removed their freshness skip,
+          # but nothing in the nightly wrote them, so both stayed on 2026-10-09 and
+          # the strict freshness check failed after publish (run 48626642324).
+          step write-supply-lead.mjs
+          step write-set-value.mjs
           echo "" >> /tmp/rebuild.log
           echo "$ok passed · $bad failed" >> /tmp/rebuild.log
           cat /tmp/rebuild.log

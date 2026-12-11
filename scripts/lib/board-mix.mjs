@@ -380,8 +380,14 @@ export function newsReads(newsDoc, asOf, { days = 7, max = 5, perSource = 2 } = 
   const since = addDays(asOf, -days);
   const out = [];
   const country = { jp: "Japan", cn: "China", kr: "Korea", tw: "Taiwan" };
+  // One URL is one news read. A source can post two headlines on the same page
+  // (Victory Road, 2027 Las Vegas), and the id and href are both the URL, so the
+  // second copy fails "no duplicate ids" and "no two reads share a link".
+  // Items are newest first, so the first URL kept is the latest headline.
+  const seenUrl = new Set();
   for (const it of items) {
     if (!it?.url || !it?.date || it.date < since || it.date > asOf) continue;
+    if (seenUrl.has(it.url)) continue;
     let title = String(it.titleEn || it.title || "").trim();
     if (it.language && it.language !== "en") {
       if (!it.titleEn) continue;
@@ -393,6 +399,7 @@ export function newsReads(newsDoc, asOf, { days = 7, max = 5, perSource = 2 } = 
     const headline = `${title} (${it.source}, ${monthDay(it.date)})`;
     if (!cleanCopy(headline)) continue;
     const vg = /video-games|vgc/i.test(String(it.tags || "")) || /Victory Road|Gematsu|Pokémon GO/.test(it.source);
+    seenUrl.add(it.url);
     out.push({
       id: `news-${it.url}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 90), readKind: "newsline", kind: "newsline", board: BOARD_TAG, family: vg ? "games" : "news",
       name: it.source, headline, path: headline, asOf: it.date, url: it.url, href: it.url,
