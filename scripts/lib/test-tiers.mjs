@@ -58,8 +58,9 @@ export const READS_BOARD_TESTS = [
 // Metal Card 519481 moved from group 2374 to Miscellaneous). They used to match
 // no group, and a failure in no group is price safety, so one upstream change
 // stopped the whole nightly. They withhold now: prices still fetch, commit and
-// publish, the night's issue names the test, and a pull request still blocks on
-// them (withhold is block in pr mode).
+// publish, the night's issue names the test, and a pull request blocks on
+// them only when the base commit does not already fail them
+// (lib/test-baseline.mjs).
 //
 // Price checks stay in block. A leaf test that is not named here, and any test
 // that matches SAFETY_WORDS, blocks even when it sits in the same suite.
@@ -226,9 +227,13 @@ export function tierOf(failure) {
 }
 
 /**
- * The whole run. mode "nightly": safety blocks, groups withhold, freshness is
- * reported only. mode "pr": everything but freshness and warnings blocks, because a pull
- * request must be fully green on its own code, and main's staleness is not its code.
+ * The whole run. Safety blocks in every mode; freshness is reported only.
+ * Withhold-tier failures are reported as named withheld groups in every
+ * mode, the way the nightly reports them. On the nightly they hold their
+ * group's files back. On a pull request nothing is held back; whether a
+ * withheld failure blocks the request is decided against the base commit
+ * (lib/test-baseline.mjs): a failure the base already has does not block,
+ * a new one does.
  */
 export function triage(text, mode = "nightly") {
   if (Array.isArray(text)) return mergeTriage(text.map((x) => triage(x, mode)), mode);
@@ -243,7 +248,7 @@ export function triage(text, mode = "nightly") {
     const r = tierOf(f);
     if (r.tier === "monitor") { out.monitor.push(f); continue; }
     if (r.tier === "warning") { out.warning.push(f); continue; }
-    if (r.tier === "withhold" && mode === "nightly") {
+    if (r.tier === "withhold") {
       if (!byGroup.has(r.group.key)) byGroup.set(r.group.key, { key: r.group.key, label: r.group.label, paths: [...r.group.paths], tests: [] });
       const entry = byGroup.get(r.group.key);
       entry.tests.push(f);

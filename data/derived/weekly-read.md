@@ -1,4 +1,4 @@
-# Weekly Read, 2026-12-10
+# Weekly Read, 2026-12-11
 
 Video outline. Same parts every week. Do not say a name is a move to make.
 

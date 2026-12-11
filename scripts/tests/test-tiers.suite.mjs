@@ -40,7 +40,8 @@ export async function run() {
   const mixed = triage(log("── feature suites ──", "  FAIL reader files are within 2 days of the nightly date on counts.json", "  FAIL images.tcgplayer defaults on", "  ✗ health-status.suite.mjs — 2 failed"));
   t("a real failure next to a freshness one still blocks", mixed.blocked.length === 1);
   const readsPr = triage(log("── feature suites ──", "  ✗ deep-reads.suite.mjs — 1 failed"), "pr");
-  t("on a pull request a reads failure blocks (PRs must be fully green)", readsPr.blocked.length === 1);
+  t("on a pull request a reads failure is a named withheld group, not a block", readsPr.blocked.length === 0 && readsPr.withheld.length === 1 && readsPr.withheld[0].key === "reads");
+  t("the pull request summary names the withheld group", /Withheld: reads/.test(describe(readsPr)));
 
   const sub = parseLog(log("── reads subprocess ──", "    FAIL the same high window", "  ✗ reads subprocess: read-facts.test.mjs — exit 1"));
   t("a reads subprocess failure keeps its inner test name", sub.failures[0]?.inner[0] === "the same high window");
@@ -180,9 +181,9 @@ export async function run() {
   const noEra = triage(log("── set source groups ──", "  ✗ every set from the catalog has a named era " + sep + " New Set"));
   t("a set with no named era is reported and prices still publish", noEra.blocked.length === 0 && noEra.withheld.length === 1);
   const prRegroup = triage(log("── set source groups ──", "  ✗ every published set holds one source group, plus allowlisted folds " + sep + " a.json: 1 | files=a.json"), "pr");
-  t("a pull request still blocks on a regroup", prRegroup.blocked.length === 1);
+  t("on a pull request a regroup is a named withheld group, not a block", prRegroup.blocked.length === 0 && prRegroup.withheld.length === 1 && prRegroup.withheld[0].key === "set-source-groups");
   const prCostco = triage(log(...subLog("subprocess: costco-exclusives.test.mjs", "18 sealed Costco products")), "pr");
-  t("a pull request still blocks on the Costco registry", prCostco.blocked.length === 1);
+  t("on a pull request the Costco registry is a named withheld group, not a block", prCostco.blocked.length === 0 && prCostco.withheld.length === 1 && prCostco.withheld[0].key === "costco-registry");
   const runnerCrash = triage("── reads ──\n  ✓ a\n  ✗ the test runner stopped early in \"reads\" " + sep + " uncaught error: x\n\n1 passed · 1 failed");
   t("a runner runnerCrash is finished, named, and blocks", runnerCrash.finished === true && runnerCrash.blocked.length === 1 && /stopped early in \"reads\"/.test(describe(runnerCrash)));
 

@@ -1,5 +1,6 @@
 // Sum of TCGplayer market for singles priced on both exact days.
-// The read stays off until set.valueReads is true.
+// The lane publishes every night. The count of what would qualify is
+// always written alongside the reads.
 import { banGuard } from "./copy-rules.mjs";
 
 const COPY_BAN = banGuard("set sentence");
@@ -41,7 +42,7 @@ export function setSentence(name, pct, count, start, end) {
   return line;
 }
 
-export function buildSetValue(sets, priceDays, { enabled = false, endDate, minPct = 8 } = {}) {
+export function buildSetValue(sets, priceDays, { endDate, minPct = 8 } = {}) {
   const days = Object.keys(priceDays || {}).sort();
   const latest = endDate || days[days.length - 1] || "";
   const startDate = latest ? dayBefore(latest, 30) : "";
@@ -70,8 +71,7 @@ export function buildSetValue(sets, priceDays, { enabled = false, endDate, minPc
   }
   reads.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct) || a.name.localeCompare(b.name));
   return {
-    enabled: enabled === true,
-    flag: "set.valueReads",
+    enabled: true,
     asOf: latest,
     windowDays: 30,
     minPct,
@@ -80,6 +80,6 @@ export function buildSetValue(sets, priceDays, { enabled = false, endDate, minPc
     sets: (sets || []).length,
     wouldQualify: reads.length,
     rule: "The sum uses only singles with a TCGplayer market price on both exact days. A missing day drops the set. The card count is the number of those singles.",
-    reads: enabled === true ? reads : [],
+    reads,
   };
 }

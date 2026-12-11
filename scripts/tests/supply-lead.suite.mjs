@@ -48,13 +48,9 @@ const doc = buildSupplyLead([
   { id: "sv8-etb", date: "2026-10-09", listingCount: 109, price: 16.98 },
   { id: "other", date: "2026-10-08", listingCount: 50, price: 4 },
   { id: "other", date: "2026-10-09", listingCount: 40, price: 4 },
-], { "sv8-etb": "Surging Sparks ETB" }, { enabled: false });
-t("flag off keeps the count and hides the read", doc.enabled === false && doc.wouldQualify === 1 && doc.reads.length === 0 && doc.windows["7"].qualify === 1 && doc.belowGate.length === 0);
-const on = buildSupplyLead([
-  { id: "sv8-etb", date: "2026-10-02", listingCount: 140, price: 16.98 },
-  { id: "sv8-etb", date: "2026-10-09", listingCount: 109, price: 16.98 },
-], { "sv8-etb": "Surging Sparks ETB" }, { enabled: true });
-t("flag on publishes the same read", on.reads.length === 1 && on.reads[0].id === "sv8-etb" && on.reads[0].sentence.includes("140 → 109"));
+], { "sv8-etb": "Surging Sparks ETB" });
+t("the lane publishes the read and keeps the count", doc.enabled === true && doc.wouldQualify === 1 && doc.reads.length === 1 && doc.reads[0].id === "sv8-etb" && doc.reads[0].sentence.includes("140 → 109") && doc.windows["7"].qualify === 1 && doc.belowGate.length === 0);
+t("the doc names no flag", !("flag" in doc));
 
 if (fail) console.log(fail + " failed");
 else console.log("supply lead ok");

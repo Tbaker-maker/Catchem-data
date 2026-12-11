@@ -1,4 +1,4 @@
-// Five lines, only from files already written. The supply line stays off with the flag.
+// Five lines, only from files already written.
 import { banGuard } from "./copy-rules.mjs";
 
 const COPY_BAN = banGuard("morning card");
@@ -40,7 +40,7 @@ function spokenDay(day) {
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
 
-export function pickMorning({ reads = [], news = [], asOf = "", supplyOn = false } = {}) {
+export function pickMorning({ reads = [], news = [], asOf = "" } = {}) {
   const priced = (reads || []).filter((read) => Number(read?.price) > 0 && Number.isFinite(Number(read?.changePct)) && read.headline);
   priced.sort(moveRank);
   const movers = pickMovers(priced);
@@ -56,7 +56,7 @@ export function pickMorning({ reads = [], news = [], asOf = "", supplyOn = false
   const lines = [];
   for (const mover of movers) lines.push({ slot: "mover", text: mover.headline, href: mover.href || "", id: mover.id });
   if (high) lines.push({ slot: "high", text: high.headline, href: high.href || "", id: high.id });
-  if (supplyOn) lines.push({ slot: "supply", text: "", href: "" });
+  lines.push({ slot: "supply", text: "", href: "" });
   if (setFact) lines.push({ slot: "fact", text: setFact.headline, href: setFact.href || "", id: setFact.id });
   else if (species) lines.push({ slot: "fact", text: species.headline, href: species.href || "", id: species.id, note: "Species fact on the short list. No set move was shipped." });
   else lines.push({ slot: "fact", text: "No set fact on tonight's short list.", href: "" });
@@ -66,8 +66,8 @@ export function pickMorning({ reads = [], news = [], asOf = "", supplyOn = false
   if (item) lines.push({ slot: "news", kind: "release", text: `${item.title}: release date ${spokenDay(item.date)}, per ${item.source}.`, href: item.url, source: item.source, releaseDate: item.date });
   const doc = {
     asOf,
-    supplyOn: supplyOn === true,
-    supply: supplyOn ? "on" : "off",
+    supplyOn: true,
+    supply: "on",
     lines: lines.filter((line) => line.text),
   };
   if (COPY_BAN.test(JSON.stringify(doc))) throw new Error("morning card used a banned word");
