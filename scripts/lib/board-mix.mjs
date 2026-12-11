@@ -10,7 +10,7 @@ import { gunzipSync } from "node:zlib";
 import { money, pretty, BANNED as BUNDLE_BAN, FILLER_BAN } from "./public-bundle.mjs";
 import { nameWithTags } from "./card-face.mjs";
 import { buildPokemonIndex, pokemonFactLine, speciesToken } from "./fact-reads.mjs";
-import { pictureForRead, loadBoardImageInputs, BOARD_MAX as LEAD_MAX, BRAND_TILE } from "./read-library.mjs";
+import { pictureForRead, loadBoardImageInputs, BOARD_MAX as LEAD_MAX } from "./read-library.mjs";
 import { settleReadImages, headReachable, leadDeadSet } from "./read-images.mjs";
 import { monthDay } from "./takes.mjs";
 import { rotationPhrase } from "./rotation-phrase.mjs";
@@ -42,17 +42,6 @@ import { loadReadStability } from "./read-stability.mjs";
 import { spaceFamilies } from "./reads-guard.mjs";
 import { applyPriceDayCaution, dropThinReads, listingAnnotate, loadListingIndex, loadReadFlags, loadReadThinData, releaseEra, withoutFlaggedReads } from "./read-thin-data.mjs";
 import { loadJump } from "./price-jump.mjs";
-import { addSubstanceAll } from "./read-substance.mjs";
-import { loadMarketDepth } from "./grading-reads.mjs";
-
-// Market-depth sold entries by sku, for the substance pass's sold wiring.
-// A missing folder reads as no map, and the pass simply skips the layer.
-async function loadSoldMap(root) {
-  try {
-    const depth = await loadMarketDepth(root);
-    return depth.byId.size ? depth.byId : null;
-  } catch { return null; }
-}
 
 export const BOARD_TAG = "v3";
 export const PRICE_SHARE_MAX = 1 / 3;
@@ -301,7 +290,7 @@ export function groupClimbReads(pool, { start, end, minUp = 4 } = {}) {
       readKind: "climb", kind: "climb", board: BOARD_TAG, family: "pattern",
       name: `${kind}, ${eraName(era)}`,
       headline, path: headline,
-      why: "Same era and same rarity, matched by TCGplayer product id. A take, not a rule.",
+      why: "Same era and same rarity, matched by TCGplayer product id.",
       whatWouldMakeThisWrong: "Wrong if any listed id has a different rarity or a different price on those two dates.",
       asOf: end, startDate: start, endDate: end,
       source: `TCGplayer market, ${start} and ${end}`,
@@ -415,9 +404,9 @@ export function listingReads(doc, { minStart = 15, minMove = 4, minPct = 20 } = 
     const a = lc.prev.n, b = lc.n;
     if (!Number.isInteger(a) || !Number.isInteger(b) || Math.max(a, b) < minStart) continue;
     if (Math.abs(b - a) < minMove || Math.abs(pct(a, b)) < minPct) continue;
-    const headline = `${pretty(p.name)}: eBay listings ${a} to ${b} (${monthDay(lc.prev.date)} to ${monthDay(lc.date)}). A listing is not a sale.`;
+    const headline = `${pretty(p.name)}: eBay listings ${a} to ${b} (${monthDay(lc.prev.date)} to ${monthDay(lc.date)}).`;
     if (!cleanCopy(headline)) continue;
-    out.push({ id: `listings-${p.id}`, sku: p.id, href: `/p/${p.id}`, readKind: "listings", kind: "listings", board: BOARD_TAG, family: "listings", name: pretty(p.name), headline, path: headline, asOf: lc.date, source: `eBay listings counted, ${monthDay(lc.prev.date)} and ${monthDay(lc.date)}`, receipt: { start: a, end: b, startDate: lc.prev.date, endDate: lc.date }, variants: [`eBay listings ${a} to ${b} (${monthDay(lc.prev.date)} to ${monthDay(lc.date)}) for ${pretty(p.name)}. A listing is not a sale.`].filter(cleanCopy) });
+    out.push({ id: `listings-${p.id}`, sku: p.id, href: `/p/${p.id}`, readKind: "listings", kind: "listings", board: BOARD_TAG, family: "listings", name: pretty(p.name), headline, path: headline, asOf: lc.date, source: `eBay listings available, ${monthDay(lc.prev.date)} and ${monthDay(lc.date)}`, receipt: { start: a, end: b, startDate: lc.prev.date, endDate: lc.date }, variants: [`eBay listings ${a} to ${b} (${monthDay(lc.prev.date)} to ${monthDay(lc.date)}) for ${pretty(p.name)}.`].filter(cleanCopy) });
   }
   return out;
 }
@@ -487,18 +476,40 @@ export function listingLevelReads(doc, { min = 10, max = 30, asOf = "" } = {}) {
     // A count from another day is not this read. Do not carry it forward.
     if (asOf && lc.date !== asOf) continue;
     const name = pretty(p.name);
-    const headline = `${name}: ${lc.n} eBay listings counted on ${monthDay(lc.date)}. A listing is not a sale.`;
+    const headline = `${name}: ${lc.n} eBay listings available on ${monthDay(lc.date)}.`;
     if (!cleanCopy(headline)) continue;
     const lines = [];
     if (lc.prev?.date && Number.isInteger(lc.prev.n)) {
-      const line = `Listings counted ${lc.prev.n} on ${monthDay(lc.prev.date)} to ${lc.n} on ${monthDay(lc.date)}. A listing is not a sale.`;
+      const line = `Listings available ${lc.prev.n} on ${monthDay(lc.prev.date)} to ${lc.n} on ${monthDay(lc.date)}.`;
       if (cleanCopy(line)) lines.push(line);
     }
-    out.push({ id: `listcount-${p.id}`, sku: p.id, href: `/p/${p.id}`, readKind: "listings", kind: "listings", board: BOARD_TAG, family: "listings", name, headline, path: headline, lines, asOf: lc.date, source: lc.prev?.date ? `eBay listings counted, ${lc.prev.date} and ${lc.date}` : `eBay listings counted, ${lc.date}`, receipt: { n: lc.n, prev: lc.prev?.n ?? null, date: lc.date, prevDate: lc.prev?.date || "" } });
+    out.push({ id: `listcount-${p.id}`, sku: p.id, href: `/p/${p.id}`, readKind: "listings", kind: "listings", board: BOARD_TAG, family: "listings", name, headline, path: headline, lines, asOf: lc.date, source: lc.prev?.date ? `eBay listings available, ${lc.prev.date} and ${lc.date}` : `eBay listings available, ${lc.date}`, receipt: { n: lc.n, prev: lc.prev?.n ?? null, date: lc.date, prevDate: lc.prev?.date || "" } });
   }
   return out.sort((a, b) => b.receipt.n - a.receipt.n).slice(0, max);
 }
 
+
+// The biggest movers in the same rows a breadth board counts, so the site can
+// picture a group read with the cards it talks about. Ranked by percent moved,
+// then by dollars moved. A row needs a name and a numeric product id: its
+// picture is the TCGplayer photo for that id, the same source the reads guard
+// falls back to when a catalogue picture is dead.
+export function topMovers(rows, max = 3) {
+  const scored = [];
+  for (const p of rows || []) {
+    const from = Number(p?.from), to = Number(p?.to);
+    const name = cleanName(p?.name || "");
+    const id = String(p?.id ?? "");
+    if (!name || !/^\d+$/.test(id) || !(from > 0) || !Number.isFinite(to)) continue;
+    const change = pct(from, to);
+    if (!Number.isFinite(change)) continue;
+    scored.push({ name, image: `https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_400x400.jpg`, pctChange: Math.round(change * 10) / 10, from, to, rank: Math.abs(change), dollars: Math.abs(to - from) });
+  }
+  return scored
+    .sort((a, b) => b.rank - a.rank || b.dollars - a.dollars)
+    .slice(0, max)
+    .map(({ rank, dollars, ...mover }) => mover);
+}
 
 function breadthParts(rows) {
   let up = 0, down = 0, flat = 0, mid = 0, unread = 0;
@@ -540,7 +551,7 @@ export function setBreadthReads(pool, { start, end, minPriced = 15, max = 40 } =
     const counted = `${rows.length} chase ${rows.length === 1 ? "card" : "cards"} priced on both dates`;
     const headline = `${shortSet(set)} this week: ${up} chase ${up === 1 ? "card" : "cards"} up 8% or more, ${down} down 8% or more, ${flat} barely moved, of ${counted} (${monthDay(start)} to ${monthDay(end)}).${breadthRestLine(parts)}`;
     if (!cleanCopy(headline)) continue;
-    out.push({ id, readKind: "breadth", kind: "breadth", board: BOARD_TAG, family: "breadth", name: set, set, headline, path: headline, asOf: end, startDate: start, endDate: end, href: `/feed/r/${id}`, source: `TCGplayer market, ${start} and ${end}`, receipt: { set, start, end, ...parts }, moved: up + down });
+    out.push({ id, readKind: "breadth", kind: "breadth", board: BOARD_TAG, family: "breadth", name: set, set, headline, path: headline, asOf: end, startDate: start, endDate: end, href: `/feed/r/${id}`, source: `TCGplayer market, ${start} and ${end}`, receipt: { set, start, end, ...parts }, moved: up + down, movers: topMovers(rows) });
   }
   return out.sort((a, b) => b.moved - a.moved || b.receipt.priced - a.receipt.priced).slice(0, max);
 }
@@ -644,6 +655,7 @@ export function breadthReads(pool, { start, end } = {}) {
     source: `TCGplayer market, ${start} and ${end}`,
     why: "TCGplayer market price on the two dates shown.",
     receipt: { start, end, ...parts },
+    movers: topMovers(priced),
     variants: [
       `${monthDay(start)} to ${monthDay(end)}: of ${priced.length} chase cards counted, ${up} went up 8%+ and ${down} went down 8%+.`,
       `${flat} of ${priced.length} chase cards held within 3% from ${monthDay(start)} to ${monthDay(end)}. ${up} went up 8%+, ${down} went down 8%+.`,
@@ -821,11 +833,12 @@ export function withoutBareReleases(rows) {
 }
 
 // settleReadImages blanks a picture it will not use in a lead slot, and the
-// read moves down. A published row still needs a picture, so a row left with no
-// image gets the site tile, as before the lead-slot check (run 46265064240:
-// reads withheld on "no board row has an empty image"). Rows with a picture keep it.
-export function tileUnpictured(reads) {
-  return (reads || []).map((row) => (typeof row?.image === "string" && row.image.trim() !== "" ? row : { ...row, image: BRAND_TILE }));
+// read moves down. A row left with no picture stays blank: since Dec 10, 2026
+// the site tile (og.png) is never stamped as a read's image. A group read is
+// pictured from its movers or its receipt on the site instead. (This reverses
+// the run 46265064240 tiling, by Tyler's order.) Rows with a picture keep it.
+export function blankUnpictured(reads) {
+  return (reads || []).map((row) => (typeof row?.image === "string" ? row : { ...row, image: "" }));
 }
 
 export async function buildBoardV3(root, { on = true, spanReads = [], scannerReads = [], pppReads = [], gradingReads = [], reachable = headReachable } = {}) {
@@ -866,7 +879,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
   } catch { hist = { counts: {}, picked: {} }; }
   await writeFile(join(pub, "feed/not-moved.json"), JSON.stringify({
     asOf: end, start, end, on,
-    label: "Similar cards that have not moved yet. A take, not a rule.",
+    label: "Similar cards that have not moved yet.",
     rule: "Risers: up at least 15% and $2 (cards) or 10% and $5 (sealed) over the 7 days. Lagging: same era and same rarity or product type, matched by id, moved less than 3% either way.",
     source: `TCGplayer market, ${start} and ${end}`,
     cards: on ? card.risers : {}, sealed: on ? sealed.risers : {},
@@ -876,7 +889,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
     const kept = unstickFamilies(dropHeldReads(base, heldIds));
     const listingIndex = await loadListingIndex(root);
     const gated = await dropThinReads(kept, root, end, listingAnnotate(listingIndex));
-    const open = addSubstanceAll(withoutFlaggedReads(withoutBareReleases(gated), await loadReadFlags(root, end)), { soldBySku: await loadSoldMap(root) });
+    const open = withoutFlaggedReads(withoutBareReleases(gated), await loadReadFlags(root, end));
     await writeFile(readsPath, JSON.stringify({ ...doc, asOf: end, reads: open, count: open.length }, null, 1) + "\n");
     return { on, price: open.length, fresh: 0 };
   }
@@ -983,7 +996,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
       deepPath = pathwayReads({ singles: histCards, sealed: sealedItems, asOf: end, cfg: pathCfg, seriesOf, lowOf, lowsOf, staleMarketRule, skip: usedHist });
       for (const r of deepPath) usedHist.add(r.sku);
       console.log(`pathway reads: ${deepPath.length} (config ${pathCfg.hash.slice(0, 12)})`);
-    } else console.log("pathway reads: no valid private config, none written");
+    } else console.error("WARNING: pathway reads: no valid private config, none written tonight");
     const stories = cardStories(histCards, { asOf: end, skip: usedHist, stability, seriesOf, lowOf, lowsOf, staleMarketRule });
     for (const r of stories) usedHist.add(r.sku);
     deepPrice = stories.map((r) => ({ ...r, priceRead: true }));
@@ -1160,7 +1173,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
   const demoPath = join(root, "data/derived/read-image-demotions.json");
   await mkdir(dirname(demoPath), { recursive: true });
   await writeFile(demoPath, JSON.stringify({ asOf: end, log: settled.log }) + "\n");
-  const published = addSubstanceAll(tileUnpictured(settled.reads), { soldBySku: await loadSoldMap(root) });
+  const published = blankUnpictured(settled.reads);
   await writeFile(readsPath, JSON.stringify({ ...doc, asOf: end, reads: published, count: published.length }, null, 1) + "\n");
   const byKind = {};
   for (const r of stamped) byKind[r.readKind || r.kind] = (byKind[r.readKind || r.kind] || 0) + 1;
