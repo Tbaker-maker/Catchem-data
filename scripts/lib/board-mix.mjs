@@ -43,6 +43,8 @@ import { spaceFamilies } from "./reads-guard.mjs";
 import { applyPriceDayCaution, dropThinReads, listingAnnotate, loadListingIndex, loadReadFlags, loadReadThinData, releaseEra, withoutFlaggedReads } from "./read-thin-data.mjs";
 import { loadJump } from "./price-jump.mjs";
 import { addSubstanceAll } from "./read-substance.mjs";
+import { addRestSubstanceAll } from "./read-substance-rest.mjs";
+import { learningReads } from "./learning-reads.mjs";
 import { loadMarketDepth } from "./grading-reads.mjs";
 
 // Market-depth sold entries by sku, for the substance pass's sold wiring.
@@ -876,7 +878,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
     const kept = unstickFamilies(dropHeldReads(base, heldIds));
     const listingIndex = await loadListingIndex(root);
     const gated = await dropThinReads(kept, root, end, listingAnnotate(listingIndex));
-    const open = addSubstanceAll(withoutFlaggedReads(withoutBareReleases(gated), await loadReadFlags(root, end)), { soldBySku: await loadSoldMap(root) });
+    const open = addRestSubstanceAll(addSubstanceAll(withoutFlaggedReads(withoutBareReleases(gated), await loadReadFlags(root, end)), { soldBySku: await loadSoldMap(root) }));
     await writeFile(readsPath, JSON.stringify({ ...doc, asOf: end, reads: open, count: open.length }, null, 1) + "\n");
     return { on, price: open.length, fresh: 0 };
   }
@@ -1044,6 +1046,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
     ...releaseCycleReads(histCards, setsDoc, { asOf: end }),
     ...mixedReads({ cards: histCards, sealedPool: sealed.pool, listings, rotation, asOf: end, start, end }),
     ...ripReads(loadRipDoc(root), { ceilings: loadSealedCeilings(root) }),
+    ...learningReads({ sets: setsDoc, cards: catDoc?.cards || null, asOf: end, maxSets: 3 }),
   );
   {
     const seenHead = new Set();
@@ -1160,7 +1163,7 @@ export async function buildBoardV3(root, { on = true, spanReads = [], scannerRea
   const demoPath = join(root, "data/derived/read-image-demotions.json");
   await mkdir(dirname(demoPath), { recursive: true });
   await writeFile(demoPath, JSON.stringify({ asOf: end, log: settled.log }) + "\n");
-  const published = addSubstanceAll(tileUnpictured(settled.reads), { soldBySku: await loadSoldMap(root) });
+  const published = addRestSubstanceAll(addSubstanceAll(tileUnpictured(settled.reads), { soldBySku: await loadSoldMap(root) }));
   await writeFile(readsPath, JSON.stringify({ ...doc, asOf: end, reads: published, count: published.length }, null, 1) + "\n");
   const byKind = {};
   for (const r of stamped) byKind[r.readKind || r.kind] = (byKind[r.readKind || r.kind] || 0) + 1;
