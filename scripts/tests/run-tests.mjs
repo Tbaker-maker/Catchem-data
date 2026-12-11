@@ -618,5 +618,12 @@ console.log("── read type ──");
   t("read type suite", n === 0, `${n} failed`);
 }
 
+console.log("── read substance rest ──");
+{
+  const { run } = await import("./read-substance-rest.suite.mjs");
+  const n = await run();
+  t("read substance rest suite", n === 0, `${n} failed`);
+}
+
 console.log(`\n${pass} passed · ${fail} failed`);
 if (fail) process.exit(1);
