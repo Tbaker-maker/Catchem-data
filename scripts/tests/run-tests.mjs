@@ -324,6 +324,13 @@ console.log("── grading reads ──");
   t("grading reads suite", n === 0, `${n} failed`);
 }
 
+console.log("── read substance layers ──");
+{
+  const { run } = await import("./read-substance.suite.mjs");
+  const n = await run();
+  t("read substance suite", n === 0, `${n} failed`);
+}
+
 console.log("── feed moves end near the catalogue day ──");
 {
   const { run } = await import("./feed-stale-moves.suite.mjs");
