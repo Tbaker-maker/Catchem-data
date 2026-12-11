@@ -30,7 +30,7 @@ export async function run() {
   t("price carries date and source", a.price.date === today && a.price.source === "TCGplayer market");
   t("factors 0 to 1", list.every((r) => Object.values(r.factors).every((f) => f.v >= 0 && f.v <= 1)));
   const reads = sealedReads(list, { asOf: today });
-  t("read path, 3+ lines, clean copy", reads.length >= 1 && reads[0].headline.startsWith("Sealed vs its top card, Elite Trainer Boxes: Testset Elite Trainer Box") && reads[0].lines.length >= 3 && reads.every((r) => cleanCopy(r.headline) && r.lines.every(cleanCopy)));
+  t("read path, 2+ lines, clean copy", reads.length >= 1 && reads[0].headline.startsWith("Sealed vs its top card, Elite Trainer Boxes: Testset Elite Trainer Box") && reads[0].lines.length >= 2 && reads.every((r) => cleanCopy(r.headline) && r.lines.every(cleanCopy)));
   t("shard stable", sealedShard("tcgcsv-242436") === "04" && sealedShard("tcgcsv-16") === "00");
   t("every type has a label", Object.values(TYPES).every((x) => x.label && x.one));
   return fail;

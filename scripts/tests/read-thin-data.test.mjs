@@ -193,7 +193,7 @@ const bareList = {
   readKind: "listings",
   kind: "listings",
   name: "Pokémon GO Elite Trainer Box",
-  headline: "Pokémon GO Elite Trainer Box: 70 eBay listings counted on Nov 13. A listing is not a sale.",
+  headline: "Pokémon GO Elite Trainer Box: 70 eBay listings available on Nov 13.",
   lines: [],
   receipt: { n: 70, prev: null, date: "2026-11-13", prevDate: "" },
 };
@@ -201,7 +201,7 @@ t("a listings count with no detail line and no trend chip is blocked", thinReadB
 const detailed = {
   ...bareList,
   id: "listcount-detail",
-  lines: ["Listings counted 80 on Nov 6 to 70 on Nov 13. A listing is not a sale."],
+  lines: ["Listings available 80 on Nov 6 to 70 on Nov 13."],
   receipt: { n: 70, prev: 80, date: "2026-11-13", prevDate: "2026-11-06" },
 };
 t("a listings count with a detail line stays", thinReadBlock(detailed, FIX) == null);
