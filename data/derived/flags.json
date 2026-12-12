@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-12",
- "generatedAt": "2026-12-12T16:01:30.754Z",
+ "generatedAt": "2026-12-12T20:41:39.718Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -28,12 +28,12 @@
    "YOUTUBE_LEAD": 12
   },
   "bySeverity": {
-   "high": 1,
+   "high": 0,
    "medium": 15,
-   "low": 92
+   "low": 93
   }
  },
- "newTonight": 3,
+ "newTonight": 0,
  "flags": [
   {
    "type": "PRICE_MOVE",
@@ -197,7 +197,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -569,7 +569,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1178,14 +1178,14 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
+   "severity": "low",
    "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight (it had 14 last night).",
+   "line": "Read type \"pokemon\" produced nothing tonight.",
    "data": {
     "kind": "pokemon",
-    "lastNight": 14
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
    "type": "READ_TYPE_EMPTY",
@@ -1219,13 +1219,13 @@
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
    "key": "yt:set_attention:24722:2026-12-12",
-   "line": "ME: 30th Celebration: 5 creator videos on 4 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "line": "ME: 30th Celebration: 6 creator videos on 4 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24722,
     "label": "ME: 30th Celebration",
     "channels": 4,
-    "videos": 5,
+    "videos": 6,
     "weighted": 4,
     "from": "2026-12-06",
     "to": "2026-12-12"

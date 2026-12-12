@@ -3,12 +3,12 @@
 Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
-- Shining Legends Elite Trainer Box: Hot
+- Mega Evolution Booster Pack: Hot
+- Lost Origin Booster Box: Hot
+- Ascended Heroes Tin: Hot
 - Champion's Path Booster Pack: Hot
 - Chilling Reign Booster Box: Hot
-- Mega Evolution Booster Pack: Hot
-- Ascended Heroes Tin: Hot
-- Chaos Rising Booster Pack: Warm
+- Shining Legends Elite Trainer Box: Hot
 
 ## Keeps showing up
 Status: building history
