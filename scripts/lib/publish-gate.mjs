@@ -326,6 +326,109 @@ export function gateReads(reads, ctx = {}, { maxDropShare = 0.25 } = {}) {
   return { kept, dropped, counts, log, systemic };
 }
 
+// ---------------------------------------------------------------------------
+// Board-level hard failures. The per-read rules above drop single bad reads;
+// these fail the whole publish. A gate that can only drop rows can never say
+// no to a board that is wrong as a board: banned copy in the composed output,
+// a reads layer dated differently from the price layer it ships beside (the
+// split that let /status claim "Reads Dec 12" over Dec 10 reads), or headline
+// reads missing the supply/sold lines the numbers rule requires when the
+// pipeline already holds that data. Groups: banned-copy, board-date,
+// numbers-rule. The publish runner blocks on all three; PR CI blocks on
+// banned-copy (board-date and numbers-rule block the publish itself).
+export const HARD_GROUPS = ["banned-copy", "board-date", "numbers-rule"];
+
+// Copy that must never appear in composed public output, in any form:
+// - the listing sentence banned Dec 9-10, with or without its lead-in,
+// - the take-line stamp (disclaimers live in terms/FAQ only, Dec 9),
+// - "Paid link" wording (buttons say "Find listings on ...", Dec 9).
+export const BANNED_COPY = [
+  ["listing-sentence", /a listing is not a sale/i],
+  ["take-line", /a take is our read of the numbers, not advice/i],
+  ["paid-link", /\bpaid link\b/i],
+];
+
+export function bannedCopyIn(text) {
+  const s = typeof text === "string" ? text : "";
+  if (!s) return [];
+  return BANNED_COPY.filter(([, re]) => re.test(s)).map(([id]) => id);
+}
+
+// A headline price+% read: it leads with a price and a percent change.
+export function isHeadlineMove(r) {
+  return Number(r?.price) > 0 && r?.changePct != null && Number.isFinite(Number(r.changePct));
+}
+
+// Supply on the read itself: a listings figure the read carries, not one the
+// pipeline merely holds. Dated sold on the read is datedSoldOnRead above.
+export function supplyOnRead(r) {
+  if (Number(r?.listings?.n) > 0) return true;
+  if (Number(r?.supply?.n) > 0) return true;
+  if (Number(r?.receipt?.listings) > 0) return true;
+  return false;
+}
+
+// The pipeline already holds supply data for this read when its facts file
+// carries a listings count, or the listings-counted table has its sku.
+export function supplyDataExists(r, ctx = {}) {
+  const f = typeof ctx.facts === "function" ? ctx.facts(r?.id) : null;
+  if (Number(f?.listings?.n) > 0) return true;
+  const lc = (ctx.listings || {})[r?.sku];
+  if (lc && (Number(lc.n ?? lc.count) > 0 || lc.date)) return true;
+  return false;
+}
+
+export function boardHardFailures({ doc = {}, board = [], feedRows = [], countsAsOf = "", listings = {}, facts = null } = {}) {
+  const failures = [];
+  // (a) Banned copy anywhere in the composed board: the doc-level fields
+  // (the footer is stamped at doc level by the read library), every kept
+  // read, and every kept feed row.
+  for (const hit of bannedCopyIn(String(doc.footer || ""))) {
+    failures.push({ group: "banned-copy", rule: hit, id: "(board footer)", note: "banned copy in the board footer" });
+  }
+  const scan = (row, where) => {
+    let blob = "";
+    try { blob = JSON.stringify(row); } catch { blob = ""; }
+    for (const hit of bannedCopyIn(blob)) failures.push({ group: "banned-copy", rule: hit, id: row?.id || where, note: `banned copy in ${where}` });
+  };
+  for (const r of board || []) scan(r, "reads.json");
+  for (const r of feedRows || []) scan(r, "feed");
+  // (b) One stamp: the reads layer date must be the board (price) date, the
+  // same counts.json asOf every freshness display derives from. A board that
+  // cannot prove its date does not publish either.
+  const DAY = /^\d{4}-\d{2}-\d{2}$/;
+  const readsDay = String(doc.asOf || "").slice(0, 10);
+  const boardDay = String(countsAsOf || "").slice(0, 10);
+  if (!DAY.test(readsDay)) {
+    failures.push({ group: "board-date", rule: "board-date", id: "(reads.json)", note: "reads.json carries no asOf date" });
+  } else if (DAY.test(boardDay) && readsDay !== boardDay) {
+    failures.push({ group: "board-date", rule: "board-date", id: "(reads.json)", note: `reads asOf ${readsDay} is not the board date ${boardDay}` });
+  }
+  // (c) Numbers rule: a headline price+% read must carry supply or dated
+  // sold when the pipeline already holds supply data for it. The data
+  // existing while the read ships without it is the Dec 9 rule failing.
+  const ctx = { listings, facts };
+  for (const r of board || []) {
+    if (!isHeadlineMove(r)) continue;
+    if (supplyOnRead(r) || datedSoldOnRead(r)) continue;
+    if (supplyDataExists(r, ctx)) {
+      failures.push({ group: "numbers-rule", rule: "numbers-rule", id: r.id, note: "headline price+% read carries no supply or sold line, but the pipeline holds listings data for it" });
+    }
+  }
+  return failures;
+}
+
+// Facts files (feed/facts/<id>.json) are the data behind /feed/r/<id>. The
+// facts rebuild runs early in the nightly, from the previous board, before
+// read synthesis and before this gate — so a read the board drops keeps its
+// facts file and its page keeps serving the old read (the Dec-10 listcount
+// pages outlived the Dec-12 board this way). The gate prunes facts to the
+// board it actually publishes. Pure helper: filenames in, stale ones out.
+export function staleFactFiles(fileNames, boardIds, nameFor = (id) => `${id}.json`) {
+  const keep = new Set((boardIds || []).map((id) => nameFor(id)));
+  return (fileNames || []).filter((f) => f.endsWith(".json") && !keep.has(f));
+}
+
 const METER_BANNED = /\b(buy|sell|load up|time to|don't miss|do not miss|to the moon)\b/i;
 
 // A published meter needs both sides at or above the private minimum, and an

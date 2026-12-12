@@ -1,5 +1,5 @@
 // Publish gate and the Oct 19 reads check bugs. Made up numbers only.
-import { checkRead, gateReads, checkMeter, refuseMissingBoard } from "../lib/publish-gate.mjs";
+import { checkRead, gateReads, checkMeter, refuseMissingBoard, boardHardFailures, bannedCopyIn, staleFactFiles } from "../lib/publish-gate.mjs";
 import { readSignals } from "../lib/signal-chips.mjs";
 import { staleOneStep } from "../lib/read-quality.mjs";
 import { backToRead } from "../lib/history-reads.mjs";
@@ -129,5 +129,28 @@ export async function run() {
   const storyCard = { id: "tcgcsv-9", name: "Jolteon Star", set: "EX Power Keepers", rarity: "Rare Holo", printing: "Holofoil", pts: [["2024-02-01", 40], ["2025-05-12", 10], ["2026-05-30", 50], ["2026-10-19", 80]] };
   t("a story with no private bar is kept", cardStories([storyCard], { asOf: "2026-10-19" }).length === 1);
   t("a thin jumpy story is skipped when the private bar is set", cardStories([storyCard], { asOf: "2026-10-19", stability: { minPoints: 100, maxRatio: 3 } }).length === 0);
+
+  // Board-level hard failures: the gate can say no to the whole board.
+  t("banned copy scan catches the listing sentence", bannedCopyIn("84 listings counted. A listing is not a sale.").includes("listing-sentence"));
+  t("banned copy scan catches the footer form", bannedCopyIn("An ask is a listing price. A listing is not a sale.").includes("listing-sentence"));
+  t("banned copy scan catches the take line", bannedCopyIn("A take is our read of the numbers, not advice.").includes("take-line"));
+  t("banned copy scan catches paid link", bannedCopyIn("Paid link").includes("paid-link"));
+  t("banned copy scan passes clean copy", bannedCopyIn("Find listings on eBay. 84 listings available, counted Dec 10.").length === 0);
+  const cleanDoc = { asOf: "2026-10-19", footer: "Prices from TCGplayer market." };
+  t("clean board has no hard failures", boardHardFailures({ doc: cleanDoc, board: [{ ...base }], countsAsOf: "2026-10-19" }).length === 0);
+  t("banned sentence in a read fails the board", boardHardFailures({ doc: cleanDoc, board: [{ ...base, lines: ["Listings counted 10. A listing is not a sale."] }], countsAsOf: "2026-10-19" }).some((f) => f.group === "banned-copy"));
+  t("banned sentence in the footer fails the board", boardHardFailures({ doc: { ...cleanDoc, footer: "An ask is a listing price. A listing is not a sale." }, board: [{ ...base }], countsAsOf: "2026-10-19" }).some((f) => f.group === "banned-copy" && f.id === "(board footer)"));
+  t("take line in a feed row fails the board", boardHardFailures({ doc: cleanDoc, board: [], feedRows: [{ id: "f1", blurb: "A take is our read of the numbers, not advice." }], countsAsOf: "2026-10-19" }).some((f) => f.group === "banned-copy"));
+  t("reads date behind the board date fails", boardHardFailures({ doc: { ...cleanDoc, asOf: "2026-10-17" }, board: [{ ...base }], countsAsOf: "2026-10-19" }).some((f) => f.group === "board-date"));
+  t("reads with no date fails", boardHardFailures({ doc: { footer: "x" }, board: [{ ...base }], countsAsOf: "2026-10-19" }).some((f) => f.group === "board-date"));
+  const move = { ...base, id: "mv", price: 50, changePct: 12.5 };
+  const factsWithListings = (id) => (id === "mv" ? { listings: { n: 15, date: "2026-10-19" } } : null);
+  t("headline move with pipeline listings but no supply line fails", boardHardFailures({ doc: cleanDoc, board: [move], countsAsOf: "2026-10-19", facts: factsWithListings }).some((f) => f.group === "numbers-rule" && f.id === "mv"));
+  t("headline move carrying supply passes", boardHardFailures({ doc: cleanDoc, board: [{ ...move, listings: { n: 15, date: "2026-10-19" } }], countsAsOf: "2026-10-19", facts: factsWithListings }).length === 0);
+  t("headline move carrying dated sold passes", boardHardFailures({ doc: cleanDoc, board: [{ ...move, sold: { n: 6, last: "2026-10-18" } }], countsAsOf: "2026-10-19", facts: factsWithListings }).length === 0);
+  t("headline move with no pipeline data passes", boardHardFailures({ doc: cleanDoc, board: [move], countsAsOf: "2026-10-19", facts: () => null }).length === 0);
+  t("unpriced read is not a headline move", boardHardFailures({ doc: cleanDoc, board: [{ ...base, changePct: 9 }], countsAsOf: "2026-10-19", facts: factsWithListings }).length === 0);
+  t("facts prune keeps board reads and drops the rest", JSON.stringify(staleFactFiles(["a.json", "b.json", "c.json", "notes.txt"], ["a", "c"])) === JSON.stringify(["b.json"]));
+  t("facts prune honours the fact filename rule", JSON.stringify(staleFactFiles(["x_y.json"], ["x y"], (id) => `${String(id).replace(/[^A-Za-z0-9._-]/g, "_")}.json`)) === JSON.stringify([]));
   return fail;
 }
