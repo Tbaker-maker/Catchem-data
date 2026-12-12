@@ -385,9 +385,18 @@ export function newsReads(newsDoc, asOf, { days = 7, max = 5, perSource = 2 } = 
   // second copy fails "no duplicate ids" and "no two reads share a link".
   // Items are newest first, so the first URL kept is the latest headline.
   const seenUrl = new Set();
+  // The kept copy of a repeated URL is its newest headline, whatever order the
+  // digest lists them in (Dec 11, 2026: the Dec 2 Victory Road pickup came
+  // before the Dec 10 one and the older headline was kept, failing deep-reads
+  // and withholding the reads group). Board order still follows the digest.
+  const newestDay = new Map();
   for (const it of items) {
     if (!it?.url || !it?.date || it.date < since || it.date > asOf) continue;
-    if (seenUrl.has(it.url)) continue;
+    if (!newestDay.has(it.url) || it.date > newestDay.get(it.url)) newestDay.set(it.url, it.date);
+  }
+  for (const it of items) {
+    if (!it?.url || !it?.date || it.date < since || it.date > asOf) continue;
+    if (seenUrl.has(it.url) || it.date < newestDay.get(it.url)) continue;
     let title = String(it.titleEn || it.title || "").trim();
     if (it.language && it.language !== "en") {
       if (!it.titleEn) continue;
