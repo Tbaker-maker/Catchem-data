@@ -294,6 +294,13 @@ export function precheckWouldBlock(result, guardExit = 0) {
   return { block: result.blocked.length > 0 || guardRed, guardRed, blocked: result.blocked.length };
 }
 
+// The evening pre-check also fails, loudly, when tonight's rebuilt files would
+// be withheld: prices still publish then, but the board stays on yesterday.
+export function precheckWouldWithhold(result) {
+  const groups = (Array.isArray(result?.withheld) ? result.withheld : []).map((g) => String(g?.key || g?.label || "")).filter(Boolean);
+  return { withhold: groups.length > 0, groups };
+}
+
 function mergeTriage(parts, mode) {
   const out = { mode, finished: parts.every((p) => p.finished), blocked: [], withheld: [], monitor: [], warning: [], paths: [] };
   const byGroup = new Map();

@@ -1,54 +1,85 @@
 name: Nightly pre-check
 
+# Dec 11, 2026: PR CI ran the tests on main's committed files, never on the
+# nightly rebuild, so a reads break showed up only in the price run and the
+# board stayed on Dec 10. This check now runs the price run's own path on main
+# in the evening: today's TCGCSV day, the same rebuild steps
+# (scripts/nightly-rebuild.sh, kept equal by check-rebuild-parity.mjs), then
+# the same tests and triage. It fails, and opens or updates the one nightly
+# issue, when tonight's prices would block OR any rebuilt group (reads,
+# features) would be withheld. Nothing is committed or pushed from here.
+
 on:
   schedule:
-    # 02:00 UTC, two hours before the 04:00 UTC sealed-prices nightly.
-    - cron: "0 2 * * *"
+    # 00:30 UTC: 5:30 PM MST, 4:30 PM PST. The rebuild plus tests take about
+    # two hours, so the result lands well before the 04:00 UTC price run.
+    - cron: "30 0 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: nightly-precheck
+  cancel-in-progress: false
+
 jobs:
   precheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The rebuild alone took 80 minutes on Dec 11. The old 30 minute limit
+    # cancelled every scheduled run before it finished (Dec 7 to Dec 11).
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Install
         run: npm install --no-audit --no-fund
-      - name: Same data tests, dry
-        # Same tiers as the nightly (scripts/lib/test-tiers.mjs): only what would
-        # stop tonight's prices fails this check. Withheld groups and main's own
-        # freshness are reported in the summary and the one nightly issue.
+      - name: Rebuild parity with the price run
+        run: node scripts/check-rebuild-parity.mjs
+      - name: Write today's TCGCSV catalog day (local only, not committed)
+        continue-on-error: true
+        run: node scripts/fetch-tcgcsv-catalog.mjs
+      - name: Pull private PkmnPrices rows for the read pathways
+        continue-on-error: true
+        env:
+          PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}
+        run: |
+          if [ ! -f scripts/ppp-private-sync.mjs ]; then exit 0; fi
+          node scripts/ppp-private-sync.mjs pull || echo "PkmnPrices pull failed; pathways stay idle"
+      - name: Rebuild outputs on today's day (same steps as the price run)
+        env:
+          PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}
+          FEED_FRESHNESS_WARN_ONLY: "1"
+        run: bash scripts/nightly-rebuild.sh
+      - name: Same tests on the rebuilt files
         id: tests
         env:
-          FEED_FRESHNESS_WARN_ONLY: "1" # same as the nightly test step
+          FEED_FRESHNESS_WARN_ONLY: "1"
         run: |
           set +e
           mkdir -p data/derived
           node scripts/patch-guard-audit-ci.mjs > /tmp/precheck.log 2>&1
           node scripts/guard-audit.mjs >> /tmp/precheck.log 2>&1
           guard=$?
-          node scripts/artifact-freshness.mjs >> /tmp/precheck.log 2>&1 || echo "::notice::main's artifacts are stale; tonight's nightly refreshes them."
           node scripts/tests/run-tests.mjs > /tmp/tests.log 2>&1
-          node scripts/triage-tests.mjs /tmp/tests.log --mode nightly --out data/derived/test-triage.json
-          node scripts/precheck-decision.mjs data/derived/test-triage.json --guard "$guard"
+          node scripts/triage-tests.mjs /tmp/tests.log /tmp/rebuild.log --mode nightly --out data/derived/test-triage.json
+          node scripts/precheck-decision.mjs data/derived/test-triage.json --guard "$guard" --fail-on-withheld
           code=$?
           echo "exit=$code" >> "$GITHUB_OUTPUT"
-          tail -50 /tmp/tests.log
+          grep -E "✗|FAIL" /tmp/tests.log | head -40
+          tail -20 /tmp/tests.log
           exit 0
       - name: Open or update the nightly test issue
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/nightly-issue.mjs data/derived/test-triage.json
-      - name: Fail when the dry run would block tonight's prices
+      - name: Fail when tonight's prices would block or rebuilt files would be withheld
         if: steps.tests.outputs.exit != '0'
         run: exit 1

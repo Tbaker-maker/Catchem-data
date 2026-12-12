@@ -1,6 +1,6 @@
 // The nightly degrades instead of dying: a reads failure withholds reads and
 // prices still publish; a price safety failure still stops the run.
-import { triage, parseLog, describe, precheckWouldBlock } from "../lib/test-tiers.mjs";
+import { triage, parseLog, describe, precheckWouldBlock, precheckWouldWithhold } from "../lib/test-tiers.mjs";
 import { readFile } from "node:fs/promises";
 
 const log = (...body) => ["── price trust ──", "  ✓ price trust suite", ...body, "", "200 passed · 1 failed"].join("\n");
@@ -109,6 +109,13 @@ export async function run() {
   const decideAt = pre.indexOf("scripts/precheck-decision.mjs");
   const exitAt = pre.indexOf('echo "exit=$code"');
   const failAt = pre.indexOf("steps.tests.outputs.exit != '0'");
+  // Dec 11, 2026: the pre-check tested main without the rebuild, so the reads break
+  // only showed in the price run. It now rebuilds first and fails on a withheld group.
+  const rebuildAt = pre.indexOf("scripts/nightly-rebuild.sh");
+  const testsAt = pre.indexOf("scripts/tests/run-tests.mjs");
+  t("the pre-check rebuilds tonight's files before it runs the tests", rebuildAt > 0 && rebuildAt < testsAt && /triage-tests\.mjs[^\n]*\/tmp\/rebuild\.log/.test(pre));
+  t("the pre-check fails when rebuilt files would be withheld", /precheck-decision\.mjs[^\n]*--fail-on-withheld/.test(pre));
+  t("the pre-check has room to finish the rebuild", Number((pre.match(/timeout-minutes:\s*(\d+)/) || [])[1]) >= 150);
   t("the pre-check fail step keys off the decision exit", decideAt > 0 && decideAt < exitAt && exitAt < failAt && !pre.includes('[ "$guard" != 0 ] && code=1'));
 
   // Run 45983980128. Names are the inner FAIL lines from that dry-run summary.
@@ -137,6 +144,8 @@ export async function run() {
   t("the Nov 27 dry run does not block tonight's prices", novDecision.block === false && nov.blocked.length === 0, JSON.stringify(nov.blocked.map((f) => f.name)));
   t("the Nov 27 dry run still withholds reads", nov.withheld.length === 1 && nov.withheld[0].key === "reads" && nov.withheld[0].tests.length === 3);
   t("a red guard audit still blocks the pre-check", precheckWouldBlock(nov, 1).block === true);
+  t("the pre-check names a withheld reads group so it can fail loudly", precheckWouldWithhold(nov).withhold === true && precheckWouldWithhold(nov).groups.includes("reads"));
+  t("a clean pre-check withholds nothing", precheckWouldWithhold({ blocked: [], withheld: [] }).withhold === false);
 
   const safety = triage(log("── feature suites ──", "  FAIL sealed never shows a condition label", `  ✗ public-bundle.suite.mjs ${sep} 1 failed`));
   t("a sealed condition label inside the same suite still blocks", safety.blocked.length === 1 && precheckWouldBlock(safety, 0).block === true);
