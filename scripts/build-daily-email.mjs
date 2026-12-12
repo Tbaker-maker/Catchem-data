@@ -73,7 +73,7 @@ const items = kept.map(({ row, proof: p }) => {
     <td valign="top" style="padding-left:12px;color:#efe9de;font:15px/1.45 Arial,Helvetica,sans-serif;">
       <a href="${esc(siteLink(row))}" style="color:#efe9de;text-decoration:none;font-weight:700;">${line}</a><br>
       <span style="color:#c4baab;font-size:13px;">${why}</span>${prem ? `<br>${prem}` : ""}${rot}${box ? `<br><span style="color:#efe9de;font-size:13px;">${box}</span>` : ""}<br>
-      <span style="font-size:13px;"><a href="${esc(siteLink(row))}" style="color:#d9b779;">Chart on Catch'em</a> &middot; <a href="${esc(tcg)}" style="color:#d9b779;">TCGplayer</a> <span style="color:#c4baab;">Paid link</span> &middot; <a href="${esc(ebay)}" style="color:#d9b779;">eBay</a> <span style="color:#c4baab;">Paid link</span></span>
+      <span style="font-size:13px;"><a href="${esc(siteLink(row))}" style="color:#d9b779;">Chart on Catch'em</a> &middot; <a href="${esc(tcg)}" style="color:#d9b779;">Find listings on TCGplayer</a> &middot; <a href="${esc(ebay)}" style="color:#d9b779;">Find listings on eBay</a></span>
     </td>
   </tr></table>
 </td></tr>`;

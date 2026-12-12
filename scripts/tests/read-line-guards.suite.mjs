@@ -87,7 +87,7 @@ export async function run() {
     readKind: "rip",
     href: "/p/example-box",
     asOf,
-    lines: ["Listings counted 10 on Nov 24 to 9 on Nov 25. A listing is not a sale."],
+    lines: ["Listings counted 10 on Nov 24 to 9 on Nov 25."],
     receipt: { n: 9, prev: 10, date: asOf, prevDate: "2026-11-24" },
   };
   const listed = readSignals(box, {

@@ -4,7 +4,7 @@ import { bannedWord, money, pretty } from "./public-bundle.mjs";
 import { nameWithTags, tcgAmount } from "./card-face.mjs";
 import { datedPriceDays, flatThenJumpHit, priceDayAction, priceDayCaution, windowDaySpan } from "./read-thin-data.mjs";
 
-export const FOOTER = "An ask is a listing price. A listing is not a sale.";
+export const FOOTER = "";
 export const CONDITION_NOTE = "A condition is shown only when the price is for that condition. Graded and played copies can differ.";
 export const MOVER_MIN_CENTS = 100;
 export const MOVER_MAX_PCT = 200;
@@ -448,8 +448,8 @@ export function sealedWeekReads({ products, series, asOf, dailyFiles, priceDaysC
       asOf,
       source: "TCGplayer market",
       sourceLine: `tcgcsv-${id}`,
-      whyItMatters: "A sealed product moved $5 or more on the two dates. This is the market price, not an eBay ask, and not a sale.",
-      why: "A sealed product moved $5 or more on the two dates. This is the market price, not an eBay ask, and not a sale.",
+      whyItMatters: "A sealed product moved $5 or more on the two dates. This is the market price, not an eBay ask.",
+      why: "A sealed product moved $5 or more on the two dates. This is the market price, not an eBay ask.",
       whatWouldMakeThisWrong: "Wrong if either date has a different market price.",
       ...(Number.isInteger(dayCount) ? { priceDays: dayCount } : {}),
       _abs: Math.abs(moved),

@@ -17,9 +17,9 @@ t("flat into the write stays null", outcomeOf({ price: 5 }, { price: 5 }, { pric
 t("same way is a hit", outcomeOf({ price: 1 }, { price: 2 }, { price: 3 }) === "hit");
 t("other way is a miss", outcomeOf({ price: 1 }, { price: 2 }, { price: 1 }) === "miss");
 t("unchanged later is a miss", outcomeOf({ price: 2 }, { price: 1 }, { price: 1 }) === "miss");
-const sale = "25 listings counted. A listing is not a sale.";
-t("sale sentence is kept", cleanClaim(sale) === sale);
-t("sale sentence is not money advice", adviceFlags(sale).length === 0);
+const sale = "25 listings available.";
+t("listings line is kept", cleanClaim(sale) === sale);
+t("listings line is not money advice", adviceFlags(sale).length === 0);
 t("plain Buy Sell Shop and price target stay allowed", banned("Buy") === false && banned("Sell") === false && banned("Shop") === false && banned("price target") === false);
 t("safeClaim does not rewrite", safeClaim({ id: "x", claim: "You should sell this.", name: "Lugia" }).claim === "You should sell this.");
 
