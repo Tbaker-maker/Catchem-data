@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T16:44:38.816Z",
+  "updated": "2026-12-12T20:47:13.942Z",
   "timezone": "America/Vancouver",
   "asOf": "2026-12-12",
   "defaultWindowDays": 14,
@@ -23422,15 +23422,31 @@
       "items": 25
     },
     {
-      "source": "ICv2",
-      "url": "https://icv2.com/rss",
-      "items": 0,
-      "skipped": "page had no titled items"
+      "source": "Pokémon Center Support",
+      "url": "https://support.pokemoncenter.com/api/v2/help_center/en-us/articles/4407702295572.json",
+      "items": 5
+    },
+    {
+      "source": "Pokémon Card (Asia)",
+      "url": "https://asia.pokemon-card.com/sg/",
+      "items": 21,
+      "note": "The list stated titles and links. It did not state a publication date."
     },
     {
       "source": "Serebii",
       "url": "https://www.serebii.net/card/english.shtml",
       "items": 129
+    },
+    {
+      "source": "PokeGuardian",
+      "url": "https://www.pokeguardian.com/sets/upcoming-sets",
+      "items": 2
+    },
+    {
+      "source": "ICv2",
+      "url": "https://icv2.com/rss",
+      "items": 0,
+      "skipped": "page had no titled items"
     },
     {
       "source": "Victory Road",
@@ -23443,25 +23459,9 @@
       "items": 29
     },
     {
-      "source": "Pokémon Center Support",
-      "url": "https://support.pokemoncenter.com/api/v2/help_center/en-us/articles/4407702295572.json",
-      "items": 5
-    },
-    {
       "source": "PokeGuardian",
       "url": "https://www.pokeguardian.com/articles/news-archive",
       "items": 48
-    },
-    {
-      "source": "Pokémon Card (Asia)",
-      "url": "https://asia.pokemon-card.com/sg/",
-      "items": 21,
-      "note": "The list stated titles and links. It did not state a publication date."
-    },
-    {
-      "source": "PokeGuardian",
-      "url": "https://www.pokeguardian.com/sets/upcoming-sets",
-      "items": 2
     },
     {
       "source": "Pokémon Asia press",
@@ -23499,8 +23499,8 @@
   "runs": [
     {
       "day": "2026-12-12",
-      "slot": "nightly",
-      "at": "2026-12-12T16:44:38.816Z",
+      "slot": "midday",
+      "at": "2026-12-12T20:47:13.942Z",
       "path": "research/digests/news.json"
     }
   ]
