@@ -15,6 +15,11 @@ const BY_KIND = {
   high: "prices",
   backto: "prices",
   "year-ago": "prices",
+  // Long-history kinds the board mixes in (history-reads.mjs): "low" is the
+  // lowest price since a dated day, the mirror of "high"; "year" is a from-to
+  // over a year, like "year-ago". The year-up cap still applies by content.
+  low: "prices",
+  year: "prices",
   season: "prices",
   "year-range": "prices",
   sealedchase: "prices",

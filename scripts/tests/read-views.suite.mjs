@@ -7,7 +7,7 @@ import {
   applyReadViews, viewOf, productOf, eraOf, setSlugOf, priceAsOfOf, dirOf,
   indexLogos, indexDates, ROW_VIEWS, ERA_CODES, hasDash, sealedCondition,
   buildViews, moverCount, releaseCount, heatmapView, filledPulseRows, officialLogo,
-  releasesView, RELEASES_MAX_DAYS,
+  releasesView, RELEASES_MAX_DAYS, fillBlankReadImages, SITE_MASCOT,
 } from "../lib/read-views.mjs";
 import { pulseFreshnessFails } from "../lib/sealed-market-pulse.mjs";
 
@@ -198,6 +198,19 @@ export async function run() {
     try { const u = new URL(s); return u.protocol === "https:" && ALLOWED.has(u.hostname); } catch { return false; }
   };
   t("full build: rotation rows with an official logo are not og.png", liveKept.filter((r) => (r.kind === "rotation" || r.family === "rotation") && officialLogo(r, liveCtx) && String(r.image || "").endsWith("/og.png")).length === 0);
+  {
+    // Dec 11, 2026: og.png is no longer stamped, so the rebuilt board carried
+    // blank pictures and this full-build check failed. Every blank gets a real one.
+    const blanks = { reads: [
+      { id: "b1", kind: "newsline", image: "" },
+      { id: "b2", kind: "deep", deep: "era", image: "https://catchemtcg.com/og.png" },
+      { id: "b3", kind: "breadth", image: "", movers: [{ image: "https://tcgplayer-cdn.tcgplayer.com/product/1_in_400x400.jpg" }] },
+    ] };
+    fillBlankReadImages(blanks, liveCtx);
+    t("a blank or og picture is filled with an allowed one", blanks.reads.every((r) => imageAllowed(r.image) && !r.image.endsWith("/og.png")));
+    t("a blank read with a mover uses the mover picture", blanks.reads[2].image.startsWith("https://tcgplayer-cdn.tcgplayer.com/"));
+    t("a news read with no set gets the site cutout", blanks.reads[0].image === SITE_MASCOT);
+  }
   t("full build: images stay on allowed hosts or /img", liveKept.every((r) => imageAllowed(r.image)));
   const og = {};
   for (const r of liveKept) {

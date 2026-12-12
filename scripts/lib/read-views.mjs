@@ -361,6 +361,106 @@ export async function loadViewContext(root) {
   return { logos, dates };
 }
 
+// Since Dec 10, 2026 the site tile (og.png) is never stamped on a read, so a
+// rebuilt board leaves a read with no picture blank (image ""). The read-views
+// rule "images stay on allowed hosts or /img" rejects a blank, and on Dec 11,
+// 2026 the first Dec 11 rebuild withheld the reads for it. A blank read gets a
+// real picture of what it talks about, in this order: a mover picture it
+// carries, a card picture in its line cards, a card it names in its lines, or
+// its set's logo from set-logos.json (a generated tile logo included: it is
+// still that set's logo, not the site tile). A read about no single set and no
+// card (news, the whole-market lines) gets the site's own Em! cutout.
+const ALLOWED_PIC_HOSTS = new Set(["images.pokemontcg.io", "tcgplayer-cdn.tcgplayer.com", "catchemtcg.com"]);
+export const SITE_MASCOT = "https://catchemtcg.com/img/em/em-cutout-face.png";
+
+function allowedPic(url) {
+  const s = String(url || "").trim();
+  if (!s || s.endsWith("/og.png")) return "";
+  if (s.startsWith("/img/")) return /^\/img\/[A-Za-z0-9./_-]+$/.test(s) ? s : "";
+  try {
+    const u = new URL(s);
+    return u.protocol === "https:" && ALLOWED_PIC_HOSTS.has(u.hostname) ? s : "";
+  } catch { return ""; }
+}
+
+function logoForEntry(entry) {
+  const setId = String(entry?.setId || "");
+  const logo = String(entry?.logo || "");
+  if (!setId || logo !== "/img/" + setId + "/logo.png") return "";
+  return SITE + logo;
+}
+
+function logoByName(name, logos) {
+  const want = String(name || "").trim().toLowerCase();
+  if (!want) return "";
+  for (const entry of logos?.bySlug?.values() || []) {
+    const n = String(entry?.name || "").trim().toLowerCase();
+    const tail = n.replace(/^[a-z0-9]+:\s*/, "");
+    // A gallery or Classic Collection section ("ME: 30th Celebration Classic
+    // Collection", "SWSH: Crown Zenith: Galarian Gallery") uses its parent set logo.
+    const squash = (x) => x.replace(/[^a-z0-9]+/g, "");
+    if (n === want || tail === want || squash(n) === squash(want) || squash(tail) === squash(want) || squash(want).endsWith(squash(n))) return logoForEntry(entry);
+  }
+  return "";
+}
+
+export function blankPictureFor(row, ctx, cardIndex = null) {
+  for (const m of Array.isArray(row?.movers) ? row.movers : []) {
+    const pic = allowedPic(m?.image);
+    if (pic) return pic;
+  }
+  for (const line of Array.isArray(row?.lineCards) ? row.lineCards : []) {
+    for (const card of Array.isArray(line?.cards) ? line.cards : []) {
+      const pic = allowedPic(card?.image);
+      if (pic) return pic;
+    }
+  }
+  if (cardIndex) {
+    for (const line of Array.isArray(row?.lines) ? row.lines : []) {
+      const m = String(line).match(/^(?:Biggest dollar (?:climb|drop|move)|Top card)[^:]*:\s*(.+?),\s*\$/);
+      const hit = m && cardIndex.get(m[1].trim().toLowerCase());
+      if (hit) return hit;
+    }
+  }
+  const slug = setSlugOf(row, ctx) || String(row?.receipt?.slug || "").toLowerCase();
+  if (slug && ctx?.logos?.bySlug?.has(slug)) {
+    const logo = logoForEntry(ctx.logos.bySlug.get(slug));
+    if (logo) return logo;
+  }
+  const news = String(row?.kind || row?.readKind || "") === "newsline";
+  for (const name of news ? [] : [row?.set, row?.receipt?.set, row?.name]) {
+    const logo = logoByName(name, ctx?.logos);
+    if (logo) return logo;
+  }
+  return SITE_MASCOT;
+}
+
+export async function cardPictureIndex(root) {
+  const cat = await readJson(join(root, "data/card-catalogue.json"));
+  const out = new Map();
+  for (const [pid, card] of Object.entries(cat?.cards || {})) {
+    const id = String(card?.tcgPlayerId || pid);
+    const pic = allowedPic(/^\d+$/.test(id) ? "https://tcgplayer-cdn.tcgplayer.com/product/" + id + "_in_400x400.jpg" : "");
+    if (!pic) continue;
+    const key = String(card?.name || "").trim().toLowerCase();
+    if (key && !out.has(key)) out.set(key, pic);
+    const full = (String(card?.name || "") + " (" + String(card?.setName || "") + ")").trim().toLowerCase();
+    if (full && !out.has(full)) out.set(full, pic);
+  }
+  return out;
+}
+
+export function fillBlankReadImages(doc, ctx, cardIndex = null) {
+  let filled = 0;
+  for (const row of doc?.reads || []) {
+    if (!row || typeof row !== "object") continue;
+    if (allowedPic(row.image)) continue;
+    row.image = blankPictureFor(row, ctx, cardIndex);
+    filled += 1;
+  }
+  return filled;
+}
+
 export async function stampReadViews(root) {
   const readsPath = join(root, "research/assets/public/reads.json");
   const doc = JSON.parse(await readFile(readsPath, "utf8"));
@@ -369,6 +469,7 @@ export async function stampReadViews(root) {
   const releases = await readJson(join(root, "research/assets/public/releases.json"));
   const pulse = await readJson(join(root, "research/assets/public/sealed-market-pulse.json"));
   applyReadViews(doc, ctx);
+  fillBlankReadImages(doc, ctx, await cardPictureIndex(root));
   doc.views = buildViews(doc, {
     moversCount: moverCount(movers),
     moversAsOf: movers?.asOf || "",
