@@ -1,5 +1,9 @@
 import { barLabel, cardTitle, ebayAskPhrase, hasNumber, insertNumber, labelPrices, nameWithTags, tcgPriceLine, CONDITION_NOTE } from "../lib/card-face.mjs";
 import { cardLabel } from "../lib/public-bundle.mjs";
+import { stampReadsDoc } from "../lib/card-face-stamp.mjs";
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 export async function run() {
   let fail = 0;
@@ -35,6 +39,15 @@ export async function run() {
   t("a TCGplayer sentence does not invent NM", labelPrices("Together: $5.00 (Oct 13) to $8.00 (Oct 13), TCGplayer market.") === "Together: $5.00 (Oct 13) to $8.00 (Oct 13), TCGplayer market.");
   t("an NM row keeps Near Mint", labelPrices("Card $10.00 NM on TCGplayer market.", { condition: "NM" }) === "Card $10.00 NM on TCGplayer market.");
   t("the condition note does not call every price NM", CONDITION_NOTE === "A condition is shown only when the price is for that condition. Graded and played copies can differ." && !CONDITION_NOTE.includes("\u2014"));
+  {
+    const root = await mkdtemp(join(tmpdir(), "card-face-count-"));
+    const doc = { asOf: "2026-12-12", count: 2, reads: [
+      { id: "deep-x", readKind: "deep", deep: true, name: "Pikachu", headline: "Pikachu deep read", sku: "tcgcsv-1", lines: ["1. Pikachu 999/998 at $5.00.", "2. Another 123/456 at $4.00.", "3. Third 111/222 at $3.00.", "4. Fourth kept line."] },
+      { id: "plain-y", readKind: "plain", name: "Eevee", headline: "Eevee", lines: ["Eevee held."] },
+    ] };
+    await stampReadsDoc(doc, root);
+    t("a deep read the card face omits leaves the board count equal to the rows", doc.reads.length === 1 && doc.count === doc.reads.length);
+  }
   t("hasNumber wants the full fraction", hasNumber("Lugia #108", "108/135") === false && hasNumber("Lugia 108/135", "108/135") === true);
   return fail;
 }

@@ -525,6 +525,8 @@ export async function stampReadsDoc(doc, root) {
     else if (singleCard(read) && cleanCardName(card.name) && String(read.headline || read.name || "").includes(cleanCardName(read.name || card.name).slice(0, 8))) missed += 1;
   }
   doc.reads = kept;
+  // The card face can omit a read; keep the board count equal to the rows that ship.
+  if (doc.count != null) doc.count = kept.length;
   doc.conditionNote = CONDITION_NOTE;
   return { reads: kept.length, cards: index.cards.length, numbered, missed };
 }
