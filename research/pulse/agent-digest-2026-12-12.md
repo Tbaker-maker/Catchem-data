@@ -53,7 +53,8 @@ Gaps in what we watch:
 - *ease of use* — A number appears above the fold on Today. Holds — check on a 390px screen that it is still above the fold with the banner and nav present.
 
 ## Who needs to do what
-**NEEDS A HUMAN — Tyler (2):**
+**NEEDS A HUMAN — Tyler (3):**
+- **[ACT NOW 76]** Fusion Strike Elite Trainer Box moved -9.2% — about 23.8× its own typical daily swing. — *worth a look — the market did something unusual, which is where stories start*
 - **[QUEUE 58]** The knowledge base is only used for one fact a day. — *The same sourced facts could power a "why is this card like this" explainer on every product page — set context, print quirks, what makes it odd. It compounds with every fact added.*
 - **[WATCH 40]** pricing 50 more cards would unlock 17 artist cohorts — *an expansion decision, not a machine's call*
 
@@ -64,7 +65,7 @@ Gaps in what we watch:
 
 **Chat (12):** top — The Today screen carries 17 sections: The Daily Three, 🗳 Rip or Hold?, Biggest movers, Set the app up for you, Movers, Release radar… *[QUEUE]*
 
-*Every finding above passed four layers: the agent declared its evidence, the score was computed mechanically, the manager could demote but never promote, and only what survived is here. Today: 0 ACT NOW, 9 QUEUE, 8 WATCH, 35 filed without surfacing, 4 confirmations.*
+*Every finding above passed four layers: the agent declared its evidence, the score was computed mechanically, the manager could demote but never promote, and only what survived is here. Today: 1 ACT NOW, 9 QUEUE, 8 WATCH, 35 filed without surfacing, 4 confirmations.*
 ## The creator cheat code
 *Could somebody open this, hit record within two minutes, and sound like the most informed voice in the hobby without pausing to look anything up? Every pause is a cut.*
 - **a visual that runs itself** — 35 card images minted today. *The gap is that they are files in a repo. A creator needs them one tap from the angle they picked, not from a folder.*
@@ -75,8 +76,8 @@ Gaps in what we watch:
 - **product** — Fusion Strike Elite Trainer Box moved -9.2% — about 23.8× its own typical daily swing. *Measured against its own 54 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
 
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 128 listings counted."
-- **YouTube** — Temporal Forces Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 128 listings counted."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 126 listings counted."
+- **YouTube** — Lost Origin Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 126 listings counted."
 - **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 100.4."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
@@ -95,9 +96,9 @@ Nothing has tripped. Highest live risk: **Effort-based consideration in the berr
 
 ## Numbers that do not make sense for what they are
 45 value(s) are structurally fine and absurd in context.
-- **"sleeved"** killed 370 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
-- Scarlet & Violet Booster Pack: 95% rejection rate (7/150) — *largest bucket: set = 53. A single over-broad term can eat a market.*
-- 151 Booster Pack: 76% rejection rate (36/150) — *largest bucket: type = 58. A single over-broad term can eat a market.*
+- **"sleeved"** killed 369 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
+- Scarlet & Violet Booster Pack: 95% rejection rate (8/150) — *largest bucket: set = 59. A single over-broad term can eat a market.*
+- 151 Booster Pack: 75% rejection rate (37/150) — *largest bucket: type = 55. A single over-broad term can eat a market.*
 
 ## What the agents should be asking themselves
 - **domain-plausibility** — Would you catch this today? If yes, what specifically would fire. If no, what would you need?
