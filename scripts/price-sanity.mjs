@@ -81,7 +81,7 @@ if (!asksFile && process.env.EBAY_APP_ID && process.env.EBAY_CERT_ID) {
         await new Promise((r) => setTimeout(r, 200));
       }
       if (rows.length) {
-        asksFile = { asOf, note: "eBay asking, Ungraded. A listing is not a sale.", rows };
+        asksFile = { asOf, note: "eBay asking, Ungraded.", rows };
         await mkdir(join(ROOT, "data/derived"), { recursive: true });
         await writeFile(join(ROOT, "data/derived/singles-asks.json"), JSON.stringify(asksFile, null, 1) + "\n");
       }

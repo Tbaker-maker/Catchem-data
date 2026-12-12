@@ -13,7 +13,7 @@ function det(id, rule, minimums, wrongIf) {
     inputs: ["feed/extra-reads.json"],
     rule,
     minimums,
-    copy: "The sentence already on the boarded row. An ask is a listing price. A listing is not a sale.",
+    copy: "The sentence already on the boarded row.",
     take: slice(id),
     wrongIf,
     gate: null,

@@ -5,7 +5,6 @@ import { CONDITION_NOTE } from "./read-quality.mjs";
 export const SITE = "https://catchemtcg.com";
 
 export const FOOTER_LINES = [
-  "An ask is a listing price. A listing is not a sale.",
   "This is market data. It is not advice.",
   CONDITION_NOTE,
 ];

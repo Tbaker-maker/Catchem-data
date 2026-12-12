@@ -88,7 +88,7 @@ export async function run() {
     headline: "Crown Zenith Elite Trainer Box: market $324.32 on Oct 21 to $299.66 on Oct 28 (-7.6%). Listings counted 100 on Oct 17 to 101 on Oct 18.",
     lines: [
       "Market $324.32 on 2026-10-21 to $299.66 on 2026-10-28 (-7.6%).",
-      "Listings counted 100 on 2026-10-17 to 101 on 2026-10-18. A listing is not a sale.",
+      "Listings counted 100 on 2026-10-17 to 101 on 2026-10-18.",
     ],
     asOf: "2026-10-28",
     stale: true,

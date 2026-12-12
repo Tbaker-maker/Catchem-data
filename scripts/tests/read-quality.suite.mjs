@@ -247,7 +247,7 @@ export async function run() {
   t("one spread only when the high ask is at least double", kinds.filter((kind) => kind === "spread").length === 1 && shaped.board.some((row) => row.id === "spread-wide") && !shaped.board.some((row) => row.id === "spread-narrow"));
   t("one ask-move and one market-move only at $1", shaped.board.filter((row) => row.readKind === "askmove").length === 1 && shaped.board.some((row) => row.id === "ask-big") && shaped.board.filter((row) => row.readKind === "mktmove").length === 1 && shaped.board.some((row) => row.id === "mkt-big"));
   t("dropped rows stay off the board", ["still", "listing", "pokemon", "dive", "volume", "quiet", "mix", "conditions", "soldflat", "solddown", "setshare"].every((kind) => !kinds.includes(kind)));
-  t("footer is on the library once", shaped.footer === FOOTER && shaped.board.every((row) => !String(row.whyItMatters).includes("listing is not a sale")));
+  t("footer is on the library once and carries no banned listing sentence", shaped.footer === FOOTER && !String(shaped.footer || "").includes("listing is not a sale") && shaped.board.every((row) => !String(row.whyItMatters).includes("listing is not a sale")));
 
   const turnedSeries = new Map([
     [50, new Map([["2026-10-01", 10], ["2026-10-07", 13], ["2026-10-08", 12]])],
@@ -281,7 +281,7 @@ export async function run() {
   const sealedOn = libOf({ cards: {}, series: sealedSeries, dailyFiles: new Set(["2026-10-01", ASOF]), library: true, sealed: sealedProducts });
   const sealedRows = sealedOn.board.filter((row) => row.signal === "sealed");
   t("sealed week caps at one and skips art parents", sealedRows.length === 1 && sealedRows[0].sku === "box-b" && !sealedOn.board.some((row) => /Art /.test(row.name)));
-  t("sealed copy", sealedRows[0].headline.includes("Elite Trainer Box. TCGplayer market: $70.00 (Oct 8), from $50.00 (Oct 1). Up $20.00.") && !/\bNM\b/.test(sealedRows[0].headline) && sealedRows[0].whyItMatters === "A sealed product moved $5 or more on the two dates. This is the market price, not an eBay ask, and not a sale.");
+  t("sealed copy", sealedRows[0].headline.includes("Elite Trainer Box. TCGplayer market: $70.00 (Oct 8), from $50.00 (Oct 1). Up $20.00.") && !/\bNM\b/.test(sealedRows[0].headline) && sealedRows[0].whyItMatters === "A sealed product moved $5 or more on the two dates. This is the market price, not an eBay ask.");
   const hiddenCase = [
     ...sealedProducts,
     { id: "case-hidden", name: "Ditto Premium Collection Case", combinedArts: false, tcgPlayerId: "300", set: "Base", browse: false },

@@ -47,9 +47,9 @@ export async function run() {
     const flags = adviceFlags(line, "claim", "sample");
     t(`ledger ${line} names the line and the reason`, flags.length > 0 && flags[0].line === line && Boolean(flags[0].reason));
   }
-  const sale = "25 listings counted. A listing is not a sale.";
-  t("a listing sentence is kept", cleanClaim(sale) === sale);
-  t("a listing sentence is not money advice", adviceFlags(sale).length === 0);
+  const sale = "25 listings available.";
+  t("a listings line is kept", cleanClaim(sale) === sale);
+  t("a listings line is not money advice", adviceFlags(sale).length === 0);
   const row = { id: "lugia", claim: "You should sell this.", name: "Lugia" };
   const kept = safeClaim(row);
   t("safeClaim does not rewrite the claim", kept === row && kept.claim === "You should sell this.");

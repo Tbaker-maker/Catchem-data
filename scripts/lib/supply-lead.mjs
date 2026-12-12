@@ -1,4 +1,4 @@
-// Exact-day eBay listing counts. A listing is not a sale.
+// Exact-day eBay listing counts.
 // The lane publishes every night. The count of what would qualify is
 // always written alongside the reads.
 import { banGuard } from "./copy-rules.mjs";

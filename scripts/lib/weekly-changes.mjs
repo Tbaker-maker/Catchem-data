@@ -249,7 +249,7 @@ export function weeklyDoc({ asOf, movers, risers, fallers, sealedRisers, sealedF
     listingsCounted: {
       daysOnFile: listingDays || 0,
       changes: listings || [],
-      note: (listingDays || 0) < 2 ? "Listings counted changes need two dated files. Until then this list stays empty." : "Change in listings counted between two dated files. A listing is not a sale.",
+      note: (listingDays || 0) < 2 ? "Listings counted changes need two dated files. Until then this list stays empty." : "Change in listings counted between two dated files.",
     },
   };
 }
