@@ -1,15 +1,15 @@
-# What the machines noticed — 2026-12-12
+# What the machines noticed — 2026-12-13
 
-Nothing here needs you this morning unless something is marked NEEDS A HUMAN.
+Read it with coffee. Anything urgent says so in capitals.
 
 ## Our own claims
-Mostly "we cannot tell yet" today — half these tests need weeks of history we simply do not have. Saying so beats guessing.
+A lot of honest shrugs on this run. The tape is young; the tests are patient.
 2 survived their own kill conditions, 7 could not be judged yet with the tape we hold.
 
 ## Our own numbers
-We put something in front of readers and can no longer price it. That is the kind of thing worth noticing before somebody asks.
+A product we featured has gone quiet on us. Either it stopped trading or we broke its query, and we should know which.
 
-54 product(s) we featured and can no longer price:
+55 product(s) we featured and can no longer price:
 - Umbreon VMAX (featured 2026-08-20)
 - Umbreon VMAX (featured 2026-08-21)
 - Charizard ex (featured 2026-08-22)
@@ -72,12 +72,9 @@ Gaps in what we watch:
 - **the cheat code** — The pieces exist and are reachable, but a creator still assembles them: pick an angle here, find the card there, open the overlay separately. *ONE screen per angle: the subject, the spoken open, the numbers as a lower-third, the card ready to download, the source line, and a record checklist. Pick an angle, hit record.*
 - **the cheat code** — Nothing tells a creator how a piece performed after they made it. *Ask one question after publication — did this land — and keep the answers. Even a yes/no on twenty videos would tell us which angles are worth generating.*
 
-## What the market did
-- **product** — Fusion Strike Elite Trainer Box moved -9.2% — about 23.8× its own typical daily swing. *Measured against its own 54 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
-
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 126 listings counted."
-- **YouTube** — Lost Origin Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 126 listings counted."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 127 listings counted."
+- **YouTube** — Temporal Forces Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 127 listings counted."
 - **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 100.4."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
@@ -95,10 +92,10 @@ Nothing has tripped. Highest live risk: **Effort-based consideration in the berr
 *Legal INFORMATION, not legal advice. No lawyer has reviewed this. Sweepstakes law varies by state and changes; nothing here is a compliance opinion anyone can rely on. Its job is to make the conversation with counsel shorter and better, and to stop us doing something obviously wrong in the meantime.*
 
 ## Numbers that do not make sense for what they are
-45 value(s) are structurally fine and absurd in context.
-- **"sleeved"** killed 369 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
-- Scarlet & Violet Booster Pack: 95% rejection rate (8/150) — *largest bucket: set = 59. A single over-broad term can eat a market.*
-- 151 Booster Pack: 75% rejection rate (37/150) — *largest bucket: type = 55. A single over-broad term can eat a market.*
+47 value(s) are structurally fine and absurd in context.
+- **"sleeved"** killed 377 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
+- Scarlet & Violet Booster Pack: 94% rejection rate (9/150) — *largest bucket: set = 56. A single over-broad term can eat a market.*
+- 151 Booster Pack: 76% rejection rate (36/150) — *largest bucket: type = 54. A single over-broad term can eat a market.*
 
 ## What the agents should be asking themselves
 - **domain-plausibility** — Would you catch this today? If yes, what specifically would fire. If no, what would you need?
