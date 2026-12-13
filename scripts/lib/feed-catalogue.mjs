@@ -6,9 +6,12 @@ import {
 } from "./public-bundle.mjs";
 import { appendLearningLog, readCallLog } from "./learning-log.mjs";
 import { interleavePokemonFacts, loadPokemonIndex } from "./fact-reads.mjs";
-import { gateReads, loadReadThinData, writeReadFlags } from "./read-thin-data.mjs";
+import { gateReads, loadListingIndex, loadReadThinData, writeReadFlags } from "./read-thin-data.mjs";
 import { loadJump } from "./price-jump.mjs";
 import { rotateLead } from "./feed-rank.mjs";
+import { loadMarketDepth } from "./grading-reads.mjs";
+import { itemLayers, soldOf, LAYER_FIELDS } from "./item-substance.mjs";
+import { freshListing } from "./read-numbers.mjs";
 
 const JUNK = /set of \d|costco|sam'?s club|dollar general|walmart|walgreens|\(lgs\)/i;
 
@@ -422,6 +425,47 @@ export function applyShelf(cards, shelfRows) {
   return latest.size;
 }
 
+// The numbers join for cards (Tyler's rule, Dec 9, 2026): a card shows a
+// price and a % change, so it also carries the item's supply (listings
+// counted, dated) and sold listings (real eBay sold, labelled sold with
+// a date), from the same pipeline data the reads and item pages use —
+// the listing-counts index and the market-depth sold entries. Gates are
+// the pipeline's own: sold passes through item-substance's soldOf (the
+// reads' gates from PR #705) and a listings count must sit within the
+// read-numbers freshness bound of the card's day. The five-layer fields
+// come from the same itemLayers composer the item pages are stamped
+// with, fed the card's own kept price series, so a card and its item
+// page carry the same numbers. A shelf count already on the card wins;
+// an existing sold block is never overwritten. Sealed sold stays absent:
+// the depth source returns no sealed comps, so sealed cards gain supply
+// only. Runs after the thin gate on purpose: the gate keeps judging
+// movers on the shelf counts it has always seen, so this join changes
+// what cards carry, never which cards publish.
+export function stampCardNumbers(cards, { depthById = null, listingIndex = null } = {}) {
+  let layered = 0;
+  for (const card of Object.values(cards || {})) {
+    if (!card || typeof card !== "object" || !/^tcgcsv-\d+$/.test(String(card.sku || ""))) continue;
+    const depth = depthById ? depthById.get(card.sku) || null : null;
+    const listing = listingIndex ? freshListing(listingIndex.get(card.sku), card.asOf) : null;
+    if (card.listings == null && listing) {
+      card.listings = listing.n;
+      card.listingsAsOf = listing.date;
+    }
+    const sold = soldOf(depth, card.asOf);
+    if (sold && !card.sold) card.sold = sold;
+    const layers = itemLayers(
+      { id: card.sku, kind: card.kind, name: card.name, set: card.set, price: card.price, hist: card._raw || card.hist || [], asOf: card.asOf },
+      { depth, listings: listing },
+    );
+    if (layers) {
+      for (const f of LAYER_FIELDS) card[f] = layers[f];
+      if (layers.sold && !card.sold) card.sold = layers.sold;
+      layered += 1;
+    }
+  }
+  return layered;
+}
+
 // A foreign host is not the catalogue. A set name is not an id.
 export function applyImageGaps(cards, gapPids) {
   const gaps = new Set((gapPids || []).map(Number));
@@ -786,6 +830,24 @@ export async function publishFeed({ items, prior, prices, asOf, updatedAt, outDi
     const after = Object.keys(cards).length;
     if (!thinCfg) console.log(`feed filter limits-missing in ${before} out ${after} thin limits not loaded, cards blocked`);
     else console.log(`feed filter thin-rules in ${before} out ${after}`);
+  }
+  // Numbers join, after the gate (see stampCardNumbers): kept cards gain
+  // supply, sold and the five layers, and the facts entries built above
+  // pick up the listings count they were missing.
+  if (root) {
+    try {
+      const [{ byId: depthById }, listingIndex] = await Promise.all([loadMarketDepth(root), loadListingIndex(root)]);
+      if (depthById.size || listingIndex.size) {
+        stampCardNumbers(cards, { depthById, listingIndex });
+        for (const card of Object.values(cards)) {
+          const row = facts[card.sku];
+          if (row && row.listings == null && Number.isInteger(card.listings)) {
+            row.listings = card.listings;
+            row.listingsAsOf = card.listingsAsOf || "";
+          }
+        }
+      }
+    } catch { /* a missing depth or index file leaves the cards as they were */ }
   }
   const sets = new Map();
   for (const card of Object.values(cards)) sets.set(card.set, (sets.get(card.set) || 0) + 1);

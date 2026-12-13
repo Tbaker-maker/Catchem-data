@@ -55,7 +55,9 @@ function shortSet(set) {
 // The depth entry's sold block when it passes the reads' own gates
 // (median > 0, at least MIN_SOLD comps, last sale within STALE_SOLD_DAYS
 // of the item's asOf). Returns the stamped form, or null.
-function soldOf(depth, asOf) {
+// Exported so the Feed catalogue stamps cards under the identical gate
+// and shape as the item pages.
+export function soldOf(depth, asOf) {
   const s = depth?.sold;
   if (!s || !(num(s.median) > 0) || !(num(s.n) >= MIN_SOLD)) return null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s.last || ""))) return null;

@@ -338,6 +338,13 @@ console.log("── item substance layers ──");
   t("item substance suite", n === 0, `${n} failed`);
 }
 
+console.log("── read numbers join ──");
+{
+  const { run } = await import("./read-numbers.suite.mjs");
+  const n = await run();
+  t("read numbers suite", n === 0, `${n} failed`);
+}
+
 console.log("── feed moves end near the catalogue day ──");
 {
   const { run } = await import("./feed-stale-moves.suite.mjs");
