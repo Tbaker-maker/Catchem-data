@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-13",
- "generatedAt": "2026-12-13T10:52:15.947Z",
+ "generatedAt": "2026-12-13T20:09:05.382Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -27,12 +27,12 @@
    "YOUTUBE_LEAD": 10
   },
   "bySeverity": {
-   "high": 2,
+   "high": 0,
    "medium": 12,
-   "low": 90
+   "low": 92
   }
  },
- "newTonight": 4,
+ "newTonight": 0,
  "flags": [
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -312,7 +312,7 @@
     "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -552,7 +552,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1149,25 +1149,25 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
+   "severity": "low",
    "key": "empty:mktmove",
-   "line": "Read type \"mktmove\" produced nothing tonight (it had 1 last night).",
+   "line": "Read type \"mktmove\" produced nothing tonight.",
    "data": {
     "kind": "mktmove",
-    "lastNight": 1
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
+   "severity": "low",
    "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight (it had 15 last night).",
+   "line": "Read type \"pokemon\" produced nothing tonight.",
    "data": {
     "kind": "pokemon",
-    "lastNight": 15
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
@@ -1206,14 +1206,14 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-13",
-   "line": "ME01: Mega Evolution: 4 creator videos on 4 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
+   "key": "yt:set_attention:24831:2026-12-13",
+   "line": "ME06: Delta Reign: 5 creator videos on 4 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 24380,
-    "label": "ME01: Mega Evolution",
+    "ref": 24831,
+    "label": "ME06: Delta Reign",
     "channels": 4,
-    "videos": 4,
+    "videos": 5,
     "weighted": 4,
     "from": "2026-12-07",
     "to": "2026-12-13"
@@ -1223,12 +1223,12 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24831:2026-12-13",
-   "line": "ME06: Delta Reign: 4 creator videos on 4 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
+   "key": "yt:set_attention:24380:2026-12-13",
+   "line": "ME01: Mega Evolution: 4 creator videos on 4 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 24831,
-    "label": "ME06: Delta Reign",
+    "ref": 24380,
+    "label": "ME01: Mega Evolution",
     "channels": 4,
     "videos": 4,
     "weighted": 4,
