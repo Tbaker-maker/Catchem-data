@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-12",
- "generatedAt": "2026-12-12T22:36:27.932Z",
+ "asOf": "2026-12-13",
+ "generatedAt": "2026-12-13T08:48:47.223Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -21,36 +21,19 @@
  },
  "summary": {
   "byType": {
-   "PRICE_MOVE": 1,
    "NEWS_SOURCE_FAILING": 6,
    "ODD_PRICE": 83,
    "READ_TYPE_EMPTY": 6,
-   "YOUTUBE_LEAD": 12
+   "YOUTUBE_LEAD": 10
   },
   "bySeverity": {
    "high": 0,
-   "medium": 15,
+   "medium": 12,
    "low": 93
   }
  },
- "newTonight": 2,
+ "newTonight": 0,
  "flags": [
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:599734:2026-12-12",
-   "line": "Metal Energy (Special) - 94/109 (League & Championship Cards): $12.45 (2026-12-11) to $44.99 (2026-12-12) on TCGplayer market, up 261%.",
-   "data": {
-    "id": "tcgcsv-599734",
-    "from": 12.45,
-    "to": 44.99,
-    "fromDay": "2026-12-11",
-    "toDay": "2026-12-12",
-    "pct": 261.4,
-    "kind": "single"
-   },
-   "new": false
-  },
   {
    "type": "NEWS_SOURCE_FAILING",
    "severity": "medium",
@@ -557,7 +540,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -605,7 +588,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1135,10 +1118,10 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "empty:low",
-   "line": "Read type \"low\" produced nothing tonight.",
+   "key": "empty:single",
+   "line": "Read type \"single\" produced nothing tonight.",
    "data": {
-    "kind": "low",
+    "kind": "single",
     "lastNight": 0
    },
    "new": false
@@ -1179,10 +1162,10 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight.",
+   "key": "empty:listings",
+   "line": "Read type \"listings\" produced nothing tonight.",
    "data": {
-    "kind": "pokemon",
+    "kind": "listings",
     "lastNight": 0
    },
    "new": false
@@ -1201,25 +1184,8 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-12",
-   "line": "Print runs: 8 creator videos on 5 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
-   "data": {
-    "kind": "print_run",
-    "ref": null,
-    "label": "Print runs",
-    "channels": 5,
-    "videos": 8,
-    "weighted": 8,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24722:2026-12-12",
-   "line": "ME: 30th Celebration: 6 creator videos on 4 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "key": "yt:set_attention:24722:2026-12-13",
+   "line": "ME: 30th Celebration: 6 creator videos on 4 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24722,
@@ -1227,67 +1193,67 @@
     "channels": 4,
     "videos": 6,
     "weighted": 4,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
+    "from": "2026-12-07",
+    "to": "2026-12-13"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-12",
-   "line": "ME01: Mega Evolution: 5 creator videos on 4 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "key": "yt:print_run:Print runs:2026-12-13",
+   "line": "Print runs: 6 creator videos on 4 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
+   "data": {
+    "kind": "print_run",
+    "ref": null,
+    "label": "Print runs",
+    "channels": 4,
+    "videos": 6,
+    "weighted": 6,
+    "from": "2026-12-07",
+    "to": "2026-12-13"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24380:2026-12-13",
+   "line": "ME01: Mega Evolution: 4 creator videos on 4 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24380,
     "label": "ME01: Mega Evolution",
     "channels": 4,
-    "videos": 5,
+    "videos": 4,
     "weighted": 4,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
+    "from": "2026-12-07",
+    "to": "2026-12-13"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24831:2026-12-12",
-   "line": "ME06: Delta Reign: 5 creator videos on 4 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "key": "yt:set_attention:24831:2026-12-13",
+   "line": "ME06: Delta Reign: 4 creator videos on 4 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24831,
     "label": "ME06: Delta Reign",
     "channels": 4,
-    "videos": 5,
-    "weighted": 4,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24955:2026-12-12",
-   "line": "ME07: Flowing Fists: 4 creator videos on 3 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24955,
-    "label": "ME07: Flowing Fists",
-    "channels": 3,
     "videos": 4,
-    "weighted": 3,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
+    "weighted": 4,
+    "from": "2026-12-07",
+    "to": "2026-12-13"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-12",
-   "line": "ME: Ascended Heroes: 4 creator videos on 3 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "key": "yt:set_attention:24541:2026-12-13",
+   "line": "ME: Ascended Heroes: 4 creator videos on 3 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24541,
@@ -1295,16 +1261,16 @@
     "channels": 3,
     "videos": 4,
     "weighted": 3,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
+    "from": "2026-12-07",
+    "to": "2026-12-13"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:23821:2026-12-12",
-   "line": "SV: Prismatic Evolutions: 5 creator videos on 2 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "key": "yt:set_attention:23821:2026-12-13",
+   "line": "SV: Prismatic Evolutions: 5 creator videos on 2 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23821,
@@ -1312,50 +1278,33 @@
     "channels": 2,
     "videos": 5,
     "weighted": 2,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
+    "from": "2026-12-07",
+    "to": "2026-12-13"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24325:2026-12-12",
-   "line": "SV: Black Bolt: 3 creator videos on 2 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "key": "yt:set_attention:24955:2026-12-13",
+   "line": "ME07: Flowing Fists: 3 creator videos on 2 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 24325,
-    "label": "SV: Black Bolt",
+    "ref": 24955,
+    "label": "ME07: Flowing Fists",
     "channels": 2,
     "videos": 3,
     "weighted": 2,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
+    "from": "2026-12-07",
+    "to": "2026-12-13"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24269:2026-12-12",
-   "line": "SV10: Destined Rivals: 2 creator videos on 2 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24269,
-    "label": "SV10: Destined Rivals",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:2848:2026-12-12",
-   "line": "SWSH07: Evolving Skies: 2 creator videos on 2 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "key": "yt:set_attention:2848:2026-12-13",
+   "line": "SWSH07: Evolving Skies: 2 creator videos on 2 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 2848,
@@ -1363,16 +1312,16 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
+    "from": "2026-12-07",
+    "to": "2026-12-13"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:2906:2026-12-12",
-   "line": "SWSH08: Fusion Strike: 2 creator videos on 2 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "key": "yt:set_attention:2906:2026-12-13",
+   "line": "SWSH08: Fusion Strike: 2 creator videos on 2 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 2906,
@@ -1380,16 +1329,16 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
+    "from": "2026-12-07",
+    "to": "2026-12-13"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:17688:2026-12-12",
-   "line": "SWSH: Crown Zenith: 2 creator videos on 2 channels, 2026-12-06 to 2026-12-12 (unverified lead).",
+   "key": "yt:set_attention:17688:2026-12-13",
+   "line": "SWSH: Crown Zenith: 2 creator videos on 2 channels, 2026-12-07 to 2026-12-13 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 17688,
@@ -1397,8 +1346,8 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-12-06",
-    "to": "2026-12-12"
+    "from": "2026-12-07",
+    "to": "2026-12-13"
    },
    "new": false
   }
