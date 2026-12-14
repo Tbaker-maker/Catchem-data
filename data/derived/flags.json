@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-14",
- "generatedAt": "2026-12-14T10:47:00.245Z",
+ "generatedAt": "2026-12-14T22:10:56.338Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -25,15 +25,15 @@
    "NEWS_SOURCE_FAILING": 6,
    "ODD_PRICE": 84,
    "READ_TYPE_EMPTY": 5,
-   "YOUTUBE_LEAD": 8
+   "YOUTUBE_LEAD": 9
   },
   "bySeverity": {
-   "high": 2,
-   "medium": 12,
-   "low": 92
+   "high": 1,
+   "medium": 13,
+   "low": 93
   }
  },
- "newTonight": 7,
+ "newTonight": 0,
  "flags": [
   {
    "type": "PRICE_MOVE",
@@ -169,7 +169,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -205,7 +205,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -277,7 +277,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -325,7 +325,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -769,7 +769,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -925,7 +925,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1222,24 +1222,41 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
+   "severity": "low",
    "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight (it had 20 last night).",
+   "line": "Read type \"pokemon\" produced nothing tonight.",
    "data": {
     "kind": "pokemon",
-    "lastNight": 20
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
    "key": "yt:set_attention:24831:2026-12-14",
-   "line": "ME06: Delta Reign: 4 creator videos on 4 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
+   "line": "ME06: Delta Reign: 6 creator videos on 4 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24831,
     "label": "ME06: Delta Reign",
+    "channels": 4,
+    "videos": 6,
+    "weighted": 4,
+    "from": "2026-12-08",
+    "to": "2026-12-14"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24380:2026-12-14",
+   "line": "ME01: Mega Evolution: 4 creator videos on 4 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24380,
+    "label": "ME01: Mega Evolution",
     "channels": 4,
     "videos": 4,
     "weighted": 4,
@@ -1268,14 +1285,14 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-14",
-   "line": "ME01: Mega Evolution: 3 creator videos on 3 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
+   "key": "yt:set_attention:24541:2026-12-14",
+   "line": "ME: Ascended Heroes: 4 creator videos on 3 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 24380,
-    "label": "ME01: Mega Evolution",
+    "ref": 24541,
+    "label": "ME: Ascended Heroes",
     "channels": 3,
-    "videos": 3,
+    "videos": 4,
     "weighted": 3,
     "from": "2026-12-08",
     "to": "2026-12-14"
@@ -1302,12 +1319,12 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-14",
-   "line": "ME: Ascended Heroes: 3 creator videos on 3 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
+   "key": "yt:set_attention:17688:2026-12-14",
+   "line": "SWSH: Crown Zenith: 3 creator videos on 3 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 24541,
-    "label": "ME: Ascended Heroes",
+    "ref": 17688,
+    "label": "SWSH: Crown Zenith",
     "channels": 3,
     "videos": 3,
     "weighted": 3,
@@ -1337,13 +1354,13 @@
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
    "key": "yt:set_attention:24955:2026-12-14",
-   "line": "ME07: Flowing Fists: 3 creator videos on 2 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
+   "line": "ME07: Flowing Fists: 4 creator videos on 2 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24955,
     "label": "ME07: Flowing Fists",
     "channels": 2,
-    "videos": 3,
+    "videos": 4,
     "weighted": 2,
     "from": "2026-12-08",
     "to": "2026-12-14"
@@ -1353,12 +1370,12 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:17688:2026-12-14",
-   "line": "SWSH: Crown Zenith: 2 creator videos on 2 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
+   "key": "yt:set_attention:2848:2026-12-14",
+   "line": "SWSH07: Evolving Skies: 2 creator videos on 2 channels, 2026-12-08 to 2026-12-14 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 17688,
-    "label": "SWSH: Crown Zenith",
+    "ref": 2848,
+    "label": "SWSH07: Evolving Skies",
     "channels": 2,
     "videos": 2,
     "weighted": 2,
