@@ -1,15 +1,15 @@
-# What the machines noticed — 2026-12-13
+# What the machines noticed — 2026-12-14
 
-Read it with coffee. Anything urgent says so in capitals.
+The overnight shift's notes. Short on purpose.
 
 ## Our own claims
-A lot of honest shrugs on this run. The tape is young; the tests are patient.
+Not much of a verdict today. Most of our claims need more time before they can be judged, and pretending otherwise would be the actual failure.
 2 survived their own kill conditions, 7 could not be judged yet with the tape we hold.
 
 ## Our own numbers
-A product we featured has gone quiet on us. Either it stopped trading or we broke its query, and we should know which.
+We put something in front of readers and can no longer price it. That is the kind of thing worth noticing before somebody asks.
 
-55 product(s) we featured and can no longer price:
+56 product(s) we featured and can no longer price:
 - Umbreon VMAX (featured 2026-08-20)
 - Umbreon VMAX (featured 2026-08-21)
 - Charizard ex (featured 2026-08-22)
@@ -71,10 +71,13 @@ Gaps in what we watch:
 - **the cheat code** — The pieces exist and are reachable, but a creator still assembles them: pick an angle here, find the card there, open the overlay separately. *ONE screen per angle: the subject, the spoken open, the numbers as a lower-third, the card ready to download, the source line, and a record checklist. Pick an angle, hit record.*
 - **the cheat code** — Nothing tells a creator how a piece performed after they made it. *Ask one question after publication — did this land — and keep the answers. Even a yes/no on twenty videos would tell us which angles are worth generating.*
 
+## What the market did
+- **product** — Destined Rivals Elite Trainer Box moved -13.1% — about 8.4× its own typical daily swing. *Measured against its own 56 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
+
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 121 listings counted."
-- **YouTube** — Darkness Ablaze Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 121 listings counted."
-- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 100.4."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 134 listings counted."
+- **YouTube** — Journey Together Booster Bundle — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 134 listings counted."
+- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 100.3."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
 
