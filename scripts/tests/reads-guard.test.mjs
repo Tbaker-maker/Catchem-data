@@ -106,7 +106,9 @@ t("a dead catalogue picture falls back to the TCGplayer photo", imgCatalogue404.
 const imgCatalogueOk = await fixImage({ sku: "tcgcsv-1", image: "https://images.pokemontcg.io/base1/58_hires.png" }, async () => 200);
 t("a working catalogue picture stays", !imgCatalogueOk.changed);
 const imgNoPid = await fixImage({ image: "https://images.pokemontcg.io/me4/120_hires.png" }, async () => 404);
-t("a dead picture with no product id goes blank, never the site tile", imgNoPid.changed && imgNoPid.read.image === "");
+t("a dead picture with no product id gets the Em! cutout, never blank or the site tile", imgNoPid.changed && imgNoPid.read.image === "https://catchemtcg.com/img/em/em-cutout-face.png");
+const imgBand = await fixImage({ id: "rarity-band-me04-chaos-rising-illustration-rare", image: "https://images.pokemontcg.io/me4/92_hires.png", lineCards: [{ text: "Median move", cards: [] }, { text: "Claydol", cards: [{ id: "tcgcsv-693467", image: "https://images.pokemontcg.io/me4/92_hires.png" }] }] }, async () => 404);
+t("a dead group-read picture falls back to its line card's TCGplayer photo", imgBand.read.image === "https://tcgplayer-cdn.tcgplayer.com/product/693467_in_400x400.jpg");
 
 const out = await guardReads([rayquaza, steady, { id: "l", readKind: "listings", receipt: { n: 10, prev: 10 } }], { cfg: CFG, daily: null, heatRows: [], head: null });
 t("guard keeps the steady read only", out.keep.length === 1 && out.keep[0].id === "year-x" && out.flags.length === 2);

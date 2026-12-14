@@ -335,17 +335,31 @@ export async function loadDaily(root, days = 30) {
 }
 
 // Check a picture host with a plain GET (our own site answers HEAD with 404). A clear 404 falls back to the TCGplayer photo
-// for the same product id, or to no picture when the read has no product id (the og.png tile is never stamped, Dec 10, 2026).
+// for the same product id (or a line card's id), or to the Em! cutout when there is none (the og.png tile is never stamped, Dec 10, 2026).
 // A network error keeps the picture as it is. The catalogue host is checked too: the dataset can publish a card whose
 // picture was never uploaded (ME04: Chaos Rising 120 shipped a dead images.pokemontcg.io picture on Dec 10, 2026).
+// A group read (rarity band, artist band) has no product id of its own, but its line cards do. Dec 14, 2026: a
+// Chaos Rising rarity-band read lost its dead picture here and went blank, and the read-views test withheld every
+// read for it. A read with no card at all gets the site's Em! cutout (read-views SITE_MASCOT), never blank or og.png.
+const GUARD_MASCOT = "https://catchemtcg.com/img/em/em-cutout-face.png";
+function lineCardPid(read) {
+  for (const line of Array.isArray(read?.lineCards) ? read.lineCards : []) {
+    for (const card of Array.isArray(line?.cards) ? line.cards : []) {
+      const m = String(card?.id || "").match(/^tcgcsv-(\d+)$/);
+      if (m) return m[1];
+    }
+  }
+  return "";
+}
+
 export async function fixImage(read, head) {
   const img = String(read?.image || "");
   if (!/^https:\/\/catchemtcg\.com\/data\/editor\//.test(img) && !/^https:\/\/images\.pokemontcg\.io\//.test(img)) return { read, changed: false };
   let status = 0;
   try { status = await head(img); } catch { return { read, changed: false }; }
   if (status !== 404) return { read, changed: false };
-  const pid = String(read?.sku || "").match(/^tcgcsv-(\d+)$/)?.[1] || (/^\d+$/.test(String(read?.tcgPlayerId || "")) ? String(read.tcgPlayerId) : "");
-  const next = pid ? `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_in_400x400.jpg` : "";
+  const pid = String(read?.sku || "").match(/^tcgcsv-(\d+)$/)?.[1] || (/^\d+$/.test(String(read?.tcgPlayerId || "")) ? String(read.tcgPlayerId) : "") || lineCardPid(read);
+  const next = pid ? `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_in_400x400.jpg` : GUARD_MASCOT;
   return { read: { ...read, image: next }, changed: true };
 }
 
