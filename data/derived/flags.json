@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-14",
- "generatedAt": "2026-12-14T22:10:56.338Z",
+ "generatedAt": "2026-12-14T23:55:07.360Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -33,7 +33,7 @@
    "low": 93
   }
  },
- "newTonight": 0,
+ "newTonight": 2,
  "flags": [
   {
    "type": "PRICE_MOVE",
@@ -86,18 +86,6 @@
   {
    "type": "NEWS_SOURCE_FAILING",
    "severity": "medium",
-   "key": "news-fail:Bulbagarden",
-   "line": "News source failed: Bulbagarden (HTTP 403: page blocked the fetch).",
-   "data": {
-    "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/home/index.rss",
-    "error": "HTTP 403: page blocked the fetch"
-   },
-   "new": false
-  },
-  {
-   "type": "NEWS_SOURCE_FAILING",
-   "severity": "medium",
    "key": "news-fail:PokeBeach",
    "line": "News source failed: PokeBeach (HTTP 403).",
    "data": {
@@ -106,6 +94,18 @@
     "error": "HTTP 403"
    },
    "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "medium",
+   "key": "news-fail:Victory Road",
+   "line": "News source failed: Victory Road (fetch failed).",
+   "data": {
+    "source": "Victory Road",
+    "url": "https://victoryroad.pro/feed/",
+    "error": "fetch failed"
+   },
+   "new": true
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -136,19 +136,6 @@
   {
    "type": "NEWS_SOURCE_FAILING",
    "severity": "low",
-   "key": "news-empty:Bulbagarden",
-   "line": "News source returned nothing: Bulbagarden.",
-   "data": {
-    "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/home/index.rss",
-    "items": 0,
-    "skipped": "HTTP 403: page blocked the fetch"
-   },
-   "new": false
-  },
-  {
-   "type": "NEWS_SOURCE_FAILING",
-   "severity": "low",
    "key": "news-empty:ICv2",
    "line": "News source returned nothing: ICv2.",
    "data": {
@@ -158,6 +145,19 @@
     "skipped": "page had no titled items"
    },
    "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "low",
+   "key": "news-empty:Victory Road",
+   "line": "News source returned nothing: Victory Road.",
+   "data": {
+    "source": "Victory Road",
+    "url": "https://victoryroad.pro/feed/",
+    "items": 0,
+    "skipped": "fetch failed"
+   },
+   "new": true
   },
   {
    "type": "ODD_PRICE",
