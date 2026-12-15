@@ -26,9 +26,9 @@ A product we featured has gone quiet on us. Either it stopped trading or we brok
 
 ## The agents themselves
 **NEEDS A HUMAN — the supervisor flagged the watchers:**
-- correction-hunter: FARMING — findings climbed 6 → 6 → 6 → 56 across four runs with nothing resolved. Volume is not work.
+- correction-hunter: FARMING — findings climbed 6 → 6 → 6 → 57 across four runs with nothing resolved. Volume is not work.
 - correction-hunter: BROKEN RECORD — 5 finding(s) repeated three runs running (e.g. "gone::Umbreon VMAX"). Either they are not actionable or they are being ignored; the agent should say WHY instead of repeating itself.
-- correction-hunter: OVER-BUDGET — 56 findings against a ceiling of 30. An unreadable list is an unread list.
+- correction-hunter: OVER-BUDGET — 57 findings against a ceiling of 30. An unreadable list is an unread list.
 - decision-audit: FARMING — findings climbed 0 → 0 → 0 → 10 across four runs with nothing resolved. Volume is not work.
 
 ## If we expanded
@@ -73,20 +73,21 @@ Gaps in what we watch:
 - **the cheat code** — Nothing tells a creator how a piece performed after they made it. *Ask one question after publication — did this land — and keep the answers. Even a yes/no on twenty videos would tell us which angles are worth generating.*
 
 ## What the market did
-- **product** — Destined Rivals Elite Trainer Box moved -13.1% — about 8.4× its own typical daily swing. *Measured against its own 56 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
+- **product** — Perfect Order Elite Trainer Box moved 11.9% — about 4.8× its own typical daily swing. *Measured against its own 57 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
+- **product** — Destined Rivals Elite Trainer Box moved 11.5% — about 5.1× its own typical daily swing. *Measured against its own 57 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
 
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 129 listings counted."
-- **YouTube** — Temporal Forces Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 129 listings counted."
-- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 100.3."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 127 listings counted."
+- **YouTube** — Journey Together Booster Bundle — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 127 listings counted."
+- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 100.7."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
 
 ## Something is slipping
-- **unsaved** — 1 hand-written file(s) changed and not committed. *Generated artifacts churn constantly and that is fine. Hand-written work sitting uncommitted is a session's thinking one crash away from gone.*
 - **stale commitment** — PENDING-AUTO-RECOVERY.md has sat untouched for 114 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
 - **stale commitment** — PENDING-BACKUP.md has sat untouched for 115 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
 - **stale commitment** — PENDING-BLIND-BOX.md has sat untouched for 114 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BLIND-PACKS.md has sat untouched for 114 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
 
 ## Legal standing
 Nothing has tripped. Highest live risk: **Effort-based consideration in the berry system, combined with the first live draw.** — It is the only item that is both imminent and genuinely uncertain. The IP question is larger but not triggered until revenue; registration and tax thresholds are comfortably clear at current prize values.
@@ -121,13 +122,13 @@ Nothing has tripped. Highest live risk: **Effort-based consideration in the berr
 - **Mitsuhiro Arita drew Houndoom exactly once** — Mitsuhiro Arita has 675 cards. Exactly one is a Houndoom.
 
 ## Design
-6 high, 12 medium across 15 shipped surfaces, 314 minted cards.
+6 high, 12 medium across 15 shipped surfaces, 320 minted cards.
 - **build.html** — the accent colour appears 52 times. *Spend it in two places: the active state and the one primary action. Everything else greys.*
 - **corrections.html** — remote fonts with no local fallback. *Add system-ui and a generic family to every font stack.*
 - **methodology.html** — remote fonts with no local fallback. *Add system-ui and a generic family to every font stack.*
 
 ## What the agents cannot answer themselves
-101 open — 82 need eyes on a rendered page, 19 need a decision.
+102 open — 83 need eyes on a rendered page, 19 need a decision.
 - **NEEDS A HUMAN** [theme-scout] 14 Pokémon share the "-eon" ending — a theme, or a coincidence of naming?
 - **NEEDS A HUMAN** [theme-scout] 7 Pokémon share the "ite" ending — a theme, or a coincidence of naming?
 - **NEEDS A HUMAN** [theme-scout] 10 Pokémon share the "-ish" ending — a theme, or a coincidence of naming?
