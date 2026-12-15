@@ -343,7 +343,7 @@ export const HARD_GROUPS = ["banned-copy", "board-date", "numbers-rule"];
 // - the take-line stamp (disclaimers live in terms/FAQ only, Dec 9),
 // - "Paid link" wording (buttons say "Find listings on ...", Dec 9).
 export const BANNED_COPY = [
-  ["listing-sentence", /a listing is not a sale/i],
+  ["listing-sentence", /\blistings? (?:is|are) not (?:a )?(?:sale|sales|completed trade)\b/i],
   ["take-line", /a take is our read of the numbers, not advice/i],
   ["paid-link", /\bpaid link\b/i],
 ];
@@ -365,14 +365,28 @@ export function supplyOnRead(r) {
   if (Number(r?.listings?.n) > 0) return true;
   if (Number(r?.supply?.n) > 0) return true;
   if (Number(r?.receipt?.listings) > 0) return true;
+  // Fork B carries dated supply as thin.listingsCounted + thin.listingsDate.
+  if (Number(r?.thin?.listingsCounted) > 0 && /^\d{4}-\d{2}-\d{2}/.test(String(r?.thin?.listingsDate || ""))) return true;
   return false;
 }
 
 // The pipeline already holds supply data for this read when its facts file
 // carries a listings count, or the listings-counted table has its sku.
+// Facts listings prove the pipeline holds supply only while they are
+// current: a count older than the freshness bound is history the read
+// could not have carried, so it cannot fail the numbers rule.
+export const FACTS_FRESH_DAYS = 14;
+
 export function supplyDataExists(r, ctx = {}) {
   const f = typeof ctx.facts === "function" ? ctx.facts(r?.id) : null;
-  if (Number(f?.listings?.n) > 0) return true;
+  if (Number(f?.listings?.n) > 0) {
+    // Undated counts, or an unknown board date, still count as held supply.
+    const asOf = String(ctx.asOf || "").slice(0, 10);
+    const when = String(f?.listings?.date || "").slice(0, 10);
+    if (!ISO_DAY.test(asOf) || !ISO_DAY.test(when)) return true;
+    const age = daySpan(when, asOf);
+    if (age == null || age <= FACTS_FRESH_DAYS) return true;
+  }
   const lc = (ctx.listings || {})[r?.sku];
   if (lc && (Number(lc.n ?? lc.count) > 0 || lc.date)) return true;
   return false;
@@ -407,7 +421,7 @@ export function boardHardFailures({ doc = {}, board = [], feedRows = [], countsA
   // (c) Numbers rule: a headline price+% read must carry supply or dated
   // sold when the pipeline already holds supply data for it. The data
   // existing while the read ships without it is the Dec 9 rule failing.
-  const ctx = { listings, facts };
+  const ctx = { listings, facts, asOf: boardDay || readsDay };
   for (const r of board || []) {
     if (!isHeadlineMove(r)) continue;
     if (supplyOnRead(r) || datedSoldOnRead(r)) continue;

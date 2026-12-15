@@ -133,6 +133,8 @@ export async function run() {
   // Board-level hard failures: the gate can say no to the whole board.
   t("banned copy scan catches the listing sentence", bannedCopyIn("84 listings counted. A listing is not a sale.").includes("listing-sentence"));
   t("banned copy scan catches the footer form", bannedCopyIn("An ask is a listing price. A listing is not a sale.").includes("listing-sentence"));
+  t("banned copy scan catches the plural form", bannedCopyIn("Listings are not sales.").includes("listing-sentence"));
+  t("banned copy scan catches the completed trade form", bannedCopyIn("A listing is not a completed trade.").includes("listing-sentence"));
   t("banned copy scan catches the take line", bannedCopyIn("A take is our read of the numbers, not advice.").includes("take-line"));
   t("banned copy scan catches paid link", bannedCopyIn("Paid link").includes("paid-link"));
   t("banned copy scan passes clean copy", bannedCopyIn("Find listings on eBay. 84 listings available, counted Dec 10.").length === 0);
@@ -147,8 +149,14 @@ export async function run() {
   const factsWithListings = (id) => (id === "mv" ? { listings: { n: 15, date: "2026-10-19" } } : null);
   t("headline move with pipeline listings but no supply line fails", boardHardFailures({ doc: cleanDoc, board: [move], countsAsOf: "2026-10-19", facts: factsWithListings }).some((f) => f.group === "numbers-rule" && f.id === "mv"));
   t("headline move carrying supply passes", boardHardFailures({ doc: cleanDoc, board: [{ ...move, listings: { n: 15, date: "2026-10-19" } }], countsAsOf: "2026-10-19", facts: factsWithListings }).length === 0);
+  t("headline move carrying dated thin supply passes", boardHardFailures({ doc: cleanDoc, board: [{ ...move, thin: { listingsCounted: 15, listingsDate: "2026-10-19" } }], countsAsOf: "2026-10-19", facts: factsWithListings }).length === 0);
+  t("headline move carrying undated thin supply still fails", boardHardFailures({ doc: cleanDoc, board: [{ ...move, thin: { listingsCounted: 15 } }], countsAsOf: "2026-10-19", facts: factsWithListings }).some((f) => f.group === "numbers-rule" && f.id === "mv"));
   t("headline move carrying dated sold passes", boardHardFailures({ doc: cleanDoc, board: [{ ...move, sold: { n: 6, last: "2026-10-18" } }], countsAsOf: "2026-10-19", facts: factsWithListings }).length === 0);
   t("headline move with no pipeline data passes", boardHardFailures({ doc: cleanDoc, board: [move], countsAsOf: "2026-10-19", facts: () => null }).length === 0);
+  const factsStaleListings = (id) => (id === "mv" ? { listings: { n: 15, date: "2026-09-01" } } : null);
+  const factsFreshListings = (id) => (id === "mv" ? { listings: { n: 15, date: "2026-10-16" } } : null);
+  t("headline move with only stale facts listings passes", boardHardFailures({ doc: cleanDoc, board: [move], countsAsOf: "2026-10-19", facts: factsStaleListings }).length === 0);
+  t("headline move with fresh facts listings still fails", boardHardFailures({ doc: cleanDoc, board: [move], countsAsOf: "2026-10-19", facts: factsFreshListings }).some((f) => f.group === "numbers-rule" && f.id === "mv"));
   t("unpriced read is not a headline move", boardHardFailures({ doc: cleanDoc, board: [{ ...base, changePct: 9 }], countsAsOf: "2026-10-19", facts: factsWithListings }).length === 0);
   t("facts prune keeps board reads and drops the rest", JSON.stringify(staleFactFiles(["a.json", "b.json", "c.json", "notes.txt"], ["a", "c"])) === JSON.stringify(["b.json"]));
   t("facts prune honours the fact filename rule", JSON.stringify(staleFactFiles(["x_y.json"], ["x y"], (id) => `${String(id).replace(/[^A-Za-z0-9._-]/g, "_")}.json`)) === JSON.stringify([]));
