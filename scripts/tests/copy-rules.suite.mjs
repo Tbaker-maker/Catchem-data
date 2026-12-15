@@ -53,6 +53,7 @@ export async function run() {
   const idDoc = { id: "scan-pattern-forming-breakout-tcgcsv-84658", key: "buy-now", slug: "load-up", url: "https://x.test/buy-now", file: "data/crypto/play.json", headline: "Up 4% since Oct 1" };
   t("ids, keys, slugs, urls and paths are machine text", cleanDoc(idDoc).errors.length === 0);
   t("house rules: supply and No data are flagged in reads", cleanText("supply fell").errors.length === 1 && cleanText("No data yet").errors.length === 1);
+  t("house rules: the listing sentence and its variants are flagged", ["A listing is not a sale.", "Listings are not sales.", "A listing is not a completed trade."].every((x) => cleanText(x).errors.length === 1));
   t("BANNED.test is a drop-in guard", BANNED.test("load up on boxes") === true && BANNED.test("Buy on eBay") === false);
 
   // Tonight's published files: no false blocks on live copy.
