@@ -1,7 +1,7 @@
-# Catch'Em Trending — 2026-12-14
+# Catch'Em Trending — 2026-12-15
 
 Product: Catch'Em Trending — sealed floor board
-asOf: 2026-12-14T16:32:00Z
+asOf: 2026-12-15T16:30:00Z
 
 **First play:** none. No Fill. Destined Rivals still in play. Prismatic still in play. Perfect Order still flowing. Evolving Skies ~14% above low. 151 ETB ~7% but low recent and not exhausted.
 
@@ -13,7 +13,7 @@ asOf: 2026-12-14T16:32:00Z
 - Fill only if near-clock (set left play) + higher-low forming + exhaust + within 8% of the low + low is >= 8 days old
 - No FORCE in this run. No Fill locked.
 
-Markets and recent velocity from thelabtcg snapshots (TCGPlayer sales data) 2026-12-13/14. Unopened English. Infinite-api sales endpoints returned 403. No solds invented. Junk ignored. Carried prior quarter sold3m from 2026-12-10 infinite-api fetch. Recent 7d/30d velocity updated from thelabtcg.
+Markets and recent velocity from thelabtcg snapshots (TCGPlayer sales data) carried from 2026-12-14. Unopened English. Infinite-api sales endpoints returned 404/403 on 2026-12-15. No solds invented. Junk ignored. Carried prior quarter sold3m from 2026-12-10 infinite-api fetch. Recent 7d/30d velocity carried.
 
 ## Board
 
