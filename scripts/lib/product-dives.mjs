@@ -294,7 +294,7 @@ export function buildAllDives({
     if (parent) {
       payload.combinedArts = true;
       payload.arts = [...(parent.arts || [])];
-      payload.artsNote = "eBay asks and listing counts here are one search across every art. They are not any one art's numbers. A listing is not a completed trade.";
+      payload.artsNote = "eBay asks and listing counts here are one search across every art. They are not any one art's numbers.";
     }
     dives.push(payload);
   }

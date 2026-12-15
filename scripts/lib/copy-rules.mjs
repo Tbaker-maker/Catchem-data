@@ -23,6 +23,7 @@ const CHECKER = makeChecker(ADVICE);
 const HOUSE = [
   { id: "supply", kind: "house", re: /\bsupply\b/i, reason: "Say listings counted, not supply." },
   { id: "no-data", kind: "house", re: /\bno data\b/i, reason: "Hide the section instead of saying No data." },
+  { id: "listing-sentence", kind: "house", re: /\b(a listing is not a sale|listings are not sales|a listing is not a completed trade)\b/i, reason: "The listing sentence and its variants are banned everywhere." },
 ];
 
 function looksMachine(s) {

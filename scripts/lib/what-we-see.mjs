@@ -190,7 +190,7 @@ function collectSignals(f) {
       kind: "listings",
       score: 68 + Math.min(20, Math.abs(l.pct) / 3),
       title: "Listings counted",
-      note: `eBay listings counted, ${day(l.prevDate)} to ${day(l.date)}. Listings are not sales.`,
+      note: `eBay listings counted, ${day(l.prevDate)} to ${day(l.date)}.`,
       phrases,
       text: pick(id, "listings", phrases),
     });
