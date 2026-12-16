@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-16",
- "generatedAt": "2026-12-16T04:24:37.736Z",
+ "generatedAt": "2026-12-16T04:29:26.760Z",
  "checks": [
   {
    "id": "price-day",
@@ -19,9 +19,9 @@
   {
    "id": "reads",
    "path": "research/assets/public/reads.json",
-   "date": "2026-12-16",
-   "ok": true,
-   "detail": "fresh"
+   "date": "2026-12-15",
+   "ok": false,
+   "detail": "dated 2026-12-15"
   },
   {
    "id": "scanner",
@@ -33,6 +33,7 @@
  ],
  "failures": [
   "listings-counted",
+  "reads",
   "scanner"
  ],
  "alerts": [
@@ -51,5 +52,5 @@
   "eBay Browse is at 100% of the 4,277 daily listing calls as of 2026-12-16."
  ],
  "reran": [],
- "note": "Checked the dated files. A missing light step can be rerun once with --rerun."
+ "note": "Reads rebuild is not rerun here. It belongs to the nightly feed, which has to fit the 20 minute test job."
 }
