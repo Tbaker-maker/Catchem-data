@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-15",
- "generatedAt": "2026-12-15T10:24:29.535Z",
+ "asOf": "2026-12-16",
+ "generatedAt": "2026-12-16T01:26:09.680Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -21,96 +21,48 @@
  },
  "summary": {
   "byType": {
-   "PRICE_MOVE": 5,
+   "PRICE_MOVE": 2,
    "NEWS_SOURCE_FAILING": 6,
    "ODD_PRICE": 84,
    "READ_TYPE_EMPTY": 5,
-   "YOUTUBE_LEAD": 8
+   "YOUTUBE_LEAD": 9
   },
   "bySeverity": {
-   "high": 1,
-   "medium": 15,
-   "low": 92
+   "high": 2,
+   "medium": 11,
+   "low": 93
   }
  },
- "newTonight": 8,
+ "newTonight": 0,
  "flags": [
   {
    "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:118866:2026-12-15",
-   "line": "White Kyurem - XY128 (Prerelease) [Staff] (XY Promos): $112.49 (2026-12-14) to $17.00 (2026-12-15) on TCGplayer market, down 85%.",
+   "severity": "high",
+   "key": "move:91601:2026-12-16",
+   "line": "XY Booster Box (XY Base Set): $5999.99 (2026-12-15) to $10499.99 (2026-12-16) on TCGplayer market, up 75%.",
    "data": {
-    "id": "tcgcsv-118866",
-    "from": 112.49,
-    "to": 17,
-    "fromDay": "2026-12-14",
-    "toDay": "2026-12-15",
-    "pct": -84.9,
-    "kind": "single"
+    "id": "tcgcsv-91601",
+    "from": 5999.99,
+    "to": 10499.99,
+    "fromDay": "2026-12-15",
+    "toDay": "2026-12-16",
+    "pct": 75,
+    "kind": "sealed"
    },
    "new": false
   },
   {
    "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:85445:2026-12-15",
-   "line": "Fighting Energy (Call of Legends): $8.50 (2026-12-14) to $49.99 (2026-12-15) on TCGplayer market, up 488%.",
+   "severity": "high",
+   "key": "move:84758:2026-12-16",
+   "line": "Deoxys (Shiny) (Call of Legends): $1200.00 (2026-12-15) to $262.48 (2026-12-16) on TCGplayer market, down 78%.",
    "data": {
-    "id": "tcgcsv-85445",
-    "from": 8.5,
-    "to": 49.99,
-    "fromDay": "2026-12-14",
-    "toDay": "2026-12-15",
-    "pct": 488.1,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:126181:2026-12-15",
-   "line": "Klefki - 66/119 (Pokemon League) [2nd Place] (League & Championship Cards): $32.43 (2026-12-14) to $14.85 (2026-12-15) on TCGplayer market, down 54%.",
-   "data": {
-    "id": "tcgcsv-126181",
-    "from": 32.43,
-    "to": 14.85,
-    "fromDay": "2026-12-14",
-    "toDay": "2026-12-15",
-    "pct": -54.2,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:170341:2026-12-15",
-   "line": "Malamar - 51/131 (League Challenge) [4th Place] (League & Championship Cards): $26.74 (2026-12-14) to $12.00 (2026-12-15) on TCGplayer market, down 55%.",
-   "data": {
-    "id": "tcgcsv-170341",
-    "from": 26.74,
-    "to": 12,
-    "fromDay": "2026-12-14",
-    "toDay": "2026-12-15",
-    "pct": -55.1,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:87337:2026-12-15",
-   "line": "Metagross (EX Deoxys): $20.00 (2026-12-14) to $30.00 (2026-12-15) on TCGplayer market, up 50%.",
-   "data": {
-    "id": "tcgcsv-87337",
-    "from": 20,
-    "to": 30,
-    "fromDay": "2026-12-14",
-    "toDay": "2026-12-15",
-    "pct": 50,
+    "id": "tcgcsv-84758",
+    "from": 1200,
+    "to": 262.48,
+    "fromDay": "2026-12-15",
+    "toDay": "2026-12-16",
+    "pct": -78.1,
     "kind": "single"
    },
    "new": false
@@ -125,7 +77,7 @@
     "url": "https://bulbagarden.net/home/index.rss",
     "error": "HTTP 403: page blocked the fetch"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -176,7 +128,7 @@
     "items": 0,
     "skipped": "HTTP 403: page blocked the fetch"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -333,7 +285,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -429,7 +381,7 @@
     "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -645,7 +597,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -753,7 +705,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -873,7 +825,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1211,17 +1163,6 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "empty:low",
-   "line": "Read type \"low\" produced nothing tonight.",
-   "data": {
-    "kind": "low",
-    "lastNight": 0
-   },
-   "new": false
-  },
-  {
-   "type": "READ_TYPE_EMPTY",
-   "severity": "low",
    "key": "empty:year",
    "line": "Read type \"year\" produced nothing tonight.",
    "data": {
@@ -1254,105 +1195,82 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
-   "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight (it had 19 last night).",
+   "severity": "low",
+   "key": "empty:listings",
+   "line": "Read type \"listings\" produced nothing tonight.",
    "data": {
-    "kind": "pokemon",
-    "lastNight": 19
+    "kind": "listings",
+    "lastNight": 0
    },
-   "new": true
+   "new": false
+  },
+  {
+   "type": "READ_TYPE_EMPTY",
+   "severity": "low",
+   "key": "empty:sealedchase",
+   "line": "Read type \"sealedchase\" produced nothing tonight.",
+   "data": {
+    "kind": "sealedchase",
+    "lastNight": 0
+   },
+   "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24831:2026-12-15",
-   "line": "ME06: Delta Reign: 6 creator videos on 4 channels, 2026-12-09 to 2026-12-15 (unverified lead).",
+   "key": "yt:set_attention:24831:2026-12-16",
+   "line": "ME06: Delta Reign: 7 creator videos on 5 channels, 2026-12-10 to 2026-12-16 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24831,
     "label": "ME06: Delta Reign",
-    "channels": 4,
-    "videos": 6,
-    "weighted": 4,
-    "from": "2026-12-09",
-    "to": "2026-12-15"
+    "channels": 5,
+    "videos": 7,
+    "weighted": 5,
+    "from": "2026-12-10",
+    "to": "2026-12-16"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-15",
-   "line": "ME01: Mega Evolution: 4 creator videos on 4 channels, 2026-12-09 to 2026-12-15 (unverified lead).",
+   "key": "yt:set_attention:24380:2026-12-16",
+   "line": "ME01: Mega Evolution: 3 creator videos on 3 channels, 2026-12-10 to 2026-12-16 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24380,
     "label": "ME01: Mega Evolution",
-    "channels": 4,
-    "videos": 4,
-    "weighted": 4,
-    "from": "2026-12-09",
-    "to": "2026-12-15"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-15",
-   "line": "Print runs: 4 creator videos on 3 channels, 2026-12-09 to 2026-12-15 (unverified lead).",
-   "data": {
-    "kind": "print_run",
-    "ref": null,
-    "label": "Print runs",
-    "channels": 3,
-    "videos": 4,
-    "weighted": 4,
-    "from": "2026-12-09",
-    "to": "2026-12-15"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24722:2026-12-15",
-   "line": "ME: 30th Celebration: 3 creator videos on 3 channels, 2026-12-09 to 2026-12-15 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24722,
-    "label": "ME: 30th Celebration",
     "channels": 3,
     "videos": 3,
     "weighted": 3,
-    "from": "2026-12-09",
-    "to": "2026-12-15"
+    "from": "2026-12-10",
+    "to": "2026-12-16"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:17688:2026-12-15",
-   "line": "SWSH: Crown Zenith: 3 creator videos on 3 channels, 2026-12-09 to 2026-12-15 (unverified lead).",
+   "key": "yt:set_attention:24955:2026-12-16",
+   "line": "ME07: Flowing Fists: 5 creator videos on 2 channels, 2026-12-10 to 2026-12-16 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 17688,
-    "label": "SWSH: Crown Zenith",
-    "channels": 3,
-    "videos": 3,
-    "weighted": 3,
-    "from": "2026-12-09",
-    "to": "2026-12-15"
+    "ref": 24955,
+    "label": "ME07: Flowing Fists",
+    "channels": 2,
+    "videos": 5,
+    "weighted": 2,
+    "from": "2026-12-10",
+    "to": "2026-12-16"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:23821:2026-12-15",
-   "line": "SV: Prismatic Evolutions: 4 creator videos on 2 channels, 2026-12-09 to 2026-12-15 (unverified lead).",
+   "key": "yt:set_attention:23821:2026-12-16",
+   "line": "SV: Prismatic Evolutions: 4 creator videos on 2 channels, 2026-12-10 to 2026-12-16 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23821,
@@ -1360,33 +1278,67 @@
     "channels": 2,
     "videos": 4,
     "weighted": 2,
-    "from": "2026-12-09",
-    "to": "2026-12-15"
+    "from": "2026-12-10",
+    "to": "2026-12-16"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-15",
-   "line": "ME: Ascended Heroes: 3 creator videos on 2 channels, 2026-12-09 to 2026-12-15 (unverified lead).",
+   "key": "yt:sealed_attention:712102:2026-12-16",
+   "line": "Delta Reign Elite Trainer Box: 3 creator videos on 2 channels, 2026-12-10 to 2026-12-16 (unverified lead).",
    "data": {
-    "kind": "set_attention",
-    "ref": 24541,
-    "label": "ME: Ascended Heroes",
+    "kind": "sealed_attention",
+    "ref": 712102,
+    "label": "Delta Reign Elite Trainer Box",
     "channels": 2,
     "videos": 3,
     "weighted": 2,
-    "from": "2026-12-09",
-    "to": "2026-12-15"
+    "from": "2026-12-10",
+    "to": "2026-12-16"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:2848:2026-12-15",
-   "line": "SWSH07: Evolving Skies: 2 creator videos on 2 channels, 2026-12-09 to 2026-12-15 (unverified lead).",
+   "key": "yt:print_run:Print runs:2026-12-16",
+   "line": "Print runs: 3 creator videos on 2 channels, 2026-12-10 to 2026-12-16 (unverified lead).",
+   "data": {
+    "kind": "print_run",
+    "ref": null,
+    "label": "Print runs",
+    "channels": 2,
+    "videos": 3,
+    "weighted": 3,
+    "from": "2026-12-10",
+    "to": "2026-12-16"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24722:2026-12-16",
+   "line": "ME: 30th Celebration: 2 creator videos on 2 channels, 2026-12-10 to 2026-12-16 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24722,
+    "label": "ME: 30th Celebration",
+    "channels": 2,
+    "videos": 2,
+    "weighted": 2,
+    "from": "2026-12-10",
+    "to": "2026-12-16"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:2848:2026-12-16",
+   "line": "SWSH07: Evolving Skies: 2 creator videos on 2 channels, 2026-12-10 to 2026-12-16 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 2848,
@@ -1394,8 +1346,25 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-12-09",
-    "to": "2026-12-15"
+    "from": "2026-12-10",
+    "to": "2026-12-16"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:17688:2026-12-16",
+   "line": "SWSH: Crown Zenith: 2 creator videos on 2 channels, 2026-12-10 to 2026-12-16 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 17688,
+    "label": "SWSH: Crown Zenith",
+    "channels": 2,
+    "videos": 2,
+    "weighted": 2,
+    "from": "2026-12-10",
+    "to": "2026-12-16"
    },
    "new": false
   }
