@@ -8,12 +8,12 @@
     "reserve": 1000,
     "used": {
       "sealed": 0,
-      "singles": 1,
-      "total": 1
+      "singles": 0,
+      "total": 0
     },
     "remaining": 19999,
     "usedToday": 1,
-    "usedThisRun": 1,
+    "usedThisRun": 0,
     "labels": {
       "used": "this run only, from x-credits-charged",
       "usedThisRun": "this run only, from x-credits-charged",
@@ -26,7 +26,7 @@
   },
   "items": {
     "sealed": 0,
-    "singles": 1
+    "singles": 0
   },
   "errors": [],
   "estimate": {
@@ -50,12 +50,12 @@
   "note": "Public log only. No API key and no raw prices.",
   "raw": "private repo catchem-data-private",
   "run": {
-    "creditsUsed": 1,
-    "itemsDone": 1,
+    "creditsUsed": 0,
+    "itemsDone": 0,
     "itemsFailed": 0,
     "itemsBudgetSkipped": 140,
     "itemsSkipped": 140,
-    "callsSent": 3,
+    "callsSent": 0,
     "callsFailed": 0,
     "callsNotSent": 140,
     "rateLimitCount": 0,
@@ -63,8 +63,8 @@
   },
   "rawNote": "PRIVATE_DATA_TOKEN is set. Raw is written under ppp-raw-private and pushed to the private repo. It is not committed here.",
   "emptyIds": {
-    "skippedToday": 134,
-    "foundEmptyToday": 2,
+    "skippedToday": 136,
+    "foundEmptyToday": 0,
     "marked": 150,
     "recheckDays": 7,
     "note": "Lookups PPP answered with no unique product. Skipped until a week has passed, then asked once more."
@@ -82,7 +82,7 @@
     "windowDays": 7,
     "counts": {
       "pppSealed": 0,
-      "pppCards": 1,
+      "pppCards": 0,
       "pptSealed": 0,
       "pptCards": 0,
       "pptSealedOnly": 0,
@@ -114,14 +114,14 @@
     },
     "singles": {
       "vsTcgcsv": {
-        "nCompared": 1,
-        "nExact": 1,
-        "exactShare": 1,
-        "medianAbsPct": 0,
-        "within5": 1,
-        "within5Share": 1,
-        "within10": 1,
-        "within10Share": 1,
+        "nCompared": 0,
+        "nExact": 0,
+        "exactShare": null,
+        "medianAbsPct": null,
+        "within5": 0,
+        "within5Share": null,
+        "within10": 0,
+        "within10Share": null,
         "nOutliersOver10": 0
       },
       "vsPpt": {

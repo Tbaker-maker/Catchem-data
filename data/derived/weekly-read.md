@@ -3,12 +3,12 @@
 Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
-- Crimson Invasion Booster Box: Hot
 - Astral Radiance Pokemon Center Elite Trainer Box: Hot
 - Destined Rivals Pokemon Center Elite Trainer Box: Hot
+- Lost Origin Booster Bundle: Hot
+- Crimson Invasion Booster Box: Hot
 - Guardians Rising Booster Box: Hot
 - Lost Origin Elite Trainer Box: Hot
-- Mega Evolution Elite Trainer Box [Mega Lucario]: Hot
 
 ## Keeps showing up
 Status: building history

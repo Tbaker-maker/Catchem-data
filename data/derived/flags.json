@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-16",
- "generatedAt": "2026-12-16T03:06:17.004Z",
+ "generatedAt": "2026-12-16T08:57:54.676Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -24,16 +24,16 @@
    "PRICE_MOVE": 2,
    "NEWS_SOURCE_FAILING": 6,
    "ODD_PRICE": 85,
-   "READ_TYPE_EMPTY": 5,
+   "READ_TYPE_EMPTY": 6,
    "YOUTUBE_LEAD": 9
   },
   "bySeverity": {
-   "high": 3,
+   "high": 2,
    "medium": 11,
-   "low": 93
+   "low": 95
   }
  },
- "newTonight": 7,
+ "newTonight": 0,
  "flags": [
   {
    "type": "PRICE_MOVE",
@@ -261,7 +261,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -633,7 +633,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -669,7 +669,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -753,7 +753,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -765,7 +765,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -801,7 +801,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1175,6 +1175,17 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
+   "key": "empty:sealed",
+   "line": "Read type \"sealed\" produced nothing tonight.",
+   "data": {
+    "kind": "sealed",
+    "lastNight": 0
+   },
+   "new": false
+  },
+  {
+   "type": "READ_TYPE_EMPTY",
+   "severity": "low",
    "key": "empty:year",
    "line": "Read type \"year\" produced nothing tonight.",
    "data": {
@@ -1207,14 +1218,14 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
+   "severity": "low",
    "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight (it had 18 last night).",
+   "line": "Read type \"pokemon\" produced nothing tonight.",
    "data": {
     "kind": "pokemon",
-    "lastNight": 18
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
    "type": "READ_TYPE_EMPTY",
