@@ -5934,7 +5934,10 @@
       },
       "listingsSource": "eBay listings counted",
       "priceDate": "2026-12-17",
-      "priceSource": "TCGplayer market"
+      "priceSource": "TCGplayer market",
+      "qaWarn": [
+        "floor $1.77 is 3.8× under the median"
+      ]
     },
     {
       "id": "sv10-pack",
@@ -13529,7 +13532,11 @@
       },
       "listingsSource": "eBay listings counted",
       "priceDate": "2026-12-17",
-      "priceSource": "TCGplayer market"
+      "priceSource": "TCGplayer market",
+      "publishBlock": true,
+      "qaReasons": [
+        "manually quarantined 2026-08-21 (Tyler (founder QA)): median read $240 against an observed ~$205 market; multi-item listings suspected in the top half"
+      ]
     },
     {
       "id": "me2pt5-tin",
@@ -15071,7 +15078,11 @@
       },
       "listingsSource": "eBay listings counted",
       "priceDate": "2026-12-17",
-      "priceSource": "TCGplayer market"
+      "priceSource": "TCGplayer market",
+      "publishBlock": true,
+      "qaReasons": [
+        "manually quarantined 2026-08-22 (CC (era-base contamination audit)): the price included boxes from later Sun & Moon sets. Most listings we fetched name a different set, so the $2,300 reading is not this product."
+      ]
     },
     {
       "id": "sm1-etb",
@@ -22913,7 +22924,11 @@
       },
       "listingsSource": "eBay listings counted",
       "priceDate": "2026-12-17",
-      "priceSource": "TCGplayer market"
+      "priceSource": "TCGplayer market",
+      "publishBlock": true,
+      "qaReasons": [
+        "only 4 listings — too thin to headline"
+      ]
     },
     {
       "id": "sm10-etb",
@@ -28808,7 +28823,11 @@
       },
       "listingsSource": "eBay listings counted",
       "priceDate": "2026-12-17",
-      "priceSource": "TCGplayer market"
+      "priceSource": "TCGplayer market",
+      "publishBlock": true,
+      "qaReasons": [
+        "manually quarantined 2026-08-22 (CC (era-base contamination audit)): only four listings survived once other Sword & Shield sets were removed — too few to publish a price we would stand behind."
+      ]
     },
     {
       "id": "swsh2-booster-box",
@@ -77109,7 +77128,11 @@
         }
       ],
       "priceSource": "TCGplayer market across 2 arts",
-      "priceDate": "2026-12-17"
+      "priceDate": "2026-12-17",
+      "publishBlock": true,
+      "qaReasons": [
+        "manually quarantined 2026-08-22 (CC (era-base contamination audit)): the price included trainer boxes from later Sword & Shield sets, reading about $182."
+      ]
     },
     {
       "id": "sm12-etb",
@@ -87876,7 +87899,11 @@
       },
       "listingsSource": "eBay listings counted",
       "priceDate": "2026-12-17",
-      "priceSource": "TCGplayer market"
+      "priceSource": "TCGplayer market",
+      "publishBlock": true,
+      "qaReasons": [
+        "manually quarantined 2026-08-22 (CC (era-base contamination audit)): the price was built from other sets. Listings for later Scarlet & Violet sets carry the words Scarlet & Violet too, so bundles from 151 and Paldean Fates were being counted as this product and pushed it to about $72, against a real price nearer $25. Held until we confirm this bundle still trades."
+      ]
     },
     {
       "id": "sv2-pack",
@@ -93426,7 +93453,11 @@
       },
       "listingsSource": "eBay listings counted",
       "priceDate": "2026-12-17",
-      "priceSource": "TCGplayer market"
+      "priceSource": "TCGplayer market",
+      "publishBlock": true,
+      "qaReasons": [
+        "manually quarantined 2026-08-22 (CC (era-base contamination audit)): the price was built from other sets. Later Sword & Shield packs were counted as base-set packs, reading about $20 against a real price nearer $5."
+      ]
     },
     {
       "id": "swsh10-pack",
