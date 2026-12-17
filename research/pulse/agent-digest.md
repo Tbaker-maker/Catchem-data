@@ -26,9 +26,9 @@ A product we featured has gone quiet on us. Either it stopped trading or we brok
 
 ## The agents themselves
 **NEEDS A HUMAN — the supervisor flagged the watchers:**
-- correction-hunter: FARMING — findings climbed 6 → 6 → 6 → 58 across four runs with nothing resolved. Volume is not work.
+- correction-hunter: FARMING — findings climbed 6 → 6 → 6 → 59 across four runs with nothing resolved. Volume is not work.
 - correction-hunter: BROKEN RECORD — 5 finding(s) repeated three runs running (e.g. "gone::Umbreon VMAX"). Either they are not actionable or they are being ignored; the agent should say WHY instead of repeating itself.
-- correction-hunter: OVER-BUDGET — 58 findings against a ceiling of 30. An unreadable list is an unread list.
+- correction-hunter: OVER-BUDGET — 59 findings against a ceiling of 30. An unreadable list is an unread list.
 - decision-audit: FARMING — findings climbed 0 → 0 → 0 → 10 across four runs with nothing resolved. Volume is not work.
 
 ## If we expanded
@@ -72,8 +72,8 @@ Gaps in what we watch:
 - **the cheat code** — Nothing tells a creator how a piece performed after they made it. *Ask one question after publication — did this land — and keep the answers. Even a yes/no on twenty videos would tell us which angles are worth generating.*
 
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 126 listings counted."
-- **YouTube** — Twilight Masquerade Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 126 listings counted."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 123 listings counted."
+- **YouTube** — Chaos Rising Booster Bundle — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 123 listings counted."
 - **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 100.4."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
@@ -91,10 +91,10 @@ Nothing has tripped. Highest live risk: **Effort-based consideration in the berr
 *Legal INFORMATION, not legal advice. No lawyer has reviewed this. Sweepstakes law varies by state and changes; nothing here is a compliance opinion anyone can rely on. Its job is to make the conversation with counsel shorter and better, and to stop us doing something obviously wrong in the meantime.*
 
 ## Numbers that do not make sense for what they are
-48 value(s) are structurally fine and absurd in context.
-- **"sleeved"** killed 393 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
-- Scarlet & Violet Booster Pack: 94% rejection rate (9/150) — *largest bucket: set = 55. A single over-broad term can eat a market.*
-- 151 Booster Pack: 73% rejection rate (40/150) — *largest bucket: type = 54. A single over-broad term can eat a market.*
+49 value(s) are structurally fine and absurd in context.
+- **"sleeved"** killed 398 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
+- Scarlet & Violet Booster Pack: 93% rejection rate (11/150) — *largest bucket: set = 52. A single over-broad term can eat a market.*
+- 151 Booster Pack: 74% rejection rate (39/150) — *largest bucket: type = 59. A single over-broad term can eat a market.*
 
 ## What the agents should be asking themselves
 - **domain-plausibility** — Would you catch this today? If yes, what specifically would fire. If no, what would you need?
@@ -117,13 +117,13 @@ Nothing has tripped. Highest live risk: **Effort-based consideration in the berr
 - **Mitsuhiro Arita drew Houndoom exactly once** — Mitsuhiro Arita has 675 cards. Exactly one is a Houndoom.
 
 ## Design
-6 high, 12 medium across 15 shipped surfaces, 326 minted cards.
+6 high, 12 medium across 15 shipped surfaces, 332 minted cards.
 - **build.html** — the accent colour appears 52 times. *Spend it in two places: the active state and the one primary action. Everything else greys.*
 - **corrections.html** — remote fonts with no local fallback. *Add system-ui and a generic family to every font stack.*
 - **methodology.html** — remote fonts with no local fallback. *Add system-ui and a generic family to every font stack.*
 
 ## What the agents cannot answer themselves
-103 open — 84 need eyes on a rendered page, 19 need a decision.
+104 open — 85 need eyes on a rendered page, 19 need a decision.
 - **NEEDS A HUMAN** [theme-scout] 14 Pokémon share the "-eon" ending — a theme, or a coincidence of naming?
 - **NEEDS A HUMAN** [theme-scout] 7 Pokémon share the "ite" ending — a theme, or a coincidence of naming?
 - **NEEDS A HUMAN** [theme-scout] 10 Pokémon share the "-ish" ending — a theme, or a coincidence of naming?
