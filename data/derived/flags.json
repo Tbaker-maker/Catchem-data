@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-17",
- "generatedAt": "2026-12-17T11:06:21.422Z",
+ "generatedAt": "2026-12-17T14:23:24.197Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -24,16 +24,16 @@
    "PRICE_MOVE": 5,
    "NEWS_SOURCE_FAILING": 5,
    "ODD_PRICE": 81,
-   "READ_TYPE_EMPTY": 5,
+   "READ_TYPE_EMPTY": 6,
    "YOUTUBE_LEAD": 9
   },
   "bySeverity": {
-   "high": 3,
+   "high": 1,
    "medium": 15,
-   "low": 87
+   "low": 90
   }
  },
- "newTonight": 8,
+ "newTonight": 0,
  "flags": [
   {
    "type": "PRICE_MOVE",
@@ -200,7 +200,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -248,7 +248,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -284,7 +284,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -416,7 +416,7 @@
     "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -692,7 +692,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -872,7 +872,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1161,6 +1161,17 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
+   "key": "empty:sealed",
+   "line": "Read type \"sealed\" produced nothing tonight.",
+   "data": {
+    "kind": "sealed",
+    "lastNight": 0
+   },
+   "new": false
+  },
+  {
+   "type": "READ_TYPE_EMPTY",
+   "severity": "low",
    "key": "empty:year",
    "line": "Read type \"year\" produced nothing tonight.",
    "data": {
@@ -1193,25 +1204,25 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
+   "severity": "low",
    "key": "empty:mktmove",
-   "line": "Read type \"mktmove\" produced nothing tonight (it had 1 last night).",
+   "line": "Read type \"mktmove\" produced nothing tonight.",
    "data": {
     "kind": "mktmove",
-    "lastNight": 1
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
+   "severity": "low",
    "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight (it had 15 last night).",
+   "line": "Read type \"pokemon\" produced nothing tonight.",
    "data": {
     "kind": "pokemon",
-    "lastNight": 15
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
@@ -1250,6 +1261,23 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
+   "key": "yt:print_run:Print runs:2026-12-17",
+   "line": "Print runs: 5 creator videos on 3 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
+   "data": {
+    "kind": "print_run",
+    "ref": null,
+    "label": "Print runs",
+    "channels": 3,
+    "videos": 5,
+    "weighted": 5,
+    "from": "2026-12-11",
+    "to": "2026-12-17"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
    "key": "yt:set_attention:24541:2026-12-17",
    "line": "ME: Ascended Heroes: 4 creator videos on 3 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
    "data": {
@@ -1259,23 +1287,6 @@
     "channels": 3,
     "videos": 4,
     "weighted": 3,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-17",
-   "line": "Print runs: 4 creator videos on 3 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
-   "data": {
-    "kind": "print_run",
-    "ref": null,
-    "label": "Print runs",
-    "channels": 3,
-    "videos": 4,
-    "weighted": 4,
     "from": "2026-12-11",
     "to": "2026-12-17"
    },

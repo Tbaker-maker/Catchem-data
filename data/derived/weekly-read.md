@@ -4,11 +4,11 @@ Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
 - Crown Zenith Booster Pack: Hot
-- Destined Rivals Pokemon Center Elite Trainer Box: Hot
-- Chaos Rising Booster Bundle: Hot
 - Mega Evolution Elite Trainer Box [Mega Lucario]: Hot
-- Pitch Black Booster Pack: Hot
-- Temporal Forces Elite Trainer Box: Hot
+- Battle Styles Elite Trainer Box: Hot
+- Black Bolt Booster Bundle: Hot
+- Silver Tempest Booster Box: Hot
+- Ascended Heroes Booster Bundle: Hot
 
 ## Keeps showing up
 Status: building history
