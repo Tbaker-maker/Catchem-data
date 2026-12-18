@@ -31,7 +31,13 @@ const clean = (v) => (v && !__blk.mentions(JSON.stringify(v)) ? v : null);
 
 const lines = [];
 const t3s = clean(t3.sealed), t3g = clean(t3.graded), t3r = clean(t3.raw);
-if (t3s) lines.push(`**SEALED** · ${t3s.name} — $${t3s.ebay} · asking ${Math.abs(t3s.spreadPct)}% ${t3s.spreadPct > 0 ? "more" : "less"} than TCGplayer`);
+if (t3s) {
+  const spread = Number(t3s.spreadPct);
+  const gap = Number.isFinite(spread) && spread !== 0
+    ? ` · asking ${Math.abs(spread)}% ${spread > 0 ? "more" : "less"} than TCGplayer`
+    : "";
+  lines.push(`**SEALED** · ${t3s.name} — $${t3s.ebay}${gap}`);
+}
 if (t3g) lines.push(`**GRADED** · ${t3g.name} — raw $${Math.round(t3g.raw)} → PSA 10 $${Math.round(t3g.psa10)} (+$${Math.round(t3g.premium)})`);
 if (t3r) lines.push(`**RAW** · ${t3r.name} — $${Math.round(t3r.price)} (${t3r.set})`);
 const woS = clean(wo?.sealed);
