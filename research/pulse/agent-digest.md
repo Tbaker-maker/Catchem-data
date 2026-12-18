@@ -1,15 +1,15 @@
-# What the machines noticed — 2026-12-17
+# What the machines noticed — 2026-12-18
 
-The overnight shift's notes. Short on purpose.
+Nothing here needs you this morning unless something is marked NEEDS A HUMAN.
 
 ## Our own claims
-Not much of a verdict today. Most of our claims need more time before they can be judged, and pretending otherwise would be the actual failure.
+Mostly "we cannot tell yet" today — half these tests need weeks of history we simply do not have. Saying so beats guessing.
 2 survived their own kill conditions, 7 could not be judged yet with the tape we hold.
 
 ## Our own numbers
-A product we featured has gone quiet on us. Either it stopped trading or we broke its query, and we should know which.
+We put something in front of readers and can no longer price it. That is the kind of thing worth noticing before somebody asks.
 
-59 product(s) we featured and can no longer price:
+60 product(s) we featured and can no longer price:
 - Umbreon VMAX (featured 2026-08-20)
 - Umbreon VMAX (featured 2026-08-21)
 - Charizard ex (featured 2026-08-22)
@@ -72,17 +72,17 @@ Gaps in what we watch:
 - **the cheat code** — Nothing tells a creator how a piece performed after they made it. *Ask one question after publication — did this land — and keep the answers. Even a yes/no on twenty videos would tell us which angles are worth generating.*
 
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 123 listings counted."
-- **YouTube** — Chaos Rising Booster Bundle — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 123 listings counted."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 138 listings counted."
+- **YouTube** — Destined Rivals Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 138 listings counted."
 - **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 100.4."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
 
 ## Something is slipping
-- **stale commitment** — PENDING-AUTO-RECOVERY.md has sat untouched for 117 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BACKUP.md has sat untouched for 118 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BLIND-BOX.md has sat untouched for 117 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BLIND-PACKS.md has sat untouched for 117 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-AUTO-RECOVERY.md has sat untouched for 118 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BACKUP.md has sat untouched for 119 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BLIND-BOX.md has sat untouched for 118 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BLIND-PACKS.md has sat untouched for 118 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
 
 ## Legal standing
 Nothing has tripped. Highest live risk: **Effort-based consideration in the berry system, combined with the first live draw.** — It is the only item that is both imminent and genuinely uncertain. The IP question is larger but not triggered until revenue; registration and tax thresholds are comfortably clear at current prize values.
@@ -92,9 +92,9 @@ Nothing has tripped. Highest live risk: **Effort-based consideration in the berr
 
 ## Numbers that do not make sense for what they are
 49 value(s) are structurally fine and absurd in context.
-- **"sleeved"** killed 398 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
-- Scarlet & Violet Booster Pack: 93% rejection rate (11/150) — *largest bucket: set = 52. A single over-broad term can eat a market.*
-- 151 Booster Pack: 74% rejection rate (39/150) — *largest bucket: type = 59. A single over-broad term can eat a market.*
+- **"sleeved"** killed 389 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
+- Scarlet & Violet Booster Pack: 93% rejection rate (11/150) — *largest bucket: set = 57. A single over-broad term can eat a market.*
+- 151 Booster Pack: 75% rejection rate (38/150) — *largest bucket: type = 56. A single over-broad term can eat a market.*
 
 ## What the agents should be asking themselves
 - **domain-plausibility** — Would you catch this today? If yes, what specifically would fire. If no, what would you need?
