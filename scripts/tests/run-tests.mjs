@@ -632,5 +632,12 @@ console.log("── read type ──");
   t("read type suite", n === 0, `${n} failed`);
 }
 
+console.log("── discord sealed spread ──");
+{
+  const { run } = await import("./discord-spread.suite.mjs");
+  const n = await run();
+  t("discord sealed spread suite", n === 0, `${n} failed`);
+}
+
 console.log(`\n${pass} passed · ${fail} failed`);
 if (fail) process.exit(1);
