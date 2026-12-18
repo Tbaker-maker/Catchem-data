@@ -96,7 +96,14 @@ export async function run() {
     return hit && /every rarity fell/.test(hit.headline) && /IR cards fell least, down 20%/.test(hit.headline) && !/did best/.test(hit.headline);
   })());
   const mega = rows.find((r) => r.id === "deep-tiers-mega-evolution");
-  t("the published Mega Evolution rarity line does not say did best on a down year", mega && /fell least/.test(mega.headline) && !/did best/.test(mega.headline));
+  t("the published Mega Evolution rarity line says fell least on a down year, and did best when the lead tier rose", (() => {
+    if (!mega || !Array.isArray(mega.lines)) return false;
+    const moves = mega.lines.map((l) => String(l).match(/\((up|down) ([0-9.]+)%\)/)).filter(Boolean);
+    if (!moves.length) return false;
+    const downYear = moves.every((m) => m[1] === "down");
+    if (downYear) return /fell least/.test(mega.headline) && !/did best/.test(mega.headline);
+    return /did best/.test(mega.headline) && !/fell least/.test(mega.headline);
+  })());
   t("no 'peer' jargon on the board", rows.every((r) => ![r.headline, r.path, r.source, r.why, ...(r.lines || [])].some((s) => /\bpeers?\b/i.test(String(s || "")))));
   t("new deep types are on the board", ["printings", "samelabel", "chase", "slump"].every((k) => deep.some((r) => r.deep === k)));
   t("an IR or SIR label only on a Scarlet & Violet or later card", deep.filter((r) => ["printings", "samelabel", "chase", "slump"].includes(r.deep)).every((r) => r.lines.every((l) => !/Illustration Rare/.test(l) || !/(Evolving Skies|Team Up|Hidden Fates|Cosmic Eclipse|Brilliant Stars)/.test(l))));
