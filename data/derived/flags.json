@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-18",
- "generatedAt": "2026-12-18T11:32:12.491Z",
+ "generatedAt": "2026-12-18T20:00:00.715Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -25,15 +25,16 @@
    "NEWS_SOURCE_FAILING": 5,
    "ODD_PRICE": 77,
    "READ_TYPE_EMPTY": 4,
+   "YOUTUBE_DISAGREE": 1,
    "YOUTUBE_LEAD": 8
   },
   "bySeverity": {
-   "high": 2,
+   "high": 1,
    "medium": 10,
-   "low": 83
+   "low": 85
   }
  },
- "newTonight": 7,
+ "newTonight": 1,
  "flags": [
   {
    "type": "PRICE_MOVE",
@@ -73,7 +74,7 @@
     "url": "https://victoryroad.pro/feed/",
     "error": "fetch failed"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -112,7 +113,7 @@
     "items": 0,
     "skipped": "fetch failed"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -700,7 +701,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -760,7 +761,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -820,7 +821,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -856,7 +857,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1070,14 +1071,14 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
+   "severity": "low",
    "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight (it had 18 last night).",
+   "line": "Read type \"pokemon\" produced nothing tonight.",
    "data": {
     "kind": "pokemon",
-    "lastNight": 18
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
    "type": "READ_TYPE_EMPTY",
@@ -1087,6 +1088,33 @@
    "data": {
     "kind": "sealedchase",
     "lastNight": 0
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_DISAGREE",
+   "severity": "low",
+   "key": "yt:data:2026-12-18",
+   "line": "4 creator claims were contradicted by TCGplayer prices tonight (2026-12-18).",
+   "data": {
+    "count": 4
+   },
+   "new": true
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:print_run:Print runs:2026-12-18",
+   "line": "Print runs: 7 creator videos on 4 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
+   "data": {
+    "kind": "print_run",
+    "ref": null,
+    "label": "Print runs",
+    "channels": 4,
+    "videos": 7,
+    "weighted": 7,
+    "from": "2026-12-12",
+    "to": "2026-12-18"
    },
    "new": false
   },
@@ -1110,15 +1138,32 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-18",
-   "line": "Print runs: 6 creator videos on 4 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
+   "key": "yt:set_attention:24722:2026-12-18",
+   "line": "ME: 30th Celebration: 4 creator videos on 4 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
    "data": {
-    "kind": "print_run",
-    "ref": null,
-    "label": "Print runs",
+    "kind": "set_attention",
+    "ref": 24722,
+    "label": "ME: 30th Celebration",
     "channels": 4,
-    "videos": 6,
-    "weighted": 6,
+    "videos": 4,
+    "weighted": 4,
+    "from": "2026-12-12",
+    "to": "2026-12-18"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24541:2026-12-18",
+   "line": "ME: Ascended Heroes: 4 creator videos on 4 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24541,
+    "label": "ME: Ascended Heroes",
+    "channels": 4,
+    "videos": 4,
+    "weighted": 4,
     "from": "2026-12-12",
     "to": "2026-12-18"
    },
@@ -1135,40 +1180,6 @@
     "label": "ME07: Flowing Fists",
     "channels": 3,
     "videos": 4,
-    "weighted": 3,
-    "from": "2026-12-12",
-    "to": "2026-12-18"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24722:2026-12-18",
-   "line": "ME: 30th Celebration: 3 creator videos on 3 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24722,
-    "label": "ME: 30th Celebration",
-    "channels": 3,
-    "videos": 3,
-    "weighted": 3,
-    "from": "2026-12-12",
-    "to": "2026-12-18"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-18",
-   "line": "ME: Ascended Heroes: 3 creator videos on 3 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24541,
-    "label": "ME: Ascended Heroes",
-    "channels": 3,
-    "videos": 3,
     "weighted": 3,
     "from": "2026-12-12",
     "to": "2026-12-18"
