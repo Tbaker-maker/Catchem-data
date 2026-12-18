@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "method": "Each input is a z-score against that product's own trailing 90 days. Weights: listings 0.40, TCGplayer market momentum 0.30, Google Trends 0.20, new YouTube videos 0.10. A missing input is left out and the score is marked partial. 50 is the middle.",
   "eligibility": "Scored when at least one input has 30 days: 30 one-day listing changes, or 30 TCGplayer market prices with 30 momentum readings. Listing changes across a gap in our eBay history are not counted.",
   "marketHistory": {
@@ -15,9 +15,35 @@
   },
   "products": [
     {
-      "id": "swsh12pt5-pack",
-      "name": "Crown Zenith Booster Pack",
-      "score": 88,
+      "id": "swsh11-etb",
+      "name": "Lost Origin Elite Trainer Box",
+      "score": 93,
+      "label": "Hot",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -8,
+        "listingChangeZ": 3.334,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.0646160106722502,
+        "tcgplayerMomentumZ": 1.664,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh7-pc-etb",
+      "name": "Evolving Skies Pokemon Center Elite Trainer Box",
+      "score": 91,
       "label": "Hot",
       "partial": true,
       "weightsUsed": [
@@ -25,14 +51,40 @@
       ],
       "inputs": {
         "listingChange": -3,
-        "listingChangeZ": 2.018,
-        "listingDays": 52,
+        "listingChangeZ": 2.312,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": null,
         "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me4-bb",
+      "name": "Chaos Rising Booster Bundle",
+      "score": 87,
+      "label": "Hot",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -9,
+        "listingChangeZ": 1.833,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.04564657813055262,
+        "tcgplayerMomentumZ": 1.916,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
         "googleTrends": null,
         "youtube": null
       }
@@ -63,31 +115,8 @@
       }
     },
     {
-      "id": "swsh5-etb",
-      "name": "Battle Styles Elite Trainer Box",
-      "score": 84,
-      "label": "Hot",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -5,
-        "listingChangeZ": 1.687,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "zsv10pt5-bundle",
-      "name": "Black Bolt Booster Bundle",
+      "id": "swsh9-booster-box",
+      "name": "Brilliant Stars Booster Box",
       "score": 84,
       "label": "Hot",
       "partial": true,
@@ -96,9 +125,243 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
+        "listingChange": -5,
+        "listingChangeZ": 1.567,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.08707944210222496,
+        "tcgplayerMomentumZ": 1.833,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sm4-booster-box",
+      "name": "Crimson Invasion Booster Box",
+      "score": 84,
+      "label": "Hot",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -1,
+        "listingChangeZ": 1.344,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.026675795645532796,
+        "tcgplayerMomentumZ": 2.048,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me2-etb",
+      "name": "Phantasmal Flames Elite Trainer Box",
+      "score": 83,
+      "label": "Hot",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -5,
+        "listingChangeZ": 1.616,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.0770139765019977,
+        "tcgplayerMomentumZ": 1.607,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh2-booster-box",
+      "name": "Rebel Clash Booster Box",
+      "score": 81,
+      "label": "Hot",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
         "listingChange": -4,
-        "listingChangeZ": 0.867,
-        "listingDays": 57,
+        "listingChangeZ": 2.091,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.0029955959243406216,
+        "tcgplayerMomentumZ": 0.638,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh6-booster-box",
+      "name": "Chilling Reign Booster Box",
+      "score": 80,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -3,
+        "listingChangeZ": 1.105,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.015037106032333991,
+        "tcgplayerMomentumZ": 1.799,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv2-booster-box",
+      "name": "Paldea Evolved Booster Box",
+      "score": 80,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -4,
+        "listingChangeZ": 1.843,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.02277522472038318,
+        "tcgplayerMomentumZ": 0.746,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh2-pack",
+      "name": "Rebel Clash Booster Pack",
+      "score": 80,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -3,
+        "listingChangeZ": 1.111,
+        "listingDays": 53,
+        "tcgplayerMomentum": 0.026250741757421148,
+        "tcgplayerMomentumZ": 1.693,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me5-bb",
+      "name": "Pitch Black Booster Bundle",
+      "score": 79,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0.077,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.0623492789408453,
+        "tcgplayerMomentumZ": 2.986,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me3-bb",
+      "name": "Perfect Order Booster Bundle",
+      "score": 78,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -6,
+        "listingChangeZ": 1.086,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.017247732689304796,
+        "tcgplayerMomentumZ": 1.445,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "zsv10pt5-bundle",
+      "name": "Black Bolt Booster Bundle",
+      "score": 76,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.092,
+        "listingDays": 58,
         "tcgplayerMomentum": 0.05224211928370592,
         "tcgplayerMomentumZ": 2.792,
         "tcgplayerDays": 61,
@@ -112,21 +375,21 @@
       }
     },
     {
-      "id": "swsh12-booster-box",
-      "name": "Silver Tempest Booster Box",
-      "score": 84,
-      "label": "Hot",
+      "id": "sm6-booster-box",
+      "name": "Forbidden Light Booster Box",
+      "score": 76,
+      "label": "Warm",
       "partial": true,
       "weightsUsed": [
         "listings",
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": -4,
-        "listingChangeZ": 1.58,
-        "listingDays": 53,
-        "tcgplayerMomentum": 0.018734727020592645,
-        "tcgplayerMomentumZ": 1.764,
+        "listingChange": -1,
+        "listingChangeZ": 1.952,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.01840557875202209,
+        "tcgplayerMomentumZ": 0.146,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -138,113 +401,9 @@
       }
     },
     {
-      "id": "me2pt5-bb",
-      "name": "Ascended Heroes Booster Bundle",
-      "score": 83,
-      "label": "Hot",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -6,
-        "listingChangeZ": 0.977,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.04878690615449921,
-        "tcgplayerMomentumZ": 2.343,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me5-pack",
-      "name": "Pitch Black Booster Pack",
-      "score": 82,
-      "label": "Hot",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.58,
-        "listingDays": 53,
-        "tcgplayerMomentum": 0.06938592415770861,
-        "tcgplayerMomentumZ": 2.827,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv8-etb",
-      "name": "Surging Sparks Elite Trainer Box",
-      "score": 82,
-      "label": "Hot",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -6,
-        "listingChangeZ": 1.455,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.04910660064059624,
-        "tcgplayerMomentumZ": 1.633,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv6-booster-box",
-      "name": "Twilight Masquerade Booster Box",
-      "score": 82,
-      "label": "Hot",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -2,
-        "listingChangeZ": 0.64,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.022621005403485217,
-        "tcgplayerMomentumZ": 2.764,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv9-etb",
-      "name": "Journey Together Elite Trainer Box",
-      "score": 80,
+      "id": "sv9-bb",
+      "name": "Journey Together Booster Bundle",
+      "score": 76,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
@@ -253,62 +412,10 @@
       ],
       "inputs": {
         "listingChange": -2,
-        "listingChangeZ": 0.721,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.026274201315970025,
-        "tcgplayerMomentumZ": 2.34,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me4-bb",
-      "name": "Chaos Rising Booster Bundle",
-      "score": 79,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -4,
-        "listingChangeZ": 0.853,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.04564657813055262,
-        "tcgplayerMomentumZ": 1.916,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh12pt5-etb",
-      "name": "Crown Zenith Elite Trainer Box",
-      "score": 79,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 1.258,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.06083002839576901,
-        "tcgplayerMomentumZ": 1.405,
+        "listingChangeZ": 0.479,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.07436081558396745,
+        "tcgplayerMomentumZ": 2.094,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -322,7 +429,7 @@
     {
       "id": "rsv10pt5-etb",
       "name": "White Flare Elite Trainer Box",
-      "score": 79,
+      "score": 76,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
@@ -330,9 +437,9 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": -2,
-        "listingChangeZ": 0.562,
-        "listingDays": 57,
+        "listingChange": -1,
+        "listingChangeZ": 0.283,
+        "listingDays": 58,
         "tcgplayerMomentum": 0.03790679647899564,
         "tcgplayerMomentumZ": 2.359,
         "tcgplayerDays": 61,
@@ -346,109 +453,8 @@
       }
     },
     {
-      "id": "swsh6-pc-etb",
-      "name": "Chilling Reign Pokemon Center Elite Trainer Box",
-      "score": 78,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 1.295,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me3-pack",
-      "name": "Perfect Order Booster Pack",
-      "score": 77,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.814,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.028711935567505842,
-        "tcgplayerMomentumZ": 1.756,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "zsv10pt5-etb",
-      "name": "Black Bolt Elite Trainer Box",
-      "score": 76,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.242,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.03458547358278308,
-        "tcgplayerMomentumZ": 2.359,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv5-pack",
-      "name": "Temporal Forces Booster Pack",
-      "score": 76,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.374,
-        "listingDays": 52,
-        "tcgplayerMomentum": 0.07006600859928569,
-        "tcgplayerMomentumZ": 2.25,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me4-pack",
-      "name": "Chaos Rising Booster Pack",
+      "id": "sv3pt5-pack",
+      "name": "151 Booster Pack",
       "score": 75,
       "label": "Warm",
       "partial": true,
@@ -457,11 +463,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": -5,
-        "listingChangeZ": 1.072,
-        "listingDays": 53,
-        "tcgplayerMomentum": 0.0293079096045199,
-        "tcgplayerMomentumZ": 1.092,
+        "listingChange": 0,
+        "listingChangeZ": 0.005,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.04916866874246506,
+        "tcgplayerMomentumZ": 2.572,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -473,24 +479,27 @@
       }
     },
     {
-      "id": "sv10-pc-etb",
-      "name": "Destined Rivals Pokemon Center Elite Trainer Box",
+      "id": "swsh11-booster-box",
+      "name": "Lost Origin Booster Box",
       "score": 75,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
-        "listings"
+        "listings",
+        "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": -2,
-        "listingChangeZ": 1.083,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
+        "listingChange": -1,
+        "listingChangeZ": 0.317,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.044207592990191946,
+        "tcgplayerMomentumZ": 2.093,
+        "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
         "googleTrends": null,
         "youtube": null
       }
@@ -507,8 +516,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.064,
-        "listingDays": 53,
+        "listingChangeZ": -0.063,
+        "listingDays": 54,
         "tcgplayerMomentum": 0.009645658484918052,
         "tcgplayerMomentumZ": 2.592,
         "tcgplayerDays": 61,
@@ -522,31 +531,216 @@
       }
     },
     {
-      "id": "me2pt5-tin",
-      "name": "Ascended Heroes Tin",
+      "id": "sv9-pack",
+      "name": "Journey Together Booster Pack",
       "score": 74,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
-        "listings"
+        "listings",
+        "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": -7,
-        "listingChangeZ": 1.061,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
+        "listingChange": -2,
+        "listingChangeZ": 0.659,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.05893426763583154,
+        "tcgplayerMomentumZ": 1.516,
+        "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
         "googleTrends": null,
         "youtube": null
       }
     },
     {
-      "id": "swsh6-pack",
-      "name": "Chilling Reign Booster Pack",
+      "id": "me3-booster-box",
+      "name": "Perfect Order Booster Box",
+      "score": 74,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -4,
+        "listingChangeZ": 0.682,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.012204675330759862,
+        "tcgplayerMomentumZ": 1.481,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv6pt5-bb",
+      "name": "Shrouded Fable Booster Bundle",
+      "score": 74,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -1,
+        "listingChangeZ": 0.182,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.026476611079328194,
+        "tcgplayerMomentumZ": 2.154,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv6-booster-box",
+      "name": "Twilight Masquerade Booster Box",
+      "score": 74,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 1,
+        "listingChangeZ": -0.268,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.022621005403485217,
+        "tcgplayerMomentumZ": 2.764,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "zsv10pt5-etb",
+      "name": "Black Bolt Elite Trainer Box",
+      "score": 73,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0.004,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.03458547358278308,
+        "tcgplayerMomentumZ": 2.359,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sm4-etb",
+      "name": "Crimson Invasion Elite Trainer Box",
+      "score": 73,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -2,
+        "listingChangeZ": 1.172,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.007181494845557079,
+        "tcgplayerMomentumZ": 0.706,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv9-etb",
+      "name": "Journey Together Elite Trainer Box",
+      "score": 73,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0.019,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.026274201315970025,
+        "tcgplayerMomentumZ": 2.34,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me1-booster-box",
+      "name": "Mega Evolution Booster Box",
+      "score": 73,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0.084,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.0034359482557393406,
+        "tcgplayerMomentumZ": 2.211,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh4-pack",
+      "name": "Vivid Voltage Booster Pack",
       "score": 73,
       "label": "Warm",
       "partial": true,
@@ -556,10 +750,10 @@
       ],
       "inputs": {
         "listingChange": -3,
-        "listingChangeZ": 0.726,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.021979809875031453,
-        "tcgplayerMomentumZ": 1.39,
+        "listingChangeZ": 0.922,
+        "listingDays": 53,
+        "tcgplayerMomentum": 0.015140003335619268,
+        "tcgplayerMomentumZ": 1.142,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -571,83 +765,8 @@
       }
     },
     {
-      "id": "sv9-bb",
-      "name": "Journey Together Booster Bundle",
-      "score": 73,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.214,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.07436081558396745,
-        "tcgplayerMomentumZ": 2.094,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv3pt5-pack",
-      "name": "151 Booster Pack",
-      "score": 72,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.305,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.04916866874246506,
-        "tcgplayerMomentumZ": 2.572,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv2-bundle",
-      "name": "Paldea Evolved Booster Bundle",
-      "score": 72,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.933,
-        "listingDays": 52,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh2-pack",
-      "name": "Rebel Clash Booster Pack",
+      "id": "me2-bb",
+      "name": "Phantasmal Flames Booster Bundle",
       "score": 72,
       "label": "Warm",
       "partial": true,
@@ -657,10 +776,10 @@
       ],
       "inputs": {
         "listingChange": -1,
-        "listingChangeZ": 0.402,
-        "listingDays": 52,
-        "tcgplayerMomentum": 0.026250741757421148,
-        "tcgplayerMomentumZ": 1.693,
+        "listingChangeZ": 0.281,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.07216896972673847,
+        "tcgplayerMomentumZ": 1.821,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -683,8 +802,8 @@
       ],
       "inputs": {
         "listingChange": -3,
-        "listingChangeZ": 0.741,
-        "listingDays": 52,
+        "listingChangeZ": 0.73,
+        "listingDays": 53,
         "tcgplayerMomentum": 0.011400777208739665,
         "tcgplayerMomentumZ": 1.2,
         "tcgplayerDays": 61,
@@ -709,8 +828,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.18,
-        "listingDays": 57,
+        "listingChangeZ": -0.178,
+        "listingDays": 58,
         "tcgplayerMomentum": 0.012256717555463759,
         "tcgplayerMomentumZ": 2.277,
         "tcgplayerDays": 61,
@@ -724,119 +843,18 @@
       }
     },
     {
-      "id": "swsh7-booster-box",
-      "name": "Evolving Skies Booster Box",
-      "score": 71,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.908,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.012776023242302648,
-        "tcgplayerMomentumZ": 0.877,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me3-pc-etb",
-      "name": "Perfect Order Pokemon Center Elite Trainer Box",
+      "id": "sv2-bundle",
+      "name": "Paldea Evolved Booster Bundle",
       "score": 71,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
         "listings"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.904,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh2-etb",
-      "name": "Rebel Clash Elite Trainer Box",
-      "score": 71,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
       ],
       "inputs": {
         "listingChange": -1,
-        "listingChangeZ": 0.74,
-        "listingDays": 57,
-        "tcgplayerMomentum": -0.007389136819222264,
-        "tcgplayerMomentumZ": 1.141,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv6pt5-bb",
-      "name": "Shrouded Fable Booster Bundle",
-      "score": 71,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 4,
-        "listingChangeZ": -0.071,
+        "listingChangeZ": 0.917,
         "listingDays": 53,
-        "tcgplayerMomentum": 0.026476611079328194,
-        "tcgplayerMomentumZ": 2.154,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv5-etb",
-      "name": "Temporal Forces Elite Trainer Box",
-      "score": 71,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -2,
-        "listingChangeZ": 0.904,
-        "listingDays": 55,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -848,162 +866,9 @@
       }
     },
     {
-      "id": "swsh10-booster-box",
-      "name": "Astral Radiance Booster Box",
-      "score": 70,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.25,
-        "listingDays": 53,
-        "tcgplayerMomentum": 0.0043772693397226,
-        "tcgplayerMomentumZ": 1.609,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "cel25-etb",
-      "name": "Celebrations Elite Trainer Box",
-      "score": 70,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -5,
-        "listingChangeZ": 0.803,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.04081165310479706,
-        "tcgplayerMomentumZ": 0.896,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh8-pack",
-      "name": "Fusion Strike Booster Pack",
-      "score": 70,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -2,
-        "listingChangeZ": 0.692,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.04494583757256576,
-        "tcgplayerMomentumZ": 1.013,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh4-pack",
-      "name": "Vivid Voltage Booster Pack",
-      "score": 70,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -2,
-        "listingChangeZ": 0.641,
-        "listingDays": 52,
-        "tcgplayerMomentum": 0.015140003335619268,
-        "tcgplayerMomentumZ": 1.142,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me5-bb",
-      "name": "Pitch Black Booster Bundle",
-      "score": 69,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 4,
-        "listingChangeZ": -0.869,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.0623492789408453,
-        "tcgplayerMomentumZ": 2.986,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "zsv10pt5-bb-pc-etb",
-      "name": "Black Bolt Pokemon Center Elite Trainer Box",
-      "score": 68,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.774,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh6-booster-box",
-      "name": "Chilling Reign Booster Box",
-      "score": 68,
+      "id": "me5-booster-box",
+      "name": "Pitch Black Booster Box",
+      "score": 71,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
@@ -1012,62 +877,10 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.007,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.015037106032333991,
-        "tcgplayerMomentumZ": 1.799,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me3-etb",
-      "name": "Perfect Order Elite Trainer Box",
-      "score": 68,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -7,
-        "listingChangeZ": 1.128,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.04152323580034423,
-        "tcgplayerMomentumZ": 0.218,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv3pt5-bb",
-      "name": "151 Booster Bundle",
-      "score": 67,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 3,
-        "listingChangeZ": -0.673,
-        "listingDays": 53,
-        "tcgplayerMomentum": 0.040601854136800064,
-        "tcgplayerMomentumZ": 2.568,
+        "listingChangeZ": 0.028,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.009062278534669455,
+        "tcgplayerMomentumZ": 2.032,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -1081,7 +894,7 @@
     {
       "id": "swsh10-pack",
       "name": "Astral Radiance Booster Pack",
-      "score": 66,
+      "score": 69,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
@@ -1089,9 +902,9 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": 0.095,
-        "listingDays": 52,
+        "listingChange": -1,
+        "listingChangeZ": 0.399,
+        "listingDays": 53,
         "tcgplayerMomentum": 0.06331072739265009,
         "tcgplayerMomentumZ": 1.37,
         "tcgplayerDays": 61,
@@ -1100,6 +913,159 @@
         "tcgplayerSources": [
           "TCGplayer market via TCGCSV"
         ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv8pt5-pack",
+      "name": "Prismatic Evolutions Booster Pack",
+      "score": 69,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -1,
+        "listingChangeZ": 0.338,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.011836223851242389,
+        "tcgplayerMomentumZ": 1.447,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv8pt5-sc",
+      "name": "Prismatic Evolutions Surprise Box",
+      "score": 68,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -1,
+        "listingChangeZ": 0.066,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.0181265442289954,
+        "tcgplayerMomentumZ": 1.693,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv6-etb",
+      "name": "Twilight Masquerade Elite Trainer Box",
+      "score": 68,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.012,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.02569635124641856,
+        "tcgplayerMomentumZ": 1.791,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me2pt5-etb",
+      "name": "Ascended Heroes Elite Trainer Box",
+      "score": 67,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -2,
+        "listingChangeZ": 0.31,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.03528589512879887,
+        "tcgplayerMomentumZ": 1.274,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me5-pack",
+      "name": "Pitch Black Booster Pack",
+      "score": 67,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 5,
+        "listingChangeZ": -0.86,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.06938592415770861,
+        "tcgplayerMomentumZ": 2.827,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv1-booster-box",
+      "name": "Scarlet & Violet Base Booster Box",
+      "score": 67,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": -1,
+        "listingChangeZ": 0.716,
+        "listingDays": 54,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
         "googleTrends": null,
         "youtube": null
       }
@@ -1117,7 +1083,7 @@
       "inputs": {
         "listingChange": 0,
         "listingChangeZ": 0.007,
-        "listingDays": 57,
+        "listingDays": 58,
         "tcgplayerMomentum": 0.005297708038099369,
         "tcgplayerMomentumZ": 1.562,
         "tcgplayerDays": 61,
@@ -1131,263 +1097,9 @@
       }
     },
     {
-      "id": "sv9-pc-etb",
-      "name": "Journey Together Pokemon Center Elite Trainer Box",
+      "id": "swsh8-pack",
+      "name": "Fusion Strike Booster Pack",
       "score": 66,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.642,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me5-booster-box",
-      "name": "Pitch Black Booster Box",
-      "score": 66,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.364,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.009062278534669455,
-        "tcgplayerMomentumZ": 2.032,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv8pt5-pack",
-      "name": "Prismatic Evolutions Booster Pack",
-      "score": 66,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": 0.063,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.011836223851242389,
-        "tcgplayerMomentumZ": 1.447,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv8pt5-sc",
-      "name": "Prismatic Evolutions Surprise Box",
-      "score": 66,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.08,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.0181265442289954,
-        "tcgplayerMomentumZ": 1.693,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv7-pack",
-      "name": "Stellar Crown Booster Pack",
-      "score": 66,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.851,
-        "listingDays": 52,
-        "tcgplayerMomentum": -0.008625182996197411,
-        "tcgplayerMomentumZ": 0.408,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me2-bb",
-      "name": "Phantasmal Flames Booster Bundle",
-      "score": 65,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.294,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.07216896972673847,
-        "tcgplayerMomentumZ": 1.821,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh9-booster-box",
-      "name": "Brilliant Stars Booster Box",
-      "score": 64,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.354,
-        "listingDays": 53,
-        "tcgplayerMomentum": 0.08707944210222496,
-        "tcgplayerMomentumZ": 1.833,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me1-booster-box",
-      "name": "Mega Evolution Booster Box",
-      "score": 64,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.631,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.0034359482557393406,
-        "tcgplayerMomentumZ": 2.211,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me1-etb",
-      "name": "Mega Evolution Elite Trainer Box",
-      "score": 64,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.555,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv8-booster-box",
-      "name": "Surging Sparks Booster Box",
-      "score": 64,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.257,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.017943466570474298,
-        "tcgplayerMomentumZ": 1.667,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh12-etb",
-      "name": "Silver Tempest Elite Trainer Box",
-      "score": 63,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
@@ -1396,10 +1108,160 @@
       ],
       "inputs": {
         "listingChange": -1,
-        "listingChangeZ": 0.15,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.027028712161361934,
-        "tcgplayerMomentumZ": 1.041,
+        "listingChangeZ": 0.375,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.04494583757256576,
+        "tcgplayerMomentumZ": 1.013,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sm12-etb",
+      "name": "Hidden Fates Elite Trainer Box",
+      "score": 66,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -1,
+        "listingChangeZ": 0.076,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.06826639992754169,
+        "tcgplayerMomentumZ": 1.46,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv3pt5-bb",
+      "name": "151 Booster Bundle",
+      "score": 65,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 4,
+        "listingChangeZ": -0.877,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.040601854136800064,
+        "tcgplayerMomentumZ": 2.568,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me3-pc-etb",
+      "name": "Perfect Order Pokemon Center Elite Trainer Box",
+      "score": 65,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": -2,
+        "listingChangeZ": 0.615,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv8pt5-etb",
+      "name": "Prismatic Evolutions Elite Trainer Box",
+      "score": 65,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -5,
+        "listingChangeZ": 0.771,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.02111753987965126,
+        "tcgplayerMomentumZ": 0.453,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv10-pc-etb",
+      "name": "Destined Rivals Pokemon Center Elite Trainer Box",
+      "score": 64,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": -1,
+        "listingChangeZ": 0.584,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh12-pack",
+      "name": "Silver Tempest Booster Pack",
+      "score": 64,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -3,
+        "listingChangeZ": 0.727,
+        "listingDays": 53,
+        "tcgplayerMomentum": 0.01608026990316791,
+        "tcgplayerMomentumZ": 0.357,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -1413,7 +1275,7 @@
     {
       "id": "sv6-bb",
       "name": "Twilight Masquerade Booster Bundle",
-      "score": 63,
+      "score": 64,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
@@ -1421,9 +1283,9 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": 0.047,
-        "listingDays": 57,
+        "listingChange": -3,
+        "listingChangeZ": 0.168,
+        "listingDays": 58,
         "tcgplayerMomentum": 0.027781325724935302,
         "tcgplayerMomentumZ": 1.149,
         "tcgplayerDays": 61,
@@ -1437,8 +1299,60 @@
       }
     },
     {
-      "id": "sv9-booster-box",
-      "name": "Journey Together Booster Box",
+      "id": "swsh12pt5-etb",
+      "name": "Crown Zenith Elite Trainer Box",
+      "score": 63,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.143,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.06083002839576901,
+        "tcgplayerMomentumZ": 1.405,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh12-booster-box",
+      "name": "Silver Tempest Booster Box",
+      "score": 63,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 1,
+        "listingChangeZ": -0.382,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.018734727020592645,
+        "tcgplayerMomentumZ": 1.764,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh11-pack",
+      "name": "Lost Origin Booster Pack",
       "score": 62,
       "label": "Warm",
       "partial": true,
@@ -1448,10 +1362,10 @@
       ],
       "inputs": {
         "listingChange": -2,
-        "listingChangeZ": 0.518,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.014406454272200442,
-        "tcgplayerMomentumZ": 0.487,
+        "listingChangeZ": 0.566,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.040167334349629824,
+        "tcgplayerMomentumZ": 0.388,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -1463,70 +1377,18 @@
       }
     },
     {
-      "id": "swsh11-booster-box",
-      "name": "Lost Origin Booster Box",
-      "score": 62,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.679,
-        "listingDays": 53,
-        "tcgplayerMomentum": 0.044207592990191946,
-        "tcgplayerMomentumZ": 2.093,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me2-etb",
-      "name": "Phantasmal Flames Elite Trainer Box",
-      "score": 62,
-      "label": "Warm",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.32,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.0770139765019977,
-        "tcgplayerMomentumZ": 1.607,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv5-pc-etb",
-      "name": "Temporal Forces Pokemon Center Elite Trainer Box",
-      "score": 62,
+      "id": "me2pt5-pc-etb",
+      "name": "Ascended Heroes Pokemon Center Elite Trainer Box",
+      "score": 61,
       "label": "Warm",
       "partial": true,
       "weightsUsed": [
         "listings"
       ],
       "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.51,
-        "listingDays": 55,
+        "listingChange": -2,
+        "listingChangeZ": 0.444,
+        "listingDays": 56,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -1538,8 +1400,8 @@
       }
     },
     {
-      "id": "sm2-etb",
-      "name": "Guardians Rising Elite Trainer Box",
+      "id": "swsh2-etb",
+      "name": "Rebel Clash Elite Trainer Box",
       "score": 61,
       "label": "Warm",
       "partial": true,
@@ -1548,11 +1410,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.822,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.01774021484598376,
-        "tcgplayerMomentumZ": -0.098,
+        "listingChange": 0,
+        "listingChangeZ": -0.086,
+        "listingDays": 58,
+        "tcgplayerMomentum": -0.007389136819222264,
+        "tcgplayerMomentumZ": 1.141,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -1564,8 +1426,60 @@
       }
     },
     {
-      "id": "me2pt5-etb",
-      "name": "Ascended Heroes Elite Trainer Box",
+      "id": "swsh12-etb",
+      "name": "Silver Tempest Elite Trainer Box",
+      "score": 61,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.033,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.027028712161361934,
+        "tcgplayerMomentumZ": 1.041,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv8-etb",
+      "name": "Surging Sparks Elite Trainer Box",
+      "score": 61,
+      "label": "Warm",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 1,
+        "listingChangeZ": -0.427,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.04910660064059624,
+        "tcgplayerMomentumZ": 1.633,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh10-booster-box",
+      "name": "Astral Radiance Booster Box",
       "score": 60,
       "label": "Steady",
       "partial": true,
@@ -1575,10 +1489,10 @@
       ],
       "inputs": {
         "listingChange": 1,
-        "listingChangeZ": -0.249,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.03528589512879887,
-        "tcgplayerMomentumZ": 1.274,
+        "listingChangeZ": -0.524,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.0043772693397226,
+        "tcgplayerMomentumZ": 1.609,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -1590,34 +1504,31 @@
       }
     },
     {
-      "id": "me3-booster-box",
-      "name": "Perfect Order Booster Box",
+      "id": "me4-pc-etb",
+      "name": "Chaos Rising Pokemon Center Elite Trainer Box",
       "score": 60,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
+        "listings"
       ],
       "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.38,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.012204675330759862,
-        "tcgplayerMomentumZ": 1.481,
-        "tcgplayerDays": 61,
+        "listingChange": -2,
+        "listingChangeZ": 0.422,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
         "googleTrends": null,
         "youtube": null
       }
     },
     {
-      "id": "me5-etb",
-      "name": "Pitch Black Elite Trainer Box",
+      "id": "xy12-booster-box",
+      "name": "Evolutions Booster Box",
       "score": 60,
       "label": "Steady",
       "partial": true,
@@ -1626,11 +1537,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.028,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.03850233141905468,
-        "tcgplayerMomentumZ": 1.002,
+        "listingChange": -2,
+        "listingChangeZ": 1.199,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.03308029077735686,
+        "tcgplayerMomentumZ": -0.666,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -1653,8 +1564,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.083,
-        "listingDays": 52,
+        "listingChangeZ": 0.082,
+        "listingDays": 53,
         "tcgplayerMomentum": -0.03764543200457726,
         "tcgplayerMomentumZ": 0.808,
         "tcgplayerDays": 61,
@@ -1668,44 +1579,18 @@
       }
     },
     {
-      "id": "me4-etb",
-      "name": "Chaos Rising Elite Trainer Box",
-      "score": 59,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -2,
-        "listingChangeZ": 0.415,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.008387573618369393,
-        "tcgplayerMomentumZ": 0.314,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv4pt5-pack",
-      "name": "Paldean Fates Booster Pack",
-      "score": 59,
+      "id": "sv8-bb",
+      "name": "Surging Sparks Booster Bundle",
+      "score": 60,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
         "listings"
       ],
       "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.381,
-        "listingDays": 52,
+        "listingChange": -2,
+        "listingChangeZ": 0.421,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -1717,8 +1602,60 @@
       }
     },
     {
-      "id": "swsh9-pack",
-      "name": "Brilliant Stars Booster Pack",
+      "id": "sv5-pack",
+      "name": "Temporal Forces Booster Pack",
+      "score": 60,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 3,
+        "listingChangeZ": -0.949,
+        "listingDays": 53,
+        "tcgplayerMomentum": 0.07006600859928569,
+        "tcgplayerMomentumZ": 2.25,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv7-booster-box",
+      "name": "Stellar Crown Booster Box",
+      "score": 59,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -4,
+        "listingChangeZ": 1.667,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.02184959547085319,
+        "tcgplayerMomentumZ": -1.341,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sm3-etb",
+      "name": "Burning Shadows Elite Trainer Box",
       "score": 58,
       "label": "Steady",
       "partial": true,
@@ -1727,11 +1664,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.242,
-        "listingDays": 52,
-        "tcgplayerMomentum": 0.01216383843622948,
-        "tcgplayerMomentumZ": 1.051,
+        "listingChange": 0,
+        "listingChangeZ": -0.267,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.04429388199315354,
+        "tcgplayerMomentumZ": 1.062,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -1755,35 +1692,9 @@
       "inputs": {
         "listingChange": 0,
         "listingChangeZ": 0.063,
-        "listingDays": 57,
+        "listingDays": 58,
         "tcgplayerMomentum": -0.018956546376230676,
         "tcgplayerMomentumZ": 0.692,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sm12-etb",
-      "name": "Hidden Fates Elite Trainer Box",
-      "score": 58,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 3,
-        "listingChangeZ": -0.524,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.06826639992754169,
-        "tcgplayerMomentumZ": 1.46,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -1807,7 +1718,7 @@
       "inputs": {
         "listingChange": 0,
         "listingChangeZ": 0.06,
-        "listingDays": 55,
+        "listingDays": 56,
         "tcgplayerMomentum": -0.00256294487029185,
         "tcgplayerMomentumZ": 0.707,
         "tcgplayerDays": 61,
@@ -1821,79 +1732,47 @@
       }
     },
     {
-      "id": "sm3-etb",
-      "name": "Burning Shadows Elite Trainer Box",
+      "id": "swsh5-etb",
+      "name": "Battle Styles Elite Trainer Box",
       "score": 57,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
+        "listings"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.269,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.04429388199315354,
-        "tcgplayerMomentumZ": 1.062,
-        "tcgplayerDays": 61,
+        "listingChange": -1,
+        "listingChangeZ": 0.275,
+        "listingDays": 58,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
         "googleTrends": null,
         "youtube": null
       }
     },
     {
-      "id": "sm4-etb",
-      "name": "Crimson Invasion Elite Trainer Box",
+      "id": "zsv10pt5-bb-pc-etb",
+      "name": "Black Bolt Pokemon Center Elite Trainer Box",
       "score": 57,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
+        "listings"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.032,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.007181494845557079,
-        "tcgplayerMomentumZ": 0.706,
-        "tcgplayerDays": 61,
+        "listingChange": -1,
+        "listingChangeZ": 0.276,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv10-bb",
-      "name": "Destined Rivals Booster Bundle",
-      "score": 57,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.217,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.053320029554033255,
-        "tcgplayerMomentumZ": 0.946,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
         "googleTrends": null,
         "youtube": null
       }
@@ -1909,8 +1788,8 @@
       ],
       "inputs": {
         "listingChange": -1,
-        "listingChangeZ": 0.299,
-        "listingDays": 57,
+        "listingChangeZ": 0.296,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -1922,8 +1801,8 @@
       }
     },
     {
-      "id": "sv2-booster-box",
-      "name": "Paldea Evolved Booster Box",
+      "id": "sv8-booster-box",
+      "name": "Surging Sparks Booster Box",
       "score": 57,
       "label": "Steady",
       "partial": true,
@@ -1932,112 +1811,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.046,
-        "listingDays": 53,
-        "tcgplayerMomentum": 0.02277522472038318,
-        "tcgplayerMomentumZ": 0.746,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv8pt5-etb",
-      "name": "Prismatic Evolutions Elite Trainer Box",
-      "score": 57,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.12,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.02111753987965126,
-        "tcgplayerMomentumZ": 0.453,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv6pt5-pc-etb",
-      "name": "Shrouded Fable Pokemon Center Elite Trainer Box",
-      "score": 57,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.289,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "rsv10pt5-bundle",
-      "name": "White Flare Booster Bundle",
-      "score": 57,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -2,
-        "listingChangeZ": 0.444,
-        "listingDays": 57,
-        "tcgplayerMomentum": -0.00721624819755462,
-        "tcgplayerMomentumZ": 0.033,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sm75-etb",
-      "name": "Dragon Majesty Elite Trainer Box",
-      "score": 56,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": 0.025,
+        "listingChange": 3,
+        "listingChangeZ": -0.743,
         "listingDays": 56,
-        "tcgplayerMomentum": 0.027115406862735503,
-        "tcgplayerMomentumZ": 0.552,
+        "tcgplayerMomentum": 0.017943466570474298,
+        "tcgplayerMomentumZ": 1.667,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -2049,8 +1827,8 @@
       }
     },
     {
-      "id": "me1-bb",
-      "name": "Mega Evolution Booster Bundle",
+      "id": "me4-booster-box",
+      "name": "Chaos Rising Booster Box",
       "score": 56,
       "label": "Steady",
       "partial": true,
@@ -2059,11 +1837,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.343,
-        "listingDays": 57,
-        "tcgplayerMomentum": -0.01967587822014083,
-        "tcgplayerMomentumZ": 0.107,
+        "listingChange": 3,
+        "listingChangeZ": -0.514,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.007397505187275,
+        "tcgplayerMomentumZ": 1.226,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -2087,7 +1865,7 @@
       "inputs": {
         "listingChange": -1,
         "listingChangeZ": 0.001,
-        "listingDays": 55,
+        "listingDays": 56,
         "tcgplayerMomentum": -0.014093444193437832,
         "tcgplayerMomentumZ": 0.606,
         "tcgplayerDays": 61,
@@ -2101,8 +1879,31 @@
       }
     },
     {
-      "id": "swsh7-pack",
-      "name": "Evolving Skies Booster Pack",
+      "id": "swsh12-bundle",
+      "name": "Silver Tempest Booster Bundle",
+      "score": 56,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": -2,
+        "listingChangeZ": 0.223,
+        "listingDays": 53,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me2pt5-pack",
+      "name": "Ascended Heroes Booster Pack",
       "score": 55,
       "label": "Steady",
       "partial": true,
@@ -2111,11 +1912,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.398,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.020342878034131262,
-        "tcgplayerMomentumZ": 1.036,
+        "listingChange": -1,
+        "listingChangeZ": 0.304,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.0034862653548504152,
+        "tcgplayerMomentumZ": 0.103,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -2139,7 +1940,7 @@
       "inputs": {
         "listingChange": 0,
         "listingChangeZ": 0,
-        "listingDays": 57,
+        "listingDays": 58,
         "tcgplayerMomentum": 0.01304389752451729,
         "tcgplayerMomentumZ": 0.485,
         "tcgplayerDays": 61,
@@ -2153,67 +1954,18 @@
       }
     },
     {
-      "id": "sv2-pc-etb",
-      "name": "Paldea Evolved Pokemon Center Elite Trainer Box",
+      "id": "mega-forces-tin",
+      "name": "Mega Forces Tin",
       "score": 55,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
         "listings"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.218,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv4pt5-bb",
-      "name": "Paldean Fates Booster Bundle",
-      "score": 55,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
       ],
       "inputs": {
         "listingChange": -2,
-        "listingChangeZ": 1.053,
-        "listingDays": 53,
-        "tcgplayerMomentum": -0.031014582764299137,
-        "tcgplayerMomentumZ": -0.95,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv4-pc-etb",
-      "name": "Paradox Rift Pokemon Center Elite Trainer Box",
-      "score": 55,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.197,
-        "listingDays": 57,
+        "listingChangeZ": 0.219,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -2225,8 +1977,8 @@
       }
     },
     {
-      "id": "swsh12-pack",
-      "name": "Silver Tempest Booster Pack",
+      "id": "sv7-bb",
+      "name": "Stellar Crown Booster Bundle",
       "score": 55,
       "label": "Steady",
       "partial": true,
@@ -2236,10 +1988,10 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.065,
-        "listingDays": 52,
-        "tcgplayerMomentum": 0.01608026990316791,
-        "tcgplayerMomentumZ": 0.357,
+        "listingChangeZ": 0.057,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.02347794041466078,
+        "tcgplayerMomentumZ": 0.388,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -2251,8 +2003,34 @@
       }
     },
     {
-      "id": "rsv10pt5-wf-pc-etb",
-      "name": "White Flare Pokemon Center Elite Trainer Box",
+      "id": "sv7-pack",
+      "name": "Stellar Crown Booster Pack",
+      "score": 55,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0.041,
+        "listingDays": 53,
+        "tcgplayerMomentum": -0.008625182996197411,
+        "tcgplayerMomentumZ": 0.408,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv8-pc-etb",
+      "name": "Surging Sparks Pokemon Center Elite Trainer Box",
       "score": 55,
       "label": "Steady",
       "partial": true,
@@ -2260,9 +2038,32 @@
         "listings"
       ],
       "inputs": {
-        "listingChange": -2,
-        "listingChangeZ": 0.182,
-        "listingDays": 55,
+        "listingChange": -1,
+        "listingChangeZ": 0.206,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh9-pc-etb",
+      "name": "Brilliant Stars Pokemon Center Elite Trainer Box",
+      "score": 54,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": -3,
+        "listingChangeZ": 0.179,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -2285,36 +2086,10 @@
       ],
       "inputs": {
         "listingChange": -1,
-        "listingChangeZ": 0.461,
-        "listingDays": 57,
+        "listingChangeZ": 0.456,
+        "listingDays": 58,
         "tcgplayerMomentum": 0.026190939453476503,
         "tcgplayerMomentumZ": -0.251,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv10-etb",
-      "name": "Destined Rivals Elite Trainer Box",
-      "score": 54,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.198,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.0061896645651996485,
-        "tcgplayerMomentumZ": 0.082,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -2336,8 +2111,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.142,
-        "listingDays": 54,
+        "listingChangeZ": 0.14,
+        "listingDays": 55,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -2349,9 +2124,32 @@
       }
     },
     {
-      "id": "sv8pt5-bb",
-      "name": "Prismatic Evolutions Booster Bundle",
+      "id": "sv5-pc-etb",
+      "name": "Temporal Forces Pokemon Center Elite Trainer Box",
       "score": 54,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0.147,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me4-pack",
+      "name": "Chaos Rising Booster Pack",
+      "score": 53,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
@@ -2360,10 +2158,10 @@
       ],
       "inputs": {
         "listingChange": 3,
-        "listingChangeZ": -0.6,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.012487409033078212,
-        "tcgplayerMomentumZ": 1.2,
+        "listingChangeZ": -0.635,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.0293079096045199,
+        "tcgplayerMomentumZ": 1.092,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -2375,8 +2173,8 @@
       }
     },
     {
-      "id": "swsh12pt5-bb",
-      "name": "Crown Zenith Booster Bundle",
+      "id": "swsh6-pack",
+      "name": "Chilling Reign Booster Pack",
       "score": 53,
       "label": "Steady",
       "partial": true,
@@ -2385,11 +2183,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": -4,
-        "listingChangeZ": 0.257,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.0016256626342256997,
-        "tcgplayerMomentumZ": -0.102,
+        "listingChange": 3,
+        "listingChangeZ": -0.843,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.021979809875031453,
+        "tcgplayerMomentumZ": 1.39,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -2401,79 +2199,24 @@
       }
     },
     {
-      "id": "xy12-booster-box",
-      "name": "Evolutions Booster Box",
+      "id": "swsh12pt5-pack",
+      "name": "Crown Zenith Booster Pack",
       "score": 53,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.7,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.03308029077735686,
-        "tcgplayerMomentumZ": -0.666,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sm6-booster-box",
-      "name": "Forbidden Light Booster Box",
-      "score": 53,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
+        "listings"
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.134,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.01840557875202209,
-        "tcgplayerMomentumZ": 0.146,
-        "tcgplayerDays": 61,
+        "listingChangeZ": 0.12,
+        "listingDays": 53,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh11-pack",
-      "name": "Lost Origin Booster Pack",
-      "score": 53,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.055,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.040167334349629824,
-        "tcgplayerMomentumZ": 0.388,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
         "googleTrends": null,
         "youtube": null
       }
@@ -2489,8 +2232,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.115,
-        "listingDays": 52,
+        "listingChangeZ": 0.114,
+        "listingDays": 53,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -2502,80 +2245,8 @@
       }
     },
     {
-      "id": "sv6-pc-etb",
-      "name": "Twilight Masquerade Pokemon Center Elite Trainer Box",
-      "score": 53,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -4,
-        "listingChangeZ": 0.125,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh5-pack",
-      "name": "Battle Styles Booster Pack",
-      "score": 52,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 1.08,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.014685370515608476,
-        "tcgplayerMomentumZ": -1.293,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh9-pc-etb",
-      "name": "Brilliant Stars Pokemon Center Elite Trainer Box",
-      "score": 52,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": 0.08,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sm4-booster-box",
-      "name": "Crimson Invasion Booster Box",
+      "id": "sv9-booster-box",
+      "name": "Journey Together Booster Box",
       "score": 52,
       "label": "Steady",
       "partial": true,
@@ -2585,39 +2256,16 @@
       ],
       "inputs": {
         "listingChange": 1,
-        "listingChangeZ": -1.427,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.026675795645532796,
-        "tcgplayerMomentumZ": 2.048,
+        "listingChangeZ": -0.223,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.014406454272200442,
+        "tcgplayerMomentumZ": 0.487,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
         "tcgplayerSources": [
           "TCGplayer market via TCGCSV"
         ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh7-pc-etb",
-      "name": "Evolving Skies Pokemon Center Elite Trainer Box",
-      "score": 52,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": 0.07,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
         "googleTrends": null,
         "youtube": null
       }
@@ -2633,8 +2281,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.075,
-        "listingDays": 36,
+        "listingChangeZ": 0.074,
+        "listingDays": 37,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -2656,8 +2304,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.062,
-        "listingDays": 52,
+        "listingChangeZ": 0.061,
+        "listingDays": 53,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -2669,101 +2317,61 @@
       }
     },
     {
-      "id": "swsh12-bundle",
-      "name": "Silver Tempest Booster Bundle",
+      "id": "sv8pt5-bb",
+      "name": "Prismatic Evolutions Booster Bundle",
       "score": 52,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
-        "listings"
+        "listings",
+        "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": 0.086,
-        "listingDays": 52,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
+        "listingChange": 4,
+        "listingChangeZ": -0.775,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.012487409033078212,
+        "tcgplayerMomentumZ": 1.2,
+        "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
         "googleTrends": null,
         "youtube": null
       }
     },
     {
-      "id": "swsh12pt5-pc-etb",
-      "name": "Crown Zenith Pokemon Center Elite Trainer Box",
-      "score": 51,
+      "id": "sv1-pack",
+      "name": "Scarlet & Violet Booster Pack",
+      "score": 52,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
-        "listings"
+        "listings",
+        "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.054,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
+        "listingChange": 1,
+        "listingChangeZ": -0.286,
+        "listingDays": 47,
+        "tcgplayerMomentum": 0.03743905153054006,
+        "tcgplayerMomentumZ": 0.598,
+        "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
         "googleTrends": null,
         "youtube": null
       }
     },
     {
-      "id": "sv4pt5-pc-etb",
-      "name": "Paldean Fates Pokemon Center Elite Trainer Box",
+      "id": "me3-pack",
+      "name": "Perfect Order Booster Pack",
       "score": 51,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": -3,
-        "listingChangeZ": 0.027,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh45-pack",
-      "name": "Shining Fates Booster Pack",
-      "score": 51,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": 0.034,
-        "listingDays": 52,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me4-booster-box",
-      "name": "Chaos Rising Booster Box",
-      "score": 50,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
@@ -2772,10 +2380,10 @@
       ],
       "inputs": {
         "listingChange": 5,
-        "listingChangeZ": -0.898,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.007397505187275,
-        "tcgplayerMomentumZ": 1.226,
+        "listingChangeZ": -1.221,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.028711935567505842,
+        "tcgplayerMomentumZ": 1.756,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -2787,70 +2395,18 @@
       }
     },
     {
-      "id": "sv3-pack",
-      "name": "Obsidian Flames Booster Pack",
-      "score": 50,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.282,
-        "listingDays": 52,
-        "tcgplayerMomentum": 0.002706544090964158,
-        "tcgplayerMomentumZ": -0.346,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me3-bb",
-      "name": "Perfect Order Booster Bundle",
-      "score": 50,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 6,
-        "listingChangeZ": -1.114,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.017247732689304796,
-        "tcgplayerMomentumZ": 1.445,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv8-pc-etb",
-      "name": "Surging Sparks Pokemon Center Elite Trainer Box",
-      "score": 50,
+      "id": "me2-pc-etb",
+      "name": "Phantasmal Flames Pokemon Center Elite Trainer Box",
+      "score": 51,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
         "listings"
       ],
       "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": 0.019,
-        "listingDays": 55,
+        "listingChange": 0,
+        "listingChangeZ": 0.029,
+        "listingDays": 56,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -2862,8 +2418,54 @@
       }
     },
     {
-      "id": "sv6-etb",
-      "name": "Twilight Masquerade Elite Trainer Box",
+      "id": "sv6-pc-etb",
+      "name": "Twilight Masquerade Pokemon Center Elite Trainer Box",
+      "score": 51,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": -2,
+        "listingChangeZ": 0.032,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh6-pc-etb",
+      "name": "Chilling Reign Pokemon Center Elite Trainer Box",
+      "score": 50,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0,
+        "listingDays": 58,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh7-pack",
+      "name": "Evolving Skies Booster Pack",
       "score": 50,
       "label": "Steady",
       "partial": true,
@@ -2873,10 +2475,10 @@
       ],
       "inputs": {
         "listingChange": 4,
-        "listingChangeZ": -1.339,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.02569635124641856,
-        "tcgplayerMomentumZ": 1.791,
+        "listingChangeZ": -0.81,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.020342878034131262,
+        "tcgplayerMomentumZ": 1.036,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -2888,8 +2490,106 @@
       }
     },
     {
-      "id": "sm7-booster-box",
-      "name": "Celestial Storm Booster Box",
+      "id": "sv4-pc-etb",
+      "name": "Paradox Rift Pokemon Center Elite Trainer Box",
+      "score": 50,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0.007,
+        "listingDays": 58,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me5-pc-etb",
+      "name": "Pitch Black Pokemon Center Elite Trainer Box",
+      "score": 50,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0.013,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv6pt5-etb",
+      "name": "Shrouded Fable Elite Trainer Box",
+      "score": 50,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -2,
+        "listingChangeZ": 0.573,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.019347876561972455,
+        "tcgplayerMomentumZ": -0.723,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me2pt5-bb",
+      "name": "Ascended Heroes Booster Bundle",
+      "score": 49,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 11,
+        "listingChangeZ": -1.804,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.04878690615449921,
+        "tcgplayerMomentumZ": 2.343,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv10-pack",
+      "name": "Destined Rivals Booster Pack",
       "score": 49,
       "label": "Steady",
       "partial": true,
@@ -2899,39 +2599,16 @@
       ],
       "inputs": {
         "listingChange": -1,
-        "listingChangeZ": 1.247,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.004640172962223188,
-        "tcgplayerMomentumZ": -1.78,
+        "listingChangeZ": 0.229,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.0034764330180285796,
+        "tcgplayerMomentumZ": -0.422,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
         "tcgplayerSources": [
           "TCGplayer market via TCGCSV"
         ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh12pt5-premium",
-      "name": "Crown Zenith Special Collection",
-      "score": 49,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.037,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
         "googleTrends": null,
         "youtube": null
       }
@@ -2948,7 +2625,7 @@
       "inputs": {
         "listingChange": 0,
         "listingChangeZ": -0.054,
-        "listingDays": 52,
+        "listingDays": 53,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -2971,8 +2648,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.016,
-        "listingDays": 53,
+        "listingChangeZ": 0.015,
+        "listingDays": 54,
         "tcgplayerMomentum": -0.008483050027416783,
         "tcgplayerMomentumZ": -0.11,
         "tcgplayerDays": 61,
@@ -2981,29 +2658,6 @@
         "tcgplayerSources": [
           "TCGplayer market via TCGCSV"
         ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv3-pc-etb",
-      "name": "Obsidian Flames Pokemon Center Elite Trainer Box",
-      "score": 49,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.02,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
         "googleTrends": null,
         "youtube": null
       }
@@ -3020,8 +2674,8 @@
       ],
       "inputs": {
         "listingChange": 1,
-        "listingChangeZ": -0.3,
-        "listingDays": 55,
+        "listingChangeZ": -0.297,
+        "listingDays": 56,
         "tcgplayerMomentum": -0.02443314741504443,
         "tcgplayerMomentumZ": 0.341,
         "tcgplayerDays": 61,
@@ -3046,7 +2700,7 @@
       "inputs": {
         "listingChange": 0,
         "listingChangeZ": -0.043,
-        "listingDays": 57,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -3058,8 +2712,80 @@
       }
     },
     {
-      "id": "mega-forces-tin",
-      "name": "Mega Forces Tin",
+      "id": "sv6pt5-pc-etb",
+      "name": "Shrouded Fable Pokemon Center Elite Trainer Box",
+      "score": 49,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 1,
+        "listingChangeZ": -0.049,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv7-pc-etb",
+      "name": "Stellar Crown Pokemon Center Elite Trainer Box",
+      "score": 49,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.039,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh12pt5-bb",
+      "name": "Crown Zenith Booster Bundle",
+      "score": 48,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.093,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.0016256626342256997,
+        "tcgplayerMomentumZ": -0.102,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh12pt5-pc-etb",
+      "name": "Crown Zenith Pokemon Center Elite Trainer Box",
       "score": 48,
       "label": "Steady",
       "partial": true,
@@ -3067,9 +2793,9 @@
         "listings"
       ],
       "inputs": {
-        "listingChange": 3,
-        "listingChangeZ": -0.073,
-        "listingDays": 57,
+        "listingChange": 1,
+        "listingChangeZ": -0.098,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -3081,8 +2807,34 @@
       }
     },
     {
-      "id": "sm1-etb",
-      "name": "Sun & Moon Elite Trainer Box",
+      "id": "me2-pack",
+      "name": "Phantasmal Flames Booster Pack",
+      "score": 48,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -1,
+        "listingChangeZ": 0.362,
+        "listingDays": 58,
+        "tcgplayerMomentum": -0.03209755733483677,
+        "tcgplayerMomentumZ": -0.658,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv5-etb",
+      "name": "Temporal Forces Elite Trainer Box",
       "score": 48,
       "label": "Steady",
       "partial": true,
@@ -3091,8 +2843,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.1,
-        "listingDays": 57,
+        "listingChangeZ": -0.061,
+        "listingDays": 56,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -3104,9 +2856,32 @@
       }
     },
     {
-      "id": "swsh8-pc-etb",
-      "name": "Fusion Strike Pokemon Center Elite Trainer Box",
-      "score": 46,
+      "id": "sv9-pc-etb",
+      "name": "Journey Together Pokemon Center Elite Trainer Box",
+      "score": 47,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 1,
+        "listingChangeZ": -0.137,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv2-pc-etb",
+      "name": "Paldea Evolved Pokemon Center Elite Trainer Box",
+      "score": 47,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
@@ -3114,8 +2889,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.161,
-        "listingDays": 57,
+        "listingChangeZ": -0.126,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -3127,8 +2902,34 @@
       }
     },
     {
-      "id": "sv8-pack",
-      "name": "Surging Sparks Booster Pack",
+      "id": "me5-etb",
+      "name": "Pitch Black Elite Trainer Box",
+      "score": 47,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 5,
+        "listingChangeZ": -0.98,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.03850233141905468,
+        "tcgplayerMomentumZ": 1.002,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh5-booster-box",
+      "name": "Battle Styles Booster Box",
       "score": 46,
       "label": "Steady",
       "partial": true,
@@ -3138,10 +2939,203 @@
       ],
       "inputs": {
         "listingChange": -1,
-        "listingChangeZ": 0.151,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.002477853175053113,
-        "tcgplayerMomentumZ": -0.614,
+        "listingChangeZ": 0.381,
+        "listingDays": 58,
+        "tcgplayerMomentum": -0.024193384939847684,
+        "tcgplayerMomentumZ": -0.901,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh12pt5-premium",
+      "name": "Crown Zenith Special Collection",
+      "score": 46,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 3,
+        "listingChangeZ": -0.178,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh8-booster-box",
+      "name": "Fusion Strike Booster Box",
+      "score": 46,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": -3,
+        "listingChangeZ": 1.2,
+        "listingDays": 58,
+        "tcgplayerMomentum": -0.028517384388339506,
+        "tcgplayerMomentumZ": -1.993,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sm2-etb",
+      "name": "Guardians Rising Elite Trainer Box",
+      "score": 46,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.195,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.01774021484598376,
+        "tcgplayerMomentumZ": -0.098,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv4pt5-pc-etb",
+      "name": "Paldean Fates Pokemon Center Elite Trainer Box",
+      "score": 46,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 2,
+        "listingChangeZ": -0.175,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv8pt5-pc-etb",
+      "name": "Prismatic Evolutions Pokemon Center Elite Trainer Box",
+      "score": 46,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.161,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "rsv10pt5-wf-pc-etb",
+      "name": "White Flare Pokemon Center Elite Trainer Box",
+      "score": 46,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 2,
+        "listingChangeZ": -0.147,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh10-pc-etb",
+      "name": "Astral Radiance Pokemon Center Elite Trainer Box",
+      "score": 45,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.207,
+        "listingDays": 58,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh7-booster-box",
+      "name": "Evolving Skies Booster Box",
+      "score": 44,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 3,
+        "listingChangeZ": -1.108,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.012776023242302648,
+        "tcgplayerMomentumZ": 0.877,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -3163,66 +3157,14 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.243,
-        "listingDays": 57,
+        "listingChangeZ": -0.241,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": null,
         "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv7-booster-box",
-      "name": "Stellar Crown Booster Box",
-      "score": 44,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.609,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.02184959547085319,
-        "tcgplayerMomentumZ": -1.341,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv5-bb",
-      "name": "Temporal Forces Booster Bundle",
-      "score": 44,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.051,
-        "listingDays": 57,
-        "tcgplayerMomentum": -0.007866931204724592,
-        "tcgplayerMomentumZ": -0.667,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
         "googleTrends": null,
         "youtube": null
       }
@@ -3240,7 +3182,7 @@
       "inputs": {
         "listingChange": 0,
         "listingChangeZ": 0,
-        "listingDays": 57,
+        "listingDays": 58,
         "tcgplayerMomentum": 0.005455741834655026,
         "tcgplayerMomentumZ": -0.54,
         "tcgplayerDays": 61,
@@ -3254,8 +3196,8 @@
       }
     },
     {
-      "id": "sv10-booster-box",
-      "name": "Destined Rivals Booster Box",
+      "id": "swsh9-pack",
+      "name": "Brilliant Stars Booster Pack",
       "score": 43,
       "label": "Steady",
       "partial": true,
@@ -3264,11 +3206,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.173,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.019580337557922545,
-        "tcgplayerMomentumZ": -0.414,
+        "listingChange": 5,
+        "listingChangeZ": -1.3,
+        "listingDays": 53,
+        "tcgplayerMomentum": 0.01216383843622948,
+        "tcgplayerMomentumZ": 1.051,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -3280,34 +3222,8 @@
       }
     },
     {
-      "id": "sv9-pack",
-      "name": "Journey Together Booster Pack",
-      "score": 43,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 6,
-        "listingChangeZ": -1.604,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.05893426763583154,
-        "tcgplayerMomentumZ": 1.516,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv8-bb",
-      "name": "Surging Sparks Booster Bundle",
+      "id": "me1-etb",
+      "name": "Mega Evolution Elite Trainer Box",
       "score": 43,
       "label": "Steady",
       "partial": true,
@@ -3316,8 +3232,8 @@
       ],
       "inputs": {
         "listingChange": 1,
-        "listingChangeZ": -0.268,
-        "listingDays": 57,
+        "listingChangeZ": -0.302,
+        "listingDays": 56,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -3329,9 +3245,9 @@
       }
     },
     {
-      "id": "swsh5-booster-box",
-      "name": "Battle Styles Booster Box",
-      "score": 42,
+      "id": "sv8-pack",
+      "name": "Surging Sparks Booster Pack",
+      "score": 43,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
@@ -3340,10 +3256,36 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.076,
-        "listingDays": 57,
-        "tcgplayerMomentum": -0.024193384939847684,
-        "tcgplayerMomentumZ": -0.901,
+        "listingChangeZ": -0.059,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.002477853175053113,
+        "tcgplayerMomentumZ": -0.614,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv5-bb",
+      "name": "Temporal Forces Booster Bundle",
+      "score": 43,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.003,
+        "listingDays": 58,
+        "tcgplayerMomentum": -0.007866931204724592,
+        "tcgplayerMomentumZ": -0.667,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -3366,8 +3308,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.044,
-        "listingDays": 52,
+        "listingChangeZ": -0.043,
+        "listingDays": 53,
         "tcgplayerMomentum": 0.013551848042177905,
         "tcgplayerMomentumZ": -0.71,
         "tcgplayerDays": 61,
@@ -3381,9 +3323,9 @@
       }
     },
     {
-      "id": "me4-pc-etb",
-      "name": "Chaos Rising Pokemon Center Elite Trainer Box",
-      "score": 41,
+      "id": "me1-pc-etb",
+      "name": "Mega Evolution Pokemon Center Elite Trainer Box",
+      "score": 42,
       "label": "Steady",
       "partial": true,
       "weightsUsed": [
@@ -3391,8 +3333,8 @@
       ],
       "inputs": {
         "listingChange": 1,
-        "listingChangeZ": -0.364,
-        "listingDays": 55,
+        "listingChangeZ": -0.333,
+        "listingDays": 56,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -3404,8 +3346,31 @@
       }
     },
     {
-      "id": "sv6pt5-etb",
-      "name": "Shrouded Fable Elite Trainer Box",
+      "id": "swsh45-pack",
+      "name": "Shining Fates Booster Pack",
+      "score": 42,
+      "label": "Steady",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 1,
+        "listingChangeZ": -0.315,
+        "listingDays": 53,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv10-bb",
+      "name": "Destined Rivals Booster Bundle",
       "score": 41,
       "label": "Steady",
       "partial": true,
@@ -3414,89 +3379,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.106,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.019347876561972455,
-        "tcgplayerMomentumZ": -0.723,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh4-booster-box",
-      "name": "Vivid Voltage Booster Box",
-      "score": 41,
-      "label": "Steady",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": 0.052,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.010983497549203136,
-        "tcgplayerMomentumZ": -0.941,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh11-etb",
-      "name": "Lost Origin Elite Trainer Box",
-      "score": 40,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 4,
-        "listingChangeZ": -1.935,
-        "listingDays": 55,
-        "tcgplayerMomentum": 0.0646160106722502,
-        "tcgplayerMomentumZ": 1.664,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv7-etb",
-      "name": "Stellar Crown Elite Trainer Box",
-      "score": 40,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.4,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.06557435505403175,
-        "tcgplayerMomentumZ": -1.46,
+        "listingChange": 5,
+        "listingChangeZ": -1.352,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.053320029554033255,
+        "tcgplayerMomentumZ": 0.946,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -3519,8 +3406,8 @@
       ],
       "inputs": {
         "listingChange": 3,
-        "listingChangeZ": -0.89,
-        "listingDays": 55,
+        "listingChangeZ": -0.876,
+        "listingDays": 56,
         "tcgplayerMomentum": -0.007772989774352146,
         "tcgplayerMomentumZ": 0.095,
         "tcgplayerDays": 61,
@@ -3534,31 +3421,8 @@
       }
     },
     {
-      "id": "me5-pc-etb",
-      "name": "Pitch Black Pokemon Center Elite Trainer Box",
-      "score": 39,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.459,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv1-pack",
-      "name": "Scarlet & Violet Booster Pack",
+      "id": "sv10-booster-box",
+      "name": "Destined Rivals Booster Box",
       "score": 39,
       "label": "Cool",
       "partial": true,
@@ -3567,11 +3431,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 3,
-        "listingChangeZ": -1.242,
-        "listingDays": 46,
-        "tcgplayerMomentum": 0.03743905153054006,
-        "tcgplayerMomentumZ": 0.598,
+        "listingChange": 1,
+        "listingChangeZ": -0.441,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.019580337557922545,
+        "tcgplayerMomentumZ": -0.414,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -3583,31 +3447,34 @@
       }
     },
     {
-      "id": "me2pt5-pc-etb",
-      "name": "Ascended Heroes Pokemon Center Elite Trainer Box",
-      "score": 38,
+      "id": "rsv10pt5-bundle",
+      "name": "White Flare Booster Bundle",
+      "score": 39,
       "label": "Cool",
       "partial": true,
       "weightsUsed": [
-        "listings"
+        "listings",
+        "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.501,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
+        "listingChange": 4,
+        "listingChangeZ": -0.819,
+        "listingDays": 58,
+        "tcgplayerMomentum": -0.00721624819755462,
+        "tcgplayerMomentumZ": 0.033,
+        "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
         "googleTrends": null,
         "youtube": null
       }
     },
     {
-      "id": "sv8pt5-pc-etb",
-      "name": "Prismatic Evolutions Pokemon Center Elite Trainer Box",
+      "id": "sv4pt5-pack",
+      "name": "Paldean Fates Booster Pack",
       "score": 38,
       "label": "Cool",
       "partial": true,
@@ -3617,7 +3484,7 @@
       "inputs": {
         "listingChange": 1,
         "listingChangeZ": -0.494,
-        "listingDays": 55,
+        "listingDays": 53,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -3629,8 +3496,8 @@
       }
     },
     {
-      "id": "me2pt5-pack",
-      "name": "Ascended Heroes Booster Pack",
+      "id": "sm75-etb",
+      "name": "Dragon Majesty Elite Trainer Box",
       "score": 37,
       "label": "Cool",
       "partial": true,
@@ -3639,11 +3506,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 4,
-        "listingChangeZ": -0.98,
+        "listingChange": 1,
+        "listingChangeZ": -1.332,
         "listingDays": 57,
-        "tcgplayerMomentum": 0.0034862653548504152,
-        "tcgplayerMomentumZ": 0.103,
+        "tcgplayerMomentum": 0.027115406862735503,
+        "tcgplayerMomentumZ": 0.552,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -3655,8 +3522,8 @@
       }
     },
     {
-      "id": "sv3-booster-box",
-      "name": "Obsidian Flames Booster Box",
+      "id": "sv4pt5-etb",
+      "name": "Paldean Fates Elite Trainer Box",
       "score": 37,
       "label": "Cool",
       "partial": true,
@@ -3665,11 +3532,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 0,
-        "listingChangeZ": -0.094,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.005367719381510594,
-        "tcgplayerMomentumZ": -1.135,
+        "listingChange": 1,
+        "listingChangeZ": -0.484,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.011910626692721027,
+        "tcgplayerMomentumZ": -0.62,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -3681,8 +3548,8 @@
       }
     },
     {
-      "id": "sv7-pc-etb",
-      "name": "Stellar Crown Pokemon Center Elite Trainer Box",
+      "id": "sv3-pc-etb",
+      "name": "Obsidian Flames Pokemon Center Elite Trainer Box",
       "score": 36,
       "label": "Cool",
       "partial": true,
@@ -3691,8 +3558,8 @@
       ],
       "inputs": {
         "listingChange": 1,
-        "listingChangeZ": -0.575,
-        "listingDays": 55,
+        "listingChangeZ": -0.592,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,
@@ -3704,32 +3571,9 @@
       }
     },
     {
-      "id": "swsh6-etb",
-      "name": "Chilling Reign Elite Trainer Box",
-      "score": 35,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.617,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh3-pack",
-      "name": "Darkness Ablaze Booster Pack",
-      "score": 35,
+      "id": "swsh4-etb",
+      "name": "Vivid Voltage Elite Trainer Box",
+      "score": 36,
       "label": "Cool",
       "partial": true,
       "weightsUsed": [
@@ -3738,10 +3582,10 @@
       ],
       "inputs": {
         "listingChange": -2,
-        "listingChangeZ": 0.595,
-        "listingDays": 52,
-        "tcgplayerMomentum": 0.00577018437542276,
-        "tcgplayerMomentumZ": -2.197,
+        "listingChangeZ": 0.259,
+        "listingDays": 58,
+        "tcgplayerMomentum": -0.0070053650615350405,
+        "tcgplayerMomentumZ": -1.703,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -3764,8 +3608,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.089,
-        "listingDays": 55,
+        "listingChangeZ": -0.088,
+        "listingDays": 56,
         "tcgplayerMomentum": -0.0070266280383567414,
         "tcgplayerMomentumZ": -1.318,
         "tcgplayerDays": 61,
@@ -3779,156 +3623,9 @@
       }
     },
     {
-      "id": "swsh8-booster-box",
-      "name": "Fusion Strike Booster Box",
-      "score": 34,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": -1,
-        "listingChangeZ": 0.352,
-        "listingDays": 57,
-        "tcgplayerMomentum": -0.028517384388339506,
-        "tcgplayerMomentumZ": -1.993,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh10-pc-etb",
-      "name": "Astral Radiance Pokemon Center Elite Trainer Box",
-      "score": 33,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.728,
-        "listingDays": 57,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh7-etb",
-      "name": "Evolving Skies Elite Trainer Box",
-      "score": 33,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.714,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "me1-pc-etb",
-      "name": "Mega Evolution Pokemon Center Elite Trainer Box",
-      "score": 33,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings"
-      ],
-      "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.73,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
-        "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv4-pack",
-      "name": "Paradox Rift Booster Pack",
-      "score": 33,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.71,
-        "listingDays": 57,
-        "tcgplayerMomentum": -0.0015412773335902186,
-        "tcgplayerMomentumZ": -0.684,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh2-booster-box",
-      "name": "Rebel Clash Booster Box",
-      "score": 33,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 3,
-        "listingChangeZ": -1.68,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.0029955959243406216,
-        "tcgplayerMomentumZ": 0.638,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "swsh4-etb",
-      "name": "Vivid Voltage Elite Trainer Box",
-      "score": 33,
+      "id": "sm5-booster-box",
+      "name": "Ultra Prism Booster Box",
+      "score": 35,
       "label": "Cool",
       "partial": true,
       "weightsUsed": [
@@ -3937,10 +3634,10 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": 0.03,
-        "listingDays": 57,
-        "tcgplayerMomentum": -0.0070053650615350405,
-        "tcgplayerMomentumZ": -1.703,
+        "listingChangeZ": -0.092,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0,
+        "tcgplayerMomentumZ": -1.352,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -3952,24 +3649,156 @@
       }
     },
     {
-      "id": "me2-pc-etb",
-      "name": "Phantasmal Flames Pokemon Center Elite Trainer Box",
-      "score": 32,
+      "id": "swsh4-booster-box",
+      "name": "Vivid Voltage Booster Box",
+      "score": 35,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 1,
+        "listingChangeZ": -0.371,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.010983497549203136,
+        "tcgplayerMomentumZ": -0.941,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv3-pack",
+      "name": "Obsidian Flames Booster Pack",
+      "score": 34,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 3,
+        "listingChangeZ": -0.901,
+        "listingDays": 53,
+        "tcgplayerMomentum": 0.002706544090964158,
+        "tcgplayerMomentumZ": -0.346,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me4-etb",
+      "name": "Chaos Rising Elite Trainer Box",
+      "score": 33,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 7,
+        "listingChangeZ": -1.513,
+        "listingDays": 56,
+        "tcgplayerMomentum": 0.008387573618369393,
+        "tcgplayerMomentumZ": 0.314,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me1-bb",
+      "name": "Mega Evolution Booster Bundle",
+      "score": 33,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 4,
+        "listingChangeZ": -1.285,
+        "listingDays": 58,
+        "tcgplayerMomentum": -0.01967587822014083,
+        "tcgplayerMomentumZ": 0.107,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sm35-etb",
+      "name": "Shining Legends Elite Trainer Box",
+      "score": 33,
       "label": "Cool",
       "partial": true,
       "weightsUsed": [
         "listings"
       ],
       "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -0.771,
-        "listingDays": 55,
-        "tcgplayerMomentum": null,
+        "listingChange": 1,
+        "listingChangeZ": -0.715,
+        "listingDays": 54,
+        "tcgplayerMomentum": 0.058471732857513725,
         "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 0,
+        "tcgplayerDays": 53,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": null,
-        "tcgplayerSources": [],
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv3pt5-upc",
+      "name": "151 Ultra Premium Collection",
+      "score": 31,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 3,
+        "listingChangeZ": -0.907,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.014254611531976269,
+        "tcgplayerMomentumZ": -0.636,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
         "googleTrends": null,
         "youtube": null
       }
@@ -3986,10 +3815,163 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.085,
-        "listingDays": 57,
+        "listingChangeZ": -0.084,
+        "listingDays": 58,
         "tcgplayerMomentum": 0.0008948915873725483,
         "tcgplayerMomentumZ": -1.716,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh8-pc-etb",
+      "name": "Fusion Strike Pokemon Center Elite Trainer Box",
+      "score": 31,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 1,
+        "listingChangeZ": -0.805,
+        "listingDays": 58,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sm7-booster-box",
+      "name": "Celestial Storm Booster Box",
+      "score": 30,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": -0.145,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.004640172962223188,
+        "tcgplayerMomentumZ": -1.78,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv10-etb",
+      "name": "Destined Rivals Elite Trainer Box",
+      "score": 30,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 5,
+        "listingChangeZ": -1.524,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.0061896645651996485,
+        "tcgplayerMomentumZ": 0.082,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv3-booster-box",
+      "name": "Obsidian Flames Booster Box",
+      "score": 30,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 1,
+        "listingChangeZ": -0.606,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.005367719381510594,
+        "tcgplayerMomentumZ": -1.135,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv4pt5-bb",
+      "name": "Paldean Fates Booster Bundle",
+      "score": 30,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 2,
+        "listingChangeZ": -0.736,
+        "listingDays": 54,
+        "tcgplayerMomentum": -0.031014582764299137,
+        "tcgplayerMomentumZ": -0.95,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me3-etb",
+      "name": "Perfect Order Elite Trainer Box",
+      "score": 30,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 8,
+        "listingChangeZ": -1.66,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.04152323580034423,
+        "tcgplayerMomentumZ": 0.218,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -4012,8 +3994,8 @@
       ],
       "inputs": {
         "listingChange": 0,
-        "listingChangeZ": -0.113,
-        "listingDays": 42,
+        "listingChangeZ": -0.112,
+        "listingDays": 43,
         "tcgplayerMomentum": 0.017031588923482,
         "tcgplayerMomentumZ": -1.924,
         "tcgplayerDays": 61,
@@ -4027,8 +4009,8 @@
       }
     },
     {
-      "id": "sv3pt5-upc",
-      "name": "151 Ultra Premium Collection",
+      "id": "swsh5-pack",
+      "name": "Battle Styles Booster Pack",
       "score": 28,
       "label": "Cool",
       "partial": true,
@@ -4037,11 +4019,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 4,
-        "listingChangeZ": -1.21,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.014254611531976269,
-        "tcgplayerMomentumZ": -0.636,
+        "listingChange": 2,
+        "listingChangeZ": -0.69,
+        "listingDays": 58,
+        "tcgplayerMomentum": 0.014685370515608476,
+        "tcgplayerMomentumZ": -1.293,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -4053,8 +4035,34 @@
       }
     },
     {
-      "id": "sv10-pack",
-      "name": "Destined Rivals Booster Pack",
+      "id": "swsh3-pack",
+      "name": "Darkness Ablaze Booster Pack",
+      "score": 28,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 0,
+        "listingChangeZ": 0.017,
+        "listingDays": 53,
+        "tcgplayerMomentum": 0.00577018437542276,
+        "tcgplayerMomentumZ": -2.197,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "sv4-pack",
+      "name": "Paradox Rift Booster Pack",
       "score": 27,
       "label": "Cool",
       "partial": true,
@@ -4063,11 +4071,60 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
+        "listingChange": 4,
+        "listingChangeZ": -1.268,
+        "listingDays": 58,
+        "tcgplayerMomentum": -0.0015412773335902186,
+        "tcgplayerMomentumZ": -0.684,
+        "tcgplayerDays": 61,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": "2026-09-25",
+        "tcgplayerSources": [
+          "TCGplayer market via TCGCSV"
+        ],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "me2pt5-tin",
+      "name": "Ascended Heroes Tin",
+      "score": 26,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
         "listingChange": 5,
-        "listingChangeZ": -1.419,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.0034764330180285796,
-        "tcgplayerMomentumZ": -0.422,
+        "listingChangeZ": -1.024,
+        "listingDays": 58,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "cel25-etb",
+      "name": "Celebrations Elite Trainer Box",
+      "score": 26,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings",
+        "tcgplayerMomentum"
+      ],
+      "inputs": {
+        "listingChange": 15,
+        "listingChangeZ": -2.53,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.04081165310479706,
+        "tcgplayerMomentumZ": 0.896,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -4090,8 +4147,8 @@
       ],
       "inputs": {
         "listingChange": 2,
-        "listingChangeZ": -0.476,
-        "listingDays": 55,
+        "listingChangeZ": -0.471,
+        "listingDays": 56,
         "tcgplayerMomentum": -0.11262803874685268,
         "tcgplayerMomentumZ": -1.795,
         "tcgplayerDays": 61,
@@ -4105,8 +4162,8 @@
       }
     },
     {
-      "id": "sv4pt5-etb",
-      "name": "Paldean Fates Elite Trainer Box",
+      "id": "sv7-etb",
+      "name": "Stellar Crown Elite Trainer Box",
       "score": 26,
       "label": "Cool",
       "partial": true,
@@ -4115,37 +4172,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 4,
-        "listingChangeZ": -1.359,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.011910626692721027,
-        "tcgplayerMomentumZ": -0.62,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sm5-booster-box",
-      "name": "Ultra Prism Booster Box",
-      "score": 24,
-      "label": "Cool",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.974,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0,
-        "tcgplayerMomentumZ": -1.352,
+        "listingChange": 2,
+        "listingChangeZ": -0.727,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.06557435505403175,
+        "tcgplayerMomentumZ": -1.46,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -4168,8 +4199,8 @@
       ],
       "inputs": {
         "listingChange": 1,
-        "listingChangeZ": -0.452,
-        "listingDays": 57,
+        "listingChangeZ": -0.447,
+        "listingDays": 58,
         "tcgplayerMomentum": -0.012626195238377491,
         "tcgplayerMomentumZ": -2.312,
         "tcgplayerDays": 61,
@@ -4183,9 +4214,32 @@
       }
     },
     {
-      "id": "me2-pack",
-      "name": "Phantasmal Flames Booster Pack",
-      "score": 20,
+      "id": "swsh7-etb",
+      "name": "Evolving Skies Elite Trainer Box",
+      "score": 21,
+      "label": "Cool",
+      "partial": true,
+      "weightsUsed": [
+        "listings"
+      ],
+      "inputs": {
+        "listingChange": 4,
+        "listingChangeZ": -1.333,
+        "listingDays": 56,
+        "tcgplayerMomentum": null,
+        "tcgplayerMomentumZ": null,
+        "tcgplayerDays": 0,
+        "tcgplayerStaleSince": null,
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
+        "googleTrends": null,
+        "youtube": null
+      }
+    },
+    {
+      "id": "swsh8-etb",
+      "name": "Fusion Strike Elite Trainer Box",
+      "score": 19,
       "label": "Cold",
       "partial": true,
       "weightsUsed": [
@@ -4193,11 +4247,11 @@
         "tcgplayerMomentum"
       ],
       "inputs": {
-        "listingChange": 7,
-        "listingChangeZ": -1.949,
-        "listingDays": 57,
-        "tcgplayerMomentum": -0.03209755733483677,
-        "tcgplayerMomentumZ": -0.658,
+        "listingChange": -5,
+        "listingChangeZ": 0.292,
+        "listingDays": 56,
+        "tcgplayerMomentum": -0.07286600558725809,
+        "tcgplayerMomentumZ": -3.723,
         "tcgplayerDays": 61,
         "tcgplayerStaleSince": null,
         "tcgplayerFrom": "2026-09-25",
@@ -4209,8 +4263,8 @@
       }
     },
     {
-      "id": "sm35-etb",
-      "name": "Shining Legends Elite Trainer Box",
+      "id": "sm1-etb",
+      "name": "Sun & Moon Elite Trainer Box",
       "score": 19,
       "label": "Cold",
       "partial": true,
@@ -4218,43 +4272,15 @@
         "listings"
       ],
       "inputs": {
-        "listingChange": 2,
-        "listingChangeZ": -1.465,
-        "listingDays": 53,
-        "tcgplayerMomentum": 0.058471732857513725,
+        "listingChange": 4,
+        "listingChangeZ": -1.475,
+        "listingDays": 58,
+        "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
-        "tcgplayerDays": 53,
+        "tcgplayerDays": 0,
         "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv7-bb",
-      "name": "Stellar Crown Booster Bundle",
-      "score": 19,
-      "label": "Cold",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 65,
-        "listingChangeZ": -2.843,
-        "listingDays": 57,
-        "tcgplayerMomentum": 0.02347794041466078,
-        "tcgplayerMomentumZ": 0.388,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
+        "tcgplayerFrom": null,
+        "tcgplayerSources": [],
         "googleTrends": null,
         "youtube": null
       }
@@ -4310,35 +4336,9 @@
       }
     },
     {
-      "id": "swsh8-etb",
-      "name": "Fusion Strike Elite Trainer Box",
-      "score": 16,
-      "label": "Cold",
-      "partial": true,
-      "weightsUsed": [
-        "listings",
-        "tcgplayerMomentum"
-      ],
-      "inputs": {
-        "listingChange": 1,
-        "listingChangeZ": -0.074,
-        "listingDays": 55,
-        "tcgplayerMomentum": -0.07286600558725809,
-        "tcgplayerMomentumZ": -3.723,
-        "tcgplayerDays": 61,
-        "tcgplayerStaleSince": null,
-        "tcgplayerFrom": "2026-09-25",
-        "tcgplayerSources": [
-          "TCGplayer market via TCGCSV"
-        ],
-        "googleTrends": null,
-        "youtube": null
-      }
-    },
-    {
-      "id": "sv1-booster-box",
-      "name": "Scarlet & Violet Base Booster Box",
-      "score": 16,
+      "id": "swsh6-etb",
+      "name": "Chilling Reign Elite Trainer Box",
+      "score": 15,
       "label": "Cold",
       "partial": true,
       "weightsUsed": [
@@ -4346,8 +4346,8 @@
       ],
       "inputs": {
         "listingChange": 3,
-        "listingChangeZ": -1.678,
-        "listingDays": 53,
+        "listingChangeZ": -1.708,
+        "listingDays": 58,
         "tcgplayerMomentum": null,
         "tcgplayerMomentumZ": null,
         "tcgplayerDays": 0,

@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-17",
- "generatedAt": "2026-12-17T16:30:54.141Z",
+ "asOf": "2026-12-18",
+ "generatedAt": "2026-12-18T09:03:38.533Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -21,96 +21,32 @@
  },
  "summary": {
   "byType": {
-   "PRICE_MOVE": 5,
+   "PRICE_MOVE": 1,
    "NEWS_SOURCE_FAILING": 5,
    "ODD_PRICE": 80,
-   "READ_TYPE_EMPTY": 6,
-   "YOUTUBE_LEAD": 9
+   "READ_TYPE_EMPTY": 5,
+   "YOUTUBE_LEAD": 8
   },
   "bySeverity": {
    "high": 1,
-   "medium": 15,
-   "low": 89
+   "medium": 10,
+   "low": 88
   }
  },
- "newTonight": 5,
+ "newTonight": 0,
  "flags": [
   {
    "type": "PRICE_MOVE",
    "severity": "high",
-   "key": "move:85680:2026-12-17",
-   "line": "Gengar ex (EX FireRed & LeafGreen): $3519.99 (2026-12-16) to $5499.99 (2026-12-17) on TCGplayer market, up 56%.",
+   "key": "move:164231:2026-12-18",
+   "line": "Rayquaza C - 8/147 (Cracked Ice) (Miscellaneous Cards & Products): $128.48 (2026-12-17) to $989.89 (2026-12-18) on TCGplayer market, up 670%.",
    "data": {
-    "id": "tcgcsv-85680",
-    "from": 3519.99,
-    "to": 5499.99,
-    "fromDay": "2026-12-16",
-    "toDay": "2026-12-17",
-    "pct": 56.3,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:213020:2026-12-17",
-   "line": "Solrock - 64/146 (Pokemon League) [4th Place] (League & Championship Cards): $5.54 (2026-12-16) to $18.70 (2026-12-17) on TCGplayer market, up 238%.",
-   "data": {
-    "id": "tcgcsv-213020",
-    "from": 5.54,
-    "to": 18.7,
-    "fromDay": "2026-12-16",
-    "toDay": "2026-12-17",
-    "pct": 237.5,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:84293:2026-12-17",
-   "line": "Chimecho - 024 (e-League) (Nintendo Promos): $25.43 (2026-12-16) to $12.42 (2026-12-17) on TCGplayer market, down 51%.",
-   "data": {
-    "id": "tcgcsv-84293",
-    "from": 25.43,
-    "to": 12.42,
-    "fromDay": "2026-12-16",
-    "toDay": "2026-12-17",
-    "pct": -51.2,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:83769:2026-12-17",
-   "line": "Beedrill (EX FireRed & LeafGreen): $12.75 (2026-12-16) to $25.71 (2026-12-17) on TCGplayer market, up 102%.",
-   "data": {
-    "id": "tcgcsv-83769",
-    "from": 12.75,
-    "to": 25.71,
-    "fromDay": "2026-12-16",
-    "toDay": "2026-12-17",
-    "pct": 101.6,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:83739:2026-12-17",
-   "line": "Battle City - BW39 (Black and White Promos): $7.29 (2026-12-16) to $17.65 (2026-12-17) on TCGplayer market, up 142%.",
-   "data": {
-    "id": "tcgcsv-83739",
-    "from": 7.29,
-    "to": 17.65,
-    "fromDay": "2026-12-16",
-    "toDay": "2026-12-17",
-    "pct": 142.1,
+    "id": "tcgcsv-164231",
+    "from": 128.48,
+    "to": 989.89,
+    "fromDay": "2026-12-17",
+    "toDay": "2026-12-18",
+    "pct": 670.5,
     "kind": "single"
    },
    "new": false
@@ -125,7 +61,7 @@
     "url": "https://bulbagarden.net/home/index.rss",
     "error": "HTTP 403: page blocked the fetch"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -176,7 +112,7 @@
     "items": 0,
     "skipped": "HTTP 403: page blocked the fetch"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -248,7 +184,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -680,7 +616,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -788,7 +724,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1149,28 +1085,6 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "empty:sealed",
-   "line": "Read type \"sealed\" produced nothing tonight.",
-   "data": {
-    "kind": "sealed",
-    "lastNight": 0
-   },
-   "new": false
-  },
-  {
-   "type": "READ_TYPE_EMPTY",
-   "severity": "low",
-   "key": "empty:year",
-   "line": "Read type \"year\" produced nothing tonight.",
-   "data": {
-    "kind": "year",
-    "lastNight": 0
-   },
-   "new": false
-  },
-  {
-   "type": "READ_TYPE_EMPTY",
-   "severity": "low",
    "key": "empty:spread",
    "line": "Read type \"spread\" produced nothing tonight.",
    "data": {
@@ -1204,10 +1118,21 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight.",
+   "key": "empty:listings",
+   "line": "Read type \"listings\" produced nothing tonight.",
    "data": {
-    "kind": "pokemon",
+    "kind": "listings",
+    "lastNight": 0
+   },
+   "new": false
+  },
+  {
+   "type": "READ_TYPE_EMPTY",
+   "severity": "low",
+   "key": "empty:sealedchase",
+   "line": "Read type \"sealedchase\" produced nothing tonight.",
+   "data": {
+    "kind": "sealedchase",
     "lastNight": 0
    },
    "new": false
@@ -1215,8 +1140,8 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24831:2026-12-17",
-   "line": "ME06: Delta Reign: 6 creator videos on 4 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
+   "key": "yt:set_attention:24831:2026-12-18",
+   "line": "ME06: Delta Reign: 6 creator videos on 4 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24831,
@@ -1224,84 +1149,50 @@
     "channels": 4,
     "videos": 6,
     "weighted": 4,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
+    "from": "2026-12-12",
+    "to": "2026-12-18"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24955:2026-12-17",
-   "line": "ME07: Flowing Fists: 5 creator videos on 3 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
+   "key": "yt:print_run:Print runs:2026-12-18",
+   "line": "Print runs: 6 creator videos on 4 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
+   "data": {
+    "kind": "print_run",
+    "ref": null,
+    "label": "Print runs",
+    "channels": 4,
+    "videos": 6,
+    "weighted": 6,
+    "from": "2026-12-12",
+    "to": "2026-12-18"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24955:2026-12-18",
+   "line": "ME07: Flowing Fists: 4 creator videos on 3 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24955,
     "label": "ME07: Flowing Fists",
     "channels": 3,
-    "videos": 5,
-    "weighted": 3,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-17",
-   "line": "Print runs: 5 creator videos on 3 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
-   "data": {
-    "kind": "print_run",
-    "ref": null,
-    "label": "Print runs",
-    "channels": 3,
-    "videos": 5,
-    "weighted": 5,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-17",
-   "line": "ME: Ascended Heroes: 4 creator videos on 3 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24541,
-    "label": "ME: Ascended Heroes",
-    "channels": 3,
     "videos": 4,
     "weighted": 3,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
+    "from": "2026-12-12",
+    "to": "2026-12-18"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-17",
-   "line": "ME01: Mega Evolution: 3 creator videos on 3 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24380,
-    "label": "ME01: Mega Evolution",
-    "channels": 3,
-    "videos": 3,
-    "weighted": 3,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24722:2026-12-17",
-   "line": "ME: 30th Celebration: 3 creator videos on 3 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
+   "key": "yt:set_attention:24722:2026-12-18",
+   "line": "ME: 30th Celebration: 3 creator videos on 3 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24722,
@@ -1309,16 +1200,33 @@
     "channels": 3,
     "videos": 3,
     "weighted": 3,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
+    "from": "2026-12-12",
+    "to": "2026-12-18"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:sealed_attention:712102:2026-12-17",
-   "line": "Delta Reign Elite Trainer Box: 3 creator videos on 2 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
+   "key": "yt:set_attention:24541:2026-12-18",
+   "line": "ME: Ascended Heroes: 3 creator videos on 3 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24541,
+    "label": "ME: Ascended Heroes",
+    "channels": 3,
+    "videos": 3,
+    "weighted": 3,
+    "from": "2026-12-12",
+    "to": "2026-12-18"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:sealed_attention:712102:2026-12-18",
+   "line": "Delta Reign Elite Trainer Box: 3 creator videos on 2 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
    "data": {
     "kind": "sealed_attention",
     "ref": 712102,
@@ -1326,33 +1234,33 @@
     "channels": 2,
     "videos": 3,
     "weighted": 2,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
+    "from": "2026-12-12",
+    "to": "2026-12-18"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:23821:2026-12-17",
-   "line": "SV: Prismatic Evolutions: 3 creator videos on 2 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
+   "key": "yt:set_attention:24380:2026-12-18",
+   "line": "ME01: Mega Evolution: 2 creator videos on 2 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 23821,
-    "label": "SV: Prismatic Evolutions",
+    "ref": 24380,
+    "label": "ME01: Mega Evolution",
     "channels": 2,
-    "videos": 3,
+    "videos": 2,
     "weighted": 2,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
+    "from": "2026-12-12",
+    "to": "2026-12-18"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:card_attention:246723:2026-12-17",
-   "line": "Umbreon VMAX (Alternate Art Secret): 2 creator videos on 2 channels, 2026-12-11 to 2026-12-17 (unverified lead).",
+   "key": "yt:card_attention:246723:2026-12-18",
+   "line": "Umbreon VMAX (Alternate Art Secret): 2 creator videos on 2 channels, 2026-12-12 to 2026-12-18 (unverified lead).",
    "data": {
     "kind": "card_attention",
     "ref": 246723,
@@ -1360,8 +1268,8 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-12-11",
-    "to": "2026-12-17"
+    "from": "2026-12-12",
+    "to": "2026-12-18"
    },
    "new": false
   }
