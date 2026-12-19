@@ -639,5 +639,12 @@ console.log("── discord sealed spread ──");
   t("discord sealed spread suite", n === 0, `${n} failed`);
 }
 
+console.log("── depth flow window ──");
+{
+  const { run } = await import("./depth-flow.suite.mjs");
+  const n = await run();
+  t("depth flow window suite", n === 0, `${n} failed`);
+}
+
 console.log(`\n${pass} passed · ${fail} failed`);
 if (fail) process.exit(1);
