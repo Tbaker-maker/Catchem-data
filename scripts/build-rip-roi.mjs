@@ -161,6 +161,19 @@ for (const old of prior.rows || []) {
 for (const row of rows) {
   if (!seen.has(row.id)) merged.push(row);
 }
+
+// A combined-arts parent beside its own art rows is the same physical
+// product twice on /rip. The art rows carry the TCGplayer prices; the
+// parent only ever gets the sealed-prices median. Drop the parent only
+// when at least one of its art rows actually made the file, so a product
+// whose arts do not score keeps its parent row exactly as today.
+const artOfById = new Map(products.filter((p) => p.artOf).map((p) => [p.id, p.artOf]));
+const parentsWithArtRows = new Set(
+  merged.map((r) => artOfById.get(r.id)).filter(Boolean)
+);
+const deduped = merged.filter((r) => !parentsWithArtRows.has(r.id));
+merged.length = 0;
+merged.push(...deduped);
 merged.sort((a, b) => (b.roiPct ?? -9999) - (a.roiPct ?? -9999) || (a.id < b.id ? -1 : 1));
 rows.length = 0;
 rows.push(...merged);
