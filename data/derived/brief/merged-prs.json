@@ -1,149 +1,29 @@
 {
- "asOf": "2026-12-13",
+ "asOf": "2026-12-20",
  "repo": "Catchem-data",
  "prs": [
   {
-   "number": 716,
-   "title": "Board count follows the rows after the card face omits a read; that check withholds reads instead of blocking prices",
-   "mergedAt": "2026-12-12T05:47:39-07:00",
+   "number": 725,
+   "title": "Reads: Mega Evolution rarity check follows the year's direction",
+   "mergedAt": "2026-12-18T07:05:45-07:00",
    "repo": "Catchem-data"
   },
   {
-   "number": 715,
-   "title": "News reads: keep the newest headline when a source page is picked up twice",
-   "mergedAt": "2026-12-11T23:14:18-07:00",
+   "number": 723,
+   "title": "Track record: retry a rejected private push after fetch and rebase",
+   "mergedAt": "2026-12-16T22:09:12-07:00",
    "repo": "Catchem-data"
   },
   {
-   "number": 714,
-   "title": "Nightly pre-check: run the price run's rebuild, then the same tests, in the evening; fail on withheld reads",
-   "mergedAt": "2026-12-11T18:17:37-07:00",
+   "number": 721,
+   "title": "Kill the plural banned-copy variants at source: 'Listings are not sales.' (what-we-see note) and 'A listing is not a completed trade.' (product-dives artsNote); add all three banned forms to copy-rules house rules with a regression test",
+   "mergedAt": "2026-12-15T12:18:24-07:00",
    "repo": "Catchem-data"
   },
   {
-   "number": 713,
-   "title": "Reads: fix the Dec 11 rebuilt-board test failures (substance wording, low/year types, blank pictures) with regression tests",
-   "mergedAt": "2026-12-11T13:45:22-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 712,
-   "title": "Nightly: rewrite supply-lead and set-value, and keep one news read per URL",
-   "mergedAt": "2026-12-11T12:20:58-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 706,
-   "title": "Per-item substance layers: the read breakdown stamped on published items",
-   "mergedAt": "2026-12-11T08:36:24-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 711,
-   "title": "Ops #028: watch spec v2 dry run, flag stays off",
-   "mergedAt": "2026-12-11T00:27:12-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 709,
-   "title": "Ops #028: cutouts for the three heatmap ETBs",
-   "mergedAt": "2026-12-11T00:27:08-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 702,
-   "title": "Break-glass price-only test mode for manual Update sealed prices runs",
-   "mergedAt": "2026-12-10T12:31:55-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 700,
-   "title": "Costco exclusives test: allow a catalog miss only when the catalog day has no TCGCSV market price (610741 dropped 2026-12-10)",
-   "mergedAt": "2026-12-10T08:11:06-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 695,
-   "title": "Sealed comps: send graded=false on the sealed listings request, matching singles",
-   "mergedAt": "2026-12-10T00:21:57-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 697,
-   "title": "Grading reads: the fifth read kind, public",
-   "mergedAt": "2026-12-09T18:03:00-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 692,
-   "title": "Stamp a read type and mix the lead across five kinds.",
-   "mergedAt": "2026-12-08T12:47:27-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 691,
-   "title": "Cap the share of year-up reads in a mixed feed",
-   "mergedAt": "2026-12-08T11:33:22-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 690,
-   "title": "Pulse note: a carried month shows no reading",
-   "mergedAt": "2026-12-08T08:49:52-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 689,
-   "title": "Reads: one printing count, and a named Europe price",
-   "mergedAt": "2026-12-08T08:10:59-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 688,
-   "title": "Reads: a printing range is not a percent, and breadth buckets sum",
-   "mergedAt": "2026-12-07T11:54:58-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 687,
-   "title": "Ops #024: sealed price start watch at 07:00 UTC",
-   "mergedAt": "2026-12-07T11:54:55-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 686,
-   "title": "Treat rebuilt rating keys and feed pages as rotating, and list disappearals",
-   "mergedAt": "2026-12-06T17:32:10-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 684,
-   "title": "Stop withholding tiles for a dated Classic chip, and do not hold catalog gap days",
-   "mergedAt": "2026-12-06T09:43:15-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 683,
-   "title": "Keep the five catalog gap days null on set indexes",
-   "mergedAt": "2026-12-05T19:47:13-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 682,
-   "title": "Reads: Gold Trainers are not priced below Gold Pokemon",
-   "mergedAt": "2026-12-05T19:21:33-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 681,
-   "title": "Nightly: record seconds for each pre-test rebuild script",
-   "mergedAt": "2026-12-05T19:13:08-07:00",
-   "repo": "Catchem-data"
-  },
-  {
-   "number": 680,
-   "title": "Nightly: a reads withhold no longer refuses the price publish",
-   "mergedAt": "2026-12-05T19:13:04-07:00",
+   "number": 720,
+   "title": "Reads guard: a dead group-read picture falls back to its line card photo or Em!, never blank (unblocks pr-tests on main)",
+   "mergedAt": "2026-12-14T09:30:24-07:00",
    "repo": "Catchem-data"
   }
  ]
