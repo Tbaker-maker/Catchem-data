@@ -18,6 +18,7 @@ import { comparableCounts, readFloor, shiftPct } from "./lib/supply-shifts.mjs";
 import { openPrivate } from "./lib/private-store.mjs";
 import { etbPacks } from "./lib/rip-roi.mjs";
 import { productPriceState } from "./lib/price-trust.mjs";
+import { computeDepthFlow } from "./lib/depth-flow.mjs";
 
 // Node's fetch has NO default timeout: a host that accepts the connection
 // and never answers hangs this script until the CI runner kills the job.
@@ -163,18 +164,13 @@ const packPricing = applyPackBasis(sp.products, div.rows);
 const counts = liveList.map(p=>p.listingCount).sort((a,b)=>a-b);
 const q3 = counts[Math.floor(counts.length*0.75)] ?? 0;
 function flowFor(id){
-  const rows = hh.filter(r=>r.id===id && r.date>=CLEAN_CUT).sort((a,b)=>a.date<b.date?-1:1);
-  if (rows.length < 3) return { state:"calibrating", days: rows.length };
-  const a = rows[0].listingCount, b = rows[rows.length-1].listingCount;
-  if (!a) return { state:"calibrating", days: rows.length };
-  const d = (b-a)/a;
-  return { state: d <= -0.05 ? "draining" : d >= 0.05 ? "building" : "flat", pct: Math.round(d*100), days: rows.length };
+  return computeDepthFlow(hh.filter(r=>r.id===id), { cleanCut: CLEAN_CUT });
 }
 const depthReads = [...liveList].sort((a,b)=>b.listingCount-a.listingCount).slice(0,6).map(p=>{
   const f = flowFor(p.id);
   const hiS = p.listingCount >= q3;
   let read, tag;
-  if (f.state==="calibrating") { read = `flow calibrating — day ${f.days}/3`; tag = "⏳"; }
+  if (f.state==="calibrating") { read = f.days < 3 ? `flow calibrating — day ${f.days}/3` : "flow calibrating — small starting base"; tag = "⏳"; }
   else if (hiS && f.state==="building") { read = "pile-up — supply outpacing demand est. (RT-3)"; tag = "⚠"; }
   else if (hiS && f.state==="draining") { read = "deep & moving — churn; historically reversal-prone (RT-3)"; tag = "🌊"; }
   else if (hiS) { read = "steady shelf — deep, flow flat"; tag = "⏸"; }
