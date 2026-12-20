@@ -6,34 +6,6 @@
     "limit": 5000,
     "safe": 4900,
     "sealedStepMax": 580,
-    "role": "guardian",
-    "slice": 1440,
-    "listingCountCalls": 1440,
-    "failures": 0,
-    "rateLimited": false,
-    "counted": 1439,
-    "pool": 31655,
-    "perNightNeed": 3819,
-    "cycleNights": 56,
-    "used24hAfter": 4320,
-    "topMissingToday": 1824,
-    "ptDate": "2026-11-21",
-    "dailyTier": {
-     "sealedTop": 1756,
-     "sealedTail": 1037,
-     "singlesTop": 2063,
-     "singlesTail": 26799
-    },
-    "singleCutoff": 58.5
-   },
-   "at": "2026-11-21T16:09:34.659Z"
-  },
-  {
-   "date": "2026-11-21",
-   "ebayBrowse": {
-    "limit": 5000,
-    "safe": 4900,
-    "sealedStepMax": 580,
     "role": "full",
     "slice": 4,
     "listingCountCalls": 4,
@@ -3359,6 +3331,34 @@
     "singleCutoff": 61.29
    },
    "at": "2026-12-20T19:25:28.914Z"
+  },
+  {
+   "date": "2026-12-20",
+   "ebayBrowse": {
+    "limit": 5000,
+    "safe": 4900,
+    "sealedStepMax": 580,
+    "role": "top",
+    "slice": 617,
+    "listingCountCalls": 4,
+    "failures": 3,
+    "rateLimited": true,
+    "counted": 0,
+    "pool": 31670,
+    "perNightNeed": 3819,
+    "cycleNights": 56,
+    "used24hAfter": 3407,
+    "topMissingToday": 675,
+    "ptDate": "2026-12-20",
+    "dailyTier": {
+     "sealedTop": 1776,
+     "sealedTail": 1049,
+     "singlesTop": 2043,
+     "singlesTail": 26802
+    },
+    "singleCutoff": 61.29
+   },
+   "at": "2026-12-20T22:00:43.391Z"
   }
  ]
 }
