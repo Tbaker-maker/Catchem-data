@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-21T10:16:15.246Z",
+  "generatedAt": "2026-12-21T16:16:41.560Z",
   "method": "Wyckoff-state reads, weekly lens (the 3-day depth read is the short lens; same history). Five states: heating/cooling/quiet-tightening/supply-into-strength/ranging. Demand = listing-count flow (est. from listing activity, not reported sales). Active Listings measured.",
   "mode": "dual-signal",
   "counts": {
     "markup": 1,
     "markdown": 2,
-    "accumulation": 15,
-    "distribution": 18,
-    "ranging": 123,
+    "accumulation": 17,
+    "distribution": 17,
+    "ranging": 122,
     "excluded": 37
   },
   "reads": [
@@ -17,13 +17,13 @@
       "set": "Prismatic Evolutions",
       "subtype": "etb",
       "priceMedian": 132.37,
-      "listingCount": 79,
+      "listingCount": 78,
       "state": "markup",
       "emoji": "🔥",
       "read": "Heating up — price climbing while listings shrink. Buyers outpacing sellers.",
       "confidence": "dual-signal",
       "priceWoW": 0.093,
-      "supplyWoW": -0.218
+      "supplyWoW": -0.228
     },
     {
       "id": "sv10-pack",
@@ -45,13 +45,13 @@
       "set": "Ascended Heroes",
       "subtype": "booster-pack",
       "priceMedian": 10.6,
-      "listingCount": 25,
+      "listingCount": 26,
       "state": "markdown",
       "emoji": "❄️",
       "read": "Cooling off — price falling while listings pile up. Sellers outpacing buyers.",
       "confidence": "dual-signal",
       "priceWoW": -0.063,
-      "supplyWoW": 0.316
+      "supplyWoW": 0.368
     },
     {
       "id": "sm75-etb",
@@ -68,18 +68,32 @@
       "supplyWoW": 0.25
     },
     {
-      "id": "sv8pt5-sc",
-      "name": "Prismatic Evolutions Surprise Box",
-      "set": "Prismatic Evolutions",
-      "subtype": "special-collection",
-      "priceMedian": 56.75,
-      "listingCount": 55,
+      "id": "me3-etb",
+      "name": "Perfect Order Elite Trainer Box",
+      "set": "Perfect Order",
+      "subtype": "etb",
+      "priceMedian": 60.72,
+      "listingCount": 95,
       "state": "distribution",
       "emoji": "📤",
       "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
       "confidence": "dual-signal",
-      "priceWoW": -0.027,
-      "supplyWoW": 0.122
+      "priceWoW": 0.042,
+      "supplyWoW": 0.145
+    },
+    {
+      "id": "me4-etb",
+      "name": "Chaos Rising Elite Trainer Box",
+      "set": "Chaos Rising",
+      "subtype": "etb",
+      "priceMedian": 70.43,
+      "listingCount": 115,
+      "state": "distribution",
+      "emoji": "📤",
+      "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
+      "confidence": "dual-signal",
+      "priceWoW": 0.036,
+      "supplyWoW": 0.127
     },
     {
       "id": "sv10-bb",
@@ -87,13 +101,13 @@
       "set": "Destined Rivals",
       "subtype": "booster-bundle",
       "priceMedian": 64.72,
-      "listingCount": 112,
+      "listingCount": 113,
       "state": "distribution",
       "emoji": "📤",
       "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
       "confidence": "dual-signal",
       "priceWoW": -0.023,
-      "supplyWoW": 0.167
+      "supplyWoW": 0.177
     },
     {
       "id": "me1-bb",
@@ -115,13 +129,13 @@
       "set": "Phantasmal Flames",
       "subtype": "pc-etb",
       "priceMedian": 232.12,
-      "listingCount": 113,
+      "listingCount": 111,
       "state": "distribution",
       "emoji": "📤",
       "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
       "confidence": "dual-signal",
       "priceWoW": -0.018,
-      "supplyWoW": 0.141
+      "supplyWoW": 0.121
     },
     {
       "id": "sv8-pc-etb",
@@ -129,13 +143,13 @@
       "set": "Surging Sparks",
       "subtype": "pc-etb",
       "priceMedian": 233.14,
-      "listingCount": 104,
+      "listingCount": 108,
       "state": "distribution",
       "emoji": "📤",
       "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
       "confidence": "dual-signal",
       "priceWoW": 0.017,
-      "supplyWoW": 0.552
+      "supplyWoW": 0.612
     },
     {
       "id": "me5-pack",
@@ -143,13 +157,13 @@
       "set": "Pitch Black",
       "subtype": "booster-pack",
       "priceMedian": 6.33,
-      "listingCount": 52,
+      "listingCount": 48,
       "state": "distribution",
       "emoji": "📤",
       "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
       "confidence": "dual-signal",
       "priceWoW": -0.012,
-      "supplyWoW": 0.576
+      "supplyWoW": 0.455
     },
     {
       "id": "cel25-upc",
@@ -157,13 +171,13 @@
       "set": "Celebrations",
       "subtype": "upc",
       "priceMedian": 970.01,
-      "listingCount": 31,
+      "listingCount": 33,
       "state": "distribution",
       "emoji": "📤",
       "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
       "confidence": "dual-signal",
       "priceWoW": 0.01,
-      "supplyWoW": 0.192
+      "supplyWoW": 0.269
     },
     {
       "id": "me1-pack",
@@ -192,20 +206,6 @@
       "confidence": "dual-signal",
       "priceWoW": 0.009,
       "supplyWoW": 0.333
-    },
-    {
-      "id": "sv9-pc-etb",
-      "name": "Journey Together Pokemon Center Elite Trainer Box",
-      "set": "Journey Together",
-      "subtype": "pc-etb",
-      "priceMedian": 174.27,
-      "listingCount": 81,
-      "state": "distribution",
-      "emoji": "📤",
-      "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
-      "confidence": "dual-signal",
-      "priceWoW": 0.009,
-      "supplyWoW": 0.125
     },
     {
       "id": "me1-booster-box",
@@ -241,27 +241,13 @@
       "set": "Paradox Rift",
       "subtype": "booster-pack",
       "priceMedian": 8.88,
-      "listingCount": 52,
+      "listingCount": 55,
       "state": "distribution",
       "emoji": "📤",
       "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
       "confidence": "dual-signal",
       "priceWoW": -0.004,
-      "supplyWoW": 0.268
-    },
-    {
-      "id": "swsh12pt5-bb",
-      "name": "Crown Zenith Booster Bundle",
-      "set": "Crown Zenith",
-      "subtype": "booster-bundle",
-      "priceMedian": 218.33,
-      "listingCount": 84,
-      "state": "distribution",
-      "emoji": "📤",
-      "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
-      "confidence": "dual-signal",
-      "priceWoW": -0.004,
-      "supplyWoW": 1.27
+      "supplyWoW": 0.341
     },
     {
       "id": "sv3pt5-pc-etb",
@@ -297,13 +283,13 @@
       "set": "Sun & Moon",
       "subtype": "booster-box",
       "priceMedian": 1035.58,
-      "listingCount": 9,
+      "listingCount": 11,
       "state": "distribution",
       "emoji": "📤",
       "read": "Supply building while price holds — sellers stepping into strength. Historically precedes cooling.",
       "confidence": "dual-signal",
       "priceWoW": 0,
-      "supplyWoW": 0.125
+      "supplyWoW": 0.375
     },
     {
       "id": "sm8-booster-box",
@@ -325,13 +311,13 @@
       "set": "Chaos Rising",
       "subtype": "booster-pack",
       "priceMedian": 6.11,
-      "listingCount": 31,
+      "listingCount": 33,
       "state": "accumulation",
       "emoji": "😴",
       "read": "Quietly tightening — price steady while listings drain. Supply leaving without headlines.",
       "confidence": "dual-signal",
       "priceWoW": 0.044,
-      "supplyWoW": -0.244
+      "supplyWoW": -0.195
     },
     {
       "id": "sv8-pack",
@@ -339,13 +325,13 @@
       "set": "Surging Sparks",
       "subtype": "booster-pack",
       "priceMedian": 8.8,
-      "listingCount": 40,
+      "listingCount": 36,
       "state": "accumulation",
       "emoji": "😴",
       "read": "Quietly tightening — price steady while listings drain. Supply leaving without headlines.",
       "confidence": "dual-signal",
       "priceWoW": -0.02,
-      "supplyWoW": -0.13
+      "supplyWoW": -0.217
     },
     {
       "id": "sm4-booster-box",
@@ -381,13 +367,13 @@
       "set": "Celebrations",
       "subtype": "etb",
       "priceMedian": 288.43,
-      "listingCount": 33,
+      "listingCount": 36,
       "state": "accumulation",
       "emoji": "😴",
       "read": "Quietly tightening — price steady while listings drain. Supply leaving without headlines.",
       "confidence": "dual-signal",
       "priceWoW": 0.014,
-      "supplyWoW": -0.214
+      "supplyWoW": -0.143
     },
     {
       "id": "sv2-pc-etb",
@@ -409,13 +395,13 @@
       "set": "Vivid Voltage",
       "subtype": "booster-pack",
       "priceMedian": 10.27,
-      "listingCount": 45,
+      "listingCount": 46,
       "state": "accumulation",
       "emoji": "😴",
       "read": "Quietly tightening — price steady while listings drain. Supply leaving without headlines.",
       "confidence": "dual-signal",
       "priceWoW": -0.013,
-      "supplyWoW": -0.151
+      "supplyWoW": -0.132
     },
     {
       "id": "sv6-pack",
@@ -423,13 +409,13 @@
       "set": "Twilight Masquerade",
       "subtype": "booster-pack",
       "priceMedian": 9.43,
-      "listingCount": 43,
+      "listingCount": 44,
       "state": "accumulation",
       "emoji": "😴",
       "read": "Quietly tightening — price steady while listings drain. Supply leaving without headlines.",
       "confidence": "dual-signal",
       "priceWoW": 0.012,
-      "supplyWoW": -0.246
+      "supplyWoW": -0.228
     },
     {
       "id": "sm2-etb",
@@ -474,6 +460,34 @@
       "supplyWoW": -0.364
     },
     {
+      "id": "swsh3-pack",
+      "name": "Darkness Ablaze Booster Pack",
+      "set": "Darkness Ablaze",
+      "subtype": "booster-pack",
+      "priceMedian": 10.7,
+      "listingCount": 47,
+      "state": "accumulation",
+      "emoji": "😴",
+      "read": "Quietly tightening — price steady while listings drain. Supply leaving without headlines.",
+      "confidence": "dual-signal",
+      "priceWoW": 0.008,
+      "supplyWoW": -0.145
+    },
+    {
+      "id": "swsh10-pc-etb",
+      "name": "Astral Radiance Pokemon Center Elite Trainer Box",
+      "set": "Astral Radiance",
+      "subtype": "pc-etb",
+      "priceMedian": 178.75,
+      "listingCount": 44,
+      "state": "accumulation",
+      "emoji": "😴",
+      "read": "Quietly tightening — price steady while listings drain. Supply leaving without headlines.",
+      "confidence": "dual-signal",
+      "priceWoW": -0.005,
+      "supplyWoW": -0.137
+    },
+    {
       "id": "swsh9-pc-etb",
       "name": "Brilliant Stars Pokemon Center Elite Trainer Box",
       "set": "Brilliant Stars",
@@ -488,25 +502,25 @@
       "supplyWoW": -0.19
     },
     {
-      "id": "swsh9-booster-box",
-      "name": "Brilliant Stars Booster Box",
-      "set": "Brilliant Stars",
-      "subtype": "booster-box",
-      "priceMedian": 645.1,
-      "listingCount": 36,
-      "state": "accumulation",
-      "emoji": "😴",
-      "read": "Quietly tightening — price steady while listings drain. Supply leaving without headlines.",
-      "confidence": "dual-signal",
-      "priceWoW": 0.003,
-      "supplyWoW": -0.143
-    },
-    {
       "id": "sm2-booster-box",
       "name": "Guardians Rising Booster Box",
       "set": "Guardians Rising",
       "subtype": "booster-box",
       "priceMedian": 1940,
+      "listingCount": 10,
+      "state": "accumulation",
+      "emoji": "😴",
+      "read": "Quietly tightening — price steady while listings drain. Supply leaving without headlines.",
+      "confidence": "dual-signal",
+      "priceWoW": 0,
+      "supplyWoW": -0.167
+    },
+    {
+      "id": "sm12-booster-box",
+      "name": "Cosmic Eclipse Booster Box",
+      "set": "Cosmic Eclipse",
+      "subtype": "booster-box",
+      "priceMedian": 4332.89,
       "listingCount": 10,
       "state": "accumulation",
       "emoji": "😴",
@@ -535,13 +549,13 @@
       "set": "Journey Together",
       "subtype": "booster-pack",
       "priceMedian": 6.17,
-      "listingCount": 44,
+      "listingCount": 45,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.095,
-      "supplyWoW": 0.073
+      "supplyWoW": 0.098
     },
     {
       "id": "me2-bb",
@@ -549,13 +563,13 @@
       "set": "Phantasmal Flames",
       "subtype": "booster-bundle",
       "priceMedian": 93.29,
-      "listingCount": 87,
+      "listingCount": 90,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.09,
-      "supplyWoW": -0.033
+      "supplyWoW": 0
     },
     {
       "id": "me5-bb",
@@ -563,13 +577,13 @@
       "set": "Pitch Black",
       "subtype": "booster-bundle",
       "priceMedian": 42.13,
-      "listingCount": 124,
+      "listingCount": 123,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.081,
-      "supplyWoW": 0.033
+      "supplyWoW": 0.025
     },
     {
       "id": "me2pt5-pc-etb",
@@ -577,13 +591,13 @@
       "set": "Ascended Heroes",
       "subtype": "pc-etb",
       "priceMedian": 320.98,
-      "listingCount": 99,
+      "listingCount": 97,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.079,
-      "supplyWoW": 0
+      "supplyWoW": -0.02
     },
     {
       "id": "me3-bb",
@@ -591,13 +605,13 @@
       "set": "Perfect Order",
       "subtype": "booster-bundle",
       "priceMedian": 34.41,
-      "listingCount": 111,
+      "listingCount": 114,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.075,
-      "supplyWoW": 0.078
+      "supplyWoW": 0.107
     },
     {
       "id": "swsh8-etb",
@@ -633,13 +647,13 @@
       "set": "Chaos Rising",
       "subtype": "booster-bundle",
       "priceMedian": 37.71,
-      "listingCount": 114,
+      "listingCount": 120,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.064,
-      "supplyWoW": -0.026
+      "supplyWoW": 0.026
     },
     {
       "id": "me2pt5-bb",
@@ -647,13 +661,13 @@
       "set": "Ascended Heroes",
       "subtype": "booster-bundle",
       "priceMedian": 78.6,
-      "listingCount": 92,
+      "listingCount": 89,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.061,
-      "supplyWoW": 0.07
+      "supplyWoW": 0.035
     },
     {
       "id": "sv3pt5-pack",
@@ -661,13 +675,13 @@
       "set": "151",
       "subtype": "booster-pack",
       "priceMedian": 27.48,
-      "listingCount": 41,
+      "listingCount": 38,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.056,
-      "supplyWoW": 0.108
+      "supplyWoW": 0.027
     },
     {
       "id": "me2-pack",
@@ -675,13 +689,13 @@
       "set": "Phantasmal Flames",
       "subtype": "booster-pack",
       "priceMedian": 11.52,
-      "listingCount": 45,
+      "listingCount": 43,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.053,
-      "supplyWoW": 0.071
+      "supplyWoW": 0.024
     },
     {
       "id": "zsv10pt5-bb-pc-etb",
@@ -689,13 +703,13 @@
       "set": "Black Bolt",
       "subtype": "pc-etb",
       "priceMedian": 251.14,
-      "listingCount": 79,
+      "listingCount": 80,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.053,
-      "supplyWoW": 0
+      "supplyWoW": 0.013
     },
     {
       "id": "swsh3-etb",
@@ -717,13 +731,13 @@
       "set": "Prismatic Evolutions",
       "subtype": "pc-etb",
       "priceMedian": 387.28,
-      "listingCount": 80,
+      "listingCount": 82,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.051,
-      "supplyWoW": -0.012
+      "supplyWoW": 0.012
     },
     {
       "id": "sv6pt5-etb",
@@ -745,13 +759,13 @@
       "set": "Paldea Evolved",
       "subtype": "booster-pack",
       "priceMedian": 15.38,
-      "listingCount": 40,
+      "listingCount": 39,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.046,
-      "supplyWoW": 0.026
+      "supplyWoW": 0
     },
     {
       "id": "me2-booster-box",
@@ -759,27 +773,13 @@
       "set": "Phantasmal Flames",
       "subtype": "booster-box",
       "priceMedian": 348.84,
-      "listingCount": 106,
+      "listingCount": 102,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.043,
-      "supplyWoW": 0.116
-    },
-    {
-      "id": "me3-etb",
-      "name": "Perfect Order Elite Trainer Box",
-      "set": "Perfect Order",
-      "subtype": "etb",
-      "priceMedian": 60.72,
-      "listingCount": 91,
-      "state": "ranging",
-      "emoji": "⏸",
-      "read": "No clear phase — price and listings both quiet this week.",
-      "confidence": "dual-signal",
-      "priceWoW": 0.042,
-      "supplyWoW": 0.096
+      "supplyWoW": 0.074
     },
     {
       "id": "swsh45-etb",
@@ -801,13 +801,13 @@
       "set": "Black Bolt",
       "subtype": "booster-bundle",
       "priceMedian": 103.36,
-      "listingCount": 67,
+      "listingCount": 68,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.038,
-      "supplyWoW": -0.015
+      "supplyWoW": 0
     },
     {
       "id": "sv3-pack",
@@ -815,13 +815,13 @@
       "set": "Obsidian Flames",
       "subtype": "booster-pack",
       "priceMedian": 12.99,
-      "listingCount": 45,
+      "listingCount": 44,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.038,
-      "supplyWoW": 0
+      "supplyWoW": -0.022
     },
     {
       "id": "me5-booster-box",
@@ -829,27 +829,13 @@
       "set": "Pitch Black",
       "subtype": "booster-box",
       "priceMedian": 175.94,
-      "listingCount": 97,
+      "listingCount": 95,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.037,
-      "supplyWoW": 0
-    },
-    {
-      "id": "me4-etb",
-      "name": "Chaos Rising Elite Trainer Box",
-      "set": "Chaos Rising",
-      "subtype": "etb",
-      "priceMedian": 70.43,
-      "listingCount": 111,
-      "state": "ranging",
-      "emoji": "⏸",
-      "read": "No clear phase — price and listings both quiet this week.",
-      "confidence": "dual-signal",
-      "priceWoW": 0.036,
-      "supplyWoW": 0.088
+      "supplyWoW": -0.021
     },
     {
       "id": "me2-etb",
@@ -899,13 +885,13 @@
       "set": "Prismatic Evolutions",
       "subtype": "booster-bundle",
       "priceMedian": 77.25,
-      "listingCount": 95,
+      "listingCount": 96,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.029,
-      "supplyWoW": -0.01
+      "supplyWoW": 0
     },
     {
       "id": "sv6pt5-pack",
@@ -927,13 +913,13 @@
       "set": "151",
       "subtype": "booster-bundle",
       "priceMedian": 169.35,
-      "listingCount": 119,
+      "listingCount": 116,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.028,
-      "supplyWoW": -0.008
+      "supplyWoW": -0.033
     },
     {
       "id": "me3-booster-box",
@@ -941,13 +927,27 @@
       "set": "Perfect Order",
       "subtype": "booster-box",
       "priceMedian": 169.14,
-      "listingCount": 91,
+      "listingCount": 95,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.027,
-      "supplyWoW": 0.034
+      "supplyWoW": 0.08
+    },
+    {
+      "id": "sv8pt5-sc",
+      "name": "Prismatic Evolutions Surprise Box",
+      "set": "Prismatic Evolutions",
+      "subtype": "special-collection",
+      "priceMedian": 56.75,
+      "listingCount": 51,
+      "state": "ranging",
+      "emoji": "⏸",
+      "read": "No clear phase — price and listings both quiet this week.",
+      "confidence": "dual-signal",
+      "priceWoW": -0.027,
+      "supplyWoW": 0.041
     },
     {
       "id": "swsh11-etb",
@@ -955,13 +955,13 @@
       "set": "Lost Origin",
       "subtype": "etb",
       "priceMedian": 220.04,
-      "listingCount": 114,
+      "listingCount": 113,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.026,
-      "supplyWoW": -0.095
+      "supplyWoW": -0.103
     },
     {
       "id": "swsh45-pack",
@@ -983,13 +983,13 @@
       "set": "Surging Sparks",
       "subtype": "etb",
       "priceMedian": 133.11,
-      "listingCount": 104,
+      "listingCount": 103,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.025,
-      "supplyWoW": 0.04
+      "supplyWoW": 0.03
     },
     {
       "id": "me5-pc-etb",
@@ -997,13 +997,13 @@
       "set": "Pitch Black",
       "subtype": "pc-etb",
       "priceMedian": 109.71,
-      "listingCount": 116,
+      "listingCount": 114,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.024,
-      "supplyWoW": 0.027
+      "supplyWoW": 0.009
     },
     {
       "id": "zsv10pt5-etb",
@@ -1011,13 +1011,13 @@
       "set": "Black Bolt",
       "subtype": "etb",
       "priceMedian": 162.34,
-      "listingCount": 89,
+      "listingCount": 91,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.023,
-      "supplyWoW": 0.072
+      "supplyWoW": 0.096
     },
     {
       "id": "swsh35-etb",
@@ -1025,13 +1025,13 @@
       "set": "Champion's Path",
       "subtype": "etb",
       "priceMedian": 192.41,
-      "listingCount": 68,
+      "listingCount": 69,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.023,
-      "supplyWoW": 0
+      "supplyWoW": 0.015
     },
     {
       "id": "sv8-booster-box",
@@ -1039,13 +1039,13 @@
       "set": "Surging Sparks",
       "subtype": "booster-box",
       "priceMedian": 299.7,
-      "listingCount": 86,
+      "listingCount": 85,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.023,
-      "supplyWoW": 0.024
+      "supplyWoW": 0.012
     },
     {
       "id": "swsh12-pack",
@@ -1053,13 +1053,13 @@
       "set": "Silver Tempest",
       "subtype": "booster-pack",
       "priceMedian": 15.03,
-      "listingCount": 54,
+      "listingCount": 53,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.023,
-      "supplyWoW": 0.102
+      "supplyWoW": 0.082
     },
     {
       "id": "sv1-pack",
@@ -1081,13 +1081,13 @@
       "set": "White Flare",
       "subtype": "booster-bundle",
       "priceMedian": 86.18,
-      "listingCount": 74,
+      "listingCount": 77,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.022,
-      "supplyWoW": -0.075
+      "supplyWoW": -0.037
     },
     {
       "id": "sm4-etb",
@@ -1123,13 +1123,13 @@
       "set": "Journey Together",
       "subtype": "booster-bundle",
       "priceMedian": 45.61,
-      "listingCount": 132,
+      "listingCount": 133,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.021,
-      "supplyWoW": -0.008
+      "supplyWoW": 0
     },
     {
       "id": "sv6-booster-box",
@@ -1137,13 +1137,13 @@
       "set": "Twilight Masquerade",
       "subtype": "booster-box",
       "priceMedian": 346.27,
-      "listingCount": 46,
+      "listingCount": 47,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.021,
-      "supplyWoW": -0.08
+      "supplyWoW": -0.06
     },
     {
       "id": "swsh12-bundle",
@@ -1165,13 +1165,13 @@
       "set": "Sword & Shield",
       "subtype": "booster-box",
       "priceMedian": 754.91,
-      "listingCount": 11,
+      "listingCount": 10,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.019,
-      "supplyWoW": 0
+      "supplyWoW": -0.091
     },
     {
       "id": "swsh1-pack",
@@ -1193,13 +1193,13 @@
       "set": "Chaos Rising",
       "subtype": "pc-etb",
       "priceMedian": 113,
-      "listingCount": 105,
+      "listingCount": 109,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.018,
-      "supplyWoW": -0.019
+      "supplyWoW": 0.019
     },
     {
       "id": "sm11-booster-box",
@@ -1249,13 +1249,13 @@
       "set": "Perfect Order",
       "subtype": "booster-pack",
       "priceMedian": 5.76,
-      "listingCount": 45,
+      "listingCount": 43,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.015,
-      "supplyWoW": 0
+      "supplyWoW": -0.044
     },
     {
       "id": "sv4pt5-pack",
@@ -1263,13 +1263,13 @@
       "set": "Paldean Fates",
       "subtype": "booster-pack",
       "priceMedian": 25.62,
-      "listingCount": 48,
+      "listingCount": 47,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.015,
-      "supplyWoW": 0.116
+      "supplyWoW": 0.093
     },
     {
       "id": "swsh10-pack",
@@ -1277,13 +1277,13 @@
       "set": "Astral Radiance",
       "subtype": "booster-pack",
       "priceMedian": 11.84,
-      "listingCount": 46,
+      "listingCount": 47,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.015,
-      "supplyWoW": 0
+      "supplyWoW": 0.022
     },
     {
       "id": "rsv10pt5-etb",
@@ -1291,13 +1291,13 @@
       "set": "White Flare",
       "subtype": "etb",
       "priceMedian": 148.12,
-      "listingCount": 95,
+      "listingCount": 98,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.014,
-      "supplyWoW": -0.078
+      "supplyWoW": -0.049
     },
     {
       "id": "sm5-booster-box",
@@ -1347,13 +1347,13 @@
       "set": "Scarlet & Violet",
       "subtype": "booster-box",
       "priceMedian": 298.86,
-      "listingCount": 44,
+      "listingCount": 45,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.014,
-      "supplyWoW": 0.073
+      "supplyWoW": 0.098
     },
     {
       "id": "swsh6-booster-box",
@@ -1361,13 +1361,13 @@
       "set": "Chilling Reign",
       "subtype": "booster-box",
       "priceMedian": 473.01,
-      "listingCount": 71,
+      "listingCount": 72,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.013,
-      "supplyWoW": -0.112
+      "supplyWoW": -0.1
     },
     {
       "id": "swsh8-pc-etb",
@@ -1403,13 +1403,13 @@
       "set": "Crown Zenith",
       "subtype": "etb",
       "priceMedian": 346.58,
-      "listingCount": 104,
+      "listingCount": 103,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.013,
-      "supplyWoW": -0.01
+      "supplyWoW": -0.019
     },
     {
       "id": "swsh11-pack",
@@ -1445,13 +1445,13 @@
       "set": "Paldea Evolved",
       "subtype": "booster-box",
       "priceMedian": 478.3,
-      "listingCount": 37,
+      "listingCount": 36,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.012,
-      "supplyWoW": 0.088
+      "supplyWoW": 0.059
     },
     {
       "id": "sv7-etb",
@@ -1459,13 +1459,13 @@
       "set": "Stellar Crown",
       "subtype": "etb",
       "priceMedian": 140.64,
-      "listingCount": 82,
+      "listingCount": 84,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.011,
-      "supplyWoW": -0.047
+      "supplyWoW": -0.023
     },
     {
       "id": "sv7-booster-box",
@@ -1501,13 +1501,13 @@
       "set": "Vivid Voltage",
       "subtype": "booster-box",
       "priceMedian": 328.64,
-      "listingCount": 78,
+      "listingCount": 79,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.01,
-      "supplyWoW": -0.037
+      "supplyWoW": -0.025
     },
     {
       "id": "swsh12pt5-pack",
@@ -1515,13 +1515,13 @@
       "set": "Crown Zenith",
       "subtype": "booster-pack",
       "priceMedian": 26.71,
-      "listingCount": 56,
+      "listingCount": 57,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.01,
-      "supplyWoW": -0.051
+      "supplyWoW": -0.034
     },
     {
       "id": "swsh6-pack",
@@ -1529,13 +1529,27 @@
       "set": "Chilling Reign",
       "subtype": "booster-pack",
       "priceMedian": 12.49,
-      "listingCount": 50,
+      "listingCount": 49,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.009,
-      "supplyWoW": -0.02
+      "supplyWoW": -0.039
+    },
+    {
+      "id": "sv9-pc-etb",
+      "name": "Journey Together Pokemon Center Elite Trainer Box",
+      "set": "Journey Together",
+      "subtype": "pc-etb",
+      "priceMedian": 174.27,
+      "listingCount": 80,
+      "state": "ranging",
+      "emoji": "⏸",
+      "read": "No clear phase — price and listings both quiet this week.",
+      "confidence": "dual-signal",
+      "priceWoW": 0.009,
+      "supplyWoW": 0.111
     },
     {
       "id": "sv10-pc-etb",
@@ -1543,13 +1557,13 @@
       "set": "Destined Rivals",
       "subtype": "pc-etb",
       "priceMedian": 363.41,
-      "listingCount": 68,
+      "listingCount": 66,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.009,
-      "supplyWoW": 0.015
+      "supplyWoW": -0.015
     },
     {
       "id": "me5-etb",
@@ -1557,13 +1571,13 @@
       "set": "Pitch Black",
       "subtype": "etb",
       "priceMedian": 72.58,
-      "listingCount": 110,
+      "listingCount": 109,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.009,
-      "supplyWoW": 0.019
+      "supplyWoW": 0.009
     },
     {
       "id": "sv10-booster-box",
@@ -1571,13 +1585,13 @@
       "set": "Destined Rivals",
       "subtype": "booster-box",
       "priceMedian": 371.35,
-      "listingCount": 70,
+      "listingCount": 75,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.009,
-      "supplyWoW": 0.045
+      "supplyWoW": 0.119
     },
     {
       "id": "sv6-etb",
@@ -1613,13 +1627,13 @@
       "set": "Vivid Voltage",
       "subtype": "etb",
       "priceMedian": 139.72,
-      "listingCount": 105,
+      "listingCount": 104,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.008,
-      "supplyWoW": -0.028
+      "supplyWoW": -0.037
     },
     {
       "id": "sv4-bundle",
@@ -1634,20 +1648,6 @@
       "confidence": "dual-signal",
       "priceWoW": 0.008,
       "supplyWoW": -0.067
-    },
-    {
-      "id": "swsh3-pack",
-      "name": "Darkness Ablaze Booster Pack",
-      "set": "Darkness Ablaze",
-      "subtype": "booster-pack",
-      "priceMedian": 10.7,
-      "listingCount": 50,
-      "state": "ranging",
-      "emoji": "⏸",
-      "read": "No clear phase — price and listings both quiet this week.",
-      "confidence": "dual-signal",
-      "priceWoW": 0.008,
-      "supplyWoW": -0.091
     },
     {
       "id": "sv3-pc-etb",
@@ -1683,13 +1683,13 @@
       "set": "Battle Styles",
       "subtype": "booster-pack",
       "priceMedian": 10.28,
-      "listingCount": 50,
+      "listingCount": 53,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.006,
-      "supplyWoW": 0.042
+      "supplyWoW": 0.104
     },
     {
       "id": "me4-booster-box",
@@ -1711,13 +1711,13 @@
       "set": "Crown Zenith",
       "subtype": "special-collection",
       "priceMedian": 315.03,
-      "listingCount": 137,
+      "listingCount": 138,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.006,
-      "supplyWoW": -0.042
+      "supplyWoW": -0.035
     },
     {
       "id": "sv5-bb",
@@ -1725,27 +1725,13 @@
       "set": "Temporal Forces",
       "subtype": "booster-bundle",
       "priceMedian": 86.43,
-      "listingCount": 30,
+      "listingCount": 29,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.005,
-      "supplyWoW": 0
-    },
-    {
-      "id": "swsh10-pc-etb",
-      "name": "Astral Radiance Pokemon Center Elite Trainer Box",
-      "set": "Astral Radiance",
-      "subtype": "pc-etb",
-      "priceMedian": 178.75,
-      "listingCount": 45,
-      "state": "ranging",
-      "emoji": "⏸",
-      "read": "No clear phase — price and listings both quiet this week.",
-      "confidence": "dual-signal",
-      "priceWoW": -0.005,
-      "supplyWoW": -0.118
+      "supplyWoW": -0.033
     },
     {
       "id": "sv6-pc-etb",
@@ -1781,13 +1767,13 @@
       "set": "Ascended Heroes",
       "subtype": "etb",
       "priceMedian": 133.6,
-      "listingCount": 106,
+      "listingCount": 114,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.005,
-      "supplyWoW": 0.029
+      "supplyWoW": 0.107
     },
     {
       "id": "sv4pt5-etb",
@@ -1795,13 +1781,13 @@
       "set": "Paldean Fates",
       "subtype": "etb",
       "priceMedian": 416.21,
-      "listingCount": 97,
+      "listingCount": 98,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.005,
-      "supplyWoW": 0.032
+      "supplyWoW": 0.043
     },
     {
       "id": "sv3pt5-upc",
@@ -1809,13 +1795,13 @@
       "set": "151",
       "subtype": "upc",
       "priceMedian": 801.88,
-      "listingCount": 136,
+      "listingCount": 132,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.005,
-      "supplyWoW": 0.046
+      "supplyWoW": 0.015
     },
     {
       "id": "sv4pt5-bb",
@@ -1851,13 +1837,27 @@
       "set": "Brilliant Stars",
       "subtype": "booster-pack",
       "priceMedian": 15.32,
-      "listingCount": 62,
+      "listingCount": 63,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.005,
-      "supplyWoW": 0.033
+      "supplyWoW": 0.05
+    },
+    {
+      "id": "swsh12pt5-bb",
+      "name": "Crown Zenith Booster Bundle",
+      "set": "Crown Zenith",
+      "subtype": "booster-bundle",
+      "priceMedian": 218.33,
+      "listingCount": 34,
+      "state": "ranging",
+      "emoji": "⏸",
+      "read": "No clear phase — price and listings both quiet this week.",
+      "confidence": "dual-signal",
+      "priceWoW": -0.004,
+      "supplyWoW": -0.081
     },
     {
       "id": "sv2-bundle",
@@ -1893,13 +1893,13 @@
       "set": "Rebel Clash",
       "subtype": "booster-pack",
       "priceMedian": 11.39,
-      "listingCount": 61,
+      "listingCount": 62,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.004,
-      "supplyWoW": 0.034
+      "supplyWoW": 0.051
     },
     {
       "id": "swsh7-pack",
@@ -1921,13 +1921,13 @@
       "set": "Prismatic Evolutions",
       "subtype": "booster-pack",
       "priceMedian": 13.66,
-      "listingCount": 22,
+      "listingCount": 24,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.003,
-      "supplyWoW": 0
+      "supplyWoW": 0.091
     },
     {
       "id": "swsh3-booster-box",
@@ -1949,13 +1949,27 @@
       "set": "151",
       "subtype": "etb",
       "priceMedian": 479.18,
-      "listingCount": 119,
+      "listingCount": 116,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.003,
-      "supplyWoW": 0.044
+      "supplyWoW": 0.018
+    },
+    {
+      "id": "swsh9-booster-box",
+      "name": "Brilliant Stars Booster Box",
+      "set": "Brilliant Stars",
+      "subtype": "booster-box",
+      "priceMedian": 645.1,
+      "listingCount": 37,
+      "state": "ranging",
+      "emoji": "⏸",
+      "read": "No clear phase — price and listings both quiet this week.",
+      "confidence": "dual-signal",
+      "priceWoW": 0.003,
+      "supplyWoW": -0.119
     },
     {
       "id": "sv7-pack",
@@ -1963,13 +1977,13 @@
       "set": "Stellar Crown",
       "subtype": "booster-pack",
       "priceMedian": 10.47,
-      "listingCount": 27,
+      "listingCount": 28,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.003,
-      "supplyWoW": -0.069
+      "supplyWoW": -0.034
     },
     {
       "id": "pgo-etb",
@@ -2019,13 +2033,13 @@
       "set": "Journey Together",
       "subtype": "etb",
       "priceMedian": 138.7,
-      "listingCount": 101,
+      "listingCount": 99,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.002,
-      "supplyWoW": -0.038
+      "supplyWoW": -0.057
     },
     {
       "id": "sv9-booster-box",
@@ -2033,13 +2047,13 @@
       "set": "Journey Together",
       "subtype": "booster-box",
       "priceMedian": 206.12,
-      "listingCount": 77,
+      "listingCount": 81,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.002,
-      "supplyWoW": -0.072
+      "supplyWoW": -0.024
     },
     {
       "id": "sv3-booster-box",
@@ -2047,13 +2061,13 @@
       "set": "Obsidian Flames",
       "subtype": "booster-box",
       "priceMedian": 378.75,
-      "listingCount": 31,
+      "listingCount": 30,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.002,
-      "supplyWoW": 0
+      "supplyWoW": -0.032
     },
     {
       "id": "swsh2-booster-box",
@@ -2061,13 +2075,13 @@
       "set": "Rebel Clash",
       "subtype": "booster-box",
       "priceMedian": 486.11,
-      "listingCount": 19,
+      "listingCount": 18,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": -0.001,
-      "supplyWoW": 0
+      "supplyWoW": -0.053
     },
     {
       "id": "swsh7-booster-box",
@@ -2075,13 +2089,13 @@
       "set": "Evolving Skies",
       "subtype": "booster-box",
       "priceMedian": 2256.8,
-      "listingCount": 87,
+      "listingCount": 88,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.001,
-      "supplyWoW": -0.011
+      "supplyWoW": 0
     },
     {
       "id": "sv5-booster-box",
@@ -2089,13 +2103,13 @@
       "set": "Temporal Forces",
       "subtype": "booster-box",
       "priceMedian": 320.32,
-      "listingCount": 39,
+      "listingCount": 38,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0.001,
-      "supplyWoW": 0.026
+      "supplyWoW": 0
     },
     {
       "id": "swsh8-pack",
@@ -2103,13 +2117,13 @@
       "set": "Fusion Strike",
       "subtype": "booster-pack",
       "priceMedian": 20.77,
-      "listingCount": 62,
+      "listingCount": 65,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0,
-      "supplyWoW": -0.046
+      "supplyWoW": 0
     },
     {
       "id": "sm3-booster-box",
@@ -2154,20 +2168,6 @@
       "supplyWoW": 0
     },
     {
-      "id": "sm12-booster-box",
-      "name": "Cosmic Eclipse Booster Box",
-      "set": "Cosmic Eclipse",
-      "subtype": "booster-box",
-      "priceMedian": 4332.89,
-      "listingCount": 11,
-      "state": "ranging",
-      "emoji": "⏸",
-      "read": "No clear phase — price and listings both quiet this week.",
-      "confidence": "dual-signal",
-      "priceWoW": 0,
-      "supplyWoW": -0.083
-    },
-    {
       "id": "sv7-bb",
       "name": "Stellar Crown Booster Bundle",
       "set": "Stellar Crown",
@@ -2201,13 +2201,13 @@
       "set": "Lost Origin",
       "subtype": "pc-etb",
       "priceMedian": 361.32,
-      "listingCount": 24,
+      "listingCount": 22,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0,
-      "supplyWoW": 0.043
+      "supplyWoW": -0.043
     },
     {
       "id": "swsh12pt5-pc-etb",
@@ -2229,13 +2229,13 @@
       "set": "Astral Radiance",
       "subtype": "booster-box",
       "priceMedian": 404.83,
-      "listingCount": 45,
+      "listingCount": 43,
       "state": "ranging",
       "emoji": "⏸",
       "read": "No clear phase — price and listings both quiet this week.",
       "confidence": "dual-signal",
       "priceWoW": 0,
-      "supplyWoW": -0.062
+      "supplyWoW": -0.104
     }
   ],
   "excluded": [
@@ -2245,7 +2245,7 @@
       "set": "Evolutions",
       "subtype": "etb",
       "priceMedian": 847.16,
-      "listingCount": 31,
+      "listingCount": 32,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2254,7 +2254,7 @@
       "set": "Ascended Heroes",
       "subtype": "tin",
       "priceMedian": 39.21,
-      "listingCount": 49,
+      "listingCount": 47,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2263,7 +2263,7 @@
       "set": "Mega Forces",
       "subtype": "tin",
       "priceMedian": 20.06,
-      "listingCount": 101,
+      "listingCount": 103,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2353,7 +2353,7 @@
       "set": "Surging Sparks",
       "subtype": "booster-bundle",
       "priceMedian": 67.07,
-      "listingCount": 98,
+      "listingCount": 100,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2362,7 +2362,7 @@
       "set": "Battle Styles",
       "subtype": "etb",
       "priceMedian": 121.01,
-      "listingCount": 91,
+      "listingCount": 93,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2371,7 +2371,7 @@
       "set": "Chilling Reign",
       "subtype": "etb",
       "priceMedian": 149.38,
-      "listingCount": 103,
+      "listingCount": 104,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2407,7 +2407,7 @@
       "set": "Paradox Rift",
       "subtype": "pc-etb",
       "priceMedian": 186.82,
-      "listingCount": 99,
+      "listingCount": 33,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2434,7 +2434,7 @@
       "set": "Mega Evolution",
       "subtype": "pc-etb",
       "priceMedian": 190.02,
-      "listingCount": 13,
+      "listingCount": 12,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2452,7 +2452,7 @@
       "set": "Temporal Forces",
       "subtype": "etb",
       "priceMedian": 135.35,
-      "listingCount": 123,
+      "listingCount": 120,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2461,7 +2461,7 @@
       "set": "Evolving Skies",
       "subtype": "etb",
       "priceMedian": 487.77,
-      "listingCount": 109,
+      "listingCount": 108,
       "reason": "insufficient history (0 days)"
     },
     {
@@ -2470,7 +2470,7 @@
       "set": "Sword & Shield",
       "subtype": "etb",
       "priceMedian": 180.29,
-      "listingCount": 12,
+      "listingCount": 13,
       "reason": "insufficient history (0 days)"
     },
     {

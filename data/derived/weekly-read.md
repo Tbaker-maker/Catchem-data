@@ -3,12 +3,12 @@
 Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
+- Paradox Rift Pokemon Center Elite Trainer Box: Hot
 - Temporal Forces Pokemon Center Elite Trainer Box: Hot
-- Crown Zenith Booster Pack: Hot
-- Chilling Reign Elite Trainer Box: Hot
-- Mega Evolution Elite Trainer Box [Mega Lucario]: Hot
-- Black Bolt Booster Bundle: Hot
-- Chaos Rising Pokemon Center Elite Trainer Box: Hot
+- Pitch Black Booster Bundle: Hot
+- Pitch Black Booster Pack: Hot
+- Dragon Majesty Elite Trainer Box: Warm
+- Mega Evolution Elite Trainer Box [Mega Lucario]: Warm
 
 ## Keeps showing up
 Status: building history
