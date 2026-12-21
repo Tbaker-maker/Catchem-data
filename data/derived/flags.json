@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-20",
- "generatedAt": "2026-12-20T17:55:28.266Z",
+ "asOf": "2026-12-21",
+ "generatedAt": "2026-12-21T09:14:04.067Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -21,32 +21,32 @@
  },
  "summary": {
   "byType": {
-   "PRICE_MOVE": 4,
+   "PRICE_MOVE": 2,
    "NEWS_SOURCE_FAILING": 5,
    "ODD_PRICE": 83,
-   "READ_TYPE_EMPTY": 6,
-   "YOUTUBE_LEAD": 9
+   "READ_TYPE_EMPTY": 7,
+   "YOUTUBE_LEAD": 10
   },
   "bySeverity": {
-   "high": 2,
-   "medium": 14,
-   "low": 91
+   "high": 1,
+   "medium": 13,
+   "low": 93
   }
  },
- "newTonight": 59,
+ "newTonight": 0,
  "flags": [
   {
    "type": "PRICE_MOVE",
    "severity": "high",
-   "key": "move:151708:2026-12-20",
-   "line": "Alolan Raichu - SM72 (Prerelease) [Staff] (SM Promos): $144.99 (2026-12-19) to $250.00 (2026-12-20) on TCGplayer market, up 72%.",
+   "key": "move:106999:2026-12-21",
+   "line": "Charizard (Base Set (Shadowless)): $1632.93 (2026-12-20) to $500.00 (2026-12-21) on TCGplayer market, down 69%.",
    "data": {
-    "id": "tcgcsv-151708",
-    "from": 144.99,
-    "to": 250,
-    "fromDay": "2026-12-19",
-    "toDay": "2026-12-20",
-    "pct": 72.4,
+    "id": "tcgcsv-106999",
+    "from": 1632.93,
+    "to": 500,
+    "fromDay": "2026-12-20",
+    "toDay": "2026-12-21",
+    "pct": -69.4,
     "kind": "single"
    },
    "new": false
@@ -54,47 +54,15 @@
   {
    "type": "PRICE_MOVE",
    "severity": "medium",
-   "key": "move:84611:2026-12-20",
-   "line": "Dark Houndoom - 005/109 (EX Team Rocket Returns): $50.00 (2026-12-19) to $96.64 (2026-12-20) on TCGplayer market, up 93%.",
+   "key": "move:85988:2026-12-21",
+   "line": "Gyarados (11) (Skyridge): $70.40 (2026-12-20) to $135.20 (2026-12-21) on TCGplayer market, up 92%.",
    "data": {
-    "id": "tcgcsv-84611",
-    "from": 50,
-    "to": 96.64,
-    "fromDay": "2026-12-19",
-    "toDay": "2026-12-20",
-    "pct": 93.3,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:86249:2026-12-20",
-   "line": "Hypno (Aquapolis): $42.78 (2026-12-19) to $68.63 (2026-12-20) on TCGplayer market, up 60%.",
-   "data": {
-    "id": "tcgcsv-86249",
-    "from": 42.78,
-    "to": 68.63,
-    "fromDay": "2026-12-19",
-    "toDay": "2026-12-20",
-    "pct": 60.4,
-    "kind": "single"
-   },
-   "new": false
-  },
-  {
-   "type": "PRICE_MOVE",
-   "severity": "medium",
-   "key": "move:89289:2026-12-20",
-   "line": "Slaking (EX Deoxys): $24.00 (2026-12-19) to $5.00 (2026-12-20) on TCGplayer market, down 79%.",
-   "data": {
-    "id": "tcgcsv-89289",
-    "from": 24,
-    "to": 5,
-    "fromDay": "2026-12-19",
-    "toDay": "2026-12-20",
-    "pct": -79.2,
+    "id": "tcgcsv-85988",
+    "from": 70.4,
+    "to": 135.2,
+    "fromDay": "2026-12-20",
+    "toDay": "2026-12-21",
+    "pct": 92,
     "kind": "single"
    },
    "new": false
@@ -109,7 +77,7 @@
     "url": "https://bulbagarden.net/home/index.rss",
     "error": "HTTP 403: page blocked the fetch"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -160,7 +128,7 @@
     "items": 0,
     "skipped": "HTTP 403: page blocked the fetch"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -184,7 +152,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -208,7 +176,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -364,7 +332,7 @@
     "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -436,7 +404,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -448,7 +416,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -460,7 +428,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -472,7 +440,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -484,7 +452,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -496,7 +464,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -508,7 +476,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -520,7 +488,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -532,7 +500,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -544,7 +512,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -556,7 +524,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -568,7 +536,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -580,7 +548,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -592,7 +560,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -604,7 +572,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -616,7 +584,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -628,7 +596,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -640,7 +608,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -652,7 +620,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -664,7 +632,7 @@
     "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -676,7 +644,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -688,7 +656,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -700,7 +668,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -712,7 +680,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -724,7 +692,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -736,7 +704,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -748,7 +716,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -760,7 +728,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -772,7 +740,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -784,7 +752,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -796,7 +764,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -808,7 +776,7 @@
     "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -820,7 +788,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -832,7 +800,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -844,7 +812,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -856,7 +824,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -868,7 +836,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -880,7 +848,7 @@
     "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -892,7 +860,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -904,7 +872,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -916,7 +884,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -928,7 +896,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -940,7 +908,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -952,7 +920,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -964,7 +932,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -976,7 +944,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -988,7 +956,7 @@
     "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1000,7 +968,7 @@
     "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1012,7 +980,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1024,7 +992,7 @@
     "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1036,7 +1004,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1048,7 +1016,7 @@
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1113,7 +1081,7 @@
     "ratio": 0,
     "source": "data/derived/card-rating-held.json"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1181,10 +1149,10 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "empty:single",
-   "line": "Read type \"single\" produced nothing tonight.",
+   "key": "empty:sealed",
+   "line": "Read type \"sealed\" produced nothing tonight.",
    "data": {
-    "kind": "single",
+    "kind": "sealed",
     "lastNight": 0
    },
    "new": false
@@ -1224,37 +1192,48 @@
   },
   {
    "type": "READ_TYPE_EMPTY",
-   "severity": "high",
-   "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight (it had 7 last night).",
+   "severity": "low",
+   "key": "empty:listings",
+   "line": "Read type \"listings\" produced nothing tonight.",
    "data": {
-    "kind": "pokemon",
-    "lastNight": 7
+    "kind": "listings",
+    "lastNight": 0
    },
-   "new": true
+   "new": false
   },
   {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-20",
-   "line": "Print runs: 7 creator videos on 5 channels, 2026-12-14 to 2026-12-20 (unverified lead).",
+   "type": "READ_TYPE_EMPTY",
+   "severity": "low",
+   "key": "empty:sealedchase",
+   "line": "Read type \"sealedchase\" produced nothing tonight.",
    "data": {
-    "kind": "print_run",
-    "ref": null,
-    "label": "Print runs",
-    "channels": 5,
-    "videos": 7,
-    "weighted": 7,
-    "from": "2026-12-14",
-    "to": "2026-12-20"
+    "kind": "sealedchase",
+    "lastNight": 0
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-20",
-   "line": "ME: Ascended Heroes: 5 creator videos on 5 channels, 2026-12-14 to 2026-12-20 (unverified lead).",
+   "key": "yt:print_run:Print runs:2026-12-21",
+   "line": "Print runs: 9 creator videos on 6 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
+   "data": {
+    "kind": "print_run",
+    "ref": null,
+    "label": "Print runs",
+    "channels": 6,
+    "videos": 9,
+    "weighted": 9,
+    "from": "2026-12-15",
+    "to": "2026-12-21"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24541:2026-12-21",
+   "line": "ME: Ascended Heroes: 5 creator videos on 5 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24541,
@@ -1262,101 +1241,135 @@
     "channels": 5,
     "videos": 5,
     "weighted": 5,
-    "from": "2026-12-14",
-    "to": "2026-12-20"
+    "from": "2026-12-15",
+    "to": "2026-12-21"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24955:2026-12-20",
-   "line": "ME07: Flowing Fists: 5 creator videos on 3 channels, 2026-12-14 to 2026-12-20 (unverified lead).",
+   "key": "yt:set_attention:24955:2026-12-21",
+   "line": "ME07: Flowing Fists: 4 creator videos on 3 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24955,
     "label": "ME07: Flowing Fists",
     "channels": 3,
-    "videos": 5,
-    "weighted": 3,
-    "from": "2026-12-14",
-    "to": "2026-12-20"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24831:2026-12-20",
-   "line": "ME06: Delta Reign: 4 creator videos on 3 channels, 2026-12-14 to 2026-12-20 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24831,
-    "label": "ME06: Delta Reign",
-    "channels": 3,
     "videos": 4,
     "weighted": 3,
-    "from": "2026-12-14",
-    "to": "2026-12-20"
+    "from": "2026-12-15",
+    "to": "2026-12-21"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24722:2026-12-20",
-   "line": "ME: 30th Celebration: 3 creator videos on 3 channels, 2026-12-14 to 2026-12-20 (unverified lead).",
+   "key": "yt:set_attention:24722:2026-12-21",
+   "line": "ME: 30th Celebration: 4 creator videos on 3 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24722,
     "label": "ME: 30th Celebration",
     "channels": 3,
-    "videos": 3,
+    "videos": 4,
     "weighted": 3,
-    "from": "2026-12-14",
-    "to": "2026-12-20"
+    "from": "2026-12-15",
+    "to": "2026-12-21"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:sealed_attention:712102:2026-12-20",
-   "line": "Delta Reign Elite Trainer Box: 3 creator videos on 2 channels, 2026-12-14 to 2026-12-20 (unverified lead).",
-   "data": {
-    "kind": "sealed_attention",
-    "ref": 712102,
-    "label": "Delta Reign Elite Trainer Box",
-    "channels": 2,
-    "videos": 3,
-    "weighted": 2,
-    "from": "2026-12-14",
-    "to": "2026-12-20"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:23821:2026-12-20",
-   "line": "SV: Prismatic Evolutions: 3 creator videos on 2 channels, 2026-12-14 to 2026-12-20 (unverified lead).",
+   "key": "yt:set_attention:23821:2026-12-21",
+   "line": "SV: Prismatic Evolutions: 4 creator videos on 2 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23821,
     "label": "SV: Prismatic Evolutions",
     "channels": 2,
-    "videos": 3,
+    "videos": 4,
     "weighted": 2,
-    "from": "2026-12-14",
-    "to": "2026-12-20"
+    "from": "2026-12-15",
+    "to": "2026-12-21"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24269:2026-12-20",
-   "line": "SV10: Destined Rivals: 2 creator videos on 2 channels, 2026-12-14 to 2026-12-20 (unverified lead).",
+   "key": "yt:sealed_attention:668496:2026-12-21",
+   "line": "Ascended Heroes Elite Trainer Box: 2 creator videos on 2 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
+   "data": {
+    "kind": "sealed_attention",
+    "ref": 668496,
+    "label": "Ascended Heroes Elite Trainer Box",
+    "channels": 2,
+    "videos": 2,
+    "weighted": 2,
+    "from": "2026-12-15",
+    "to": "2026-12-21"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:sealed_attention:712102:2026-12-21",
+   "line": "Delta Reign Elite Trainer Box: 2 creator videos on 2 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
+   "data": {
+    "kind": "sealed_attention",
+    "ref": 712102,
+    "label": "Delta Reign Elite Trainer Box",
+    "channels": 2,
+    "videos": 2,
+    "weighted": 2,
+    "from": "2026-12-15",
+    "to": "2026-12-21"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24380:2026-12-21",
+   "line": "ME01: Mega Evolution: 2 creator videos on 2 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24380,
+    "label": "ME01: Mega Evolution",
+    "channels": 2,
+    "videos": 2,
+    "weighted": 2,
+    "from": "2026-12-15",
+    "to": "2026-12-21"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24831:2026-12-21",
+   "line": "ME06: Delta Reign: 2 creator videos on 2 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24831,
+    "label": "ME06: Delta Reign",
+    "channels": 2,
+    "videos": 2,
+    "weighted": 2,
+    "from": "2026-12-15",
+    "to": "2026-12-21"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24269:2026-12-21",
+   "line": "SV10: Destined Rivals: 2 creator videos on 2 channels, 2026-12-15 to 2026-12-21 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24269,
@@ -1364,25 +1377,8 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-12-14",
-    "to": "2026-12-20"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:17688:2026-12-20",
-   "line": "SWSH: Crown Zenith: 2 creator videos on 2 channels, 2026-12-14 to 2026-12-20 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 17688,
-    "label": "SWSH: Crown Zenith",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-12-14",
-    "to": "2026-12-20"
+    "from": "2026-12-15",
+    "to": "2026-12-21"
    },
    "new": false
   }
