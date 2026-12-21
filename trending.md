@@ -1,7 +1,7 @@
 # Catch'Em Trending — 2026-12-21
 
 Product: Catch'Em Trending — sealed floor board
-asOf: 2026-12-21T16:47:19Z
+asOf: 2026-12-21T16:48:15Z
 
 **First play:** none. No Fill. Destined Rivals still in play. Prismatic still in play. Perfect Order still flowing. Evolving Skies ~15% above low. 151 ETB ~6.4% but low recent and not exhausted.
 
