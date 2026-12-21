@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-21",
- "generatedAt": "2026-12-21T12:55:14.670Z",
+ "generatedAt": "2026-12-21T19:02:16.522Z",
  "checks": [
   {
    "id": "price-day",
@@ -12,16 +12,16 @@
   {
    "id": "listings-counted",
    "path": "data/derived/listing-counts/latest.json",
-   "date": "2026-12-21",
-   "ok": true,
-   "detail": "fresh"
+   "date": "2026-12-20",
+   "ok": false,
+   "detail": "dated 2026-12-20"
   },
   {
    "id": "reads",
    "path": "research/assets/public/reads.json",
-   "date": "2026-12-20",
-   "ok": false,
-   "detail": "dated 2026-12-20"
+   "date": "2026-12-21",
+   "ok": true,
+   "detail": "fresh"
   },
   {
    "id": "scanner",
@@ -32,7 +32,7 @@
   }
  ],
  "failures": [
-  "reads",
+  "listings-counted",
   "scanner"
  ],
  "alerts": [
