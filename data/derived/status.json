@@ -1,11 +1,11 @@
 {
- "asOf": "2026-12-21",
- "generatedAt": "2026-12-22T07:16:18.858Z",
+ "asOf": "2026-12-22",
+ "generatedAt": "2026-12-22T09:40:16.565Z",
  "checks": [
   {
    "id": "price-day",
    "path": "data/history/tcgcsv-daily",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "ok": true,
    "detail": "fresh"
   },
@@ -13,15 +13,15 @@
    "id": "listings-counted",
    "path": "data/derived/listing-counts/latest.json",
    "date": "2026-12-21",
-   "ok": true,
-   "detail": "fresh"
+   "ok": false,
+   "detail": "dated 2026-12-21"
   },
   {
    "id": "reads",
    "path": "research/assets/public/reads.json",
    "date": "2026-12-21",
-   "ok": true,
-   "detail": "fresh"
+   "ok": false,
+   "detail": "dated 2026-12-21"
   },
   {
    "id": "scanner",
@@ -32,6 +32,8 @@
   }
  ],
  "failures": [
+  "listings-counted",
+  "reads",
   "scanner"
  ],
  "alerts": [
@@ -51,5 +53,5 @@
   "eBay Browse used up the day's call budget, so listings counted stay on the last real morning for items this run did not refresh, instead of a half-finished today."
  ],
  "reran": [],
- "note": "Checked the dated files. A missing light step can be rerun once with --rerun."
+ "note": "Reads rebuild is not rerun here. It belongs to the nightly feed, which has to fit the 20 minute test job."
 }
