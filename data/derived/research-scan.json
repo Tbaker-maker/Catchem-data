@@ -1,9 +1,18 @@
 {
- "asOf": "2026-12-21",
- "generatedAt": "2026-12-21T14:54:28.400Z",
+ "asOf": "2026-12-22",
+ "generatedAt": "2026-12-22T12:29:14.732Z",
  "method": "Script. Reads news.json (fetched nightly from free feeds), release-radar.json, TCGCSV groups. Leads only; never edits the radar.",
  "newsLeads": [],
  "radar": [
+  {
+   "date": "2027-01-01",
+   "name": "Play! Pokémon Prize Pack Series Ten",
+   "confidence": "verified",
+   "status": "possible move: 2022-11-30 (TCGCSV group)",
+   "urls": [
+    "https://tcgcsv.com/tcgplayer/3/groups"
+   ]
+  },
   {
    "date": "2027-01-15",
    "name": "Pokémon TCG Valentine's Box",
@@ -14,19 +23,29 @@
   {
    "date": "2027-01-29",
    "name": "Pokémon Day 2027 Collection",
-   "confidence": "single-source",
+   "confidence": "verified",
    "status": "no second source in tonight's files",
    "urls": []
   },
   {
    "date": "2027-01-29",
    "name": "Wonderful Waters Mini Tins (5 designs)",
-   "confidence": "single-source",
+   "confidence": "verified",
    "status": "no second source in tonight's files",
    "urls": []
   }
  ],
- "radarLeads": [],
+ "radarLeads": [
+  {
+   "type": "DATE_CHANGE",
+   "name": "Play! Pokémon Prize Pack Series Ten",
+   "radarDate": "2027-01-01",
+   "seenDate": "2022-11-30",
+   "source": "TCGCSV group",
+   "url": "https://tcgcsv.com/tcgplayer/3/groups",
+   "confidence": "single-source"
+  }
+ ],
  "leftForAi": [
   "Japanese product pages with no feed (pokemon-card.com product posts beyond the news list).",
   "Second-source confirmation for single-source dates.",

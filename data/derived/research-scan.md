@@ -1,11 +1,12 @@
-# Script research scan — 2026-12-21
+# Script research scan — 2026-12-22
 
 Leads from files the nightly already fetched. No web search, no AI. Verify before publishing.
 
 ## Flags
-No flags.
+- DATE_CHANGE: Play! Pokémon Prize Pack Series Ten (radar 2027-01-01, seen 2022-11-30) — TCGCSV group https://tcgcsv.com/tcgplayer/3/groups
 
 ## Radar check
+- 2027-01-01 Play! Pokémon Prize Pack Series Ten — possible move: 2022-11-30 (TCGCSV group) (https://tcgcsv.com/tcgplayer/3/groups)
 - 2027-01-15 Pokémon TCG Valentine's Box — no second source in tonight's files
 - 2027-01-29 Pokémon Day 2027 Collection — no second source in tonight's files
 - 2027-01-29 Wonderful Waters Mini Tins (5 designs) — no second source in tonight's files
