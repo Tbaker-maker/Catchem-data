@@ -6,9 +6,9 @@ Video outline. Same parts every week. Do not say a name is a move to make.
 - Paradox Rift Pokemon Center Elite Trainer Box: Hot
 - Chilling Reign Pokemon Center Elite Trainer Box: Hot
 - Destined Rivals Pokemon Center Elite Trainer Box: Hot
+- Unbroken Bonds Booster Box: Hot
 - Shrouded Fable Booster Bundle: Hot
 - Astral Radiance Pokemon Center Elite Trainer Box: Hot
-- Paldean Fates Booster Pack: Hot
 
 ## Keeps showing up
 Status: building history
