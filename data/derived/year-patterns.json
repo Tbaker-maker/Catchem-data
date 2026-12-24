@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-23",
+ "asOf": "2026-12-24",
  "source": "year-patterns",
  "alerts": false,
  "ownDataOnly": true,
@@ -315,22 +315,10 @@
    "keys": [
     "path=fast_climb"
    ],
-   "testN": 3947,
-   "testRate": 0.4497,
-   "baseRate": 0.3799,
-   "line": "On later own-day windows where path fast_climb, 45% of 3947 windows moved and finished above the median (30-day window)."
-  },
-  {
-   "id": "yp:30d:set_age=1_to_3y+path=fast_climb",
-   "horizon": 30,
-   "keys": [
-    "set_age=1_to_3y",
-    "path=fast_climb"
-   ],
-   "testN": 711,
-   "testRate": 0.429,
-   "baseRate": 0.3799,
-   "line": "On later own-day windows where set_age 1_to_3y and path fast_climb, 42.9% of 711 windows moved and finished above the median (30-day window)."
+   "testN": 7806,
+   "testRate": 0.4015,
+   "baseRate": 0.3673,
+   "line": "On later own-day windows where path fast_climb, 40.2% of 7806 windows moved and finished above the median (30-day window)."
   },
   {
    "id": "yp:30d:path=slow_climb",
@@ -338,10 +326,10 @@
    "keys": [
     "path=slow_climb"
    ],
-   "testN": 6939,
-   "testRate": 0.4041,
-   "baseRate": 0.3799,
-   "line": "On later own-day windows where path slow_climb, 40.4% of 6939 windows moved and finished above the median (30-day window)."
+   "testN": 13811,
+   "testRate": 0.3943,
+   "baseRate": 0.3673,
+   "line": "On later own-day windows where path slow_climb, 39.4% of 13811 windows moved and finished above the median (30-day window)."
   },
   {
    "id": "yp:30d:rotation_stage=rotated",
@@ -349,10 +337,10 @@
    "keys": [
     "rotation_stage=rotated"
    ],
-   "testN": 5016,
-   "testRate": 0.3892,
-   "baseRate": 0.3799,
-   "line": "On later own-day windows where rotation_stage rotated, 38.9% of 5016 windows moved and finished above the median (30-day window)."
+   "testN": 7597,
+   "testRate": 0.3807,
+   "baseRate": 0.3673,
+   "line": "On later own-day windows where rotation_stage rotated, 38.1% of 7597 windows moved and finished above the median (30-day window)."
   },
   {
    "id": "yp:30d:rotation_timing=away",
@@ -360,10 +348,10 @@
    "keys": [
     "rotation_timing=away"
    ],
-   "testN": 5016,
-   "testRate": 0.3892,
-   "baseRate": 0.3799,
-   "line": "On later own-day windows where rotation_timing away, 38.9% of 5016 windows moved and finished above the median (30-day window)."
+   "testN": 7597,
+   "testRate": 0.3807,
+   "baseRate": 0.3673,
+   "line": "On later own-day windows where rotation_timing away, 38.1% of 7597 windows moved and finished above the median (30-day window)."
   },
   {
    "id": "yp:30d:rotation_stage=rotated+rotation_timing=away",
@@ -372,21 +360,34 @@
     "rotation_stage=rotated",
     "rotation_timing=away"
    ],
-   "testN": 5016,
-   "testRate": 0.3892,
-   "baseRate": 0.3799,
-   "line": "On later own-day windows where rotation_stage rotated and rotation_timing away, 38.9% of 5016 windows moved and finished above the median (30-day window)."
+   "testN": 7597,
+   "testRate": 0.3807,
+   "baseRate": 0.3673,
+   "line": "On later own-day windows where rotation_stage rotated and rotation_timing away, 38.1% of 7597 windows moved and finished above the median (30-day window)."
   },
   {
-   "id": "yp:30d:set_age=under_1y",
+   "id": "yp:30d:set_age=1_to_3y+rotation_stage=rotated",
    "horizon": 30,
    "keys": [
-    "set_age=under_1y"
+    "set_age=1_to_3y",
+    "rotation_stage=rotated"
    ],
-   "testN": 2546,
-   "testRate": 0.3967,
-   "baseRate": 0.3799,
-   "line": "On later own-day windows where set_age under_1y, 39.7% of 2546 windows moved and finished above the median (30-day window)."
+   "testN": 1370,
+   "testRate": 0.3774,
+   "baseRate": 0.3673,
+   "line": "On later own-day windows where set_age 1_to_3y and rotation_stage rotated, 37.7% of 1370 windows moved and finished above the median (30-day window)."
+  },
+  {
+   "id": "yp:30d:set_age=1_to_3y+rotation_timing=away",
+   "horizon": 30,
+   "keys": [
+    "set_age=1_to_3y",
+    "rotation_timing=away"
+   ],
+   "testN": 1370,
+   "testRate": 0.3774,
+   "baseRate": 0.3673,
+   "line": "On later own-day windows where set_age 1_to_3y and rotation_timing away, 37.7% of 1370 windows moved and finished above the median (30-day window)."
   }
  ],
  "lines": []

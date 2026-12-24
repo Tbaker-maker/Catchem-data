@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-23",
- "generatedAt": "2026-12-23T22:47:39.387Z",
+ "asOf": "2026-12-24",
+ "generatedAt": "2026-12-24T13:05:14.849Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -22,19 +22,20 @@
  "summary": {
   "byType": {
    "RELEASE_DATE_CHANGE": 1,
-   "PRICE_MOVE": 1,
+   "PRICE_MOVE": 3,
    "NEWS_SOURCE_FAILING": 5,
    "ODD_PRICE": 83,
-   "READ_TYPE_EMPTY": 7,
-   "YOUTUBE_LEAD": 8
+   "READ_TYPE_EMPTY": 8,
+   "YOUTUBE_DISAGREE": 1,
+   "YOUTUBE_LEAD": 7
   },
   "bySeverity": {
    "high": 1,
-   "medium": 11,
-   "low": 93
+   "medium": 12,
+   "low": 95
   }
  },
- "newTonight": 2,
+ "newTonight": 0,
  "flags": [
   {
    "type": "RELEASE_DATE_CHANGE",
@@ -55,15 +56,47 @@
   {
    "type": "PRICE_MOVE",
    "severity": "high",
-   "key": "move:107003:2026-12-23",
-   "line": "Magneton (Base Set (Shadowless)): $367.50 (2026-12-22) to $135.00 (2026-12-23) on TCGplayer market, down 63%.",
+   "key": "move:107003:2026-12-24",
+   "line": "Magneton (Base Set (Shadowless)): $135.00 (2026-12-23) to $367.50 (2026-12-24) on TCGplayer market, up 172%.",
    "data": {
     "id": "tcgcsv-107003",
-    "from": 367.5,
-    "to": 135,
-    "fromDay": "2026-12-22",
-    "toDay": "2026-12-23",
-    "pct": -63.3,
+    "from": 135,
+    "to": 367.5,
+    "fromDay": "2026-12-23",
+    "toDay": "2026-12-24",
+    "pct": 172.2,
+    "kind": "single"
+   },
+   "new": false
+  },
+  {
+   "type": "PRICE_MOVE",
+   "severity": "medium",
+   "key": "move:84084:2026-12-24",
+   "line": "Cacturne ex (EX Emerald): $15.00 (2026-12-23) to $66.37 (2026-12-24) on TCGplayer market, up 342%.",
+   "data": {
+    "id": "tcgcsv-84084",
+    "from": 15,
+    "to": 66.37,
+    "fromDay": "2026-12-23",
+    "toDay": "2026-12-24",
+    "pct": 342.5,
+    "kind": "single"
+   },
+   "new": false
+  },
+  {
+   "type": "PRICE_MOVE",
+   "severity": "medium",
+   "key": "move:84591:2026-12-24",
+   "line": "Dark Electrode (EX Team Rocket Returns): $52.50 (2026-12-23) to $89.99 (2026-12-24) on TCGplayer market, up 71%.",
+   "data": {
+    "id": "tcgcsv-84591",
+    "from": 52.5,
+    "to": 89.99,
+    "fromDay": "2026-12-23",
+    "toDay": "2026-12-24",
+    "pct": 71.4,
     "kind": "single"
    },
    "new": false
@@ -78,7 +111,7 @@
     "url": "https://bulbagarden.net/home/index.rss",
     "error": "HTTP 403: page blocked the fetch"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -129,7 +162,7 @@
     "items": 0,
     "skipped": "HTTP 403: page blocked the fetch"
    },
-   "new": true
+   "new": false
   },
   {
    "type": "ODD_PRICE",
@@ -1150,17 +1183,6 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "empty:single",
-   "line": "Read type \"single\" produced nothing tonight.",
-   "data": {
-    "kind": "single",
-    "lastNight": 0
-   },
-   "new": false
-  },
-  {
-   "type": "READ_TYPE_EMPTY",
-   "severity": "low",
    "key": "empty:year",
    "line": "Read type \"year\" produced nothing tonight.",
    "data": {
@@ -1194,6 +1216,17 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
+   "key": "empty:mktmove",
+   "line": "Read type \"mktmove\" produced nothing tonight.",
+   "data": {
+    "kind": "mktmove",
+    "lastNight": 0
+   },
+   "new": false
+  },
+  {
+   "type": "READ_TYPE_EMPTY",
+   "severity": "low",
    "key": "empty:setheat",
    "line": "Read type \"setheat\" produced nothing tonight.",
    "data": {
@@ -1205,53 +1238,57 @@
   {
    "type": "READ_TYPE_EMPTY",
    "severity": "low",
-   "key": "empty:pokemon",
-   "line": "Read type \"pokemon\" produced nothing tonight.",
+   "key": "empty:listings",
+   "line": "Read type \"listings\" produced nothing tonight.",
    "data": {
-    "kind": "pokemon",
+    "kind": "listings",
     "lastNight": 0
    },
    "new": false
   },
   {
+   "type": "READ_TYPE_EMPTY",
+   "severity": "low",
+   "key": "empty:sealedchase",
+   "line": "Read type \"sealedchase\" produced nothing tonight.",
+   "data": {
+    "kind": "sealedchase",
+    "lastNight": 0
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_DISAGREE",
+   "severity": "low",
+   "key": "yt:data:2026-12-24",
+   "line": "1 creator claims were contradicted by TCGplayer prices tonight (2026-12-24).",
+   "data": {
+    "count": 1
+   },
+   "new": false
+  },
+  {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-23",
-   "line": "Print runs: 9 creator videos on 7 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
+   "key": "yt:print_run:Print runs:2026-12-24",
+   "line": "Print runs: 8 creator videos on 7 channels, 2026-12-18 to 2026-12-24 (unverified lead).",
    "data": {
     "kind": "print_run",
     "ref": null,
     "label": "Print runs",
     "channels": 7,
-    "videos": 9,
-    "weighted": 8.25,
-    "from": "2026-12-17",
-    "to": "2026-12-23"
+    "videos": 8,
+    "weighted": 7.25,
+    "from": "2026-12-18",
+    "to": "2026-12-24"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24541:2026-12-23",
-   "line": "ME: Ascended Heroes: 4 creator videos on 4 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24541,
-    "label": "ME: Ascended Heroes",
-    "channels": 4,
-    "videos": 4,
-    "weighted": 4,
-    "from": "2026-12-17",
-    "to": "2026-12-23"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:23821:2026-12-23",
-   "line": "SV: Prismatic Evolutions: 7 creator videos on 3 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
+   "key": "yt:set_attention:23821:2026-12-24",
+   "line": "SV: Prismatic Evolutions: 7 creator videos on 3 channels, 2026-12-18 to 2026-12-24 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23821,
@@ -1259,16 +1296,16 @@
     "channels": 3,
     "videos": 7,
     "weighted": 3,
-    "from": "2026-12-17",
-    "to": "2026-12-23"
+    "from": "2026-12-18",
+    "to": "2026-12-24"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-23",
-   "line": "ME01: Mega Evolution: 3 creator videos on 3 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
+   "key": "yt:set_attention:24380:2026-12-24",
+   "line": "ME01: Mega Evolution: 3 creator videos on 3 channels, 2026-12-18 to 2026-12-24 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24380,
@@ -1276,33 +1313,33 @@
     "channels": 3,
     "videos": 3,
     "weighted": 3,
-    "from": "2026-12-17",
-    "to": "2026-12-23"
+    "from": "2026-12-18",
+    "to": "2026-12-24"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24831:2026-12-23",
-   "line": "ME06: Delta Reign: 3 creator videos on 3 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
+   "key": "yt:set_attention:24541:2026-12-24",
+   "line": "ME: Ascended Heroes: 3 creator videos on 3 channels, 2026-12-18 to 2026-12-24 (unverified lead).",
    "data": {
     "kind": "set_attention",
-    "ref": 24831,
-    "label": "ME06: Delta Reign",
+    "ref": 24541,
+    "label": "ME: Ascended Heroes",
     "channels": 3,
     "videos": 3,
     "weighted": 3,
-    "from": "2026-12-17",
-    "to": "2026-12-23"
+    "from": "2026-12-18",
+    "to": "2026-12-24"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:set_attention:24269:2026-12-23",
-   "line": "SV10: Destined Rivals: 3 creator videos on 2 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
+   "key": "yt:set_attention:24269:2026-12-24",
+   "line": "SV10: Destined Rivals: 3 creator videos on 2 channels, 2026-12-18 to 2026-12-24 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24269,
@@ -1310,16 +1347,16 @@
     "channels": 2,
     "videos": 3,
     "weighted": 2,
-    "from": "2026-12-17",
-    "to": "2026-12-23"
+    "from": "2026-12-18",
+    "to": "2026-12-24"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:sealed_attention:668496:2026-12-23",
-   "line": "Ascended Heroes Elite Trainer Box: 2 creator videos on 2 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
+   "key": "yt:sealed_attention:668496:2026-12-24",
+   "line": "Ascended Heroes Elite Trainer Box: 2 creator videos on 2 channels, 2026-12-18 to 2026-12-24 (unverified lead).",
    "data": {
     "kind": "sealed_attention",
     "ref": 668496,
@@ -1327,25 +1364,25 @@
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-12-17",
-    "to": "2026-12-23"
+    "from": "2026-12-18",
+    "to": "2026-12-24"
    },
    "new": false
   },
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
-   "key": "yt:sealed_attention:712102:2026-12-23",
-   "line": "Delta Reign Elite Trainer Box: 2 creator videos on 2 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
+   "key": "yt:set_attention:24831:2026-12-24",
+   "line": "ME06: Delta Reign: 2 creator videos on 2 channels, 2026-12-18 to 2026-12-24 (unverified lead).",
    "data": {
-    "kind": "sealed_attention",
-    "ref": 712102,
-    "label": "Delta Reign Elite Trainer Box",
+    "kind": "set_attention",
+    "ref": 24831,
+    "label": "ME06: Delta Reign",
     "channels": 2,
     "videos": 2,
     "weighted": 2,
-    "from": "2026-12-17",
-    "to": "2026-12-23"
+    "from": "2026-12-18",
+    "to": "2026-12-24"
    },
    "new": false
   }
