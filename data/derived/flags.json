@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-23",
- "generatedAt": "2026-12-23T20:31:00.223Z",
+ "generatedAt": "2026-12-23T22:47:39.387Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -23,18 +23,18 @@
   "byType": {
    "RELEASE_DATE_CHANGE": 1,
    "PRICE_MOVE": 1,
-   "NEWS_SOURCE_FAILING": 3,
+   "NEWS_SOURCE_FAILING": 5,
    "ODD_PRICE": 83,
    "READ_TYPE_EMPTY": 7,
    "YOUTUBE_LEAD": 8
   },
   "bySeverity": {
    "high": 1,
-   "medium": 10,
-   "low": 92
+   "medium": 11,
+   "low": 93
   }
  },
- "newTonight": 0,
+ "newTonight": 2,
  "flags": [
   {
    "type": "RELEASE_DATE_CHANGE",
@@ -67,6 +67,18 @@
     "kind": "single"
    },
    "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "medium",
+   "key": "news-fail:Bulbagarden",
+   "line": "News source failed: Bulbagarden (HTTP 403: page blocked the fetch).",
+   "data": {
+    "source": "Bulbagarden",
+    "url": "https://bulbagarden.net/home/index.rss",
+    "error": "HTTP 403: page blocked the fetch"
+   },
+   "new": true
   },
   {
    "type": "NEWS_SOURCE_FAILING",
@@ -105,6 +117,19 @@
     "skipped": "press page returned no TCG items"
    },
    "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "low",
+   "key": "news-empty:Bulbagarden",
+   "line": "News source returned nothing: Bulbagarden.",
+   "data": {
+    "source": "Bulbagarden",
+    "url": "https://bulbagarden.net/home/index.rss",
+    "items": 0,
+    "skipped": "HTTP 403: page blocked the fetch"
+   },
+   "new": true
   },
   {
    "type": "ODD_PRICE",
@@ -1226,13 +1251,13 @@
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
    "key": "yt:set_attention:23821:2026-12-23",
-   "line": "SV: Prismatic Evolutions: 6 creator videos on 3 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
+   "line": "SV: Prismatic Evolutions: 7 creator videos on 3 channels, 2026-12-17 to 2026-12-23 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23821,
     "label": "SV: Prismatic Evolutions",
     "channels": 3,
-    "videos": 6,
+    "videos": 7,
     "weighted": 3,
     "from": "2026-12-17",
     "to": "2026-12-23"
