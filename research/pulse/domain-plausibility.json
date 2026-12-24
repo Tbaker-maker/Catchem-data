@@ -1,39 +1,39 @@
 {
- "generatedAt": "2026-12-24T00:02:26.679Z",
+ "generatedAt": "2026-12-24T16:43:01.980Z",
  "termSuspects": [
   {
    "term": "lot",
-   "kills": 682,
+   "kills": 719,
    "suspicious": false,
    "note": ""
   },
   {
    "term": "pokemon center",
-   "kills": 407,
+   "kills": 391,
    "suspicious": false,
    "note": ""
   },
   {
    "term": "sleeved",
-   "kills": 385,
+   "kills": 382,
    "suspicious": true,
    "note": "a sleeved booster IS a single pack, just with a foil sleeve"
   },
   {
    "term": "set of",
-   "kills": 149,
+   "kills": 151,
    "suspicious": false,
    "note": ""
   },
   {
    "term": "bundle",
-   "kills": 121,
+   "kills": 104,
    "suspicious": false,
    "note": ""
   },
   {
    "term": "tear",
-   "kills": 86,
+   "kills": 97,
    "suspicious": false,
    "note": ""
   }
@@ -44,9 +44,9 @@
   {
    "id": "sv1-pack",
    "name": "Scarlet & Violet Booster Pack",
-   "what": "92% rejection rate (12/150)",
+   "what": "91% rejection rate (13/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: set = 49. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: set = 50. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
@@ -55,86 +55,77 @@
    "name": "151 Booster Pack",
    "what": "76% rejection rate (36/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: type = 55. A single over-broad term can eat a market.",
-   "severity": "high",
-   "chip": "READ"
-  },
-  {
-   "id": "sv8-pack",
-   "name": "Surging Sparks Booster Pack",
-   "what": "72% rejection rate (42/150)",
-   "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: exclude = 55. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: type = 56. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "sv8pt5-pack",
    "name": "Prismatic Evolutions Booster Pack",
-   "what": "28 listings kept from 150 fetched",
+   "what": "27 listings kept from 150 fetched",
    "expected": "an in-print product this recent should hold dozens of listings at minimum",
-   "likelyCause": "81% of fetched listings were rejected — check filterReport.excludeTerms and failType before believing this is the market",
+   "likelyCause": "82% of fetched listings were rejected — check filterReport.excludeTerms and failType before believing this is the market",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "sv8pt5-pack",
    "name": "Prismatic Evolutions Booster Pack",
-   "what": "81% rejection rate (28/150)",
+   "what": "82% rejection rate (27/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: type = 81. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: type = 87. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "sv9-pack",
    "name": "Journey Together Booster Pack",
-   "what": "71% rejection rate (43/150)",
+   "what": "73% rejection rate (41/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: type = 50. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: exclude = 50. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "sv10-pack",
    "name": "Destined Rivals Booster Pack",
-   "what": "79% rejection rate (32/150)",
+   "what": "77% rejection rate (34/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: type = 58. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: type = 64. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "me1-pack",
    "name": "Mega Evolution Booster Pack",
-   "what": "13 listings kept from 150 fetched",
+   "what": "12 listings kept from 150 fetched",
    "expected": "an in-print product this recent should hold dozens of listings at minimum",
-   "likelyCause": "91% of fetched listings were rejected — check filterReport.excludeTerms and failType before believing this is the market",
+   "likelyCause": "92% of fetched listings were rejected — check filterReport.excludeTerms and failType before believing this is the market",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "me1-pack",
    "name": "Mega Evolution Booster Pack",
-   "what": "91% rejection rate (13/150)",
+   "what": "92% rejection rate (12/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: exclude = 77. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: exclude = 82. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "me2-pack",
    "name": "Phantasmal Flames Booster Pack",
-   "what": "73% rejection rate (40/150)",
+   "what": "72% rejection rate (42/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: type = 56. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: type = 59. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "me2pt5-pack",
    "name": "Ascended Heroes Booster Pack",
-   "what": "22 listings kept from 150 fetched",
+   "what": "23 listings kept from 150 fetched",
    "expected": "an in-print product this recent should hold dozens of listings at minimum",
    "likelyCause": "85% of fetched listings were rejected — check filterReport.excludeTerms and failType before believing this is the market",
    "severity": "high",
@@ -143,18 +134,18 @@
   {
    "id": "me2pt5-pack",
    "name": "Ascended Heroes Booster Pack",
-   "what": "85% rejection rate (22/150)",
+   "what": "85% rejection rate (23/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: type = 93. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: type = 92. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "me3-pack",
    "name": "Perfect Order Booster Pack",
-   "what": "73% rejection rate (41/150)",
+   "what": "71% rejection rate (44/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: exclude = 51. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: exclude = 50. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
@@ -163,61 +154,61 @@
    "name": "Evolutions Booster Box",
    "what": "83% rejection rate (26/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: set = 73. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: set = 70. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "xy12-etb",
    "name": "Evolutions Elite Trainer Box",
-   "what": "79% rejection rate (31/150)",
+   "what": "80% rejection rate (30/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: set = 69. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: set = 64. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "sm1-booster-box",
    "name": "Sun & Moon Booster Box",
-   "what": "93% rejection rate (11/150)",
+   "what": "92% rejection rate (12/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: set = 30. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: set = 32. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "sm9-booster-box",
    "name": "Team Up Booster Box",
-   "what": "98% rejection rate (3/136)",
+   "what": "98% rejection rate (3/133)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: set = 117. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: set = 114. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "me1-bb",
    "name": "Mega Evolution Booster Bundle",
-   "what": "16 listings kept from 150 fetched",
+   "what": "22 listings kept from 150 fetched",
    "expected": "an in-print product this recent should hold dozens of listings at minimum",
-   "likelyCause": "89% of fetched listings were rejected — check filterReport.excludeTerms and failType before believing this is the market",
+   "likelyCause": "85% of fetched listings were rejected — check filterReport.excludeTerms and failType before believing this is the market",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "me1-bb",
    "name": "Mega Evolution Booster Bundle",
-   "what": "89% rejection rate (16/150)",
+   "what": "85% rejection rate (22/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: exclude = 109. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: exclude = 101. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "swsh2-booster-box",
    "name": "Rebel Clash Booster Box",
-   "what": "71% rejection rate (17/59)",
+   "what": "72% rejection rate (16/58)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: type = 36. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: type = 35. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
@@ -226,23 +217,23 @@
    "name": "Scarlet & Violet Base Pokemon Center Elite Trainer Box",
    "what": "85% rejection rate (23/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: set = 48. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: set = 51. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "sv3pt5-pc-etb",
    "name": "Pokemon 151 Pokemon Center Elite Trainer Box",
-   "what": "90% rejection rate (8/82)",
+   "what": "91% rejection rate (8/86)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: set = 73. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: set = 78. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "me1-booster-box",
    "name": "Mega Evolution Booster Box",
-   "what": "15 listings kept from 121 fetched",
+   "what": "14 listings kept from 120 fetched",
    "expected": "an in-print product this recent should hold dozens of listings at minimum",
    "likelyCause": "88% of fetched listings were rejected — check filterReport.excludeTerms and failType before believing this is the market",
    "severity": "high",
@@ -251,24 +242,33 @@
   {
    "id": "me1-booster-box",
    "name": "Mega Evolution Booster Box",
-   "what": "88% rejection rate (15/121)",
+   "what": "88% rejection rate (14/120)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: exclude = 71. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: exclude = 70. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   },
   {
    "id": "cel25-etb",
    "name": "Celebrations Elite Trainer Box",
-   "what": "75% rejection rate (38/150)",
+   "what": "74% rejection rate (39/150)",
    "expected": "a healthy query keeps most of what it fetches",
-   "likelyCause": "largest bucket: set = 92. A single over-broad term can eat a market.",
+   "likelyCause": "largest bucket: set = 88. A single over-broad term can eat a market.",
+   "severity": "high",
+   "chip": "READ"
+  },
+  {
+   "id": "cel25-upc",
+   "name": "Celebrations Ultra Premium Collection",
+   "what": "73% rejection rate (41/150)",
+   "expected": "a healthy query keeps most of what it fetches",
+   "likelyCause": "largest bucket: set = 104. A single over-broad term can eat a market.",
    "severity": "high",
    "chip": "READ"
   }
  ],
  "counts": {
-  "high": 43,
+  "high": 41,
   "medium": 0
  }
 }

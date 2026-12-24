@@ -1,12 +1,18 @@
 {
- "asOf": "2026-12-23",
+ "asOf": "2026-12-24",
  "source": "buckets, listing-counts/latest.json, image gap file",
  "counts": {
-  "priced": 26509,
+  "priced": 26499,
   "yearHistory": 7103,
-  "listingsCounted": 13371,
+  "listingsCounted": 13372,
   "imageGaps": 313
  },
- "drops": [],
+ "drops": [
+  {
+   "key": "priced",
+   "from": 26509,
+   "to": 26499
+  }
+ ],
  "note": "A year of history means the first and last dated point on the card are at least 365 days apart. Image gaps going up is flagged. The other counts are flagged when they fall."
 }
