@@ -1,15 +1,15 @@
-# What the machines noticed — 2026-12-24
+# What the machines noticed — 2026-12-25
 
-Nothing here needs you this morning unless something is marked NEEDS A HUMAN.
+Read it with coffee. Anything urgent says so in capitals.
 
 ## Our own claims
-Mostly "we cannot tell yet" today — half these tests need weeks of history we simply do not have. Saying so beats guessing.
+A lot of honest shrugs on this run. The tape is young; the tests are patient.
 2 survived their own kill conditions, 7 could not be judged yet with the tape we hold.
 
 ## Our own numbers
-We put something in front of readers and can no longer price it. That is the kind of thing worth noticing before somebody asks.
+A product we featured has gone quiet on us. Either it stopped trading or we broke its query, and we should know which.
 
-65 product(s) we featured and can no longer price:
+66 product(s) we featured and can no longer price:
 - Umbreon VMAX (featured 2026-08-20)
 - Umbreon VMAX (featured 2026-08-21)
 - Charizard ex (featured 2026-08-22)
@@ -53,8 +53,7 @@ Gaps in what we watch:
 - *ease of use* — A number appears above the fold on Today. Holds — check on a 390px screen that it is still above the fold with the banner and nav present.
 
 ## Who needs to do what
-**NEEDS A HUMAN — Tyler (3):**
-- **[ACT NOW 76]** Prismatic Evolutions Surprise Box moved 10.2% — about 8.8× its own typical daily swing. — *worth a look — the market did something unusual, which is where stories start*
+**NEEDS A HUMAN — Tyler (2):**
 - **[QUEUE 58]** The knowledge base is only used for one fact a day. — *The same sourced facts could power a "why is this card like this" explainer on every product page — set context, print quirks, what makes it odd. It compounds with every fact added.*
 - **[WATCH 40]** pricing 50 more cards would unlock 17 artist cohorts — *an expansion decision, not a machine's call*
 
@@ -65,25 +64,28 @@ Gaps in what we watch:
 
 **Chat (12):** top — The Today screen carries 17 sections: The Daily Three, 🗳 Rip or Hold?, Biggest movers, Set the app up for you, Movers, Release radar… *[QUEUE]*
 
-*Every finding above passed four layers: the agent declared its evidence, the score was computed mechanically, the manager could demote but never promote, and only what survived is here. Today: 1 ACT NOW, 9 QUEUE, 8 WATCH, 35 filed without surfacing, 4 confirmations.*
+*Every finding above passed four layers: the agent declared its evidence, the score was computed mechanically, the manager could demote but never promote, and only what survived is here. Today: 0 ACT NOW, 9 QUEUE, 8 WATCH, 35 filed without surfacing, 4 confirmations.*
 ## The creator cheat code
 *Could somebody open this, hit record within two minutes, and sound like the most informed voice in the hobby without pausing to look anything up? Every pause is a cut.*
 - **a visual that runs itself** — 35 card images minted today. *The gap is that they are files in a repo. A creator needs them one tap from the angle they picked, not from a folder.*
 - **the cheat code** — The pieces exist and are reachable, but a creator still assembles them: pick an angle here, find the card there, open the overlay separately. *ONE screen per angle: the subject, the spoken open, the numbers as a lower-third, the card ready to download, the source line, and a record checklist. Pick an angle, hit record.*
 - **the cheat code** — Nothing tells a creator how a piece performed after they made it. *Ask one question after publication — did this land — and keep the answers. Even a yes/no on twenty videos would tell us which angles are worth generating.*
 
+## What the market did
+- **product** — Prismatic Evolutions Booster Bundle moved 11.3% — about 4.1× its own typical daily swing. *Measured against its own 65 days of history, not against other products. A product that normally moves a lot is not flagged for moving a lot.*
+
 ## Where today's story goes
-- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 140 listings counted."
-- **YouTube** — Shining Fates Elite Trainer Box — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 140 listings counted."
-- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 101.1."
+- **X** — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 134 listings counted."
+- **YouTube** — Journey Together Booster Bundle — "Deepest eBay listing shelf among live sealed products with a TCGplayer market price - 134 listings counted."
+- **TikTok** — Open on the number, not the setup: "The whole sealed market in one number: 101.4."
 
 3 format gap(s): YouTube — No B-roll list ships with any angle.; TikTok — Every card we mint is 1200×675 — landscape.
 
 ## Something is slipping
-- **stale commitment** — PENDING-AUTO-RECOVERY.md has sat untouched for 124 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BACKUP.md has sat untouched for 125 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BLIND-BOX.md has sat untouched for 124 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
-- **stale commitment** — PENDING-BLIND-PACKS.md has sat untouched for 124 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-AUTO-RECOVERY.md has sat untouched for 125 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BACKUP.md has sat untouched for 126 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BLIND-BOX.md has sat untouched for 125 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
+- **stale commitment** — PENDING-BLIND-PACKS.md has sat untouched for 125 days. *Either it still matters and somebody should do it, or it stopped mattering and it should be deleted. A pending file nobody closes teaches everyone to ignore pending files.*
 
 ## Legal standing
 Nothing has tripped. Highest live risk: **Effort-based consideration in the berry system, combined with the first live draw.** — It is the only item that is both imminent and genuinely uncertain. The IP question is larger but not triggered until revenue; registration and tax thresholds are comfortably clear at current prize values.
@@ -92,10 +94,10 @@ Nothing has tripped. Highest live risk: **Effort-based consideration in the berr
 *Legal INFORMATION, not legal advice. No lawyer has reviewed this. Sweepstakes law varies by state and changes; nothing here is a compliance opinion anyone can rely on. Its job is to make the conversation with counsel shorter and better, and to stop us doing something obviously wrong in the meantime.*
 
 ## Numbers that do not make sense for what they are
-43 value(s) are structurally fine and absurd in context.
-- **"sleeved"** killed 385 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
-- Scarlet & Violet Booster Pack: 92% rejection rate (12/150) — *largest bucket: set = 49. A single over-broad term can eat a market.*
-- 151 Booster Pack: 76% rejection rate (36/150) — *largest bucket: type = 55. A single over-broad term can eat a market.*
+41 value(s) are structurally fine and absurd in context.
+- **"sleeved"** killed 382 listings across the board — a sleeved booster IS a single pack, just with a foil sleeve
+- Scarlet & Violet Booster Pack: 91% rejection rate (13/150) — *largest bucket: set = 50. A single over-broad term can eat a market.*
+- 151 Booster Pack: 76% rejection rate (36/150) — *largest bucket: type = 56. A single over-broad term can eat a market.*
 
 ## What the agents should be asking themselves
 - **domain-plausibility** — Would you catch this today? If yes, what specifically would fire. If no, what would you need?
