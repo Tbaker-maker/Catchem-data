@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-27T20:37:53.495Z",
-  "asOf": "2026-12-27",
+  "generatedAt": "2026-12-28T15:48:32.655Z",
+  "asOf": "2026-12-28",
   "source": {
     "heatHistory": "data/heat-history.json",
     "sealedPrices": "data/sealed-prices.json",
     "buyoutTape": "data/buyout-tape.json",
     "tcgplayer": "TCGplayer market for the same id only (crosscheck history or data/history/tcgplayer-market). A held id is not used.",
-    "sealedPricesUpdatedAt": "2026-12-27T19:56:53.121Z"
+    "sealedPricesUpdatedAt": "2026-12-28T15:35:41.548Z"
   },
   "rule": {
     "highGap": 0.5,
@@ -17,9 +17,43 @@
     "note": "HIGH when |today − median(last ≤7 prior heat-history prices)| / median ≥ 50%. SOFT at ≥40% and <50%. Review label: TCGplayer flat while the eBay median jumped → likely bad listing. Both moved the same way → possible real move. Opposite moves, a missing series, or a held id → review. Only possible real move is a Flagged read. Packs skipped. Do not invent prices."
   },
   "skippedPacks": 35,
-  "skippedNoFlag": 148,
+  "skippedNoFlag": 147,
   "highCount": 0,
-  "softCount": 0,
+  "softCount": 1,
   "high": [],
-  "soft": []
+  "soft": [
+    {
+      "id": "sv8pt5-sc",
+      "name": "Prismatic Evolutions Surprise Box",
+      "subtype": "special-collection",
+      "severity": "soft",
+      "direction": "high",
+      "todayDate": "2026-12-28",
+      "todayPrice": 85.26,
+      "referencePrice": 59.59,
+      "referenceWindow": {
+        "priorCount": 7,
+        "from": "2026-12-20",
+        "to": "2026-12-26",
+        "rule": "median of last 7 prior heat-history prices (window ≤7, min 3)"
+      },
+      "pctGap": 43.1,
+      "listingCount": 59,
+      "listingCountPrior": 59,
+      "listingCountNote": "heat-history listingCount is the filtered page count, not Browse total, not solds, and not the review label",
+      "browseTotal": 566,
+      "browseTotalPrior": 577,
+      "tcgNow": 79.38,
+      "tcgReference": 59.59,
+      "tcgPct": 33.2,
+      "tcgAsOf": "2026-12-27",
+      "provisionalLabel": "possible real move",
+      "evidence": [
+        "eBay ask vs its recent median +43.1%",
+        "TCGplayer 59.59 → 79.38 (+33.2%)",
+        "TCGplayer price and the eBay median moved the same way"
+      ],
+      "conflict": false
+    }
+  ]
 }
