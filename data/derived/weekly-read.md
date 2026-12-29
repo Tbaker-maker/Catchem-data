@@ -1,23 +1,23 @@
-# Weekly Read, 2026-12-28
+# Weekly Read, 2026-12-29
 
 Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
-- Paldean Fates Elite Trainer Box: Hot
-- Paldea Evolved Booster Bundle: Hot
-- Chilling Reign Pokemon Center Elite Trainer Box [Shadow Rider Calyrex]: Hot
 - Battle Styles Elite Trainer Box [Rapid Strike Urshifu Blue]: Hot
-- Brilliant Stars Pokemon Center Elite Trainer Box: Hot
+- Chilling Reign Pokemon Center Elite Trainer Box [Shadow Rider Calyrex]: Hot
+- Temporal Forces Elite Trainer Box [Iron Leaves ex]: Hot
+- Mega Evolution Elite Trainer Box: Hot
 - Sun & Moon Elite Trainer Box [Solgaleo]: Hot
+- Mega Evolution Booster Bundle: Hot
 
 ## Keeps showing up
 Status: building history
 
 Sealed
-- Prismatic Evolutions Booster Bundle: 4 in 7 days, 13 in 30, streak 0
-- Ascended Heroes Booster Bundle: 4 in 7 days, 11 in 30, streak 0
-- Perfect Order Booster Bundle: 2 in 7 days, 11 in 30, streak 2
-- Destined Rivals Booster Bundle: 3 in 7 days, 10 in 30, streak 2
+- Prismatic Evolutions Booster Bundle: 3 in 7 days, 13 in 30, streak 0
+- Ascended Heroes Booster Bundle: 3 in 7 days, 10 in 30, streak 0
+- Perfect Order Booster Bundle: 2 in 7 days, 10 in 30, streak 2
+- Destined Rivals Booster Bundle: 3 in 7 days, 9 in 30, streak 2
 
 ## Sealed line and chase line
 These are two lines. They are not one number.
