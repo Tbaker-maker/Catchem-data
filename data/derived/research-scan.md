@@ -1,4 +1,4 @@
-# Script research scan — 2026-12-28
+# Script research scan — 2026-12-29
 
 Leads from files the nightly already fetched. No web search, no AI. Verify before publishing.
 
@@ -11,6 +11,8 @@ Leads from files the nightly already fetched. No web search, no AI. Verify befor
 - 2027-01-29 Pokémon Day 2027 Collection — no second source in tonight's files
 - 2027-01-29 Wonderful Waters Mini Tins (5 designs) — no second source in tonight's files
 - 2027-02-06 Flowing Fists (ME07 / FLO, Mega Lucario Z ex: EN of JP Aura Seeker) — on schedule, matched in Serebii, PokeGuardian, TCGCSV group (https://www.serebii.net/card/flowingfists ; https://www.pokeguardian.com/3456480_pokemon-tcg-mega-evolution-flowing-fists-revealed ; https://tcgcsv.com/tcgplayer/3/groups)
+- 2027-02-12 Mega Rayquaza ex Premium Tournament Collection (Dragon Shield accessories) — no second source in tonight's files
+- 2027-02-12 Heroic Charge Tins (Pikachu ex / Eevee ex / Mega Rayquaza ex) — no second source in tonight's files
 
 ## Left for the weekly AI review
 - Japanese product pages with no feed (pokemon-card.com product posts beyond the news list).
