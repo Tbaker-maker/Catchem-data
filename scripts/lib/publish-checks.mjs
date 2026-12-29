@@ -182,7 +182,15 @@ function defaultRemoteTip() {
 
 // Live check after the push: the site must serve tonight's reads day and the
 // public-data tip must be the commit just pushed.
-export async function checkLive({ sha, asOf, fetchImpl = fetch, remoteTip } = {}) {
+//
+// Dec 28, 2026 (issue #730): the publish went out, then one homepage fetch
+// threw once and the whole publish rolled back to the previous day, while
+// /feed and /reads passed and the site loaded fine right after. A single
+// transient fetch failure must not undo a good publish, so each page gets
+// a few attempts before it counts as a problem. A page that fails every
+// attempt still fails the check and still rolls back, with the same
+// problem strings as before.
+export async function checkLive({ sha, asOf, fetchImpl = fetch, remoteTip, attempts = 3, delayMs = 5000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const problems = [];
   let gitSha = "";
   if (typeof remoteTip === "function") gitSha = String((await remoteTip()) || "");
@@ -202,14 +210,20 @@ export async function checkLive({ sha, asOf, fetchImpl = fetch, remoteTip } = {}
     if (String(doc?.asOf || "") !== asOf) problems.push("published reads.json is not tonight's day");
   } catch { problems.push("published reads.json could not be read"); }
   for (const path of ["/", "/feed", "/reads"]) {
-    try {
-      const res = await fetchImpl(`https://catchemtcg.com${path}?publish-check=${Date.now()}`, { signal: AbortSignal.timeout(30000) });
-      if (res.status !== 200) problems.push(`catchemtcg.com${path} returned ${res.status}`);
-      else {
-        const text = await res.text();
-        if (text.length < 2000) problems.push(`catchemtcg.com${path} is nearly empty`);
-      }
-    } catch { problems.push(`catchemtcg.com${path} did not load`); }
+    let problem = "";
+    for (let attempt = 1; attempt <= attempts; attempt += 1) {
+      try {
+        const res = await fetchImpl(`https://catchemtcg.com${path}?publish-check=${Date.now()}`, { signal: AbortSignal.timeout(30000) });
+        if (res.status !== 200) problem = `catchemtcg.com${path} returned ${res.status}`;
+        else {
+          const text = await res.text();
+          problem = text.length < 2000 ? `catchemtcg.com${path} is nearly empty` : "";
+        }
+      } catch { problem = `catchemtcg.com${path} did not load`; }
+      if (!problem) break;
+      if (attempt < attempts) await sleep(delayMs);
+    }
+    if (problem) problems.push(problem);
   }
   return problems;
 }
