@@ -238,7 +238,23 @@ const stale = [];
 
 for (const r of rows) {
   const label = `${r.p}`.padEnd(42);
-  const excuse = SLOW[r.p] || staticAssetExcuse(r.p);
+  let excuse = SLOW[r.p] || staticAssetExcuse(r.p);
+  // Give the legacy promo file 48 hours after the workflow starts saving it.
+  // This applies only to the Dec 3 legacy version, so later staleness still fails.
+  if (!excuse && r.p === "research/assets/public/promos.json" && r.iso &&
+      Date.parse(r.iso) === Date.parse("2026-12-03T23:19:25Z")) {
+    try {
+      const introduced = execFileSync("git", ["log", "--format=%cI", "-S",
+        'research/assets/public/promos.json"', "--", ".github/workflows/update-sealed-prices.yml"],
+        { cwd: ROOT, encoding: "utf-8" }).trim().split("\n").filter(Boolean);
+      const since = introduced.length ? now - Date.parse(introduced[introduced.length - 1]) : NaN;
+      if (since >= 0 && since < 48 * 3600000) {
+        excuse = "legacy promo file awaiting its first nightly commit, for at most 48 hours";
+      }
+    } catch {
+      // Without readable history, keep the normal freshness failure.
+    }
+  }
 
   if (r.days === null) {
     if (r.unwired) {
