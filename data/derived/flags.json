@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-29",
- "generatedAt": "2026-12-29T14:16:51.466Z",
+ "generatedAt": "2026-12-29T21:37:15.934Z",
  "note": "Internal. What changed or broke tonight, for the weekly review. Script only.",
  "types": {
   "NEW_SET": "A TCGCSV set (group) appeared that was not there last night, or a future product in a news calendar is not on the radar.",
@@ -168,18 +168,6 @@
   {
    "type": "NEWS_SOURCE_FAILING",
    "severity": "medium",
-   "key": "news-fail:Bulbagarden",
-   "line": "News source failed: Bulbagarden (HTTP 403: page blocked the fetch).",
-   "data": {
-    "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/home/index.rss",
-    "error": "HTTP 403: page blocked the fetch"
-   },
-   "new": false
-  },
-  {
-   "type": "NEWS_SOURCE_FAILING",
-   "severity": "medium",
    "key": "news-fail:PokeBeach",
    "line": "News source failed: PokeBeach (HTTP 403).",
    "data": {
@@ -215,6 +203,18 @@
   },
   {
    "type": "NEWS_SOURCE_FAILING",
+   "severity": "medium",
+   "key": "news-fail:Victory Road",
+   "line": "News source failed: Victory Road (fetch failed).",
+   "data": {
+    "source": "Victory Road",
+    "url": "https://victoryroad.pro/feed/",
+    "error": "fetch failed"
+   },
+   "new": false
+  },
+  {
+   "type": "NEWS_SOURCE_FAILING",
    "severity": "low",
    "key": "news-empty:PokeBeach",
    "line": "News source returned nothing: PokeBeach.",
@@ -236,19 +236,6 @@
     "url": "https://press.pokemon.com/en",
     "items": 0,
     "skipped": "press page returned no TCG items"
-   },
-   "new": false
-  },
-  {
-   "type": "NEWS_SOURCE_FAILING",
-   "severity": "low",
-   "key": "news-empty:Bulbagarden",
-   "line": "News source returned nothing: Bulbagarden.",
-   "data": {
-    "source": "Bulbagarden",
-    "url": "https://bulbagarden.net/home/index.rss",
-    "items": 0,
-    "skipped": "HTTP 403: page blocked the fetch"
    },
    "new": false
   },
@@ -279,6 +266,19 @@
    "new": false
   },
   {
+   "type": "NEWS_SOURCE_FAILING",
+   "severity": "low",
+   "key": "news-empty:Victory Road",
+   "line": "News source returned nothing: Victory Road.",
+   "data": {
+    "source": "Victory Road",
+    "url": "https://victoryroad.pro/feed/",
+    "items": 0,
+    "skipped": "fetch failed"
+   },
+   "new": false
+  },
+  {
    "type": "STALE_FILE",
    "severity": "medium",
    "key": "stale:releases",
@@ -288,6 +288,18 @@
     "date": "2026-12-21",
     "age": 8,
     "limit": 7
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
+   "key": "floor-dropped:swsh7-pack",
+   "line": "Floor left off for Evolving Skies Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "swsh7-pack",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
    },
    "new": false
   },
@@ -355,10 +367,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv9-pack",
-   "line": "Floor left off for Journey Together Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Journey Together Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv9-pack",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -427,10 +439,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:rsv10pt5-bundle",
-   "line": "Floor left off for White Flare Booster Bundle: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for White Flare Booster Bundle: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "rsv10pt5-bundle",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -463,10 +475,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv10-bb",
-   "line": "Floor left off for Destined Rivals Booster Bundle: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Destined Rivals Booster Bundle: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv10-bb",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -475,10 +487,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv9-bb",
-   "line": "Floor left off for Journey Together Booster Bundle: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Journey Together Booster Bundle: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv9-bb",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -523,10 +535,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh4-booster-box",
-   "line": "Floor left off for Vivid Voltage Booster Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Vivid Voltage Booster Box: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh4-booster-box",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -703,10 +715,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:me2pt5-bb",
-   "line": "Floor left off for Ascended Heroes Booster Bundle: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Ascended Heroes Booster Bundle: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "me2pt5-bb",
-    "reason": "floor from 3 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -799,10 +811,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv10-booster-box",
-   "line": "Floor left off for Destined Rivals Booster Box: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Destined Rivals Booster Box: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv10-booster-box",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 2 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -827,18 +839,6 @@
    "data": {
     "id": "sv4pt5-etb",
     "reason": "floor from 2 listing(s), under the proven minimum of 5",
-    "source": "data/sealed-prices.json"
-   },
-   "new": false
-  },
-  {
-   "type": "ODD_PRICE",
-   "severity": "low",
-   "key": "floor-dropped:sv3pt5-upc",
-   "line": "Floor left off for 151 Ultra Premium Collection: floor from 4 listing(s), under the proven minimum of 5. The median still publishes.",
-   "data": {
-    "id": "sv3pt5-upc",
-    "reason": "floor from 4 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -930,18 +930,6 @@
   {
    "type": "ODD_PRICE",
    "severity": "low",
-   "key": "floor-dropped:me4-pack",
-   "line": "Floor left off for Chaos Rising Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
-   "data": {
-    "id": "me4-pack",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
-    "source": "data/sealed-prices.json"
-   },
-   "new": false
-  },
-  {
-   "type": "ODD_PRICE",
-   "severity": "low",
    "key": "floor-dropped:me5-pack",
    "line": "Floor left off for Pitch Black Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
@@ -954,11 +942,23 @@
   {
    "type": "ODD_PRICE",
    "severity": "low",
+   "key": "floor-dropped:sv2-pack",
+   "line": "Floor left off for Paldea Evolved Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "data": {
+    "id": "sv2-pack",
+    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "source": "data/sealed-prices.json"
+   },
+   "new": false
+  },
+  {
+   "type": "ODD_PRICE",
+   "severity": "low",
    "key": "floor-dropped:sv3-pack",
-   "line": "Floor left off for Obsidian Flames Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Obsidian Flames Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv3-pack",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -991,10 +991,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:sv6-pack",
-   "line": "Floor left off for Twilight Masquerade Booster Pack: floor from 2 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Twilight Masquerade Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "sv6-pack",
-    "reason": "floor from 2 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1063,10 +1063,10 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "floor-dropped:swsh4-pack",
-   "line": "Floor left off for Vivid Voltage Booster Pack: floor from 1 listing(s), under the proven minimum of 5. The median still publishes.",
+   "line": "Floor left off for Vivid Voltage Booster Pack: floor from 3 listing(s), under the proven minimum of 5. The median still publishes.",
    "data": {
     "id": "swsh4-pack",
-    "reason": "floor from 1 listing(s), under the proven minimum of 5",
+    "reason": "floor from 3 listing(s), under the proven minimum of 5",
     "source": "data/sealed-prices.json"
    },
    "new": false
@@ -1099,7 +1099,7 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "held:tcgcsv-277004",
-   "line": "Held for a check: Conkeldurr V (Alternate Full Art) (Pokémon GO) at $3.93, more than 10x from peer median.",
+   "line": "Held for a check: Conkeldurr V (Alternate Full Art) (Pokémon GO) at $3.83, more than 10x from peer median.",
    "data": {
     "id": "tcgcsv-277004",
     "group": "swsh-alt",
@@ -1125,7 +1125,7 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "held:tcgcsv-253149",
-   "line": "Held for a check: Sandaconda V (Alternate Full Art) (SWSH08: Fusion Strike) at $4.99, more than 10x from peer median.",
+   "line": "Held for a check: Sandaconda V (Alternate Full Art) (SWSH08: Fusion Strike) at $5.02, more than 10x from peer median.",
    "data": {
     "id": "tcgcsv-253149",
     "group": "swsh-alt",
@@ -1164,7 +1164,7 @@
    "type": "ODD_PRICE",
    "severity": "low",
    "key": "held:tcgcsv-253171",
-   "line": "Held for a check: Inteleon VMAX (Alternate Art Secret) (SWSH08: Fusion Strike) at $23.48, more than 10x from peer median.",
+   "line": "Held for a check: Inteleon VMAX (Alternate Art Secret) (SWSH08: Fusion Strike) at $23.41, more than 10x from peer median.",
    "data": {
     "id": "tcgcsv-253171",
     "group": "swsh-alt",
@@ -1256,14 +1256,14 @@
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
    "key": "yt:set_attention:23821:2026-12-29",
-   "line": "SV: Prismatic Evolutions: 10 creator videos on 4 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
+   "line": "SV: Prismatic Evolutions: 11 creator videos on 5 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 23821,
     "label": "SV: Prismatic Evolutions",
-    "channels": 4,
-    "videos": 10,
-    "weighted": 4,
+    "channels": 5,
+    "videos": 11,
+    "weighted": 5,
     "from": "2026-12-23",
     "to": "2026-12-29"
    },
@@ -1273,14 +1273,14 @@
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
    "key": "yt:set_attention:24722:2026-12-29",
-   "line": "ME: 30th Celebration: 7 creator videos on 4 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
+   "line": "ME: 30th Celebration: 8 creator videos on 5 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24722,
     "label": "ME: 30th Celebration",
-    "channels": 4,
-    "videos": 7,
-    "weighted": 4,
+    "channels": 5,
+    "videos": 8,
+    "weighted": 5,
     "from": "2026-12-23",
     "to": "2026-12-29"
    },
@@ -1290,13 +1290,13 @@
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
    "key": "yt:set_attention:24269:2026-12-29",
-   "line": "SV10: Destined Rivals: 7 creator videos on 4 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
+   "line": "SV10: Destined Rivals: 8 creator videos on 4 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24269,
     "label": "SV10: Destined Rivals",
     "channels": 4,
-    "videos": 7,
+    "videos": 8,
     "weighted": 4,
     "from": "2026-12-23",
     "to": "2026-12-29"
@@ -1306,14 +1306,82 @@
   {
    "type": "YOUTUBE_LEAD",
    "severity": "medium",
+   "key": "yt:print_run:Print runs:2026-12-29",
+   "line": "Print runs: 5 creator videos on 4 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
+   "data": {
+    "kind": "print_run",
+    "ref": null,
+    "label": "Print runs",
+    "channels": 4,
+    "videos": 5,
+    "weighted": 5,
+    "from": "2026-12-23",
+    "to": "2026-12-29"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
    "key": "yt:set_attention:24541:2026-12-29",
-   "line": "ME: Ascended Heroes: 4 creator videos on 3 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
+   "line": "ME: Ascended Heroes: 5 creator videos on 3 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
    "data": {
     "kind": "set_attention",
     "ref": 24541,
     "label": "ME: Ascended Heroes",
     "channels": 3,
+    "videos": 5,
+    "weighted": 3,
+    "from": "2026-12-23",
+    "to": "2026-12-29"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24380:2026-12-29",
+   "line": "ME01: Mega Evolution: 4 creator videos on 3 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24380,
+    "label": "ME01: Mega Evolution",
+    "channels": 3,
     "videos": 4,
+    "weighted": 3,
+    "from": "2026-12-23",
+    "to": "2026-12-29"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:24831:2026-12-29",
+   "line": "ME06: Delta Reign: 3 creator videos on 3 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 24831,
+    "label": "ME06: Delta Reign",
+    "channels": 3,
+    "videos": 3,
+    "weighted": 3,
+    "from": "2026-12-23",
+    "to": "2026-12-29"
+   },
+   "new": false
+  },
+  {
+   "type": "YOUTUBE_LEAD",
+   "severity": "medium",
+   "key": "yt:set_attention:23120:2026-12-29",
+   "line": "SV02: Paldea Evolved: 3 creator videos on 3 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
+   "data": {
+    "kind": "set_attention",
+    "ref": 23120,
+    "label": "SV02: Paldea Evolved",
+    "channels": 3,
+    "videos": 3,
     "weighted": 3,
     "from": "2026-12-23",
     "to": "2026-12-29"
@@ -1332,23 +1400,6 @@
     "channels": 2,
     "videos": 7,
     "weighted": 2,
-    "from": "2026-12-23",
-    "to": "2026-12-29"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:print_run:Print runs:2026-12-29",
-   "line": "Print runs: 3 creator videos on 2 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
-   "data": {
-    "kind": "print_run",
-    "ref": null,
-    "label": "Print runs",
-    "channels": 2,
-    "videos": 3,
-    "weighted": 3,
     "from": "2026-12-23",
     "to": "2026-12-29"
    },
@@ -1397,57 +1448,6 @@
     "kind": "sealed_attention",
     "ref": 247654,
     "label": "Fusion Strike Booster Box",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-12-23",
-    "to": "2026-12-29"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24380:2026-12-29",
-   "line": "ME01: Mega Evolution: 2 creator videos on 2 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24380,
-    "label": "ME01: Mega Evolution",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-12-23",
-    "to": "2026-12-29"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:24831:2026-12-29",
-   "line": "ME06: Delta Reign: 2 creator videos on 2 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 24831,
-    "label": "ME06: Delta Reign",
-    "channels": 2,
-    "videos": 2,
-    "weighted": 2,
-    "from": "2026-12-23",
-    "to": "2026-12-29"
-   },
-   "new": false
-  },
-  {
-   "type": "YOUTUBE_LEAD",
-   "severity": "medium",
-   "key": "yt:set_attention:23120:2026-12-29",
-   "line": "SV02: Paldea Evolved: 2 creator videos on 2 channels, 2026-12-23 to 2026-12-29 (unverified lead).",
-   "data": {
-    "kind": "set_attention",
-    "ref": 23120,
-    "label": "SV02: Paldea Evolved",
     "channels": 2,
     "videos": 2,
     "weighted": 2,

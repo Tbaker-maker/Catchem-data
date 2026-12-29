@@ -3,12 +3,12 @@
 Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
+- Prismatic Evolutions Booster Bundle: Hot
+- Mega Evolution Booster Bundle: Hot
 - Temporal Forces Elite Trainer Box [Iron Leaves ex]: Hot
 - Battle Styles Elite Trainer Box [Rapid Strike Urshifu Blue]: Hot
 - Chilling Reign Pokemon Center Elite Trainer Box [Shadow Rider Calyrex]: Hot
-- Surging Sparks Elite Trainer Box: Hot
-- Mega Evolution Booster Bundle: Hot
-- Prismatic Evolutions Booster Bundle: Hot
+- Sun & Moon Elite Trainer Box [Solgaleo]: Hot
 
 ## Keeps showing up
 Status: building history
