@@ -137,7 +137,30 @@ const fake = (tipSha, asOf, status = 200) => async (url) => {
 };
 t("live check passes on a good site", (await checkLive({ sha: "a", asOf: DAY, fetchImpl: fake("a", DAY) })).length === 0);
 t("live check fails on a wrong tip", (await checkLive({ sha: "a", asOf: DAY, fetchImpl: fake("b", DAY) })).length > 0);
-t("live check fails on a down site", (await checkLive({ sha: "a", asOf: DAY, fetchImpl: fake("a", DAY, 500) })).length > 0);
+t("live check fails on a down site", (await checkLive({ sha: "a", asOf: DAY, fetchImpl: fake("a", DAY, 500), sleep: async () => {} })).length > 0);
+
+// Dec 28, 2026 (issue #730): one homepage fetch threw once, /feed and /reads
+// passed, and the whole publish rolled back. A page that recovers on a retry
+// must pass; a page down on every attempt must still fail, after retrying.
+{
+  let homeTries = 0;
+  const flaky = async (url) => {
+    if (url.includes("api.github.com")) return { ok: true, json: async () => ({ commit: { sha: "a" } }) };
+    if (url.includes("raw.githubusercontent")) return { ok: true, json: async () => ({ asOf: DAY }) };
+    if (url.includes("catchemtcg.com/?")) { homeTries += 1; if (homeTries === 1) throw new Error("transient"); }
+    return { status: 200, text: async () => "x".repeat(3000) };
+  };
+  t("live check passes when the homepage recovers on a retry", (await checkLive({ sha: "a", asOf: DAY, fetchImpl: flaky, sleep: async () => {} })).length === 0 && homeTries === 2);
+  let downTries = 0;
+  const down = async (url) => {
+    if (url.includes("api.github.com")) return { ok: true, json: async () => ({ commit: { sha: "a" } }) };
+    if (url.includes("raw.githubusercontent")) return { ok: true, json: async () => ({ asOf: DAY }) };
+    if (url.includes("catchemtcg.com/?")) { downTries += 1; throw new Error("down"); }
+    return { status: 200, text: async () => "x".repeat(3000) };
+  };
+  const problems = await checkLive({ sha: "a", asOf: DAY, fetchImpl: down, sleep: async () => {} });
+  t("live check still fails a homepage down on every attempt", problems.includes("catchemtcg.com/ did not load") && downTries === 3);
+}
 
 // Run 43710618279: the branch API disagreed, then the restore push still
 // named the pushed sha as the remote tip. git is that read. A bad API
