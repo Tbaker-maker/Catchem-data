@@ -3,12 +3,12 @@
 Video outline. Same parts every week. Do not say a name is a move to make.
 
 ## Heat
-- Temporal Forces Elite Trainer Box [Iron Leaves ex]: Hot
-- Battle Styles Elite Trainer Box [Rapid Strike Urshifu Blue]: Hot
-- Chilling Reign Pokemon Center Elite Trainer Box [Shadow Rider Calyrex]: Hot
+- Paldean Fates Pokemon Center Elite Trainer Box: Hot
 - Scarlet & Violet Base Pokemon Center Elite Trainer Box: Hot
-- Paldean Fates Booster Bundle: Hot
-- Prismatic Evolutions Surprise Box: Hot
+- Temporal Forces Elite Trainer Box [Iron Leaves ex]: Hot
+- Chilling Reign Pokemon Center Elite Trainer Box [Shadow Rider Calyrex]: Hot
+- Battle Styles Elite Trainer Box [Rapid Strike Urshifu Blue]: Hot
+- Sword & Shield Elite Trainer Box [Zacian]: Hot
 
 ## Keeps showing up
 Status: building history

@@ -7,13 +7,13 @@
     "main": 10000,
     "reserve": 1000,
     "used": {
-      "sealed": 1,
+      "sealed": 0,
       "singles": 0,
-      "total": 1
+      "total": 0
     },
     "remaining": 13632,
     "usedToday": 6368,
-    "usedThisRun": 1,
+    "usedThisRun": 0,
     "labels": {
       "used": "this run only, from x-credits-charged",
       "usedThisRun": "this run only, from x-credits-charged",
@@ -30,7 +30,7 @@
     }
   },
   "items": {
-    "sealed": 1,
+    "sealed": 0,
     "singles": 0
   },
   "errors": [],
@@ -55,12 +55,12 @@
   "note": "Public log only. No API key and no raw prices.",
   "raw": "private repo catchem-data-private",
   "run": {
-    "creditsUsed": 1,
-    "itemsDone": 1,
+    "creditsUsed": 0,
+    "itemsDone": 0,
     "itemsFailed": 0,
     "itemsBudgetSkipped": 150,
     "itemsSkipped": 150,
-    "callsSent": 29,
+    "callsSent": 0,
     "callsFailed": 0,
     "callsNotSent": 150,
     "rateLimitCount": 0,
@@ -68,8 +68,8 @@
   },
   "rawNote": "PRIVATE_DATA_TOKEN is set. Raw is written under ppp-raw-private and pushed to the private repo. It is not committed here.",
   "emptyIds": {
-    "skippedToday": 121,
-    "foundEmptyToday": 28,
+    "skippedToday": 149,
+    "foundEmptyToday": 0,
     "marked": 163,
     "recheckDays": 7,
     "note": "Lookups PPP answered with no unique product. Skipped until a week has passed, then asked once more."
@@ -86,7 +86,7 @@
     "note": "Counts and percent agreement only. Dollar prices stay in the private report.",
     "windowDays": 7,
     "counts": {
-      "pppSealed": 1,
+      "pppSealed": 0,
       "pppCards": 0,
       "pptSealed": 0,
       "pptCards": 0,
