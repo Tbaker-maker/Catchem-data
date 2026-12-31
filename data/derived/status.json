@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-31",
- "generatedAt": "2026-12-31T19:51:10.736Z",
+ "generatedAt": "2026-12-31T20:24:28.342Z",
  "checks": [
   {
    "id": "price-day",
@@ -52,5 +52,5 @@
   "eBay Browse used up the day's call budget, so listings counted stay on the last real morning for items this run did not refresh, instead of a half-finished today."
  ],
  "reran": [],
- "note": "Reads rebuild is not rerun here. It belongs to the nightly feed, which has to fit the 20 minute test job."
+ "note": "Checked the dated files. A missing light step can be rerun once with --rerun."
 }
