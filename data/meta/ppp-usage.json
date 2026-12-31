@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "status": "ran",
   "reason": "Key was present. credits.used is this run only, as x-credits-charged reported it. credits.usedToday is every PPP lane this UTC day, from the shared ledger. credits.remaining is the daily plan minus usedToday, worked out here, because x-credits-remaining can lag.",
   "credits": {
@@ -7,12 +7,12 @@
     "main": 10000,
     "reserve": 1000,
     "used": {
-      "sealed": 0,
-      "singles": 1,
+      "sealed": 1,
+      "singles": 0,
       "total": 1
     },
-    "remaining": 13704,
-    "usedToday": 6296,
+    "remaining": 13632,
+    "usedToday": 6368,
     "usedThisRun": 1,
     "labels": {
       "used": "this run only, from x-credits-charged",
@@ -21,31 +21,31 @@
       "remaining": "daily budget minus usedToday; not the lagging x-credits-remaining header"
     },
     "lanes": {
-      "map": 1,
-      "comps": 3488,
-      "volume": 1306,
+      "map": 0,
+      "comps": 3472,
+      "volume": 1395,
       "pop": 1000,
       "history": 500,
       "current": 1
     }
   },
   "items": {
-    "sealed": 0,
-    "singles": 1
+    "sealed": 1,
+    "singles": 0
   },
   "errors": [],
   "estimate": {
     "budget": 10000,
     "reserve": 1000,
     "daily": 20000,
-    "sealedCredits": 3091,
-    "singlesCredits": 6909,
+    "sealedCredits": 3105,
+    "singlesCredits": 6895,
     "total": 10000,
-    "sealedCount": 3003,
+    "sealedCount": 3010,
     "singlesCount": 28846,
     "mappedSealed": 2915,
     "mappedSingles": 28806,
-    "singlesThisNight": 6909,
+    "singlesThisNight": 6895,
     "notes": [
       "Current-price lane is 10,000 of 20,000 daily credits; 1,000 stays in the shared reserve.",
       "Current prices only. History is 1 credit per row and is not in the nightly refresh.",
@@ -58,19 +58,19 @@
     "creditsUsed": 1,
     "itemsDone": 1,
     "itemsFailed": 0,
-    "itemsBudgetSkipped": 144,
-    "itemsSkipped": 144,
-    "callsSent": 4,
+    "itemsBudgetSkipped": 150,
+    "itemsSkipped": 150,
+    "callsSent": 29,
     "callsFailed": 0,
-    "callsNotSent": 144,
+    "callsNotSent": 150,
     "rateLimitCount": 0,
     "retries": 0
   },
   "rawNote": "PRIVATE_DATA_TOKEN is set. Raw is written under ppp-raw-private and pushed to the private repo. It is not committed here.",
   "emptyIds": {
-    "skippedToday": 140,
-    "foundEmptyToday": 3,
-    "marked": 157,
+    "skippedToday": 121,
+    "foundEmptyToday": 28,
+    "marked": 163,
     "recheckDays": 7,
     "note": "Lookups PPP answered with no unique product. Skipped until a week has passed, then asked once more."
   },
@@ -82,12 +82,12 @@
     "note": "Ids PPP rejected with a 4xx. Skipped for a week, then asked once more. Rate limits are not cached. Successes stay on the cursor."
   },
   "compare": {
-    "asOf": "2026-12-30",
+    "asOf": "2026-12-31",
     "note": "Counts and percent agreement only. Dollar prices stay in the private report.",
     "windowDays": 7,
     "counts": {
-      "pppSealed": 0,
-      "pppCards": 1,
+      "pppSealed": 1,
+      "pppCards": 0,
       "pptSealed": 0,
       "pptCards": 0,
       "pptSealedOnly": 0,
@@ -119,14 +119,14 @@
     },
     "singles": {
       "vsTcgcsv": {
-        "nCompared": 1,
+        "nCompared": 0,
         "nExact": 0,
-        "exactShare": 0,
-        "medianAbsPct": 0.26041666666666113,
-        "within5": 1,
-        "within5Share": 1,
-        "within10": 1,
-        "within10Share": 1,
+        "exactShare": null,
+        "medianAbsPct": null,
+        "within5": 0,
+        "within5Share": null,
+        "within10": 0,
+        "within10Share": null,
         "nOutliersOver10": 0
       },
       "vsPpt": {

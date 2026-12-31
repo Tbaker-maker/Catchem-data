@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-30",
+ "asOf": "2026-12-31",
  "source": "year-patterns",
  "alerts": false,
  "ownDataOnly": true,
@@ -198,10 +198,10 @@
    "keys": [
     "set_age=1_to_3y"
    ],
-   "testN": 48449,
+   "testN": 48457,
    "testRate": 0.2953,
    "baseRate": 0.2086,
-   "line": "On later own-day windows where set_age 1_to_3y, 29.5% of 48449 windows moved and finished above the median (7-day window)."
+   "line": "On later own-day windows where set_age 1_to_3y, 29.5% of 48457 windows moved and finished above the median (7-day window)."
   },
   {
    "id": "yp:7d:set_age=1_to_3y+rotation_stage=previous",
@@ -210,10 +210,10 @@
     "set_age=1_to_3y",
     "rotation_stage=previous"
    ],
-   "testN": 37523,
+   "testN": 37531,
    "testRate": 0.2949,
    "baseRate": 0.2086,
-   "line": "On later own-day windows where set_age 1_to_3y and rotation_stage previous, 29.5% of 37523 windows moved and finished above the median (7-day window)."
+   "line": "On later own-day windows where set_age 1_to_3y and rotation_stage previous, 29.5% of 37531 windows moved and finished above the median (7-day window)."
   },
   {
    "id": "yp:7d:rotation_stage=previous",
@@ -221,10 +221,10 @@
    "keys": [
     "rotation_stage=previous"
    ],
-   "testN": 43632,
+   "testN": 43640,
    "testRate": 0.2865,
    "baseRate": 0.2086,
-   "line": "On later own-day windows where rotation_stage previous, 28.7% of 43632 windows moved and finished above the median (7-day window)."
+   "line": "On later own-day windows where rotation_stage previous, 28.7% of 43640 windows moved and finished above the median (7-day window)."
   },
   {
    "id": "yp:7d:path=fast_climb",
@@ -292,10 +292,10 @@
     "rotation_stage=previous",
     "path=slow_climb"
    ],
-   "testN": 4992,
-   "testRate": 0.2262,
+   "testN": 4994,
+   "testRate": 0.2261,
    "baseRate": 0.2086,
-   "line": "On later own-day windows where rotation_stage previous and path slow_climb, 22.6% of 4992 windows moved and finished above the median (7-day window)."
+   "line": "On later own-day windows where rotation_stage previous and path slow_climb, 22.6% of 4994 windows moved and finished above the median (7-day window)."
   },
   {
    "id": "yp:7d:set_age=1_to_3y+path=slow_climb",
@@ -304,10 +304,10 @@
     "set_age=1_to_3y",
     "path=slow_climb"
    ],
-   "testN": 5165,
-   "testRate": 0.2236,
+   "testN": 5167,
+   "testRate": 0.2235,
    "baseRate": 0.2086,
-   "line": "On later own-day windows where set_age 1_to_3y and path slow_climb, 22.4% of 5165 windows moved and finished above the median (7-day window)."
+   "line": "On later own-day windows where set_age 1_to_3y and path slow_climb, 22.4% of 5167 windows moved and finished above the median (7-day window)."
   },
   {
    "id": "yp:7d:rotation_stage=current+path=slow_climb",
