@@ -1,11 +1,24 @@
 {
- "generatedAt": "2026-12-27T22:31:01.888Z",
- "date": "2026-12-27",
- "mood": "A product we featured has gone quiet on us. Either it stopped trading or we broke its query, and we should know which.",
+ "generatedAt": "2026-12-31T12:59:59.712Z",
+ "date": "2026-12-31",
+ "mood": "Some numbers we published look more like our measuring than the market. Worth a second pair of eyes.",
  "confidence": "MEASURED",
  "note": "Re-checks numbers we already published. Flags are SUSPECT, not proven wrong — each needs a human or CC to verify against listings before a correction is filed.",
  "window": "40% inside 3 days",
- "suspectFigures": [],
+ "suspectFigures": [
+  {
+   "id": "sv8pt5-sc",
+   "name": "Prismatic Evolutions Surprise Box",
+   "from": "2026-12-26",
+   "to": "2026-12-28",
+   "was": 60.87,
+   "became": 85.26,
+   "movePct": 40.1,
+   "published": true,
+   "read": "A 40% move over 2 day(s) on a sealed product is more consistent with a change in how we measured it than with the market. Both figures were published.",
+   "action": "verify against listings; if the earlier figure was an artefact, file a correction"
+  }
+ ],
  "featuredThenUnmeasurable": [
   {
    "name": "Umbreon VMAX",
@@ -346,7 +359,32 @@
    "name": "Umbreon VMAX",
    "featuredOn": "2026-12-26",
    "read": "we put this in front of readers and can no longer price it — either it stopped trading or our query broke"
+  },
+  {
+   "name": "Umbreon VMAX",
+   "featuredOn": "2026-12-27",
+   "read": "we put this in front of readers and can no longer price it — either it stopped trading or our query broke"
+  },
+  {
+   "name": "Umbreon ex",
+   "featuredOn": "2026-12-28",
+   "read": "we put this in front of readers and can no longer price it — either it stopped trading or our query broke"
+  },
+  {
+   "name": "Umbreon VMAX",
+   "featuredOn": "2026-12-29",
+   "read": "we put this in front of readers and can no longer price it — either it stopped trading or our query broke"
+  },
+  {
+   "name": "Lugia V",
+   "featuredOn": "2026-12-30",
+   "read": "we put this in front of readers and can no longer price it — either it stopped trading or our query broke"
   }
  ],
- "draftCorrections": []
+ "draftCorrections": [
+  {
+   "product": "Prismatic Evolutions Surprise Box",
+   "draft": "We published Prismatic Evolutions Surprise Box at $60.87 on 2026-12-26 and $85.26 on 2026-12-28. A 40.1% move in that window is unlikely to be the market. One of those two figures was probably ours rather than the market's, and we are checking which."
+  }
+ ]
 }
