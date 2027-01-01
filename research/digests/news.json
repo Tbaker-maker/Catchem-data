@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T14:18:23.476Z",
+  "updated": "2027-01-01T17:51:06.397Z",
   "timezone": "America/Vancouver",
   "asOf": "2027-01-01",
   "defaultWindowDays": 14,
@@ -14130,6 +14130,11 @@
       "skipped": "HTTP 403: page blocked the fetch"
     },
     {
+      "source": "Siliconera",
+      "url": "https://www.siliconera.com/tag/pokemon/feed/",
+      "items": 15
+    },
+    {
       "source": "Pokémon Card (Japan)",
       "url": "https://www.pokemon-card.com/info/",
       "items": 454
@@ -14140,8 +14145,19 @@
       "items": 57
     },
     {
+      "source": "Victory Road",
+      "url": "https://victoryroad.pro/feed/",
+      "items": 5
+    },
+    {
       "source": "Pokémon Card (Asia)",
       "url": "https://asia.pokemon-card.com/sg/",
+      "items": 0,
+      "skipped": "HTTP 503"
+    },
+    {
+      "source": "Pokémon Asia press",
+      "url": "https://asia-press.portal-pokemon.com/",
       "items": 0,
       "skipped": "HTTP 503"
     },
@@ -14151,9 +14167,9 @@
       "items": 25
     },
     {
-      "source": "Serebii",
-      "url": "https://www.serebii.net/card/english.shtml",
-      "items": 129
+      "source": "Pokémon Center Support",
+      "url": "https://support.pokemoncenter.com/api/v2/help_center/en-us/articles/4407702295572.json",
+      "items": 9
     },
     {
       "source": "PokeGuardian",
@@ -14161,15 +14177,9 @@
       "items": 2
     },
     {
-      "source": "Pokémon Asia press",
-      "url": "https://asia-press.portal-pokemon.com/",
-      "items": 0,
-      "skipped": "HTTP 503"
-    },
-    {
-      "source": "Victory Road",
-      "url": "https://victoryroad.pro/feed/",
-      "items": 5
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/companies/the-pokemon-company",
+      "items": 29
     },
     {
       "source": "ICv2",
@@ -14177,19 +14187,9 @@
       "items": 1
     },
     {
-      "source": "Gematsu",
-      "url": "https://www.gematsu.com/companies/the-pokemon-company",
-      "items": 29
-    },
-    {
-      "source": "Pokémon Center Support",
-      "url": "https://support.pokemoncenter.com/api/v2/help_center/en-us/articles/4407702295572.json",
-      "items": 9
-    },
-    {
-      "source": "Siliconera",
-      "url": "https://www.siliconera.com/tag/pokemon/feed/",
-      "items": 15
+      "source": "Serebii",
+      "url": "https://www.serebii.net/card/english.shtml",
+      "items": 129
     },
     {
       "source": "PokeGuardian",
@@ -14237,8 +14237,8 @@
   "runs": [
     {
       "day": "2027-01-01",
-      "slot": "nightly",
-      "at": "2027-01-01T14:18:23.476Z",
+      "slot": "midday",
+      "at": "2027-01-01T17:51:06.397Z",
       "path": "research/digests/news.json"
     }
   ]
