@@ -196,6 +196,24 @@ export async function run() {
   const runnerCrash = triage("── reads ──\n  ✓ a\n  ✗ the test runner stopped early in \"reads\" " + sep + " uncaught error: x\n\n1 passed · 1 failed");
   t("a runner runnerCrash is finished, named, and blocks", runnerCrash.finished === true && runnerCrash.blocked.length === 1 && /stopped early in \"reads\"/.test(describe(runnerCrash)));
 
+  const thinNews = "    ✗ with PokeBeach and Bulbagarden blocked, the last 14 days still have 3+ card stories 1";
+  const newsLog = (...lines) => log("── feature suites ──", ...lines, "  ✗ news-sources-gh.suite.mjs — 1 failed");
+  for (const mode of ["nightly", "pr"]) {
+    const result = triage(newsLog(thinNews), mode);
+    t("thin card news is a warning in " + mode + " and lets prices continue", !precheckWouldBlock(result).block && result.warning.length === 1, JSON.stringify(result));
+  }
+  for (const line of [
+    "    ✗ PokeBeach and Bulbagarden are never title-only fallbacks",
+    "    ✗ ICv2 keeps no body text",
+    "    ✗ published news has no em dash and no banned word",
+  ]) {
+    t("news source failure still blocks: " + line.slice(6), triage(newsLog(line)).blocked.length === 1);
+    t("thin news mixed with another news failure still blocks: " + line.slice(6), triage(newsLog(thinNews, line)).blocked.length === 1);
+  }
+  t("a news suite failure without details still blocks", triage(newsLog()).blocked.length === 1);
+  const thinNewsAndPrice = triage(log(thinNews, "  ✗ news-sources-gh.suite.mjs — 1 failed", "  ✗ price trust suite — 1 failed"));
+  t("a separate price failure still blocks alongside thin news", thinNewsAndPrice.blocked.some((f) => f.name === "price trust suite"));
+
   const pr = await readFile(new URL("../../.github/workflows/pr-tests.yml", import.meta.url), "utf8");
   t("PR CI triages in pr mode", /triage-tests\.mjs[^\n]*--mode pr/.test(pr));
   t("main's artifact freshness runs only on main, not on PRs", /Artifact freshness[\s\S]{0,500}github\.event_name != 'pull_request'/.test(pr));
