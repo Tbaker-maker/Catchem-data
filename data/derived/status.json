@@ -1,18 +1,18 @@
 {
- "asOf": "2026-12-31",
- "generatedAt": "2027-01-01T00:00:56.564Z",
+ "asOf": "2027-01-01",
+ "generatedAt": "2027-01-01T11:49:01.874Z",
  "checks": [
   {
    "id": "price-day",
    "path": "data/history/tcgcsv-daily",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "ok": true,
    "detail": "fresh"
   },
   {
    "id": "listings-counted",
    "path": "data/derived/listing-counts/latest.json",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "ok": true,
    "detail": "fresh"
   },
@@ -20,8 +20,8 @@
    "id": "reads",
    "path": "research/assets/public/reads.json",
    "date": "2026-12-31",
-   "ok": true,
-   "detail": "fresh"
+   "ok": false,
+   "detail": "dated 2026-12-31"
   },
   {
    "id": "scanner",
@@ -32,6 +32,7 @@
   }
  ],
  "failures": [
+  "reads",
   "scanner"
  ],
  "alerts": [
@@ -51,5 +52,5 @@
   "eBay Browse reserve is not set, so the public call ceiling stays the hard stop for listings counted."
  ],
  "reran": [],
- "note": "Checked the dated files. A missing light step can be rerun once with --rerun."
+ "note": "Reads rebuild is not rerun here. It belongs to the nightly feed, which has to fit the 20 minute test job."
 }
