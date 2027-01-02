@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T13:18:14.227Z",
+  "updated": "2027-01-02T17:12:39.738Z",
   "timezone": "America/Vancouver",
   "asOf": "2027-01-02",
   "defaultWindowDays": 14,
@@ -14174,24 +14174,14 @@
       "skipped": "HTTP 403: page blocked the fetch"
     },
     {
-      "source": "Siliconera",
-      "url": "https://www.siliconera.com/tag/pokemon/feed/",
-      "items": 15
-    },
-    {
-      "source": "Pokémon Card (Japan)",
-      "url": "https://www.pokemon-card.com/info/",
-      "items": 454
-    },
-    {
       "source": "Play! Pokémon",
       "url": "https://play.pokemon.com/en-us/news/",
       "items": 57
     },
     {
-      "source": "Limitless",
-      "url": "https://limitlesstcg.com/tournaments",
-      "items": 25
+      "source": "Pokémon Card (Japan)",
+      "url": "https://www.pokemon-card.com/info/",
+      "items": 454
     },
     {
       "source": "Pokémon Card (Asia)",
@@ -14200,10 +14190,20 @@
       "skipped": "HTTP 503"
     },
     {
+      "source": "Pokémon Center Support",
+      "url": "https://support.pokemoncenter.com/api/v2/help_center/en-us/articles/4407702295572.json",
+      "items": 9
+    },
+    {
       "source": "Pokémon Asia press",
       "url": "https://asia-press.portal-pokemon.com/",
       "items": 0,
       "skipped": "HTTP 503"
+    },
+    {
+      "source": "Siliconera",
+      "url": "https://www.siliconera.com/tag/pokemon/feed/",
+      "items": 15
     },
     {
       "source": "Victory Road",
@@ -14211,14 +14211,9 @@
       "items": 5
     },
     {
-      "source": "Pokémon Center Support",
-      "url": "https://support.pokemoncenter.com/api/v2/help_center/en-us/articles/4407702295572.json",
-      "items": 9
-    },
-    {
-      "source": "Gematsu",
-      "url": "https://www.gematsu.com/companies/the-pokemon-company",
-      "items": 29
+      "source": "Limitless",
+      "url": "https://limitlesstcg.com/tournaments",
+      "items": 25
     },
     {
       "source": "ICv2",
@@ -14226,19 +14221,24 @@
       "items": 1
     },
     {
+      "source": "PokeGuardian",
+      "url": "https://www.pokeguardian.com/sets/upcoming-sets",
+      "items": 2
+    },
+    {
       "source": "Serebii",
       "url": "https://www.serebii.net/card/english.shtml",
       "items": 129
     },
     {
-      "source": "PokeGuardian",
-      "url": "https://www.pokeguardian.com/articles/news-archive",
-      "items": 48
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/companies/the-pokemon-company",
+      "items": 29
     },
     {
       "source": "PokeGuardian",
-      "url": "https://www.pokeguardian.com/sets/upcoming-sets",
-      "items": 2
+      "url": "https://www.pokeguardian.com/articles/news-archive",
+      "items": 48
     },
     {
       "source": "RK9",
@@ -14281,8 +14281,8 @@
   "runs": [
     {
       "day": "2027-01-02",
-      "slot": "nightly",
-      "at": "2027-01-02T13:18:14.227Z",
+      "slot": "midday",
+      "at": "2027-01-02T17:12:39.738Z",
       "path": "research/digests/news.json"
     }
   ]
