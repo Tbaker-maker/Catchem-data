@@ -31,10 +31,19 @@ export const MONITOR_TESTS = [
 
 // Cosmetic. A missing logo or a thin lead must not stop the price commit.
 // A price that is wrong, or a copy rule, stays in block via SAFETY_WORDS.
+//
+// News coverage depth sits here too. On 2027-01-01 runs #517 and #518 both
+// died at this gate on this one leaf: with PokeBeach and Bulbagarden blocked
+// upstream, the last 14 days held fewer than 3 card stories over the holiday
+// stretch, so no prices published and the board stayed on Dec 31. How many
+// card stories outside sources published is not price safety. The failure
+// still reports by name in the run summary and the nightly issue, and any
+// leaf in the same suite that matches SAFETY_WORDS still blocks.
 export const WARNING_TESTS = [
   /every set on \/sets has a logo file/i,
   /no thin item in the first three/i,
   /no logo or tile/i,
+  /^with PokeBeach and Bulbagarden blocked, the last 14 days still have 3\+ card stories/i,
 ];
 
 // Committed reads board checks. On 2026-11-27 the pre-check (run 45983980128)
